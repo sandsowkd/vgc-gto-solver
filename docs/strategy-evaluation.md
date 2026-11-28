@@ -133,11 +133,31 @@ The lookahead trial ran 18,432 games across the pilot and a roster-held-out comp
 On rain–sand and Trick Room–rain, estimated gains were 0.0–0.8 percentage points against Greedy
 and Tactical. On Gengar–snow, gains were 4.2 and 4.8 points. Every simultaneous interval within
 its report included zero. Match wall time for lookahead was about 4.7–5.6× the baseline on the
-shared runner. The candidate remains a benchmark agent. Next, test a cheaper policy that
-ranks legal replacements from their immediate matchup and use the paired evaluator to measure
-strength and compute. [Raw paired reports](../benchmarks/decision-evaluation/lookahead/) ·
+shared runner. The candidate remains a benchmark agent. [Raw paired reports](../benchmarks/decision-evaluation/lookahead/) ·
 [Alex Soto’s MC102](https://pokepast.es/60458cc1a20c2440) ·
 [Hijito Kihara’s MC126](https://pokepast.es/fb6e8f3c9d655db6)
+
+## Static replacement matchup trial
+
+`replacement-matchup` scores legal forced-replacement actions using each incoming Pokémon’s
+best move with PP against each active foe, minus the foe’s best move against that reserve.
+The score uses base power, STAB and type effectiveness, including type immunities. It skips
+simulation and omits entry effects, queued moves, accuracy, stats and ability immunities.
+Normal decisions and revival requests use Greedy. Whole-game scoring uses terminal utility.
+
+The experiment reused the two pilot rosters, the Gengar–snow matchup, both opponents and
+the 768 paired seeds per case from the lookahead run. Greedy baseline outcomes matched the
+earlier per-game records. Across 18,432 games, changes versus Greedy’s utility against the same
+opponent ranged from −2.0 to +2.8 percentage points. All simultaneous 95% intervals included
+zero, and no games were censored. Wall time was within 4% of Greedy in all six comparisons.
+
+A direct rerun on Gengar–snow compared both replacement agents in the same environment.
+Static scoring ran 5.4–5.6× as fast as the four-rollout agent. Estimated utility was about
+2.0–2.1 points lower against the same opponents, with intervals spanning roughly −12.8 to
++8.7 points. These are the same paired seeds as the other Gengar–snow tests. The static
+scorer stays experimental. Next, limit the comparison to uncontested replacements and rank
+one engine-resolved entry per option to test whether modeling entry effects improves decisions
+at low cost. [Paired outcome reports](../benchmarks/decision-evaluation/matchup/)
 
 ## Recurring Codex runs
 

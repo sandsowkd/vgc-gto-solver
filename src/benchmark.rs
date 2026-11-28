@@ -5,7 +5,12 @@ use crate::{
     policy::{Policy, PolicyKind},
     rollout,
 };
-use ninjask::{Battle, rng::Rng, state::RequestState};
+use ninjask::{
+    Battle,
+    dex::types::NO_TYPE,
+    rng::Rng,
+    state::{Mon, RequestState, SlotChoice},
+};
 use serde::{Deserialize, Serialize};
 use std::{hint::black_box, time::Instant};
 
@@ -105,6 +110,7 @@ pub enum Agent {
     Greedy,
     Tactical,
     ReplacementLookahead,
+    ReplacementMatchup,
     Solver,
 }
 
@@ -120,6 +126,7 @@ fn choose(
         Agent::Greedy => PolicyKind::Greedy.choose(b, side, rng),
         Agent::Tactical => PolicyKind::Tactical.choose(b, side, rng),
         Agent::ReplacementLookahead => replacement_lookahead(b, side, rng),
+        Agent::ReplacementMatchup => replacement_matchup(b, side, rng),
         Agent::Solver => {
             let a = [actions::legal(b, 0), actions::legal(b, 1)];
             let config = crate::matrix::SamplingConfig {
@@ -200,6 +207,90 @@ fn replacement_lookahead(
             tied.clear();
         }
         if total == best {
+            tied.push(index);
+        }
+    }
+    Ok(legal[tied[rng.random(tied.len() as u32) as usize]].clone())
+}
+
+// Static move pressure in arbitrary integer units. Benchmark outcomes still use terminal utility.
+fn type_pressure(battle: &Battle, attacker: &Mon, target: &Mon) -> i32 {
+    attacker
+        .moves
+        .iter()
+        .filter(|slot| slot.pp > 0)
+        .map(|slot| {
+            let mv = battle.dex.mv(slot.id);
+            if mv.type_ == NO_TYPE
+                || mv.base_power == 0
+                || target
+                    .types
+                    .iter()
+                    .any(|&ty| battle.dex.is_immune(mv.type_, ty))
+            {
+                return 0;
+            }
+            let exponent: i32 = target
+                .types
+                .iter()
+                .map(|&ty| battle.dex.effectiveness_exp(mv.type_, ty))
+                .sum();
+            let stab = if attacker.types.contains(&mv.type_) {
+                3
+            } else {
+                2
+            };
+            (i32::from(mv.base_power) * stab) << (2 + exponent)
+        })
+        .max()
+        .unwrap_or(0)
+}
+
+fn replacement_matchup(
+    battle: &Battle,
+    side: usize,
+    rng: &mut Rng,
+) -> crate::Result<actions::JointAction> {
+    if battle.request != RequestState::Switch
+        || !battle.side_needs_choice(side)
+        || battle.sides[side].revival.iter().any(|&revive| revive)
+    {
+        return PolicyKind::Greedy.choose(battle, side, rng);
+    }
+    let legal = actions::legal(battle, side);
+    if legal.len() < 2 {
+        return PolicyKind::Greedy.choose(battle, side, rng);
+    }
+    let team = &battle.sides[side];
+    let opponents = &battle.sides[1 - side];
+    let foes = &opponents.mons[..opponents.n_active.min(opponents.mons.len())];
+    let mut scores = vec![None::<i32>; team.mons.len()];
+    let mut best = i32::MIN;
+    let mut tied = Vec::new();
+    for (index, action) in legal.iter().enumerate() {
+        let score: i32 = action
+            .iter()
+            .filter_map(|slot| {
+                let SlotChoice::Switch { index } = *slot else {
+                    return None;
+                };
+                let incoming = &team.mons[index];
+                Some(*scores[index].get_or_insert_with(|| {
+                    foes.iter()
+                        .filter(|foe| foe.is_active && !foe.fainted)
+                        .map(|foe| {
+                            type_pressure(battle, incoming, foe)
+                                - type_pressure(battle, foe, incoming)
+                        })
+                        .sum()
+                }))
+            })
+            .sum();
+        if score > best {
+            best = score;
+            tied.clear();
+        }
+        if score == best {
             tied.push(index);
         }
     }

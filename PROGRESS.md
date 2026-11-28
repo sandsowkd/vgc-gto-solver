@@ -161,3 +161,13 @@ and the intervals included zero in every comparison. Runtime rose about 4.7–5.
 run. The candidate is research-only. Next, benchmark a cheaper replacement scorer before
 using additional lookahead in the web solver. The recurring Codex task is enabled on the
 40-minute cadence.
+
+## Static replacement matchup trial
+
+Tested a CLI-only forced-replacement scorer based on move power, STAB and type matchups
+against Greedy and Tactical on the same frozen rosters and seeds. In 18,432 games, estimated
+utility changes were −2.0 to +2.8 points, with all simultaneous intervals spanning zero and
+no censored games. Runtime stayed within 4% of Greedy. A same-run Gengar–snow comparison
+was 5.4–5.6× faster than four-rollout lookahead, with an inconclusive utility difference.
+Next, test whether scoring the engine-resolved entry state improves uncontested replacements.
+Reports are in `benchmarks/decision-evaluation/matchup/`.
