@@ -57,6 +57,14 @@ intervals include 50%. The CLI one-rollout re-solving agent went 3–3 against T
 on each matchup. Those six-game matchup samples are smoke tests. The CLI agent uses
 its own matrix-solver settings, so the matches do not measure the web UI's latency.
 
+The rain–sand opening has 118 × 178 action pairs. A 32-rollout reference hit the
+300-second evaluation timeout. An eight-rollout reference completed, and both one- and
+two-rollout candidates covered the full matrix within the 30-second limit on seeds 11
+and 29. Wall time was 7.5–9.5 seconds with one rollout per pair and 14.1–14.2 seconds
+with two. The independent gap intervals were too wide to establish a quality gain from
+doubling the sample count. These opening results favor measuring targeted refinement
+before doubling work across the entire matrix.
+
 The replacement pilot compares one and 128 rollout samples per action pair using the same three
 candidate seeds and an independent 4,096-rollout reference per pair. It repeats the audit with
 greedy and tactical continuation. Both fixtures have two legal choices and a waiting opponent.

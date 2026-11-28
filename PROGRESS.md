@@ -145,3 +145,8 @@ On a separate pivot fixture, 128-sample solving picked the stronger of two repla
 in all three audit seeds. One-sample solving picked the weaker replacement in two of those
 seeds. The raw reports, frozen fixtures and next quality gates are in the decision evaluation
 bundle and strategy evaluation guide.
+
+On the rain–sand published opening, both one- and two-rollout candidates covered all
+21,004 legal pairs under the 30-second limit. Doubling rollouts raised observed wall
+time from 7.5–9.5 to 14.1–14.2 seconds, without an established quality gain in the
+eight-rollout reference audit. The 32-rollout reference hit its five-minute timeout.

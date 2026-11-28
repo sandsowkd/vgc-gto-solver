@@ -1,0 +1,369 @@
+{
+  "schema_version": 2,
+  "status": "complete",
+  "created_utc": "2026-11-28T20:34:02.118074+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "profile": "quick",
+  "gap_target": 0.05,
+  "interval_method": "Fixed-work weighted Hoeffding with simultaneous coverage across the reported fixtures and candidate seeds",
+  "candidate_binary_sha256": "cb31b7cb41d079292fe909f3833113330ae92a02c571e0adb2ebe255883f9bf0",
+  "reference_binary_sha256": "cb31b7cb41d079292fe909f3833113330ae92a02c571e0adb2ebe255883f9bf0",
+  "fixtures": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "reference": {
+        "config": {
+          "sampling": {
+            "samples_per_cell": 8,
+            "max_turns": 256,
+            "seed": 810271,
+            "threads": 2,
+            "policies": [
+              "greedy",
+              "greedy"
+            ],
+            "confidence": 0.95
+          },
+          "solver": {
+            "iterations": 50000,
+            "tolerance": 0.001,
+            "algorithm": "regret_matching_plus"
+          },
+          "budget_ms": null
+        },
+        "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+        "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+        "format": "gen9championsvgc2026regmc",
+        "shape": [
+          118,
+          178
+        ],
+        "samples": 168032,
+        "coverage_complete": true,
+        "truncations": 0,
+        "requested_samples_complete": true,
+        "cancelled_for_budget": 0,
+        "elapsed_ms": 62634.1249850002,
+        "runtime": {
+          "initialization_ms": 60.974492999999995,
+          "enumeration_ms": 0.42924,
+          "payoff_estimation_ms": 62197.306083,
+          "regret_minimization_ms": 170.27039,
+          "total_ms": 62429.608221
+        },
+        "matrix_gap": 0.0009544635960083564,
+        "result_sha256": "cdb3e1379ba8bfe21854bb1fed610f545255c4a121ec41954b5d2d353d121804"
+      },
+      "candidates": [
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 11,
+                "threads": 2,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": 30000
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              118,
+              178
+            ],
+            "samples": 21004,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 9478.774313999565,
+            "runtime": {
+              "initialization_ms": 41.292482,
+              "enumeration_ms": 0.42339899999999997,
+              "payoff_estimation_ms": 9252.720927,
+              "regret_minimization_ms": 3.253298,
+              "total_ms": 9297.913736
+            },
+            "matrix_gap": 0.0007561213579040288,
+            "result_sha256": "e1f779ac10d52ab4e2a3705eed91a44fa8a1a2ec1e3026635b8489546193baa0"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.035233606388583555,
+            "utility_interval": [
+              0,
+              0.16808673379399602
+            ],
+            "player1_best_response": "switch 4, switch 3",
+            "player2_best_response": "move 2 1, move 1 2",
+            "player1_deviation_gain": 0.27758105302367875,
+            "player2_deviation_gain": 0.025044677883248205,
+            "player1_deviation_interval": [
+              0,
+              0.8873650376129396
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.16808673379399602
+            ],
+            "gap": 0.3026257309069269,
+            "gap_interval": [
+              0,
+              0.8873650376129396
+            ],
+            "cellwise_gap_interval": [
+              0,
+              1
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 29,
+                "threads": 2,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": 30000
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              118,
+              178
+            ],
+            "samples": 21004,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 7546.49259999951,
+            "runtime": {
+              "initialization_ms": 23.990168,
+              "enumeration_ms": 0.201043,
+              "payoff_estimation_ms": 7340.137333000001,
+              "regret_minimization_ms": 2.7849440000000003,
+              "total_ms": 7367.333022999999
+            },
+            "matrix_gap": 0.0006646598824566089,
+            "result_sha256": "f24131c3edd25e757ed3b3036e27fe17d2e433a13b4aa9c31ffafc0d1412f9d5"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.044113532075305675,
+            "utility_interval": [
+              0,
+              0.12587985251745118
+            ],
+            "player1_best_response": "switch 4, switch 3",
+            "player2_best_response": "move 2 1, move 1 1",
+            "player1_deviation_gain": 0.2057748507524988,
+            "player2_deviation_gain": 0.023803496926576913,
+            "player1_deviation_interval": [
+              0,
+              0.6569336592930844
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.12587985251745118
+            ],
+            "gap": 0.2295783476790757,
+            "gap_interval": [
+              0,
+              0.6569336592930844
+            ],
+            "cellwise_gap_interval": [
+              0,
+              1
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 2,
+                "max_turns": 256,
+                "seed": 11,
+                "threads": 2,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": 30000
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              118,
+              178
+            ],
+            "samples": 42008,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 14238.092409000274,
+            "runtime": {
+              "initialization_ms": 26.890285,
+              "enumeration_ms": 0.235131,
+              "payoff_estimation_ms": 14047.000108,
+              "regret_minimization_ms": 3.623712,
+              "total_ms": 14077.941686999999
+            },
+            "matrix_gap": 0.000889052706794676,
+            "result_sha256": "084557b83f8ce6909db19bfd12f76ee71bc66882433a6385c55f7ea0b35db6bf"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.06450229741357234,
+            "utility_interval": [
+              0,
+              0.3127260939106608
+            ],
+            "player1_best_response": "switch 4, switch 3",
+            "player2_best_response": "move 2 1, move 1 1",
+            "player1_deviation_gain": 0.30892049536670485,
+            "player2_deviation_gain": 0.04431905410325354,
+            "player1_deviation_interval": [
+              0,
+              1
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.3127260939106608
+            ],
+            "gap": 0.3532395494699584,
+            "gap_interval": [
+              0,
+              1
+            ],
+            "cellwise_gap_interval": [
+              0,
+              1
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 2,
+                "max_turns": 256,
+                "seed": 29,
+                "threads": 2,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": 30000
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              118,
+              178
+            ],
+            "samples": 42008,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 14100.000759000068,
+            "runtime": {
+              "initialization_ms": 29.109316,
+              "enumeration_ms": 0.39600399999999997,
+              "payoff_estimation_ms": 13917.554575,
+              "regret_minimization_ms": 6.789939,
+              "total_ms": 13954.096967
+            },
+            "matrix_gap": 0.0009451075473221118,
+            "result_sha256": "b7a934514e23da1c493aaf2ce5ea0819d52d509e8a34c4c3488db3982f5476b2"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.0933948362193929,
+            "utility_interval": [
+              0.023897452217062326,
+              0.16289222022172348
+            ],
+            "player1_best_response": "switch 4, switch 3",
+            "player2_best_response": "move 2 1, move 1 2",
+            "player1_deviation_gain": 0.20159452500933453,
+            "player2_deviation_gain": 0.0656402097433591,
+            "player1_deviation_interval": [
+              0,
+              0.5016734749729866
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.16289222022172348
+            ],
+            "gap": 0.2672347347526936,
+            "gap_interval": [
+              0,
+              0.5255709271900489
+            ],
+            "cellwise_gap_interval": [
+              0,
+              1
+            ],
+            "meets_target": false
+          }
+        }
+      ]
+    }
+  ],
+  "candidate_config": {
+    "solver": {
+      "algorithm": "alternating_rm_plus"
+    }
+  },
+  "correctness_checks": "passed",
+  "all_gap_targets_met": false
+}
