@@ -4,8 +4,9 @@ use ninjask::{
     Battle,
     dex::types::Status,
     dex::{
-        support,
-        team::{MonSet, parse_packed},
+        Dex, support,
+        team::{MonSet, champions_stats, parse_packed},
+        types::{AbilityId, SpeciesId},
     },
     rng::Rng,
     state::{RequestState, Terrain, Weather},
@@ -40,6 +41,14 @@ pub struct Pokemon {
     pub pp: Option<Vec<u8>>,
     #[serde(default)]
     pub active_turns: Option<u16>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub mega_evolved: bool,
+    /// Consecutive successful Protect-like moves through the previous turn.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub protect_streak: u8,
+}
+fn is_zero(n: &u8) -> bool {
+    *n == 0
 }
 fn hardy() -> String {
     "Hardy".into()
@@ -165,6 +174,12 @@ fn set(p: &Pokemon) -> Result<MonSet> {
     {
         return Err("stat stages must be in -6..6".into());
     }
+    if p.protect_streak > 6 {
+        return Err("Protect streak must be 0–6 (6 includes longer streaks)".into());
+    }
+    if p.protect_streak > 0 && p.hp == Some(0) {
+        return Err("A fainted Pokémon cannot have a Protect streak".into());
+    }
     Ok(MonSet {
         nickname: String::new(),
         species,
@@ -183,7 +198,30 @@ fn set(p: &Pokemon) -> Result<MonSet> {
 pub fn checked_set(p: &Pokemon) -> Result<MonSet> {
     let mon = set(p)?;
     validate_set(&mon)?;
+    if p.mega_evolved {
+        starting_mega(&data::dex(), &mon)?;
+    }
     Ok(mon)
+}
+
+pub fn starting_mega(dex: &Dex, set: &MonSet) -> Result<(SpeciesId, AbilityId)> {
+    let species = set
+        .item
+        .and_then(|item| dex.mega_forme(item, set.species))
+        .ok_or("Already Mega Evolved requires the matching Mega Stone")?;
+    let ability = dex
+        .species(species)
+        .abilities
+        .first()
+        .and_then(|(_, name)| dex.ability_id(name))
+        .ok_or("Mega form has no supported ability")?;
+    if matches!(
+        support::ability_support(dex, ability),
+        ninjask::dex::types::Support::Unsupported(_)
+    ) {
+        return Err("Mega form has an unsupported ability".into());
+    }
+    Ok((species, ability))
 }
 
 impl Position {
@@ -255,6 +293,39 @@ impl Position {
             let mut b = Battle::from_sets_rng(dex, [&sets[0], &sets[1]], ["p1", "p2"], rng);
             b.log_enabled = false;
             b.log.clear();
+            if let Some(teams) = &self.teams {
+                // Set the permanent form before Team Preview resolves so a lead enters
+                // with its Mega ability, and a reserve only triggers its ability on switch-in.
+                for (s, team) in teams.iter().enumerate() {
+                    let side = &mut b.sides[s];
+                    for (i, p) in team.iter().enumerate() {
+                        if !p.mega_evolved {
+                            continue;
+                        }
+                        if side.mega_used {
+                            return Err("Each player can have only one Mega Evolved Pokémon".into());
+                        }
+                        let set = &sets[s][i];
+                        let (species, ability) = starting_mega(&b.dex, set)?;
+                        let form = b.dex.species(species);
+                        let m = &mut side.mons[i];
+                        m.species = species;
+                        m.base_species = species;
+                        m.types = form.types;
+                        let stats = champions_stats(
+                            &form.base_stats,
+                            &set.points,
+                            b.dex.nature(&set.nature),
+                        );
+                        m.stats[1..].copy_from_slice(&stats[1..]);
+                        m.speed = i32::from(m.stats[5]);
+                        m.ability = ability;
+                        m.base_ability = ability;
+                        m.mega_evolved = true;
+                        side.mega_used = true;
+                    }
+                }
+            }
             b.choose_team(0, (0..sets[0].len()).collect());
             b.choose_team(1, (0..sets[1].len()).collect());
             if let Some(teams) = &self.teams {
@@ -298,6 +369,21 @@ impl Position {
                         }
                         if let Some(t) = p.active_turns {
                             m.active_turns = t;
+                        }
+                        if p.protect_streak > 0 {
+                            if !m.is_active {
+                                return Err(
+                                    "Only an active Pokémon can have a Protect streak".into()
+                                );
+                            }
+                            // The initial application is duration 2. The previous turn's
+                            // residual phase has already reduced it to 1 at this boundary.
+                            m.vol.stall_counter = 3_u16.pow(u32::from(p.protect_streak));
+                            m.vol.stall_duration = 1;
+                            // Successful Protect uses count as moves since entry.
+                            let streak = u16::from(p.protect_streak);
+                            m.active_move_actions = streak;
+                            m.active_turns = m.active_turns.max(streak + 1);
                         }
                     }
                     b.sides[s].pokemon_left = b.sides[s].mons.iter().filter(|m| !m.fainted).count();

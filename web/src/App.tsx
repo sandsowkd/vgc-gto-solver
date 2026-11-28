@@ -1,10 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Activity,
   ArrowRight,
   Check,
-  ChevronDown,
-  Clock3,
   Copy,
   Download,
   ExternalLink,
@@ -20,9 +17,7 @@ import {
   Save,
   Settings2,
   Share2,
-  ShieldCheck,
   Square,
-  Sun,
   Swords,
   Undo2,
   Upload,
@@ -53,17 +48,18 @@ const emptyConditions = (): Conditions => ({
   light_screen: 0,
   aurora_veil: 0,
 });
+const solveTimeoutMs = 30_000;
 const defaultConfig: Config = {
-  budget_ms: 5000,
+  budget_ms: solveTimeoutMs,
   sampling: {
-    samples_per_cell: 32,
+    samples_per_cell: 1,
     max_turns: 256,
     seed: 1,
     threads: 0,
     policies: ['greedy', 'greedy'],
     confidence: 0.95,
   },
-  solver: { iterations: 50000, tolerance: 0.001, algorithm: 'regret_matching_plus' },
+  solver: { iterations: 50000, tolerance: 0.001, algorithm: 'alternating_rm_plus' },
 };
 const storageKey = 'vgc-gto-solver.workspace.v2';
 function example(cat: Catalog): Board {
@@ -233,20 +229,27 @@ function Card({
               );
             })}
           </div>
-          <div className="card-bottom">
-            <span>
-              {boosted.length
-                ? boosted.map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k.toUpperCase()}`).join(' · ')
-                : 'No stat changes'}
-            </span>
-            <span>
-              {name?.includes('-Mega')
-                ? 'MEGA EVOLVED'
-                : sp?.usage
-                  ? `#${sp.usage.rank} usage`
-                  : ''}
-            </span>
-          </div>
+          {(boosted.length > 0 ||
+            (mon?.mega_evolved ?? p.mega_evolved) ||
+            (mon?.protect_streak ?? p.protect_streak ?? 0) > 0) && (
+            <div className="card-bottom">
+              {boosted.length > 0 && (
+                <span>
+                  {boosted
+                    .map(([k, v]) => `${v > 0 ? '+' : ''}${v} ${k.toUpperCase()}`)
+                    .join(' · ')}
+                </span>
+              )}
+              {(mon?.mega_evolved ?? p.mega_evolved) && (
+                <span className="mon-state-tag">Mega Evolved</span>
+              )}
+              {(mon?.protect_streak ?? p.protect_streak ?? 0) > 0 && (
+                <span className="mon-state-tag">
+                  Protect ×{mon?.protect_streak ?? p.protect_streak}
+                </span>
+              )}
+            </div>
+          )}
         </>
       )}
     </button>
@@ -568,8 +571,7 @@ function Workspace({ cat }: { cat: Catalog }) {
     [elapsed, setElapsed] = useState(0),
     [choices, setChoices] = useState<[string, string]>(['', '']),
     [turnSeed, setTurnSeed] = useState(1),
-    [advanceBusy, setAdvanceBusy] = useState(false),
-    [showField, setShowField] = useState(false);
+    [advanceBusy, setAdvanceBusy] = useState(false);
   const version = useRef(0),
     solveRef = useRef<AbortController | null>(null),
     turnRef = useRef<HTMLElement>(null);
@@ -628,15 +630,35 @@ function Workspace({ cat }: { cat: Catalog }) {
     setElapsed(0);
     const start = performance.now();
     const tick = setInterval(() => setElapsed(performance.now() - start), 100);
+    const timeout = setTimeout(() => {
+      if (solveRef.current !== controller) return;
+      controller.abort();
+      solveRef.current = null;
+      setBusy(false);
+      setError('Solve timed out after 30 seconds.');
+    }, solveTimeoutMs);
+    controller.signal.addEventListener(
+      'abort',
+      () => {
+        clearTimeout(timeout);
+        clearInterval(tick);
+      },
+      { once: true },
+    );
     try {
       const data = await solveStream({ board, config }, controller.signal, setProgress);
       if (!controller.signal.aborted) {
         setResult(data);
-        notify('Solve complete');
+        if (!data.matrix.coverage_complete) {
+          setError('Solve timed out before all action pairs were sampled.');
+        } else if (data.solution) {
+          notify('Solve complete');
+        }
       }
     } catch (e) {
       if (!controller.signal.aborted) setError((e as Error).message);
     } finally {
+      clearTimeout(timeout);
       clearInterval(tick);
       if (solveRef.current === controller) {
         solveRef.current = null;
@@ -663,6 +685,8 @@ function Workspace({ cat }: { cat: Catalog }) {
   function setLead(side: number, reserve: number, lead: number) {
     const b = clone(board);
     const team = b.position.teams[side];
+    // A Protect streak ends when a Pokémon leaves the field.
+    delete team[lead].protect_streak;
     [team[lead], team[reserve]] = [team[reserve], team[lead]];
     change(b);
   }
@@ -685,15 +709,17 @@ function Workspace({ cat }: { cat: Catalog }) {
           pseudoWeather?: Record<string, { duration?: number }>;
         }
       | undefined;
-    return (
-      (!locked && board.position.field) || {
-        weather: f?.weather || null,
-        weather_turns: f?.weatherState?.duration || 0,
-        terrain: f?.terrain || null,
-        terrain_turns: f?.terrainState?.duration || 0,
-        trick_room: f?.pseudoWeather?.trickroom?.duration || 0,
-      }
-    );
+    if (!locked && board.position.field) {
+      const setup = board.position.field;
+      return setup.weather === 'snow' ? { ...setup, weather: 'snowscape' } : setup;
+    }
+    return {
+      weather: f?.weather || null,
+      weather_turns: f?.weatherState?.duration || 0,
+      terrain: f?.terrain || null,
+      terrain_turns: f?.terrainState?.duration || 0,
+      trick_room: f?.pseudoWeather?.trickroom?.duration || 0,
+    };
   }
   const field = actualField();
   const liveConditions = inspection?.state.sides.map((side) => {
@@ -740,139 +766,90 @@ function Workspace({ cat }: { cat: Catalog }) {
   return (
     <>
       <header className="app-header">
-        <a href={import.meta.env.BASE_URL} className="brand" aria-label="vgc-gto-solver home">
-          <span className="brand-mark">
-            V<span>G</span>
-          </span>
-          <strong>
-            vgc-gto-solver<small>STRATEGY WORKSPACE</small>
-          </strong>
+        <a href={import.meta.env.BASE_URL} className="brand">
+          <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
+          <h1>VGC GTO Solver</h1>
         </a>
-        <div className="format-badge">
-          <ShieldCheck size={15} />
-          <span>
-            CHAMPIONS <b>REG M-C</b>
-          </span>
-          <ChevronDown size={12} />
-        </div>
-        <div className="header-right">
-          <span className="engine-status">
-            <i /> Native engine online
-          </span>
-          <a
+        <div className="workspace-actions">
+          <button onClick={() => setModal('saved')} aria-label="Positions" title="Positions">
+            <FolderOpen size={15} />
+            Positions
+          </button>
+          <button
             className="icon"
-            href="https://github.com/sandsowkd/vgc-gto-solver"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub repository"
+            aria-label="Export position JSON"
+            title="Export position JSON"
+            onClick={() => download(board)}
           >
-            <GitBranch size={18} />
-          </a>
+            <Download size={16} />
+          </button>
+          <button
+            aria-label="Copy share link"
+            onClick={async () => {
+              const link =
+                location.origin +
+                location.pathname +
+                '#position=' +
+                encodeURIComponent(JSON.stringify(board));
+              if (link.length > 16000) {
+                notify('History is too long for a share link. Export JSON instead.');
+                return;
+              }
+              try {
+                await navigator.clipboard.writeText(link);
+                notify('Position link copied');
+              } catch {
+                notify('Clipboard unavailable. Export JSON instead.');
+              }
+            }}
+          >
+            <Share2 size={14} />
+            <span>Share</span>
+          </button>
+          <button
+            className="icon"
+            aria-label="Reset example"
+            title="Reset to example position"
+            onClick={() => {
+              change(example(cat));
+              location.hash = '';
+              notify('Example position restored');
+            }}
+          >
+            <RotateCcw size={16} />
+          </button>
         </div>
       </header>
       <main>
-        <div className="workspace-top">
-          <div>
-            <div className="eyebrow">
-              FULL INFORMATION · {hasReserves ? 'DOUBLES WITH RESERVES' : 'NO RESERVES'}
-            </div>
-            <h1>
-              Battle workspace{' '}
-              <span>Turn {inspection?.state.turn || board.position.turn || 1}</span>
-            </h1>
-          </div>
-          <div className="workspace-actions">
-            <button onClick={() => setModal('saved')}>
-              <FolderOpen size={15} />
-              Positions
-            </button>
-            <button
-              className="icon"
-              aria-label="Export position JSON"
-              title="Export position JSON"
-              onClick={() => download(board)}
-            >
-              <Download size={16} />
-            </button>
-            <button
-              aria-label="Copy share link"
-              onClick={async () => {
-                const link =
-                  location.origin +
-                  location.pathname +
-                  '#position=' +
-                  encodeURIComponent(JSON.stringify(board));
-                if (link.length > 16000) {
-                  notify('History is too long for a share link. Export JSON instead.');
-                  return;
-                }
-                try {
-                  await navigator.clipboard.writeText(link);
-                  notify('Position link copied');
-                } catch {
-                  notify('Clipboard unavailable. Export JSON instead.');
-                }
-              }}
-            >
-              <Share2 size={14} />
-              <span>Share</span>
-            </button>
-            <button
-              className="icon"
-              aria-label="Reset example"
-              title="Reset to example position"
-              onClick={() => {
-                change(example(cat));
-                location.hash = '';
-                notify('Example position restored');
-              }}
-            >
-              <RotateCcw size={16} />
-            </button>
-          </div>
-        </div>
         <section className="battle-board" aria-label="Battle board">
-          <div className="sides-head">
-            <div className="side-label p0">
-              <span>01</span>
-              <strong>PLAYER 1</strong>
-              <small>Your side</small>
-              <button onClick={() => setImportSide(0)} disabled={locked}>
-                <Import size={13} />
-                Import team
-              </button>
-              <button
-                className="icon"
-                title="Export Player 1 team"
-                aria-label="Export Player 1 team"
-                onClick={() => setModal('export0')}
-              >
-                <Copy size={13} />
-              </button>
-            </div>
-            <div className="side-label p1">
-              <span>02</span>
-              <strong>PLAYER 2</strong>
-              <small>Opponent</small>
-              <button onClick={() => setImportSide(1)} disabled={locked}>
-                <Import size={13} />
-                Import team
-              </button>
-              <button
-                className="icon"
-                title="Export Player 2 team"
-                aria-label="Export Player 2 team"
-                onClick={() => setModal('export1')}
-              >
-                <Copy size={13} />
-              </button>
-            </div>
-          </div>
           <div className="board-cards">
             {board.position.teams.map((team, side) => {
               const live = inspection?.state.sides[side]?.pokemon;
               return (
-                <div className={'team-cards team-' + side} key={side}>
+                <section
+                  className={`team-cards team-${side}`}
+                  key={side}
+                  aria-label={`Player ${side + 1}`}
+                >
+                  <header className={`side-label p${side}`}>
+                    <h2>Player {side + 1}</h2>
+                    <button
+                      onClick={() => setImportSide(side)}
+                      disabled={locked}
+                      aria-label="Import team"
+                      title="Import team"
+                    >
+                      <Import size={14} /> Import team
+                    </button>
+                    <button
+                      className="icon"
+                      title={`Export Player ${side + 1} team`}
+                      aria-label={`Export Player ${side + 1} team`}
+                      onClick={() => setModal(`export${side}`)}
+                    >
+                      <Copy size={14} />
+                    </button>
+                  </header>
                   {[0, 1].map((slot) => {
                     const mon = live?.[slot];
                     const set = mon
@@ -895,18 +872,41 @@ function Workspace({ cat }: { cat: Catalog }) {
                     <section className="reserves" aria-label={`Player ${side + 1} reserves`}>
                       <h3>Reserves</h3>
                       <div className="reserve-list">
-                        {team.slice(2).map((set, i) => {
+                        {team.slice(2).map((initialSet, i) => {
                           const mon = live?.[i + 2];
+                          const set =
+                            (mon && team.find((p) => id(p.species) === id(mon.roster_species))) ??
+                            initialSet;
                           const name = mon?.species || set.species;
-                          const condition = mon
-                            ? `${mon.hp} / ${mon.maxhp} HP${mon.hp === 0 ? ' · Fainted' : mon.status ? ` · ${mon.status.toUpperCase()}` : ''}`
-                            : 'Reserve';
+                          const hp = mon ? `${mon.hp}/${mon.maxhp} HP` : `${set.hp ?? '—'} HP`;
+                          const moves = mon?.moves.map((move) => move.id) ?? set.moves;
+                          const identity = (
+                            <>
+                              <div className="reserve-identity">
+                                <Sprite name={name} />
+                                <div>
+                                  <strong>{name}</strong>
+                                  <small>
+                                    Lv. 50 · {set.nature} · {hp}
+                                  </small>
+                                  {mon?.hp === 0 && <small>Fainted</small>}
+                                  {mon?.hp !== 0 && mon?.status && (
+                                    <small>{mon.status.toUpperCase()}</small>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="reserve-moves">
+                                {moves.map((move) => (
+                                  <span key={move}>{displayName(cat, 'moves', move)}</span>
+                                ))}
+                              </div>
+                            </>
+                          );
                           if (locked && mon) {
                             return (
                               <details className="reserve reserve-details" key={mon.roster_species}>
                                 <summary aria-label={`Inspect Player ${side + 1} reserve ${name}`}>
-                                  <strong>{name}</strong>
-                                  <small>{condition}</small>
+                                  {identity}
                                 </summary>
                                 <small>{displayName(cat, 'items', mon.item)}</small>
                                 <ul>
@@ -929,19 +929,18 @@ function Workspace({ cat }: { cat: Catalog }) {
                                 aria-label={`Edit Player ${side + 1} reserve ${name}`}
                                 onClick={() => setEditor([side, i + 2])}
                               >
-                                <strong>{name}</strong>
-                                <small>{condition}</small>
+                                {identity}
                               </button>
                               {!locked && (
                                 <div className="reserve-leads">
-                                  {[0, 1].map((lead) => (
+                                  {['A', 'B'].map((letter, lead) => (
                                     <button
                                       type="button"
-                                      key={lead}
-                                      aria-label={`Make Player ${side + 1} ${name} lead ${lead === 0 ? 'A' : 'B'}`}
+                                      key={letter}
+                                      aria-label={`Swap Player ${side + 1} ${name} to lead ${letter}`}
                                       onClick={() => setLead(side, i + 2, lead)}
                                     >
-                                      Lead {lead === 0 ? 'A' : 'B'}
+                                      Swap to lead {letter}
                                     </button>
                                   ))}
                                 </div>
@@ -962,157 +961,115 @@ function Workspace({ cat }: { cat: Catalog }) {
                       </div>
                     </section>
                   )}
-                </div>
+                  <fieldset className="team-conditions" disabled={locked}>
+                    <legend>
+                      Side conditions <small>Turns left</small>
+                    </legend>
+                    <div className="side-durations">
+                      {(
+                        [
+                          ['tailwind', 'Tailwind'],
+                          ['reflect', 'Reflect'],
+                          ['light_screen', 'Light Screen'],
+                          ['aurora_veil', 'Aurora Veil'],
+                        ] as const
+                      ).map(([key, label]) => (
+                        <Num
+                          key={key}
+                          label={label}
+                          ariaLabel={`P${side + 1} ${label.toLowerCase()} turns`}
+                          max={key === 'tailwind' ? 4 : 8}
+                          value={conditions[side][key]}
+                          onChange={(v) => {
+                            const b = clone(board);
+                            b.position.side_conditions = clone(conditions) as [
+                              Conditions,
+                              Conditions,
+                            ];
+                            b.position.side_conditions[side][key] = v;
+                            change(b);
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </fieldset>
+                </section>
               );
             })}
-            <div className="versus">
-              <Swords size={17} />
-            </div>
           </div>
-          <div className="field-bar">
-            <span className="field-label">
-              <Sun size={14} /> FIELD
-            </span>
-            <label>
-              Weather
-              <select
-                aria-label="Weather"
-                disabled={locked}
-                value={field.weather || ''}
-                onChange={(e) =>
-                  updateField({
-                    weather: e.target.value || null,
-                    weather_turns: e.target.value ? 5 : 0,
-                  })
-                }
-              >
-                <option value="">Clear</option>
-                {[
-                  ['sunnyday', 'Sun'],
-                  ['raindance', 'Rain'],
-                  ['sandstorm', 'Sandstorm'],
-                  ['snow', 'Snow'],
-                ].map(([v, n]) => (
-                  <option key={v} value={v}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {field.weather && (
+          <fieldset className="field-controls" disabled={locked}>
+            <legend>
+              Field <small>Turns left</small>
+            </legend>
+            <div className="field-effects">
+              {(
+                [
+                  [
+                    'weather',
+                    'Weather',
+                    'Clear',
+                    [
+                      ['sunnyday', 'Sun'],
+                      ['raindance', 'Rain'],
+                      ['sandstorm', 'Sandstorm'],
+                      ['snowscape', 'Snow'],
+                    ],
+                  ],
+                  [
+                    'terrain',
+                    'Terrain',
+                    'None',
+                    [
+                      ['grassyterrain', 'Grassy'],
+                      ['electricterrain', 'Electric'],
+                      ['psychicterrain', 'Psychic'],
+                      ['mistyterrain', 'Misty'],
+                    ],
+                  ],
+                ] as const
+              ).map(([key, label, empty, options]) => (
+                <div className="field-effect" key={key}>
+                  <label>
+                    {label}
+                    <select
+                      aria-label={label}
+                      value={field[key] || ''}
+                      onChange={(e) =>
+                        updateField({
+                          [key]: e.target.value || null,
+                          [`${key}_turns`]: e.target.value ? 5 : 0,
+                        })
+                      }
+                    >
+                      <option value="">{empty}</option>
+                      {options.map(([value, name]) => (
+                        <option key={value} value={value}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <Num
+                    label="Turns left"
+                    ariaLabel={`${label} turns`}
+                    value={field[`${key}_turns`]}
+                    max={8}
+                    disabled={locked || !field[key]}
+                    onChange={(v) =>
+                      updateField({ [`${key}_turns`]: v, [key]: v ? field[key] : null })
+                    }
+                  />
+                </div>
+              ))}
               <Num
-                label="Weather turns"
-                disabled={locked}
-                value={field.weather_turns}
-                max={8}
-                onChange={(v) => updateField({ weather_turns: v })}
+                label="Trick Room"
+                ariaLabel="Trick Room turns"
+                value={field.trick_room}
+                max={5}
+                onChange={(v) => updateField({ trick_room: v })}
               />
-            )}
-            <label>
-              Terrain
-              <select
-                aria-label="Terrain"
-                disabled={locked}
-                value={field.terrain || ''}
-                onChange={(e) =>
-                  updateField({
-                    terrain: e.target.value || null,
-                    terrain_turns: e.target.value ? 5 : 0,
-                  })
-                }
-              >
-                <option value="">None</option>
-                {[
-                  ['grassyterrain', 'Grassy'],
-                  ['electricterrain', 'Electric'],
-                  ['psychicterrain', 'Psychic'],
-                  ['mistyterrain', 'Misty'],
-                ].map(([v, n]) => (
-                  <option key={v} value={v}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="check">
-              <input
-                type="checkbox"
-                disabled={locked}
-                checked={field.trick_room > 0}
-                onChange={(e) => updateField({ trick_room: e.target.checked ? 5 : 0 })}
-              />
-              Trick Room
-            </label>
-            <button
-              className={'subtle field-more ' + (showField ? 'active' : '')}
-              onClick={() => setShowField(!showField)}
-            >
-              <Settings2 size={14} />
-              Field settings
-              <ChevronDown size={12} />
-            </button>
-          </div>
-          {showField && (
-            <fieldset className="advanced-field" disabled={locked}>
-              <div className="form-grid">
-                <Num
-                  label="Terrain turns"
-                  value={field.terrain_turns}
-                  max={8}
-                  onChange={(v) => updateField({ terrain_turns: v })}
-                />
-                <Num
-                  label="Trick Room turns"
-                  value={field.trick_room}
-                  max={5}
-                  onChange={(v) => updateField({ trick_room: v })}
-                />
-                <Num
-                  label="Current turn"
-                  value={board.position.turn || 1}
-                  min={1}
-                  max={10000}
-                  onChange={(v) => {
-                    const b = clone(board);
-                    b.position.turn = v;
-                    change(b);
-                  }}
-                />
-              </div>
-              <div className="conditions">
-                {[0, 1].map((side) => (
-                  <section key={side}>
-                    <h3 className={'p' + side}>Player {side + 1} side conditions</h3>
-                    <div className="form-grid">
-                      {(['tailwind', 'reflect', 'light_screen', 'aurora_veil'] as const).map(
-                        (key) => (
-                          <Num
-                            key={key}
-                            label={`P${side + 1} ${key.replaceAll('_', ' ')} turns`}
-                            max={key === 'tailwind' ? 4 : 8}
-                            value={conditions[side][key]}
-                            onChange={(v) => {
-                              const b = clone(board);
-                              b.position.side_conditions = clone(conditions) as [
-                                Conditions,
-                                Conditions,
-                              ];
-                              b.position.side_conditions[side][key] = v;
-                              change(b);
-                            }}
-                          />
-                        ),
-                      )}
-                    </div>
-                  </section>
-                ))}
-              </div>
-              <small className="muted">
-                Durations are remaining turns. Leaving field controls untouched preserves entry
-                abilities.
-              </small>
-            </fieldset>
-          )}
+            </div>
+          </fieldset>
           {locked && (
             <div className="history-notice">
               <GitBranch size={14} />
@@ -1135,54 +1092,10 @@ function Workspace({ cat }: { cat: Catalog }) {
         </section>
         <section className="solve-panel">
           <div className="solve-main">
-            <div className="budget">
-              <span className="control-label">
-                <Clock3 size={13} />
-                SOLVE BUDGET
-              </span>
-              <div className="segmented">
-                {[1, 2, 5, 10, 30].map((t) => (
-                  <button
-                    disabled={busy}
-                    key={t}
-                    className={config.budget_ms === t * 1000 ? 'selected' : ''}
-                    onClick={() => setSettings({ ...config, budget_ms: t * 1000 })}
-                  >
-                    {t}s
-                  </button>
-                ))}
-                <label className="custom-budget">
-                  <input
-                    aria-label="Custom solve budget seconds"
-                    disabled={busy}
-                    type="number"
-                    min=".001"
-                    max="60"
-                    step=".1"
-                    value={config.budget_ms / 1000}
-                    onChange={(e) =>
-                      setSettings({
-                        ...config,
-                        budget_ms: Math.max(1, Math.min(60000, Math.round(+e.target.value * 1000))),
-                      })
-                    }
-                  />
-                  <span>s</span>
-                </label>
-              </div>
-            </div>
-            <div className="solve-context">
-              <span>
-                <Activity size={14} />
-                {inspection
-                  ? `${inspection.actions[0].length} × ${inspection.actions[1].length}`
-                  : '—'}{' '}
-                <small>joint actions</small>
-              </span>
-              <span>
-                {config.sampling.samples_per_cell} <small>samples / pair requested</small>
-              </span>
-            </div>
+            <span className="solve-context">
+              {inspection &&
+                `${inspection.actions[0].length} × ${inspection.actions[1].length} joint actions`}
+            </span>
             {busy ? (
               <button className="cancel-button" onClick={cancel}>
                 <Square size={15} />
@@ -1195,17 +1108,13 @@ function Workspace({ cat }: { cat: Catalog }) {
                 disabled={inspectBusy || !inspection || inspection.ended}
               >
                 <Play size={16} fill="currentColor" />
-                Solve position<span>↵</span>
+                Solve position
               </button>
             )}
           </div>
           <details className="solver-settings">
             <summary>
-              <Settings2 size={13} /> Advanced solver settings{' '}
-              <span>
-                {config.sampling.policies[0]} continuation · RM
-                {config.solver.algorithm.endsWith('plus') ? '+' : ''} · seed {config.sampling.seed}
-              </span>
+              <Settings2 size={13} /> Advanced solver settings
             </summary>
             <fieldset disabled={busy}>
               <div className="settings-grid">
@@ -1276,6 +1185,9 @@ function Workspace({ cat }: { cat: Catalog }) {
                       })
                     }
                   >
+                    <option value="alternating_rm_plus">
+                      Alternating regret matching+ (weighted)
+                    </option>
                     <option value="regret_matching_plus">Regret matching+</option>
                     <option value="regret_matching">Regret matching</option>
                   </select>
@@ -1301,9 +1213,8 @@ function Workspace({ cat }: { cat: Catalog }) {
                 />
               </div>
               <p className="muted">
-                A budget is a soft sampling deadline. An already-started rollout completes unless
-                cancelled. More samples reduce Monte Carlo noise; continuation policies still
-                introduce model bias.
+                The default runs one rollout per action pair for a quick estimate. Increase samples
+                for a steadier estimate. Each request has a 30-second limit.
               </p>
             </fieldset>
           </details>
@@ -1352,37 +1263,13 @@ function Workspace({ cat }: { cat: Catalog }) {
               notify('Joint actions loaded in Turn explorer');
             }}
           />
-        ) : (
-          !busy && (
-            <section className="results-placeholder">
-              <div className="placeholder-grid">
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-                <span />
-              </div>
-              <div>
-                <h2>Your next decision, quantified.</h2>
-                <p>
-                  Configure the battle above, then solve to explore correlated joint strategies,
-                  expected utility, and the root payoff matrix.
-                </p>
-                <small>
-                  <Info size={12} /> Fixed continuation policies · Monte Carlo estimates · Full
-                  information
-                </small>
-              </div>
-            </section>
-          )
-        )}
+        ) : null}
         <section className="turn-explorer" ref={turnRef}>
           <header>
             <div>
               <h2>
                 <GitBranch size={17} />
-                Turn explorer <span>Native simulation</span>
+                Turn explorer
               </h2>
               <p>
                 {replacement
@@ -1469,6 +1356,22 @@ function Workspace({ cat }: { cat: Catalog }) {
               </button>
             </div>
           )}
+          {!locked && (
+            <details className="turn-setup">
+              <summary>Turn setup</summary>
+              <Num
+                label="Current turn"
+                value={board.position.turn || 1}
+                min={1}
+                max={10000}
+                onChange={(v) => {
+                  const b = clone(board);
+                  b.position.turn = v;
+                  change(b);
+                }}
+              />
+            </details>
+          )}
           {inspection?.events.length ? (
             <details className="battle-log" open>
               <summary>Battle events · {board.history.length} seeded decisions</summary>
@@ -1490,9 +1393,6 @@ function Workspace({ cat }: { cat: Catalog }) {
         </section>
         <footer className="app-footer">
           <span>
-            <span className="live-dot" /> vgc-gto-solver <b>RESEARCH PREVIEW</b>
-          </span>
-          <span>
             Data snapshot {cat.version} ·{' '}
             <button onClick={() => setModal('sources')}>Sources & interpretation</button>
           </span>
@@ -1508,6 +1408,9 @@ function Workspace({ cat }: { cat: Catalog }) {
           side={editor[0]}
           slot={editor[1]}
           snapshot={inspection?.state.sides[editor[0]]?.pokemon[editor[1]]}
+          otherMega={board.position.teams[editor[0]].some(
+            (mon, slot) => slot !== editor[1] && mon.mega_evolved,
+          )}
           pokemon={
             board.position.teams[editor[0]][editor[1]] ||
             startingSet(
@@ -1546,7 +1449,7 @@ function Workspace({ cat }: { cat: Catalog }) {
           <div className="modal-body">
             <p className="muted">
               Champions SPs are exported explicitly. This exports the starting sets; use JSON to
-              preserve turn history.
+              preserve battle state and turn history.
             </p>
             <textarea
               aria-label="Team export text"
@@ -1631,8 +1534,8 @@ export default function App() {
     <Workspace cat={cat} />
   ) : (
     <div className="boot">
-      <span className="brand-mark">VG</span>
-      <h1>vgc-gto-solver</h1>
+      <img className="boot-icon" src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
+      <h1>VGC GTO Solver</h1>
       {error ? (
         <>
           <p role="alert">Could not connect to the native backend.</p>

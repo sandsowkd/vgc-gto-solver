@@ -123,6 +123,9 @@ fn view(b: &Battle) -> Value {
         for (index, mon) in team.mons.iter().enumerate() {
             state["sides"][side]["pokemon"][index]["roster_species"] =
                 json!(b.dex.species(mon.set_species).name);
+            let view = &mut state["sides"][side]["pokemon"][index];
+            view["mega_evolved"] = json!(mon.mega_evolved);
+            view["protect_streak"] = json!(mon.vol.stall_counter.checked_ilog(3).unwrap_or(0));
         }
     }
     json!({"state":state,"actions":[actions::describe(b,0,&a[0]),actions::describe(b,1,&a[1])],"needs_choice":[b.side_needs_choice(0),b.side_needs_choice(1)],"events":b.log.iter().map(|l|l.render(Viewer::Omniscient)).collect::<Vec<_>>(),"ended":b.ended,"winner":b.winner})
@@ -209,15 +212,23 @@ fn catalog() -> Value {
     c
 }
 fn validate_mon(p: &Pokemon) -> crate::Result<[u16; 6]> {
-    crate::battle::checked_set(p).map(|s| {
-        let dex = data::dex();
-        ninjask::dex::team::champions_stats(
-            &dex.species(s.species).base_stats,
+    let s = crate::battle::checked_set(p)?;
+    let dex = data::dex();
+    let nature = dex.nature(&s.nature);
+    let mut stats =
+        ninjask::dex::team::champions_stats(&dex.species(s.species).base_stats, &s.points, nature);
+    if p.mega_evolved {
+        let (species, _) = crate::battle::starting_mega(&dex, &s)?;
+        let mega_stats = ninjask::dex::team::champions_stats(
+            &dex.species(species).base_stats,
             &s.points,
-            dex.nature(&s.nature),
-        )
-    })
+            nature,
+        );
+        stats[1..].copy_from_slice(&mega_stats[1..]);
+    }
+    Ok(stats)
 }
+
 async fn validate(Json(p): Json<Pokemon>) -> ApiResult<Value> {
     let stats = validate_mon(&p)?;
     if p.hp.is_some_and(|hp| hp > stats[0]) {
@@ -595,6 +606,76 @@ mod tests {
         assert!(!a.log.is_empty());
         b.history.clear();
         assert_eq!(before, b.build().unwrap().projection());
+    }
+    #[test]
+    fn setup_mega_and_protect_match_native_battle_state() {
+        let mut board = board();
+        let previous = board.build().unwrap();
+        let mon = &mut board.position.teams.as_mut().unwrap()[1][0];
+        mon.mega_evolved = true;
+        mon.protect_streak = 2;
+        let stats = validate_mon(mon).unwrap();
+        let initial = board.build().unwrap();
+        let mega = initial.mon((1, 0));
+        assert_eq!(initial.dex.species(mega.species).name, "Charizard-Mega-Y");
+        assert_eq!(initial.dex.ability(mega.ability).name, "Drought");
+        assert_eq!(initial.field.weather, Some(ninjask::state::Weather::Sun));
+        assert_eq!(mega.maxhp, previous.mon((1, 0)).maxhp);
+        assert_eq!(mega.stats, stats);
+        assert!(initial.sides[1].mega_used);
+        assert!(initial.can_mega_evo((1, 0)).is_none());
+        assert_eq!(mega.vol.stall_counter, 9);
+        assert_eq!(mega.vol.stall_duration, 1);
+        assert_eq!(mega.active_move_actions, 2);
+        assert_eq!(mega.active_turns, 3);
+        let mon_view = &view(&initial)["state"]["sides"][1]["pokemon"][0];
+        assert_eq!(mon_view["mega_evolved"], true);
+        assert_eq!(mon_view["protect_streak"], 2);
+
+        let choice = |side, prefix: &str| {
+            actions::legal(&initial, side)
+                .iter()
+                .map(|action| initial.choice_string(action))
+                .find(|choice| choice.starts_with(prefix))
+                .unwrap()
+        };
+        board.history.push(Step {
+            choices: [choice(0, "move 2"), choice(1, "move 1")],
+            seed: 2,
+        });
+        let after = board.build().unwrap();
+        assert_eq!(after.mon((1, 0)).vol.stall_counter, 0);
+
+        let mon = &mut board.position.teams.as_mut().unwrap()[1][0];
+        mon.item = None;
+        assert!(validate_mon(mon).is_err());
+        assert!(board.build().is_err());
+    }
+    #[test]
+    fn setup_mega_reserve_holds_the_side_mega_slot() {
+        let mut position: Position =
+            serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap();
+        {
+            let teams = position.teams.as_mut().unwrap();
+            teams[0][1] = teams[1][2].clone();
+            teams[0][2].mega_evolved = true;
+        }
+        let initial = position.build().unwrap();
+        assert_eq!(initial.field.weather, Some(ninjask::state::Weather::Sand));
+        assert!(initial.sides[0].mega_used);
+        assert!(initial.mon((0, 2)).mega_evolved);
+        assert!(!initial.mon((0, 2)).is_active);
+        assert!(initial.can_mega_evo((0, 1)).is_some());
+        assert!(
+            actions::legal(&initial, 0)
+                .iter()
+                .all(|choice| !initial.choice_string(choice).contains("mega"))
+        );
+        position.teams.as_mut().unwrap()[0][1].mega_evolved = true;
+        assert!(position.build().is_err());
+        position.teams.as_mut().unwrap()[0][1].mega_evolved = false;
+        position.teams.as_mut().unwrap()[0][2].protect_streak = 1;
+        assert!(position.build().is_err());
     }
     #[test]
     fn four_on_four_replays_a_switch_and_a_knockout_replacement() {

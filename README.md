@@ -22,7 +22,9 @@ npm run dev
 ```
 
 Open **http://127.0.0.1:5173**. The first launch compiles the release-mode Rust backend.
-Click a Pokémon to edit its set, select a solve budget, and press **Solve position**.
+Click a Pokémon to edit its set or mark a starting Mega form and Protect streak. Set remaining
+field and side-condition turns directly on the board. Press **Solve position** for the first
+complete sampling pass and a strategy estimate, with a 30-second timeout.
 Use **Turn explorer** to advance real engine actions and re-solve. No account is required.
 
 The local snapshot includes 293 base species/forms and 565 validated published/suggested

@@ -28,7 +28,11 @@ Regret matching normalizes positive regrets, using the uniform strategy when the
 RM+ additionally clips cumulative regrets to zero after each simultaneous update. Both players'
 strategies are averaged uniformly across iterations. This is regret matching plus, inspired by
 CFR+'s clipping; it is not an implementation of extensive-form CFR or CFR+'s full alternating,
-linearly weighted schedule. No game tree or information sets are traversed.
+linearly weighted schedule. No game tree or information sets are traversed. The interactive app uses a
+linearly weighted alternating RM+ variant. Each iteration updates the row regrets, uses
+the new row strategy to update column regrets, and weights the played pair by the
+iteration number. It checks the actual best-response gap at iterations 1, 2, 4 and
+subsequent powers of two as well as the usual 100-iteration checkpoints.
 
 The reported solution uses the average strategies. Its exact best-response diagnostic on
 the supplied matrix is

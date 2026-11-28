@@ -12,6 +12,8 @@ export type Pokemon = {
   boosts?: number[] | null;
   pp?: number[] | null;
   active_turns?: number | null;
+  mega_evolved?: boolean;
+  protect_streak?: number;
 };
 export type Field = {
   weather: string | null;
@@ -90,6 +92,8 @@ export type MonView = {
   name: string;
   species: string;
   roster_species: string;
+  mega_evolved: boolean;
+  protect_streak: number;
   hp: number;
   maxhp: number;
   types: string[];

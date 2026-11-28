@@ -34,6 +34,7 @@ export default function Editor({
   cat,
   pokemon,
   snapshot,
+  otherMega,
   side,
   slot,
   onSave,
@@ -43,6 +44,7 @@ export default function Editor({
   cat: Catalog;
   pokemon: Pokemon;
   snapshot?: MonView;
+  otherMega: boolean;
   side: number;
   slot: number;
   onSave: (p: Pokemon) => void;
@@ -77,16 +79,31 @@ export default function Editor({
     );
   const sp = cat.species.find((s) => s.id === id(p.species))!;
   const selected = sp.presets.find((s) => s.id === preset);
+  function megaForm(item: string | null) {
+    return cat.battle_forms?.find(
+      (form) =>
+        id(form.baseSpecies) === sp.id &&
+        item &&
+        form.requiredItems.some((stone) => id(stone) === id(item)),
+    );
+  }
+  const mega = megaForm(p.item);
+  const displaySpecies = p.mega_evolved && mega ? mega.name : p.species;
   const entryBoosts =
     id(p.species) === id(pokemon.species)
       ? ['atk', 'def', 'spa', 'spd', 'spe', 'accuracy', 'evasion'].map(
           (k) => snapshot?.boosts[k] || 0,
         )
       : Array(7).fill(0);
+  const minActiveTurns = p.protect_streak ? p.protect_streak + 1 : 0;
   const total = p.points.reduce((a, b) => a + b, 0);
   const patch = (v: Partial<Pokemon>) => {
     setPreset('custom');
-    setP((x) => ({ ...x, ...v }));
+    setP((x) => {
+      const next = { ...x, ...v };
+      if (next.hp === 0) delete next.protect_streak;
+      return next;
+    });
   };
   useEffect(() => {
     let valid = true;
@@ -205,19 +222,16 @@ export default function Editor({
         </header>
         <div className="drawer-body">
           <div className="editor-identity">
-            <Sprite name={p.species} />
+            <Sprite name={displaySpecies} />
             <div>
-              <strong>{p.species}</strong>
-              <div className="types">
-                {sp.types.map((t) => (
-                  <TypeBadge key={t} type={t} />
-                ))}
-              </div>
-              <small>
-                {sp.usage
-                  ? `#${sp.usage.rank} · ${sp.usage.percent.toFixed(2)}% ladder usage`
-                  : 'No usage snapshot available'}
-              </small>
+              <strong>{displaySpecies}</strong>
+              {!p.mega_evolved && (
+                <div className="types">
+                  {sp.types.map((t) => (
+                    <TypeBadge key={t} type={t} />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
           <Picker
@@ -230,6 +244,43 @@ export default function Editor({
               setPreset(s.presets[0]?.id || 'custom');
             }}
           />
+          <div className="editor-battle-state">
+            <div>
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={p.mega_evolved ?? false}
+                  disabled={!p.mega_evolved && (!mega || otherMega)}
+                  onChange={(e) => patch({ mega_evolved: e.target.checked })}
+                />
+                Already Mega Evolved
+              </label>
+              <small>
+                {otherMega
+                  ? 'A teammate has Mega Evolved.'
+                  : mega
+                    ? mega.name
+                    : 'Choose the matching Mega Stone.'}
+              </small>
+            </div>
+            {slot < 2 && (
+              <label>
+                Protect streak
+                <select
+                  value={p.protect_streak ?? 0}
+                  disabled={p.hp === 0}
+                  onChange={(e) => patch({ protect_streak: Number(e.target.value) })}
+                >
+                  <option value={0}>None last turn</option>
+                  {[1, 2, 3, 4, 5, 6].map((count) => (
+                    <option key={count} value={count}>
+                      {count === 6 ? '6+' : count} in a row · next 1/{3 ** count}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
           <section className="preset-box">
             <label>COMPETITIVE PRESET</label>
             <select
@@ -285,7 +336,9 @@ export default function Editor({
                   detail: usageFor('items', i.name) + i.description,
                 })),
               ]}
-              onChange={(v) => patch({ item: v || null })}
+              onChange={(v) =>
+                patch({ item: v || null, mega_evolved: !!p.mega_evolved && !!megaForm(v) })
+              }
             />
             <Picker
               label="Ability"
@@ -414,7 +467,8 @@ export default function Editor({
             </label>
             <Num
               label="Active turns"
-              value={p.active_turns ?? 1}
+              value={Math.max(p.active_turns ?? 1, minActiveTurns)}
+              min={minActiveTurns}
               max={65535}
               onChange={(v) => patch({ active_turns: v })}
             />

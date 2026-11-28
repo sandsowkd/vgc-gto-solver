@@ -41,8 +41,9 @@ starting sets. Published team configurations do not have one uniform blanket con
 license; we retain author/source attribution and do not claim to relicense them. See
 [provenance and limitations](docs/ui-research-and-data.md) before redistribution.
 
-Sprites and item artwork are loaded from Pokémon Showdown; no official artwork is bundled
-in source. The @pkmn/img software license does not license Pokémon intellectual property.
+Sprites and item artwork load from Pokémon Showdown. The bundled Vulpix favicon comes from
+[PokéAPI’s official-artwork collection](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/official-artwork/37.png).
+The @pkmn/img software license does not license Pokémon intellectual property.
 Browser screenshots include that third-party artwork for illustrating the actual interface.
 Barlow, Barlow Condensed and IBM Plex Mono load through Google Fonts under their respective
 open-font licenses, with system font fallbacks. Showdown **client** code is AGPL-3.0 and was

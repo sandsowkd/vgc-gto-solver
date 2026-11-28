@@ -114,3 +114,19 @@ with player-one utility effectively 1. A chance-path cutoff was reported separat
 its result unresolved. The `solve` path is unchanged. All 31 Rust tests passed and eight seeded
 Showdown games agreed on 146 states. The next research check is a whole-battle best response
 against a fixed policy on small games, followed by switch-aware policy comparisons on 4v4.
+
+## Cleaner workspace and first-pass solving
+
+The board groups side-condition turns under each player and keeps field turns visible.
+The setup editor records starting Mega state and the previous turn's Protect streak
+in the native battle. Reserves show their sets and explicit lead-swap actions.
+
+The web app defaults to a single sampling sweep and a 30-second request limit.
+The numerical phase uses weighted alternating RM+ with early Nash-gap checks.
+On fixed seed-1, single-sweep payoff matrices for `examples/doubles.json` and
+`examples/four-v-four.json`, alternating RM+ reached gap ≤0.001 in 512 and 200
+iterations. The previous simultaneous RM+ took 20,600 and 8,700 iterations.
+Linear programming confirmed both estimated values fell inside the solver’s bounds.
+These measurements cover the matrix solver. Rollout time and sampling uncertainty
+remain separate. All seven Chromium tests passed, including setup state, the
+30-second timeout, and phone-sized 4v4 replay.

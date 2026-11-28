@@ -186,6 +186,7 @@ export function Picker({
 }
 export function Num({
   label,
+  ariaLabel,
   value,
   onChange,
   min = 0,
@@ -194,6 +195,7 @@ export function Num({
   disabled = false,
 }: {
   label: string;
+  ariaLabel?: string;
   value: number;
   onChange: (n: number) => void;
   min?: number;
@@ -206,7 +208,7 @@ export function Num({
       {label}
       <input
         type="number"
-        aria-label={label}
+        aria-label={ariaLabel ?? label}
         value={value}
         min={min}
         max={max}

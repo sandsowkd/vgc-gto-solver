@@ -8,6 +8,7 @@ pub enum Algorithm {
     RegretMatching,
     #[default]
     RegretMatchingPlus,
+    AlternatingRmPlus,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -133,37 +134,68 @@ pub fn solve_controlled(
     let (mut x, mut y) = (vec![0.0; m], vec![0.0; n]);
     let (mut sx, mut sy) = (vec![0.0; m], vec![0.0; n]);
     let (mut rows, mut cols) = (vec![0.0; m], vec![0.0; n]);
+    // Alternating RM+ gives the column player the updated row strategy.
+    // Weight later iterations more heavily, and check the actual current gap early.
+    let alternating = matches!(config.algorithm, Algorithm::AlternatingRmPlus);
+    let plus = !matches!(config.algorithm, Algorithm::RegretMatching);
+    let mut total_weight = 0.0;
     for t in 1..=config.iterations {
         strategy(&rx, &mut x);
         strategy(&ry, &mut y);
-        rows.fill(0.0);
         cols.fill(0.0);
-        for i in 0..m {
-            for j in 0..n {
-                rows[i] += a[i][j] * y[j];
-                cols[j] += a[i][j] * x[i];
+        if alternating {
+            for (row, value) in a.iter().zip(&mut rows) {
+                *value = row.iter().zip(&y).map(|(v, p)| v * p).sum();
+            }
+            let value: f64 = x.iter().zip(&rows).map(|(p, v)| p * v).sum();
+            for (regret, row) in rx.iter_mut().zip(&rows) {
+                *regret = (*regret + (row - value)).max(0.0);
+            }
+            strategy(&rx, &mut x);
+            for (row, &p) in a.iter().zip(&x).filter(|(_, p)| **p != 0.0) {
+                for (entry, col) in row.iter().zip(&mut cols) {
+                    *col += entry * p;
+                }
+            }
+            let value: f64 = y.iter().zip(&cols).map(|(p, v)| p * v).sum();
+            for (regret, col) in ry.iter_mut().zip(&cols) {
+                *regret = (*regret + (value - col)).max(0.0);
+            }
+        } else {
+            for ((row, value), &p) in a.iter().zip(&mut rows).zip(&x) {
+                *value = 0.0;
+                for ((entry, col), q) in row.iter().zip(&mut cols).zip(&y) {
+                    *value += entry * q;
+                    *col += entry * p;
+                }
+            }
+            let value: f64 = x.iter().zip(&rows).map(|(p, v)| p * v).sum();
+            for (regret, row) in rx.iter_mut().zip(&rows) {
+                *regret += row - value;
+            }
+            for (regret, col) in ry.iter_mut().zip(&cols) {
+                *regret += value - col;
+            }
+            if plus {
+                rx.iter_mut().chain(&mut ry).for_each(|r| *r = r.max(0.0));
             }
         }
-        let value: f64 = x.iter().zip(&rows).map(|(p, v)| p * v).sum();
-        for i in 0..m {
-            rx[i] += rows[i] - value;
-            sx[i] += x[i];
+        let weight = if alternating { t as f64 } else { 1.0 };
+        total_weight += weight;
+        for (sum, p) in sx.iter_mut().zip(&x) {
+            *sum += p * weight;
         }
-        for j in 0..n {
-            ry[j] += value - cols[j];
-            sy[j] += y[j];
+        for (sum, p) in sy.iter_mut().zip(&y) {
+            *sum += p * weight;
         }
-        if matches!(config.algorithm, Algorithm::RegretMatchingPlus) {
-            rx.iter_mut().chain(&mut ry).for_each(|r| *r = r.max(0.0));
-        }
-        if t % 100 == 0 || t == config.iterations {
+        if t % 100 == 0 || t == config.iterations || (alternating && t.is_power_of_two()) {
             if let Some(c) = control {
                 c.check()?;
             }
             let result = evaluate(
                 a,
-                sx.iter().map(|p| p / t as f64).collect(),
-                sy.iter().map(|p| p / t as f64).collect(),
+                sx.iter().map(|p| p / total_weight).collect(),
+                sy.iter().map(|p| p / total_weight).collect(),
                 t,
                 config.tolerance,
             );

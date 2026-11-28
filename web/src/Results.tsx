@@ -549,7 +549,7 @@ export default function Results({
             <h3>No strategy is available for this sample matrix</h3>
             <p>
               {!r.matrix.coverage_complete
-                ? 'The time budget ended before all action pairs were sampled. Increase the budget.'
+                ? 'The solve reached its time limit before all action pairs were sampled.'
                 : 'At least one rollout reached its turn cap. Censored outcomes are not counted as draws. Increase the turn cap or adjust the position.'}
             </p>
             <span>

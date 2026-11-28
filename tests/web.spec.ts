@@ -42,11 +42,15 @@ test('four brought Pokémon switch, replace a knockout and replay on a phone', a
   await picker(page, 'Species', 'Clefable');
   await page.getByRole('button', { name: 'Apply changes' }).click();
   await expect(page.getByRole('button', { name: 'Edit Player 1 reserve Clefable' })).toBeVisible();
-  await page.getByRole('button', { name: 'Make Player 1 Charizard lead A' }).click();
+  const reserve = page.getByRole('button', { name: 'Edit Player 1 reserve Charizard' });
+  await expect(reserve.locator('.sprite')).toBeVisible();
+  await expect(reserve.getByText(/Lv\. 50.*HP/)).toBeVisible();
+  await expect(reserve.getByText('Heat Wave', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Swap Player 1 Charizard to lead A' }).click();
   await expect(
     page.getByRole('button', { name: 'Edit Player 1 Charizard', exact: true }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Make Player 1 Garchomp lead A' }).click();
+  await page.getByRole('button', { name: 'Swap Player 1 Garchomp to lead A' }).click();
   await expect(
     page.getByRole('button', { name: 'Edit Player 1 Garchomp', exact: true }),
   ).toBeVisible();
@@ -111,6 +115,8 @@ test('edit all four Pokémon, import six sets, configure field, solve, inspect a
   await page.getByLabel('Competitive preset').selectOption({ index: 1 });
   await picker(page, 'Held item', 'Charizardite Y');
   await picker(page, 'Ability', 'Blaze');
+  await page.getByLabel('Already Mega Evolved').check();
+  await page.getByLabel('Protect streak').selectOption('1');
   await picker(page, 'Move 1', 'Flamethrower');
   await page.getByLabel('HP stat points', { exact: true }).fill('0');
   await page.getByLabel('Spe stat points', { exact: true }).fill('0');
@@ -119,6 +125,8 @@ test('edit all four Pokémon, import six sets, configure field, solve, inspect a
   await page.getByLabel('Flamethrower PP', { exact: true }).fill('1');
   await page.getByLabel('Attack stage', { exact: true }).fill('-1');
   await page.getByRole('button', { name: 'Apply changes' }).click();
+  await expect(page.getByText('Mega Evolved', { exact: true })).toBeVisible();
+  await expect(page.getByText('Protect ×1', { exact: true })).toBeVisible();
   const cat = await (await request.get('/api/catalog')).json();
   const six = ['Incineroar', 'Rillaboom', 'Garchomp', 'Gardevoir', 'Charizard', 'Whimsicott'].map(
     (n) => cat.species.find((s: any) => s.name === n).presets[0].set,
@@ -136,15 +144,9 @@ test('edit all four Pokémon, import six sets, configure field, solve, inspect a
   await page.getByRole('button', { name: 'Place selected Pokémon' }).click();
   await page.getByLabel('Weather', { exact: true }).selectOption('raindance');
   await page.getByLabel('Terrain', { exact: true }).selectOption('electricterrain');
-  await page.getByRole('button', { name: 'Field settings' }).click();
   await page.getByLabel('P1 tailwind turns', { exact: true }).fill('2');
   await page.getByLabel('Terrain turns', { exact: true }).fill('4');
   await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Field settings' }).click();
-  // This fixture enumerates more than 20,000 action pairs.
-  await page.getByRole('button', { name: '30s', exact: true }).click();
-  await page.getByText('Advanced solver settings', { exact: false }).click();
-  await page.getByLabel('Samples per action pair', { exact: true }).fill('1');
   await solve(page);
   await expect(page.getByRole('heading', { name: 'Strategy solution' })).toBeVisible();
   await expect(page.locator('.strategy-row')).not.toHaveCount(0);
@@ -169,9 +171,7 @@ test('edit all four Pokémon, import six sets, configure field, solve, inspect a
   await expect(page.locator('.battle-log p').first()).toBeVisible();
   await expect(page.getByLabel('Weather turns', { exact: true })).toHaveValue('4');
   await expect(page.getByLabel('Weather turns', { exact: true })).toBeDisabled();
-  await page.getByRole('button', { name: 'Field settings' }).click();
   await expect(page.getByLabel('P1 tailwind turns', { exact: true })).toHaveValue('1');
-  await page.getByRole('button', { name: 'Field settings' }).click();
   await solve(page);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Undo', exact: true })).toBeDisabled();
@@ -183,18 +183,30 @@ test('edit all four Pokémon, import six sets, configure field, solve, inspect a
   await solve(page);
   expect(errors).toEqual([]);
 });
-test('short budgets, cancellation, validation, persistence, share and mobile layout', async ({
+test('30-second timeout, cancellation, validation, persistence, share and mobile layout', async ({
   page,
   request,
 }) => {
   await ready(page);
-  await page.getByLabel('Custom solve budget seconds').fill('0.001');
-  await solve(page);
-  await expect(
-    page.getByRole('heading', { name: 'No strategy is available for this sample matrix' }),
-  ).toBeVisible();
-  await expect(page.locator('.strategy-row')).toHaveCount(0);
-  await page.getByRole('button', { name: '30s', exact: true }).click();
+  await expect(page.getByText('Solve budget', { exact: true })).toHaveCount(0);
+  await page.clock.install();
+  let release: () => void = () => {};
+  await page.route('**/api/solve-stream', async (route) => {
+    await new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await route.abort().catch(() => {});
+  });
+  const requestStarted = page.waitForRequest('**/api/solve-stream');
+  await page.getByRole('button', { name: 'Solve position' }).click();
+  expect((await requestStarted).postDataJSON().config).toMatchObject({
+    budget_ms: 30000,
+    sampling: { samples_per_cell: 1 },
+  });
+  await page.clock.fastForward(31000);
+  await expect(page.getByRole('alert')).toContainText('Solve timed out after 30 seconds.');
+  release();
+  await page.unroute('**/api/solve-stream');
   await page.getByText('Advanced solver settings', { exact: false }).click();
   await page.getByLabel('Samples per action pair', { exact: true }).fill('4096');
   await page.getByRole('button', { name: 'Solve position' }).click();

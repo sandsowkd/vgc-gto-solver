@@ -142,11 +142,11 @@ pub fn estimate_controlled(
         if deadline.is_some_and(|d| Instant::now() >= d) {
             break;
         }
-        let results: Vec<crate::Result<()>> = pool.install(|| {
+        pool.install(|| {
             cells
                 .par_iter_mut()
                 .enumerate()
-                .map(|(index, cell)| {
+                .try_for_each(|(index, cell)| -> crate::Result<()> {
                     if let Some(c) = control {
                         c.check()?;
                     }
@@ -184,11 +184,7 @@ pub fn estimate_controlled(
                     }
                     Ok(())
                 })
-                .collect()
-        });
-        for r in results {
-            r?;
-        }
+        })?;
     }
     for c in &mut cells {
         c.finish(m * n, config.confidence);
