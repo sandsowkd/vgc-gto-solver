@@ -112,7 +112,9 @@ This evaluates optimal game value for small full-information positions. A furthe
 positions, side assignments and seeds. It checkpoints each arm and records the solver and fixture
 hashes, individual game utilities and runtime. The paired difference interval uses the two
 assignments from each seed as one observation. Intervals cover all comparisons within a report
-at 95% simultaneous confidence. A capped game contributes bounds of zero to one, so censoring
+at 95% simultaneous confidence. Pass `--baseline-binary` to compare a frozen executable with
+the candidate, including two revisions of the same agent. The report records both executable
+hashes. `utility_change_by_team` gives a descriptive split in fixture team order. A capped game contributes bounds of zero to one, so censoring
 widens the interval and suppresses the point estimate of the change.
 
 ```sh
@@ -159,10 +161,45 @@ scorer stays experimental. Next, limit the comparison to uncontested replacement
 one engine-resolved entry per option to test whether modeling entry effects improves decisions
 at low cost. [Paired outcome reports](../benchmarks/decision-evaluation/matchup/)
 
+## Engine-resolved replacement trial
+
+`replacement-entry-turn` simulates the entry and one Greedy joint turn per legal choice
+using common seeds across branches. It ranks terminal outcomes first and uses both teams'
+remaining HP fractions as a heuristic at the one-turn horizon. It uses static scoring when
+the other player must also choose, moves remain queued, or the request includes revival.
+Normal decisions use Greedy. Benchmark utilities still come from finished games.
+
+The initial run used the same opponents, fixture hashes and seeds as the static matchup
+trial. Across 18,432 games, estimated changes relative to static scoring were +0.1 to +2.5
+percentage points, and every simultaneous interval included zero. The entry scorer ran
+on about 1,200–1,600 decisions per comparison. Wall time was 1.23–1.51× static scoring,
+and no games were censored.
+
+Two follow-up comparisons each used 16,384 fresh pairs against Tactical. On rain–sand,
+utility increased by **2.90 points** (95% interval **+0.78 to +5.02**), with wall time rising
+from 18.6 to 26.8 seconds. The descriptive change was +0.21 points when the agent played rain
+and +5.59 when it played sand. On Gengar–snow, the gain was **1.52 points** (95% interval
+**−0.60 to +3.64**), with wall time rising from 25.7 to 32.3 seconds. The descriptive split
+was +3.53 points for Gengar and −0.49 for snow. Neither run had censored games. The candidate
+remains experimental while the strength and runtime trade-off is tested on other rosters.
+[Paired reports](../benchmarks/decision-evaluation/entry-turn/)
+
+### Forced-action runtime
+
+The CLI solver agent now skips matrix estimation if its side has exactly one legal action.
+It consumes the same policy RNG draws so the stream for later decisions stays aligned.
+The two-hit control has multiple legal targeting strings and kept identical terminal
+outcomes. The mixed pivot comparison also had identical outcomes across its four games
+and wall times of 24.2 and 24.1 seconds. On a purpose-built spread-move fixture with only
+one action per side, the two revisions played 2,048 games each. Solver wall time fell from
+2.39 seconds to 11 milliseconds, with identical pair outcomes. These are measurements of
+the benchmark agent. [Forced-action and control reports](../benchmarks/decision-evaluation/entry-turn/)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task runs every 40 minutes in the inherited VGC cloud environment.
-Each run starts from the current repository and picks one experiment with a measurable outcome.
-It checks for overlapping work, freezes its comparison settings, preserves evidence and posts
-the result with uncertainty and the next experiment. Validated app changes use the deployment
-workflow in `AGENTS.md`.
+Each run starts from the current repository, checks for overlapping work, and works through
+measurable improvements in sequence. After validating and recording one result, it starts the
+next useful step while time remains. It checkpoints longer work so the next run can resume.
+Reports include the frozen comparison settings, uncertainty and the continuation point.
+Validated app changes use the deployment workflow in `AGENTS.md`.

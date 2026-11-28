@@ -100,7 +100,13 @@ pub struct MatchResult {
     /// Agent A's utility in the two side assignments for each seed, in seed order.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pair_utilities: Option<Vec<[Option<f64>; 2]>>,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub entry_turn_decisions: u64,
     pub runtime_ms: f64,
+}
+
+fn is_zero(count: &u64) -> bool {
+    *count == 0
 }
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, clap::ValueEnum)]
@@ -111,6 +117,7 @@ pub enum Agent {
     Tactical,
     ReplacementLookahead,
     ReplacementMatchup,
+    ReplacementEntryTurn,
     Solver,
 }
 
@@ -120,6 +127,7 @@ fn choose(
     side: usize,
     rng: &mut Rng,
     solver_samples: u64,
+    entry_turn_decisions: &mut u64,
 ) -> crate::Result<actions::JointAction> {
     match agent {
         Agent::Random => PolicyKind::Random.choose(b, side, rng),
@@ -127,12 +135,22 @@ fn choose(
         Agent::Tactical => PolicyKind::Tactical.choose(b, side, rng),
         Agent::ReplacementLookahead => replacement_lookahead(b, side, rng),
         Agent::ReplacementMatchup => replacement_matchup(b, side, rng),
+        Agent::ReplacementEntryTurn => replacement_entry_turn(b, side, rng, entry_turn_decisions),
         Agent::Solver => {
-            let a = [actions::legal(b, 0), actions::legal(b, 1)];
+            let own = actions::legal(b, side);
+            let seed = rng.next_u64();
+            if let [only] = own.as_slice() {
+                // Preserve the strategy draw so the next genuine decision uses the same stream.
+                rng.next_u32();
+                return Ok(only.clone());
+            }
+            let mut a = [Vec::new(), Vec::new()];
+            a[side] = own;
+            a[1 - side] = actions::legal(b, 1 - side);
             let config = crate::matrix::SamplingConfig {
                 samples_per_cell: solver_samples,
                 threads: 1,
-                seed: rng.next_u64(),
+                seed,
                 ..Default::default()
             };
             let estimate = crate::matrix::estimate(b, &a, &config, None)?;
@@ -297,11 +315,84 @@ fn replacement_matchup(
     Ok(legal[tied[rng.random(tied.len() as u32) as usize]].clone())
 }
 
+// Evaluate an uncontested entry and one engine-legal joint turn. Both players'
+// ordinary choices are made at the same boundary, using the existing Greedy policy.
+fn replacement_entry_turn(
+    battle: &Battle,
+    side: usize,
+    rng: &mut Rng,
+    decisions: &mut u64,
+) -> crate::Result<actions::JointAction> {
+    if battle.request != RequestState::Switch
+        || !battle.side_needs_choice(side)
+        || battle.side_needs_choice(1 - side)
+        || !battle.queue.is_empty()
+        || battle.sides[side].revival.iter().any(|&revive| revive)
+    {
+        return replacement_matchup(battle, side, rng);
+    }
+    let legal = actions::legal(battle, side);
+    if legal.len() < 2 {
+        return replacement_matchup(battle, side, rng);
+    }
+
+    // Spend one draw from the real policy stream, just like the static policy.
+    // Each hypothetical branch uses common seeds independent of combat's RNG.
+    let mut tie_break = rng.clone();
+    let seed = u64::from(rng.next_u32());
+    let mut best = f64::NEG_INFINITY;
+    let mut tied = Vec::new();
+    for (index, action) in legal.iter().enumerate() {
+        let mut probe = battle.clone();
+        probe.rng = Rng::new(rollout::mix(seed));
+        let mut first = [Vec::new(), Vec::new()];
+        first[side].clone_from(action);
+        actions::apply(&mut probe, first);
+        if !probe.ended {
+            if probe.request != RequestState::Move {
+                return replacement_matchup(battle, side, &mut tie_break);
+            }
+            let a =
+                PolicyKind::Greedy.choose(&probe, 0, &mut Rng::new(rollout::mix(seed ^ 0xa1)))?;
+            let b =
+                PolicyKind::Greedy.choose(&probe, 1, &mut Rng::new(rollout::mix(seed ^ 0xb2)))?;
+            actions::apply(&mut probe, [a, b]);
+        }
+        let score = if probe.ended {
+            match probe.winner {
+                Some(winner) if winner == side => f64::INFINITY,
+                Some(_) => f64::NEG_INFINITY,
+                None => 0.0,
+            }
+        } else {
+            let remaining = |s: usize| {
+                probe.sides[s]
+                    .mons
+                    .iter()
+                    .filter(|mon| !mon.fainted)
+                    .map(|mon| f64::from(mon.hp) / f64::from(mon.maxhp.max(1)))
+                    .sum::<f64>()
+            };
+            remaining(side) - remaining(1 - side)
+        };
+        if score > best {
+            best = score;
+            tied.clear();
+        }
+        if score == best {
+            tied.push(index);
+        }
+    }
+    *decisions += 1;
+    Ok(legal[tied[tie_break.random(tied.len() as u32) as usize]].clone())
+}
+
 fn agent_game(
     root: &Battle,
     agents: [Agent; 2],
     seed: u64,
     solver_samples: u64,
+    entry_turn_decisions: &mut u64,
 ) -> crate::Result<Option<f64>> {
     let mut b = root.clone();
     b.rng = Rng::new(rollout::mix(seed));
@@ -312,8 +403,22 @@ fn agent_game(
     let start = b.turn;
     let mut decisions = 0;
     while !b.ended && b.turn.saturating_sub(start) < 256 && decisions < 1024 {
-        let a = choose(agents[0], &b, 0, &mut rng[0], solver_samples)?;
-        let c = choose(agents[1], &b, 1, &mut rng[1], solver_samples)?;
+        let a = choose(
+            agents[0],
+            &b,
+            0,
+            &mut rng[0],
+            solver_samples,
+            entry_turn_decisions,
+        )?;
+        let c = choose(
+            agents[1],
+            &b,
+            1,
+            &mut rng[1],
+            solver_samples,
+            entry_turn_decisions,
+        )?;
         actions::apply(&mut b, [a, c]);
         decisions += 1;
     }
@@ -353,11 +458,18 @@ pub fn matches_with_pairs(
     // Swap policy assignments instead of mutating battle-side bookkeeping.
     // This gives policy A one game with each team on the same initial board.
     let mut pair_utilities = record_pairs.then(Vec::new);
+    let mut entry_turn_decisions = 0;
     for pair in 0..pairs {
         let mut scores = [None; 2];
         for (score, swap) in scores.iter_mut().zip([false, true]) {
             let policies = if swap { [b, a] } else { [a, b] };
-            let result = agent_game(&root, policies, rollout::mix(seed ^ pair), solver_samples)?;
+            let result = agent_game(
+                &root,
+                policies,
+                rollout::mix(seed ^ pair),
+                solver_samples,
+                &mut entry_turn_decisions,
+            )?;
             *score = result.map(|u| if swap { 1.0 - u } else { u });
             match *score {
                 Some(1.0) => wins += 1,
@@ -388,6 +500,7 @@ pub fn matches_with_pairs(
         utility: (truncated == 0).then_some(low),
         paired_utility_interval_95: [(low - radius).max(0.0), (high + radius).min(1.0)],
         pair_utilities,
+        entry_turn_decisions,
         runtime_ms: start.elapsed().as_secs_f64() * 1000.0,
     })
 }

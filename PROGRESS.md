@@ -171,3 +171,18 @@ no censored games. Runtime stayed within 4% of Greedy. A same-run Gengar–snow 
 was 5.4–5.6× faster than four-rollout lookahead, with an inconclusive utility difference.
 Next, test whether scoring the engine-resolved entry state improves uncontested replacements.
 Reports are in `benchmarks/decision-evaluation/matchup/`.
+
+## Engine-resolved replacement and forced-action benchmarks
+
+Added the experimental `replacement-entry-turn` agent, frozen baseline executables
+and descriptive team-assignment splits to the evaluator. The first comparison used
+18,432 games. Follow-up tests used 16,384 fresh pairs per matchup against Tactical.
+Rain–sand improved by 2.90 points [0.78, 5.02], with most of the observed gain on sand.
+Gengar–snow gained 1.52 points [−0.60, 3.64]. Entry simulation added wall time, and the
+candidate stays experimental. Next, audit sand-side replacement decisions with a cheaper
+entry-only evaluation and compare the cost on an independent published matchup.
+
+The CLI solver skips payoff sampling for forced actions. A 2,048-game forced-only
+benchmark dropped from 2.39 s to 11 ms with identical per-pair outcomes. The mixed pivot
+and two-hit controls also preserved outcomes. Reports for both experiments are in
+`benchmarks/decision-evaluation/entry-turn/`. All 33 Rust tests passed.

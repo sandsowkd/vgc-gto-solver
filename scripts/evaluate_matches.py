@@ -63,9 +63,24 @@ def paired_interval(candidate, baseline, comparisons):
     return [max(-1, lower / (2 * pairs) - radius), min(1, upper / (2 * pairs) + radius)]
 
 
+def utility_change_by_team(candidate, baseline):
+    changes = []
+    for side in (0, 1):
+        total = 0.0
+        for c, b in zip(candidate, baseline, strict=True):
+            if c[side] is None or b[side] is None:
+                changes.append(None)
+                break
+            total += c[side] - b[side]
+        else:
+            changes.append(total / len(candidate))
+    return changes
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=ROOT / "target/release/vgc-gto-solver")
+    parser.add_argument("--baseline-binary", type=Path, help="Frozen baseline executable; defaults to --binary")
     parser.add_argument("--fixture", type=Path, action="append", required=True)
     parser.add_argument("--candidate", required=True)
     parser.add_argument("--baseline", default="greedy")
@@ -78,16 +93,21 @@ def main():
     args = parser.parse_args()
     if not 0 <= args.seed < 2**64:
         parser.error("--seed must be a u64")
-    if args.candidate.replace("-", "_") == args.baseline.replace("-", "_"):
-        parser.error("choose distinct candidate and baseline agents")
     binary = args.binary.resolve()
+    baseline_binary = args.baseline_binary.resolve() if args.baseline_binary else binary
+    binary_digests = {"candidate": binary_digest(binary), "baseline": binary_digest(baseline_binary)}
+    if (args.candidate.replace("-", "_") == args.baseline.replace("-", "_")
+            and binary_digests["candidate"] == binary_digests["baseline"]):
+        parser.error("choose different agents or distinct executables")
+    binaries = {"candidate": binary, "baseline": baseline_binary}
     fixtures = dict.fromkeys(path.resolve() for path in args.fixture)
     fixture_digests = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in fixtures}
     output = args.output.resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
     output.touch(exist_ok=False)
     report = {
-        "schema_version": 1, "status": "in_progress", "binary_sha256": binary_digest(binary),
+        "schema_version": 1, "status": "in_progress", "binary_sha256": binary_digests["candidate"],
+        "baseline_binary_sha256": binary_digests["baseline"],
         "candidate": args.candidate, "baseline": args.baseline,
         "opponents": list(dict.fromkeys(args.opponent)), "pairs": args.pairs, "seed": args.seed,
         "solver_samples": args.solver_samples, "timeout_seconds_per_match": args.timeout,
@@ -102,7 +122,7 @@ def main():
             report["matches"].append(case)
             for arm in ("baseline", "candidate"):
                 try:
-                    case[arm] = run_match(binary, report["binary_sha256"], fixture, digest,
+                    case[arm] = run_match(binaries[arm], binary_digests[arm], fixture, digest,
                                           report[arm], opponent, args)
                 except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError) as error:
                     case["failure"] = {"arm": arm, "reason": str(error)}
@@ -112,6 +132,10 @@ def main():
                 save_report(output, report)
             gains = [case[arm]["utility"] for arm in ("candidate", "baseline")]
             case["utility_change"] = gains[0] - gains[1] if None not in gains else None
+            # Descriptive split in fixture team order. Inference uses the paired interval below.
+            case["utility_change_by_team"] = utility_change_by_team(
+                case["candidate"]["pair_utilities"], case["baseline"]["pair_utilities"],
+            )
             case["paired_change_interval_95"] = paired_interval(
                 case["candidate"]["pair_utilities"], case["baseline"]["pair_utilities"],
                 len(fixture_digests) * len(report["opponents"]),

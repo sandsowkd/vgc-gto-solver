@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "status": "complete",
+  "binary_sha256": "831a9362e9deba7622d61c38fbc768fc096be128515e2b3cb33cb72eef7ec1d4",
+  "baseline_binary_sha256": "2b8702d71b306b12aec62a0faf04761093579846bc5e66a4bc35d2232a0f999a",
+  "candidate": "solver",
+  "baseline": "solver",
+  "opponents": [
+    "tactical"
+  ],
+  "pairs": 2,
+  "seed": 78167,
+  "solver_samples": 1,
+  "timeout_seconds_per_match": 300,
+  "interval_method": "Simultaneous 95% Hoeffding on side-swapped, matched-seed utility changes",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/pivot.json",
+      "fixture_sha256": "7da4fff7519986afd1a4a8ba15e231a1b7b97c6524d0116459be3d8b07b771ea",
+      "opponent": "tactical",
+      "baseline": {
+        "policy_a": "solver",
+        "policy_b": "tactical",
+        "solver_samples_per_cell": 1,
+        "seed": 78167,
+        "side_swapped_pairs": 2,
+        "games": 4,
+        "wins": 3,
+        "losses": 1,
+        "draws": 0,
+        "truncated": 0,
+        "utility": 0.75,
+        "paired_utility_interval_95": [0.0, 1.0],
+        "pair_utilities": [
+          [0.0, 1.0],
+          [1.0, 1.0]
+        ],
+        "runtime_ms": 24218.214416
+      },
+      "candidate": {
+        "policy_a": "solver",
+        "policy_b": "tactical",
+        "solver_samples_per_cell": 1,
+        "seed": 78167,
+        "side_swapped_pairs": 2,
+        "games": 4,
+        "wins": 3,
+        "losses": 1,
+        "draws": 0,
+        "truncated": 0,
+        "utility": 0.75,
+        "paired_utility_interval_95": [0.0, 1.0],
+        "pair_utilities": [
+          [0.0, 1.0],
+          [1.0, 1.0]
+        ],
+        "runtime_ms": 24108.546874000003
+      },
+      "utility_change": 0.0,
+      "paired_change_interval_95": [
+        -1,
+        1
+      ],
+      "utility_change_by_team": [0.0, 0.0]
+    }
+  ]
+}

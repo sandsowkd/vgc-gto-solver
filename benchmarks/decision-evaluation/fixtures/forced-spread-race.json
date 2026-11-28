@@ -1,0 +1,45 @@
+{
+  "teams": [
+    [
+      {
+        "species": "Gardevoir",
+        "ability": "Trace",
+        "item": null,
+        "moves": [
+          "Dazzling Gleam"
+        ],
+        "nature": "Modest",
+        "points": [
+          12,
+          0,
+          3,
+          25,
+          1,
+          25
+        ],
+        "hp": 30
+      }
+    ],
+    [
+      {
+        "species": "Gardevoir",
+        "ability": "Trace",
+        "item": null,
+        "moves": [
+          "Dazzling Gleam"
+        ],
+        "nature": "Hardy",
+        "points": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hp": 30
+      }
+    ]
+  ],
+  "seed": 1
+}
