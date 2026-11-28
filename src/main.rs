@@ -89,6 +89,9 @@ enum Command {
         seed: u64,
         #[arg(long, default_value_t = 8)]
         solver_samples: u64,
+        /// Include agent A's per-game utility in both assignments for each paired seed.
+        #[arg(long)]
+        record_pairs: bool,
     },
 }
 fn read<T: serde::de::DeserializeOwned>(p: &Path) -> vgc_gto_solver::Result<T> {
@@ -265,13 +268,15 @@ fn run() -> vgc_gto_solver::Result<()> {
             pairs,
             seed,
             solver_samples,
-        } => output(&vgc_gto_solver::benchmark::matches(
+            record_pairs,
+        } => output(&vgc_gto_solver::benchmark::matches_with_pairs(
             &read(&input)?,
             a,
             b,
             pairs,
             seed,
             solver_samples,
+            record_pairs,
         )?),
     }
 }

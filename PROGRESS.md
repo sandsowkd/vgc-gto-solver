@@ -150,3 +150,14 @@ On the rain–sand published opening, both one- and two-rollout candidates cover
 21,004 legal pairs under the 30-second limit. Doubling rollouts raised observed wall
 time from 7.5–9.5 to 14.1–14.2 seconds, without an established quality gain in the
 eight-rollout reference audit. The 32-rollout reference hit its five-minute timeout.
+
+## Matched-agent evaluation and replacement lookahead
+
+`scripts/evaluate_matches.py` now checkpoints paired comparisons with per-game outcomes,
+fixture and binary hashes, censoring and simultaneous intervals on utility changes.
+A four-rollout replacement lookahead benchmark agent played 18,432 games across the pilot
+and a roster-held-out Gengar–snow matchup. The largest point gain was 4.8 percentage points
+and the intervals included zero in every comparison. Runtime rose about 4.7–5.6× in this
+run. The candidate is research-only. Next, benchmark a cheaper replacement scorer before
+using additional lookahead in the web solver. The recurring Codex task is enabled on the
+40-minute cadence.

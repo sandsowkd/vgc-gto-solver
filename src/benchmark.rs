@@ -5,7 +5,7 @@ use crate::{
     policy::{Policy, PolicyKind},
     rollout,
 };
-use ninjask::{Battle, rng::Rng};
+use ninjask::{Battle, rng::Rng, state::RequestState};
 use serde::{Deserialize, Serialize};
 use std::{hint::black_box, time::Instant};
 
@@ -92,6 +92,9 @@ pub struct MatchResult {
     pub utility: Option<f64>,
     /// Hoeffding interval over independent pair averages (within-pair seeds are shared).
     pub paired_utility_interval_95: [f64; 2],
+    /// Agent A's utility in the two side assignments for each seed, in seed order.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pair_utilities: Option<Vec<[Option<f64>; 2]>>,
     pub runtime_ms: f64,
 }
 
@@ -101,6 +104,7 @@ pub enum Agent {
     Random,
     Greedy,
     Tactical,
+    ReplacementLookahead,
     Solver,
 }
 
@@ -115,6 +119,7 @@ fn choose(
         Agent::Random => PolicyKind::Random.choose(b, side, rng),
         Agent::Greedy => PolicyKind::Greedy.choose(b, side, rng),
         Agent::Tactical => PolicyKind::Tactical.choose(b, side, rng),
+        Agent::ReplacementLookahead => replacement_lookahead(b, side, rng),
         Agent::Solver => {
             let a = [actions::legal(b, 0), actions::legal(b, 1)];
             let config = crate::matrix::SamplingConfig {
@@ -152,6 +157,55 @@ fn choose(
     }
 }
 
+// Benchmark-only candidate. Hold ordinary play fixed to isolate replacement decisions.
+fn replacement_lookahead(
+    battle: &Battle,
+    side: usize,
+    rng: &mut Rng,
+) -> crate::Result<actions::JointAction> {
+    if battle.request != RequestState::Switch || !battle.side_needs_choice(side) {
+        return PolicyKind::Greedy.choose(battle, side, rng);
+    }
+    let legal = actions::legal(battle, side);
+    if legal.len() < 2 {
+        return PolicyKind::Greedy.choose(battle, side, rng);
+    }
+    let opponent = 1 - side;
+    let replies = actions::legal(battle, opponent);
+    if replies.is_empty() {
+        return Err("no legal replacement reply".into());
+    }
+    // Reuse battle seeds and opponent replies across our alternatives.
+    let trials = std::array::from_fn::<_, 4, _>(|_| {
+        (rng.next_u64(), rng.random(replies.len() as u32) as usize)
+    });
+    let mut best = f64::NEG_INFINITY;
+    let mut tied = Vec::new();
+    for (index, action) in legal.iter().enumerate() {
+        let mut total = 0.0;
+        for (seed, reply) in trials {
+            let mut first = [Vec::new(), Vec::new()];
+            first[side].clone_from(action);
+            first[opponent].clone_from(&replies[reply]);
+            let trial =
+                rollout::play(battle, Some(first), [PolicyKind::Greedy; 2], seed, 64, None)?;
+            let Some(value) = trial.utility else {
+                // Compare complete, equal-size samples. A cutoff is not a draw.
+                return PolicyKind::Greedy.choose(battle, side, rng);
+            };
+            total += if side == 0 { value } else { 1.0 - value };
+        }
+        if total > best {
+            best = total;
+            tied.clear();
+        }
+        if total == best {
+            tied.push(index);
+        }
+    }
+    Ok(legal[tied[rng.random(tied.len() as u32) as usize]].clone())
+}
+
 fn agent_game(
     root: &Battle,
     agents: [Agent; 2],
@@ -187,6 +241,18 @@ pub fn matches(
     seed: u64,
     solver_samples: u64,
 ) -> crate::Result<MatchResult> {
+    matches_with_pairs(position, a, b, pairs, seed, solver_samples, false)
+}
+
+pub fn matches_with_pairs(
+    position: &Position,
+    a: Agent,
+    b: Agent,
+    pairs: u64,
+    seed: u64,
+    solver_samples: u64,
+    record_pairs: bool,
+) -> crate::Result<MatchResult> {
     if pairs == 0 || solver_samples == 0 {
         return Err("pairs and solver_samples must be positive".into());
     }
@@ -195,17 +261,22 @@ pub fn matches(
     let (mut wins, mut losses, mut draws, mut truncated) = (0, 0, 0, 0);
     // Swap policy assignments instead of mutating battle-side bookkeeping.
     // This gives policy A one game with each team on the same initial board.
+    let mut pair_utilities = record_pairs.then(Vec::new);
     for pair in 0..pairs {
-        for swap in [false, true] {
+        let mut scores = [None; 2];
+        for (score, swap) in scores.iter_mut().zip([false, true]) {
             let policies = if swap { [b, a] } else { [a, b] };
             let result = agent_game(&root, policies, rollout::mix(seed ^ pair), solver_samples)?;
-            let utility = result.map(|u| if swap { 1.0 - u } else { u });
-            match utility {
+            *score = result.map(|u| if swap { 1.0 - u } else { u });
+            match *score {
                 Some(1.0) => wins += 1,
                 Some(0.0) => losses += 1,
                 Some(_) => draws += 1,
                 None => truncated += 1,
             }
+        }
+        if let Some(record) = &mut pair_utilities {
+            record.push(scores);
         }
     }
     let count = 2 * pairs;
@@ -225,6 +296,7 @@ pub fn matches(
         truncated,
         utility: (truncated == 0).then_some(low),
         paired_utility_interval_95: [(low - radius).max(0.0), (high + radius).min(1.0)],
+        pair_utilities,
         runtime_ms: start.elapsed().as_secs_f64() * 1000.0,
     })
 }

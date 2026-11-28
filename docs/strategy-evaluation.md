@@ -106,14 +106,43 @@ Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --
 
 This evaluates optimal game value for small full-information positions. A further step is to measure both players’ whole-battle best responses to a saved candidate policy, allowing a deviation at any reachable decision. Wins against a set of opponents, root gaps and game-value intervals are different measures. A whole-battle equilibrium claim requires a whole-battle deviation bound, including the alternatives that search left unexplored.
 
-## Recurring Codex prompt
+## Matched-agent evaluation
 
-In the Codex app, open **Automations → New automation** and paste the prompt below. If the editor offers a thread target, select the existing VGC thread to continue it. Otherwise select the `sandsowkd/vgc-gto-solver` project. Choose the VGC cloud environment if that option is available. A local automation depends on your desktop computer being available.
+`scripts/evaluate_matches.py` compares a candidate and baseline against the same opponents,
+positions, side assignments and seeds. It checkpoints each arm and records the solver and fixture
+hashes, individual game utilities and runtime. The paired difference interval uses the two
+assignments from each seed as one observation. Intervals cover all comparisons within a report
+at 95% simultaneous confidence. A capped game contributes bounds of zero to one, so censoring
+widens the interval and suppresses the point estimate of the change.
 
-Set a repeating 40-minute interval if the editor supports it. A 30-minute interval also fits the requested cadence. This cloud session does not expose an automation creation tool. Let each run finish or checkpoint before starting another run on the same branch.
+```sh
+d=benchmarks/decision-evaluation
+mkdir -p .cache
+python3 scripts/evaluate_matches.py --candidate replacement-lookahead \
+  --opponent greedy --opponent tactical --pairs 768 --seed 6313504 \
+  --fixture "$d/fixtures/rain-sand.json" --fixture "$d/fixtures/trick-room-rain.json" \
+  --output .cache/replacement-lookahead-rerun.json
+```
 
-> Continue work on `sandsowkd/vgc-gto-solver` toward a correct, usable full-information 4v4 doubles solver with switching and an evidence-based path to reducing whole-battle exploitability. Read `AGENTS.md`, `docs/4v4-switching-plan.md`, this evaluation rubric, and the last handoff. Inspect the current checkout and any running evaluation before editing.
->
-> Pick one change with the biggest measured impact. Prioritize simulator legality, forced replacements and replay until 4v4 passes end to end. Then prioritize reducing decision error and latency under equal compute. Keep regular tests and existing positions working. Run a quick baseline first. Use most of the compute window for targeted deeper runs when those runs could change the decision. Increase independent reference samples or matches, use multiple seeds and held-out teams, and compare the candidate with a frozen incumbent at equal work and equal time. Use supported CPU parallelism and preserve partial results if interrupted. Train only after there is a stable benchmark, and keep test teams and replay lineages out of training.
->
-> For each run save the tested revision, tested fixtures and seeds, actual compute, evidence paths, correctness checks, candidate versus incumbent metrics, unresolved cases, and the next experiment in `PROGRESS.md` or its linked benchmark report. Send a short evaluation update with the observed result and its uncertainty. If a run is already active, check its progress before launching another. Apply the repository deployment rule after validated app changes and report any live hosting blocker. Describe full-game equilibrium only if the full modeled game and its deviation bound have been validated. Stop and report the blocker if a necessary external permission or resource is missing.
+The experimental agent uses Greedy in normal play and evaluates alternative forced replacements
+with four terminal rollouts per action. It reuses the same battle seeds and sampled opposing
+choices across alternatives. All trial continuations are Greedy. If a trial reaches the cap,
+the agent uses the Greedy replacement choice for that decision.
+
+The lookahead trial ran 18,432 games across the pilot and a roster-held-out comparison.
+On rain–sand and Trick Room–rain, estimated gains were 0.0–0.8 percentage points against Greedy
+and Tactical. On Gengar–snow, gains were 4.2 and 4.8 points. Every simultaneous interval within
+its report included zero. Match wall time for lookahead was about 4.7–5.6× the baseline on the
+shared runner. The candidate remains a benchmark agent. Next, test a cheaper policy that
+ranks legal replacements from their immediate matchup and use the paired evaluator to measure
+strength and compute. [Raw paired reports](../benchmarks/decision-evaluation/lookahead/) ·
+[Alex Soto’s MC102](https://pokepast.es/60458cc1a20c2440) ·
+[Hijito Kihara’s MC126](https://pokepast.es/fb6e8f3c9d655db6)
+
+## Recurring Codex runs
+
+The **Improve VGC Solver** task runs every 40 minutes in the inherited VGC cloud environment.
+Each run starts from the current repository and picks one experiment with a measurable outcome.
+It checks for overlapping work, freezes its comparison settings, preserves evidence and posts
+the result with uncertainty and the next experiment. Validated app changes use the deployment
+workflow in `AGENTS.md`.
