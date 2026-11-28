@@ -1,0 +1,169 @@
+{
+  "teams": [
+    [
+      {
+        "species": "Indeedee-F",
+        "ability": "Psychic Surge",
+        "item": "Colbur Berry",
+        "moves": [
+          "Follow Me",
+          "Terrain Pulse",
+          "Helping Hand",
+          "Trick Room"
+        ],
+        "nature": "Relaxed",
+        "points": [
+          32,
+          0,
+          32,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "species": "Hatterene",
+        "ability": "Magic Bounce",
+        "item": "Life Orb",
+        "moves": [
+          "Dazzling Gleam",
+          "Trick Room",
+          "Expanding Force",
+          "Protect"
+        ],
+        "nature": "Quiet",
+        "points": [
+          32,
+          0,
+          0,
+          32,
+          0,
+          0
+        ]
+      },
+      {
+        "species": "Gallade",
+        "ability": "Sharpness",
+        "item": "White Herb",
+        "moves": [
+          "Sacred Sword",
+          "Trick Room",
+          "Psycho Cut",
+          "Wide Guard"
+        ],
+        "nature": "Adamant",
+        "points": [
+          32,
+          32,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "species": "Gardevoir",
+        "ability": "Trace",
+        "item": "Gardevoirite",
+        "moves": [
+          "Expanding Force",
+          "Aura Sphere",
+          "Protect",
+          "Hyper Voice"
+        ],
+        "nature": "Modest",
+        "points": [
+          12,
+          0,
+          3,
+          25,
+          1,
+          25
+        ]
+      }
+    ],
+    [
+      {
+        "species": "Pelipper",
+        "ability": "Drizzle",
+        "item": "Focus Sash",
+        "moves": [
+          "Hurricane",
+          "Weather Ball",
+          "Tailwind",
+          "Protect"
+        ],
+        "nature": "Timid",
+        "points": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ]
+      },
+      {
+        "species": "Archaludon",
+        "ability": "Stamina",
+        "item": "Leftovers",
+        "moves": [
+          "Electro Shot",
+          "Dragon Pulse",
+          "Flash Cannon",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "points": [
+          32,
+          0,
+          0,
+          5,
+          26,
+          3
+        ]
+      },
+      {
+        "species": "Rillaboom",
+        "ability": "Grassy Surge",
+        "item": "Sitrus Berry",
+        "moves": [
+          "Wood Hammer",
+          "U-turn",
+          "Grassy Glide",
+          "Fake Out"
+        ],
+        "nature": "Adamant",
+        "points": [
+          26,
+          25,
+          5,
+          0,
+          5,
+          5
+        ]
+      },
+      {
+        "species": "Scizor",
+        "ability": "Technician",
+        "item": "Scizorite",
+        "moves": [
+          "Bug Bite",
+          "Bullet Punch",
+          "Swords Dance",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "points": [
+          32,
+          32,
+          0,
+          0,
+          2,
+          0
+        ]
+      }
+    ]
+  ],
+  "seed": 1
+}

@@ -50,13 +50,17 @@ The React/TypeScript app calls the Rust library through Axum; it never starts a 
 | `POST /api/advance` | `{board, step}` → replayed native next state and event log |
 | `POST /api/import` | Validated PokePaste URL → raw team text |
 
-The workspace starts with one rollout per legal action pair. It returns the first complete
+The workspace starts with one rollout per legal action pair on normal turns and 128 per pair
+on replacement decisions, where there are usually very few choices. It returns the first complete
 strategy estimate using linearly weighted alternating regret matching+ and stops once the
 estimated matrix reaches its numerical gap tolerance or exhausts its solver limit. The browser
 ends a request at 30 seconds. Advanced solver settings allow a higher sample count for a
 manual refinement. A first-pass matrix can have substantial sampling uncertainty.
 
-A board is `{position: <explicit-teams Position>, history: [{choices: [p1, p2], seed}]}`. History replays from its original setup with the native RNG reset to each recorded decision seed. This preserves hidden engine counters/volatiles without treating the state projection as a lossless save. Undo drops a decision and restart clears history. Battle end is inspectable. A forced replacement can pause within a turn, and a waiting side sends an empty choice. The solver models that side with one no-op action. The UI uses engine choice strings and labels the incoming reserve, move targets and Mega choices.
+A board is `{position: <explicit-teams Position>, history: [{choices: [p1, p2], seed}]}`. History replays from its original setup with the native RNG reset to each recorded decision seed. This preserves hidden engine counters/volatiles without treating the state projection as a lossless save. Undo drops a decision and restart clears history. Battle end is inspectable. A forced replacement can pause within a turn, and a waiting side sends an empty choice. The solver models that side with one no-op action. The UI uses engine choice strings and labels the incoming reserve, move targets and Mega choices. At a replacement request, Turn explorer shows legal send-in choices as
+buttons. A player with multiple choices must pick one before continuing. The strategy rows
+load the selected joint choice and the opponent’s highest-frequency reply, then focus Turn
+explorer. For a replacement against a waiting opponent, the rows show per-choice rollout counts.
 
 One solve per process at a time. Excess requests to a busy process receive 429. CPU work runs in `spawn_blocking`, with Rayon threads bounded by the service cap. Web solves require a 1–60000 ms soft budget, 1–4096 samples/pair, 1–512 rollout turns, at most 500000 matrix iterations, and at most 65536 root action pairs. Request bodies are limited to 1 MiB and history to 80 decisions. The local polling API retains at most 16 jobs and prunes completed jobs after 15 minutes on submission. Cancellation is checked within rollout decisions and matrix iterations. A started rollout finishes after a budget deadline to avoid length-biased censoring, but explicit cancellation interrupts it and discards the job result. Board edits invalidate results and abort the active solve stream.
 

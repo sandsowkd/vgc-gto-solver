@@ -70,10 +70,22 @@ test('four brought Pokémon switch, replace a knockout and replay on a phone', a
   await expect(
     page.getByRole('button', { name: 'Edit Player 1 Charizard', exact: true }),
   ).toBeVisible();
+  const explorer = page.getByRole('region', { name: 'Turn explorer' });
+  const confirm = explorer.getByRole('button', { name: 'Send replacements' });
+  const clefable = explorer.getByRole('button', { name: /Send in Clefable/ });
+  await expect(confirm).toBeDisabled();
+  await page.getByRole('button', { name: 'Choose replacement' }).click();
+  await expect(explorer).toBeFocused();
+  const request = page.waitForRequest('**/api/solve-stream');
   await solve(page);
-  await expect(page.getByRole('heading', { name: 'Strategy solution' })).toBeVisible();
-  await page.getByLabel('Player 1 slot B action').selectOption('pass, switch 4');
-  await page.getByRole('button', { name: 'Send replacements' }).click();
+  expect((await request).postDataJSON().config.sampling.samples_per_cell).toBe(128);
+  const results = page.getByRole('region', { name: 'Solver results' });
+  await expect(results.getByRole('heading', { name: 'Strategy solution' })).toBeVisible();
+  await expect(results.getByText(/128 rollouts/)).toHaveCount(2);
+  await results.getByText('Send in Clefable', { exact: true }).click();
+  await expect(explorer).toBeFocused();
+  await expect(clefable).toHaveAttribute('aria-pressed', 'true');
+  await confirm.click();
   await expect(
     page.getByRole('button', { name: 'Edit Player 1 Clefable', exact: true }),
   ).toBeVisible();
@@ -81,8 +93,10 @@ test('four brought Pokémon switch, replace a knockout and replay on a phone', a
   await expect(page.getByRole('button', { name: 'Send replacements' })).toBeVisible();
   await page.reload();
   await expect(page.getByText('Player 2 · Waiting', { exact: true })).toBeVisible();
-  await page.getByLabel('Player 1 slot B action').selectOption('pass, switch 4');
-  await page.getByRole('button', { name: 'Send replacements' }).click();
+  await expect(confirm).toBeDisabled();
+  await clefable.click();
+  await expect(clefable).toHaveAttribute('aria-pressed', 'true');
+  await confirm.click();
   await expect(
     page.getByRole('button', { name: 'Edit Player 1 Clefable', exact: true }),
   ).toBeVisible();
@@ -150,6 +164,8 @@ test('edit all four Pokémon, import six sets, configure field, solve, inspect a
   await solve(page);
   await expect(page.getByRole('heading', { name: 'Strategy solution' })).toBeVisible();
   await expect(page.locator('.strategy-row')).not.toHaveCount(0);
+  await page.locator('.strategy-row .action-move').first().click();
+  await expect(page.getByRole('region', { name: 'Turn explorer' })).toBeFocused();
   await page.screenshot({ path: 'docs/screenshots/strategy-desktop.png', fullPage: true });
   await page.getByRole('button', { name: 'Player 2', exact: true }).click();
   await page.getByRole('button', { name: 'Marginals', exact: true }).click();

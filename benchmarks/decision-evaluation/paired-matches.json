@@ -1,0 +1,82 @@
+{
+  "binary_sha256": "cb31b7cb41d079292fe909f3833113330ae92a02c571e0adb2ebe255883f9bf0",
+  "solver_source_revision": "fa8d259788c72e1d3cf68d01f7290afe34fe5a3a",
+  "matches": [
+    {
+      "fixture": "fixtures/rain-sand.json",
+      "policy_a": "tactical",
+      "policy_b": "greedy",
+      "solver_samples_per_cell": 8,
+      "seed": 6127,
+      "side_swapped_pairs": 160,
+      "games": 320,
+      "wins": 165,
+      "losses": 155,
+      "draws": 0,
+      "truncated": 0,
+      "utility": 0.515625,
+      "paired_utility_interval_95": [
+        0.4082576479133156,
+        0.6229923520866844
+      ],
+      "runtime_ms": 172.463736
+    },
+    {
+      "fixture": "fixtures/rain-sand.json",
+      "policy_a": "solver",
+      "policy_b": "tactical",
+      "solver_samples_per_cell": 1,
+      "seed": 7311,
+      "side_swapped_pairs": 3,
+      "games": 6,
+      "wins": 3,
+      "losses": 3,
+      "draws": 0,
+      "truncated": 0,
+      "utility": 0.5,
+      "paired_utility_interval_95": [
+        0.0,
+        1.0
+      ],
+      "runtime_ms": 127774.29466700001
+    },
+    {
+      "fixture": "fixtures/trick-room-rain.json",
+      "policy_a": "tactical",
+      "policy_b": "greedy",
+      "solver_samples_per_cell": 8,
+      "seed": 6127,
+      "side_swapped_pairs": 160,
+      "games": 320,
+      "wins": 166,
+      "losses": 154,
+      "draws": 0,
+      "truncated": 0,
+      "utility": 0.51875,
+      "paired_utility_interval_95": [
+        0.41138264791331564,
+        0.6261173520866844
+      ],
+      "runtime_ms": 193.874368
+    },
+    {
+      "fixture": "fixtures/trick-room-rain.json",
+      "policy_a": "solver",
+      "policy_b": "tactical",
+      "solver_samples_per_cell": 1,
+      "seed": 7311,
+      "side_swapped_pairs": 3,
+      "games": 6,
+      "wins": 3,
+      "losses": 3,
+      "draws": 0,
+      "truncated": 0,
+      "utility": 0.5,
+      "paired_utility_interval_95": [
+        0.0,
+        1.0
+      ],
+      "runtime_ms": 158225.181482
+    }
+  ]
+}

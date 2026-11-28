@@ -24,9 +24,11 @@ def binary_digest(binary):
     return hashlib.sha256(binary.read_bytes()).hexdigest()
 
 
-def solve(binary, digest, fixture, samples, seed, policy, threads, timeout, budget_ms=None):
+def solve(binary, digest, fixture, samples, seed, policy, threads, timeout, budget_ms=None, config=None):
     command = [str(binary), "solve", str(fixture), "--samples", str(samples), "--seed", str(seed),
                "--policy", policy, "--threads", str(threads), "--json"]
+    if config is not None:
+        command.extend(("--config", str(config)))
     if budget_ms is not None:
         command.extend(("--budget-ms", str(budget_ms)))
     require(binary_digest(binary) == digest, f"Solver executable changed during evaluation: {binary}")
@@ -208,6 +210,9 @@ def main():
     parser.add_argument("--reference-binary", type=Path, help="Pinned evaluator; defaults to --binary")
     parser.add_argument("--fixture", type=Path, action="append", help="Position JSON; repeat to add fixtures")
     parser.add_argument("--samples", type=positive_int, help="Candidate samples per action pair")
+    parser.add_argument("--compare-samples", type=positive_int, action="append", default=[],
+                        help="Additional candidate sample counts scored against the same reference")
+    parser.add_argument("--candidate-config", type=Path, help="Candidate search config before sample/seed/policy overrides")
     parser.add_argument("--reference-samples", type=positive_int, help="Reference samples per action pair")
     parser.add_argument("--reference-seed", type=int, default=REFERENCE_SEED,
                         help="Independent fixed-work seed; rotate for confirmatory runs")
@@ -227,14 +232,15 @@ def main():
     samples, reference_samples, seeds = PROFILES[args.profile]
     samples = args.samples or samples
     reference_samples = args.reference_samples or reference_samples
-    if reference_samples <= samples:
-        parser.error("--reference-samples must exceed --samples")
+    sample_counts = list(dict.fromkeys((samples, *args.compare_samples)))
+    if reference_samples <= max(sample_counts):
+        parser.error("--reference-samples must exceed every candidate sample count")
     if args.reference_seed in seeds or not 0 <= args.reference_seed <= 2**64 - 1:
         parser.error("--reference-seed must be a u64 distinct from the candidate seeds")
     binary = args.binary.resolve()
     evaluator = args.reference_binary.resolve() if args.reference_binary else binary
     paths = [p.resolve() for p in args.fixture] if args.fixture else [ROOT / p for p in FIXTURES]
-    comparisons = len(seeds) * len(paths)
+    comparisons = len(seeds) * len(paths) * len(sample_counts)
     report = {"schema_version": 2, "status": "in_progress", "created_utc": datetime.now(timezone.utc).isoformat(),
               "platform": platform.platform(), "profile": args.profile, "gap_target": args.gap_target,
               "interval_method": "Fixed-work weighted Hoeffding with simultaneous coverage across the reported fixtures and candidate seeds",
@@ -243,6 +249,9 @@ def main():
     output.parent.mkdir(parents=True, exist_ok=True)
     output.touch(exist_ok=False)
     save_report(output, report)
+    candidate_config = args.candidate_config.resolve() if args.candidate_config else None
+    if candidate_config:
+        report["candidate_config"] = json.loads(candidate_config.read_text())
     for fixture in paths:
         ref = solve(evaluator, report["reference_binary_sha256"], fixture, reference_samples, args.reference_seed,
                     args.reference_policy, args.threads, args.timeout)
@@ -250,13 +259,14 @@ def main():
                  "reference": summarize(ref), "candidates": []}
         report["fixtures"].append(entry)
         save_report(output, report)
-        for seed in seeds:
-            candidate = solve(binary, report["candidate_binary_sha256"], fixture, samples, seed,
-                              args.policy, args.threads, args.timeout, args.budget_ms)
-            metrics = score(candidate, ref, args.gap_target, comparisons)
-            entry["candidates"].append({"run": summarize(candidate), "reference_score": metrics})
-            save_report(output, report)
-            print(f"{fixture.name} seed {seed}: {json.dumps(metrics)}", flush=True)
+        for count in sample_counts:
+            for seed in seeds:
+                candidate = solve(binary, report["candidate_binary_sha256"], fixture, count, seed,
+                                  args.policy, args.threads, args.timeout, args.budget_ms, candidate_config)
+                metrics = score(candidate, ref, args.gap_target, comparisons)
+                entry["candidates"].append({"run": summarize(candidate), "reference_score": metrics})
+                save_report(output, report)
+                print(f"{fixture.name}, {count} samples, seed {seed}: {json.dumps(metrics)}", flush=True)
     results = [item["reference_score"] for fixture in report["fixtures"] for item in fixture["candidates"]]
     report["status"] = "complete"
     report["correctness_checks"] = "passed"

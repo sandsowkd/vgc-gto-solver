@@ -130,3 +130,18 @@ Linear programming confirmed both estimated values fell inside the solver’s bo
 These measurements cover the matrix solver. Rollout time and sampling uncertainty
 remain separate. All seven Chromium tests passed, including setup state, the
 30-second timeout, and phone-sized 4v4 replay.
+
+## Replacement decisions and published-roster evaluation
+
+At a forced switch, Turn explorer lists the engine's legal send-in choices and requires an
+explicit selection if alternatives exist. Strategy rows now load the joint action and focus
+Turn explorer. Replacement solves use 128 samples per action pair at the default setting,
+and the unilateral replacement rows show individual rollout counts.
+
+The paired pilot used four published sets each from MC65 rain, MC24 sand and MC1 Trick Room.
+Tactical and Greedy played 640 games across two matchups. Their paired intervals did not
+establish a winner. The CLI one-rollout solver split its 12-game smoke test with Tactical.
+On a separate pivot fixture, 128-sample solving picked the stronger of two replacements
+in all three audit seeds. One-sample solving picked the weaker replacement in two of those
+seeds. The raw reports, frozen fixtures and next quality gates are in the decision evaluation
+bundle and strategy evaluation guide.

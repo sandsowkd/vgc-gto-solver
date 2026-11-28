@@ -1,0 +1,1018 @@
+{
+  "schema_version": 2,
+  "status": "complete",
+  "created_utc": "2026-11-28T20:27:47.842162+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "profile": "deep",
+  "gap_target": 0.05,
+  "interval_method": "Fixed-work weighted Hoeffding with simultaneous coverage across the reported fixtures and candidate seeds",
+  "candidate_binary_sha256": "cb31b7cb41d079292fe909f3833113330ae92a02c571e0adb2ebe255883f9bf0",
+  "reference_binary_sha256": "cb31b7cb41d079292fe909f3833113330ae92a02c571e0adb2ebe255883f9bf0",
+  "fixtures": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/knockout.json",
+      "sha256": "9cb4eceb595d8a77a3d80637cc5109e2970a75cbb8c69e5013ff180709b4d55f",
+      "reference": {
+        "config": {
+          "sampling": {
+            "samples_per_cell": 4096,
+            "max_turns": 256,
+            "seed": 810271,
+            "threads": 1,
+            "policies": [
+              "tactical",
+              "tactical"
+            ],
+            "confidence": 0.95
+          },
+          "solver": {
+            "iterations": 50000,
+            "tolerance": 0.001,
+            "algorithm": "regret_matching_plus"
+          },
+          "budget_ms": null
+        },
+        "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+        "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+        "format": "gen9championsvgc2026regmc",
+        "shape": [
+          2,
+          1
+        ],
+        "samples": 8192,
+        "coverage_complete": true,
+        "truncations": 0,
+        "requested_samples_complete": true,
+        "cancelled_for_budget": 0,
+        "elapsed_ms": 4511.0855459997765,
+        "runtime": {
+          "initialization_ms": 50.580443,
+          "enumeration_ms": 0.003278,
+          "payoff_estimation_ms": 4456.983305,
+          "regret_minimization_ms": 0.018376,
+          "total_ms": 4507.5874300000005
+        },
+        "matrix_gap": 0.0009378051757812367,
+        "result_sha256": "b093e942023ed1581220400ada8362dd36c78e030a92f005b650e71818d553d0"
+      },
+      "candidates": [
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 11,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 2,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 28.970415000003413,
+            "runtime": {
+              "initialization_ms": 24.326252999999998,
+              "enumeration_ms": 0.003047,
+              "payoff_estimation_ms": 1.4945869999999999,
+              "regret_minimization_ms": 0.003564,
+              "total_ms": 25.82926
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "d68695a3e2f230ff6d949b2ae5a8fe8bb080a416e7f1e5f99977412740da68aa"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.961669921875,
+            "utility_interval": [
+              0.9312912881846847,
+              0.9920485555653153
+            ],
+            "player1_best_response": "pass, switch 3",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08981077822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 29,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 2,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 23.865064000347047,
+            "runtime": {
+              "initialization_ms": 20.358425999999998,
+              "enumeration_ms": 0.0029909999999999997,
+              "payoff_estimation_ms": 1.130379,
+              "regret_minimization_ms": 0.003063,
+              "total_ms": 21.496243000000003
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "9b85f524d429a82f261b0f7b38e3edc8104726814e0a78dc19f216e3020b4397"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.961669921875,
+            "utility_interval": [
+              0.9312912881846847,
+              0.9920485555653153
+            ],
+            "player1_best_response": "pass, switch 3",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08981077822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 47,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 2,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 24.33424799983186,
+            "runtime": {
+              "initialization_ms": 20.949282999999998,
+              "enumeration_ms": 0.0028669999999999998,
+              "payoff_estimation_ms": 1.125629,
+              "regret_minimization_ms": 0.003332,
+              "total_ms": 22.082333
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "e22f91ab093b08ee1862f1368fffad2ea7bdf333f33dd90f92b50782db71d341"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.961669921875,
+            "utility_interval": [
+              0.9312912881846847,
+              0.9920485555653153
+            ],
+            "player1_best_response": "pass, switch 3",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08981077822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 128,
+                "max_turns": 256,
+                "seed": 11,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 256,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 133.42119499975524,
+            "runtime": {
+              "initialization_ms": 19.927773,
+              "enumeration_ms": 0.0029330000000000003,
+              "payoff_estimation_ms": 111.135244,
+              "regret_minimization_ms": 0.005527,
+              "total_ms": 131.074017
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "6a9fdb616da9f131363519a13f0724c00d4efb07f87d9015a3956144fda418fc"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.961669921875,
+            "utility_interval": [
+              0.9312912881846847,
+              0.9920485555653153
+            ],
+            "player1_best_response": "pass, switch 3",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08981077822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 128,
+                "max_turns": 256,
+                "seed": 29,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 256,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 135.89930399939476,
+            "runtime": {
+              "initialization_ms": 22.198518,
+              "enumeration_ms": 0.0031820000000000004,
+              "payoff_estimation_ms": 111.213681,
+              "regret_minimization_ms": 0.004131,
+              "total_ms": 133.421768
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "98361a57b0496cd600a96037a3da130c44cc1a94834f4c0e03219a9ae4f25145"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.961669921875,
+            "utility_interval": [
+              0.9312912881846847,
+              0.9920485555653153
+            ],
+            "player1_best_response": "pass, switch 3",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08981077822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 128,
+                "max_turns": 256,
+                "seed": 47,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 256,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 137.92333799938206,
+            "runtime": {
+              "initialization_ms": 21.411693,
+              "enumeration_ms": 0.00292,
+              "payoff_estimation_ms": 113.77910800000001,
+              "regret_minimization_ms": 0.004318,
+              "total_ms": 135.20020399999999
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "13d86add8343d0a4cbc56ece89d1949bf179425221fbcb6ad5ea6ea1963c2046"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.961669921875,
+            "utility_interval": [
+              0.9312912881846847,
+              0.9920485555653153
+            ],
+            "player1_best_response": "pass, switch 3",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08981077822561179
+            ],
+            "meets_target": false
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/pivot.json",
+      "sha256": "7da4fff7519986afd1a4a8ba15e231a1b7b97c6524d0116459be3d8b07b771ea",
+      "reference": {
+        "config": {
+          "sampling": {
+            "samples_per_cell": 4096,
+            "max_turns": 256,
+            "seed": 810271,
+            "threads": 1,
+            "policies": [
+              "tactical",
+              "tactical"
+            ],
+            "confidence": 0.95
+          },
+          "solver": {
+            "iterations": 50000,
+            "tolerance": 0.001,
+            "algorithm": "regret_matching_plus"
+          },
+          "budget_ms": null
+        },
+        "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+        "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+        "format": "gen9championsvgc2026regmc",
+        "shape": [
+          2,
+          1
+        ],
+        "samples": 8192,
+        "coverage_complete": true,
+        "truncations": 0,
+        "requested_samples_complete": true,
+        "cancelled_for_budget": 0,
+        "elapsed_ms": 4073.140546000104,
+        "runtime": {
+          "initialization_ms": 22.32867,
+          "enumeration_ms": 0.0030759999999999997,
+          "payoff_estimation_ms": 4047.6061290000002,
+          "regret_minimization_ms": 0.040422,
+          "total_ms": 4069.980663
+        },
+        "matrix_gap": 0.0008209228515624334,
+        "result_sha256": "c719da213b555164c8ba53ce4b755736323f3bfd47b58a4446f30ca2e5b3c784"
+      },
+      "candidates": [
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 11,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 2,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 44.69633100052306,
+            "runtime": {
+              "initialization_ms": 39.301518,
+              "enumeration_ms": 0.00314,
+              "payoff_estimation_ms": 1.552348,
+              "regret_minimization_ms": 0.003553,
+              "total_ms": 40.862442
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "c830f55e49bff089261ac87ed70f4b1b3350c78cfb7f81f830ff6d93b2116495"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.969482421875,
+            "utility_interval": [
+              0.9391037881846847,
+              0.9998610555653153
+            ],
+            "player1_best_response": "pass, switch 4",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08199827822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 29,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 2,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 26.430445999721996,
+            "runtime": {
+              "initialization_ms": 22.739369,
+              "enumeration_ms": 0.0029289999999999997,
+              "payoff_estimation_ms": 1.23169,
+              "regret_minimization_ms": 0.003216,
+              "total_ms": 23.978811
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "b5cb768bfc69d6293a6d64cff12f62a20d17246dc27a417e0e871d753076d70e"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.8052978515625,
+            "utility_interval": [
+              0.783816913676896,
+              0.826778789448104
+            ],
+            "player1_best_response": "pass, switch 4",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.1641845703125,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0.11232499873658064,
+              0.21604414188841936
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.042961875771208025
+            ],
+            "gap": 0.1641845703125,
+            "gap_interval": [
+              0.11232499873658064,
+              0.21604414188841936
+            ],
+            "cellwise_gap_interval": [
+              0.07170473109908226,
+              0.2461828485381118
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 1,
+                "max_turns": 256,
+                "seed": 47,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 2,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 24.575096999797097,
+            "runtime": {
+              "initialization_ms": 20.715902,
+              "enumeration_ms": 0.0030410000000000003,
+              "payoff_estimation_ms": 1.302476,
+              "regret_minimization_ms": 0.003111,
+              "total_ms": 22.026284
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "a2eade4f0c0f9a196cab2264cdf6d23072ebb1d5f82b4648fae0152cb37bdfdf"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.8052978515625,
+            "utility_interval": [
+              0.783816913676896,
+              0.826778789448104
+            ],
+            "player1_best_response": "pass, switch 4",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.1641845703125,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0.11232499873658064,
+              0.21604414188841936
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.042961875771208025
+            ],
+            "gap": 0.1641845703125,
+            "gap_interval": [
+              0.11232499873658064,
+              0.21604414188841936
+            ],
+            "cellwise_gap_interval": [
+              0.07170473109908226,
+              0.2461828485381118
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 128,
+                "max_turns": 256,
+                "seed": 11,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 256,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 148.20306599995092,
+            "runtime": {
+              "initialization_ms": 19.948578,
+              "enumeration_ms": 0.0029679999999999997,
+              "payoff_estimation_ms": 125.583768,
+              "regret_minimization_ms": 0.006549,
+              "total_ms": 145.545272
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "78aecb93b84b9dafae87e6a57687c78460884c8448c42bf85dcf5b95579c22f4"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.969482421875,
+            "utility_interval": [
+              0.9391037881846847,
+              0.9998610555653153
+            ],
+            "player1_best_response": "pass, switch 4",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08199827822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 128,
+                "max_turns": 256,
+                "seed": 29,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 256,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 156.05901800063293,
+            "runtime": {
+              "initialization_ms": 25.20118,
+              "enumeration_ms": 0.003145,
+              "payoff_estimation_ms": 126.718052,
+              "regret_minimization_ms": 0.012782,
+              "total_ms": 151.93810299999998
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "ccd506634a4db0729be15a8d61e0104d69ab28ff5dbbb91d7a0936a7ae556856"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.969482421875,
+            "utility_interval": [
+              0.9391037881846847,
+              0.9998610555653153
+            ],
+            "player1_best_response": "pass, switch 4",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08199827822561179
+            ],
+            "meets_target": false
+          }
+        },
+        {
+          "run": {
+            "config": {
+              "sampling": {
+                "samples_per_cell": 128,
+                "max_turns": 256,
+                "seed": 47,
+                "threads": 1,
+                "policies": [
+                  "greedy",
+                  "greedy"
+                ],
+                "confidence": 0.95
+              },
+              "solver": {
+                "iterations": 50000,
+                "tolerance": 0.001,
+                "algorithm": "alternating_rm_plus"
+              },
+              "budget_ms": null
+            },
+            "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+            "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+            "format": "gen9championsvgc2026regmc",
+            "shape": [
+              2,
+              1
+            ],
+            "samples": 256,
+            "coverage_complete": true,
+            "truncations": 0,
+            "requested_samples_complete": true,
+            "cancelled_for_budget": 0,
+            "elapsed_ms": 149.87336099966342,
+            "runtime": {
+              "initialization_ms": 21.499412999999997,
+              "enumeration_ms": 0.12750399999999998,
+              "payoff_estimation_ms": 125.54036199999999,
+              "regret_minimization_ms": 0.0030369999999999998,
+              "total_ms": 147.172595
+            },
+            "matrix_gap": 0.0,
+            "result_sha256": "e7032e8835b597308ea38d1d4ea0d553eca75c46ad579c6742562758ca2f6cfb"
+          },
+          "reference_score": {
+            "status": "scored",
+            "utility": 0.969482421875,
+            "utility_interval": [
+              0.9391037881846847,
+              0.9998610555653153
+            ],
+            "player1_best_response": "pass, switch 4",
+            "player2_best_response": "",
+            "player1_deviation_gain": 0.0,
+            "player2_deviation_gain": 0.0,
+            "player1_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "player2_deviation_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "gap": 0.0,
+            "gap_interval": [
+              0,
+              0.0607572673806307
+            ],
+            "cellwise_gap_interval": [
+              0,
+              0.08199827822561179
+            ],
+            "meets_target": false
+          }
+        }
+      ]
+    }
+  ],
+  "candidate_config": {
+    "solver": {
+      "algorithm": "alternating_rm_plus"
+    }
+  },
+  "correctness_checks": "passed",
+  "all_gap_targets_met": false
+}

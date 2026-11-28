@@ -49,6 +49,7 @@ const emptyConditions = (): Conditions => ({
   aurora_veil: 0,
 });
 const solveTimeoutMs = 30_000;
+const replacementSamples = 128;
 const defaultConfig: Config = {
   budget_ms: solveTimeoutMs,
   sampling: {
@@ -555,6 +556,42 @@ function SlotChoices({
   );
 }
 
+function ReplacementChoices({
+  actions,
+  choice,
+  side,
+  onChange,
+}: {
+  actions: Action[];
+  choice: string;
+  side: number;
+  onChange: (choice: string) => void;
+}) {
+  return (
+    <fieldset className={`replacement-choices p${side}`}>
+      <legend>Player {side + 1} replacements</legend>
+      {actions.map((action) => (
+        <button
+          type="button"
+          key={action.choice}
+          aria-pressed={action.choice === choice}
+          onClick={() => onChange(action.choice)}
+        >
+          {action.description.map(
+            (label, slot) =>
+              label !== 'No replacement' && (
+                <span key={slot}>
+                  <small>Slot {slot === 0 ? 'A' : 'B'}</small> {label}
+                </span>
+              ),
+          )}
+          {action.description.every((label) => label === 'No replacement') && 'Pass'}
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
 function Workspace({ cat }: { cat: Catalog }) {
   const [board, setBoard] = useState<Board>(() => loadInitial(cat)),
     [inspection, setInspection] = useState<Inspection | null>(null),
@@ -604,7 +641,11 @@ function Workspace({ cat }: { cat: Catalog }) {
           .then((v) => {
             setInspection(v);
             setError('');
-            setChoices(v.actions.map((a) => a[0]?.choice || '') as [string, string]);
+            const initialChoice = (actions: Action[]) =>
+              v.state.requestState === 'switch' && actions.length > 1
+                ? ''
+                : (actions[0]?.choice ?? '');
+            setChoices([initialChoice(v.actions[0]), initialChoice(v.actions[1])]);
           })
           .catch((e) => {
             if (e.name !== 'AbortError') setError(e.message);
@@ -646,7 +687,15 @@ function Workspace({ cat }: { cat: Catalog }) {
       { once: true },
     );
     try {
-      const data = await solveStream({ board, config }, controller.signal, setProgress);
+      const effectiveConfig =
+        replacement && config.sampling.samples_per_cell === 1
+          ? { ...config, sampling: { ...config.sampling, samples_per_cell: replacementSamples } }
+          : config;
+      const data = await solveStream(
+        { board, config: effectiveConfig },
+        controller.signal,
+        setProgress,
+      );
       if (!controller.signal.aborted) {
         setResult(data);
         if (!data.matrix.coverage_complete) {
@@ -693,6 +742,12 @@ function Workspace({ cat }: { cat: Catalog }) {
   const locked = board.history.length > 0;
   const hasReserves = board.position.teams.some((team) => team.length > 2);
   const replacement = inspection?.state.requestState === 'switch';
+  const awaitingReplacement =
+    replacement &&
+    inspection.actions.some(
+      (actions, side) =>
+        inspection.needs_choice[side] && !actions.some((a) => a.choice === choices[side]),
+    );
   function setSideChoice(side: number, choice: string) {
     setChoices((current) => (side === 0 ? [choice, current[1]] : [current[0], choice]));
   }
@@ -740,18 +795,33 @@ function Workspace({ cat }: { cat: Catalog }) {
     b.position.field = { ...actualField(), ...v };
     change(b);
   }
+  function goToTurnExplorer() {
+    const explorer = turnRef.current;
+    explorer?.focus({ preventScroll: true });
+    explorer?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      block: 'start',
+    });
+  }
   async function advance() {
     const currentVersion = version.current;
     setAdvanceBusy(true);
     setError('');
     try {
       const step = { choices, seed: turnSeed };
-      await api<Inspection>('advance', { board, step });
+      const next = await api<Inspection>('advance', { board, step });
       if (currentVersion !== version.current) return;
       const b = clone(board);
       b.history.push(step);
       change(b);
-      notify(replacement ? 'Replacement sent in' : 'Battle advanced');
+      notify(
+        next.state.requestState === 'switch'
+          ? 'Choose a replacement in Turn explorer'
+          : replacement
+            ? 'Replacement sent in'
+            : 'Battle advanced',
+      );
+      if (next.state.requestState === 'switch') goToTurnExplorer();
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -1090,6 +1160,14 @@ function Workspace({ cat }: { cat: Catalog }) {
             </div>
           )}
         </section>
+        {replacement && (
+          <div className="replacement-notice">
+            <span>A replacement is required before play can continue.</span>
+            <button type="button" onClick={goToTurnExplorer}>
+              Choose replacement <ArrowRight size={14} />
+            </button>
+          </div>
+        )}
         <section className="solve-panel">
           <div className="solve-main">
             <span className="solve-context">
@@ -1213,8 +1291,9 @@ function Workspace({ cat }: { cat: Catalog }) {
                 />
               </div>
               <p className="muted">
-                The default runs one rollout per action pair for a quick estimate. Increase samples
-                for a steadier estimate. Each request has a 30-second limit.
+                The default runs one rollout per action pair, or {replacementSamples} at a
+                replacement decision. Increase samples for a steadier estimate. Each request has a
+                30-second limit.
               </p>
             </fieldset>
           </details>
@@ -1257,14 +1336,15 @@ function Workspace({ cat }: { cat: Catalog }) {
             r={result}
             cat={cat}
             names={names}
+            replacement={replacement}
             onUse={(a) => {
               setChoices(a);
-              turnRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              goToTurnExplorer();
               notify('Joint actions loaded in Turn explorer');
             }}
           />
         ) : null}
-        <section className="turn-explorer" ref={turnRef}>
+        <section className="turn-explorer" ref={turnRef} tabIndex={-1} aria-label="Turn explorer">
           <header>
             <div>
               <h2>
@@ -1273,7 +1353,7 @@ function Workspace({ cat }: { cat: Catalog }) {
               </h2>
               <p>
                 {replacement
-                  ? 'Choose a replacement for each requested slot.'
+                  ? 'Select a legal replacement below, then send it in.'
                   : 'Choose both sides’ actions before advancing.'}{' '}
                 Undo replays the same seeded history.
               </p>
@@ -1317,6 +1397,14 @@ function Workspace({ cat }: { cat: Catalog }) {
                   <div className="turn-waiting muted" key={side}>
                     Player {side + 1} · Waiting
                   </div>
+                ) : replacement && inspection ? (
+                  <ReplacementChoices
+                    key={side}
+                    side={side}
+                    actions={inspection.actions[side]}
+                    choice={choices[side]}
+                    onChange={(choice) => setSideChoice(side, choice)}
+                  />
                 ) : hasReserves &&
                   inspection?.actions[side].some((a) => a.description.length === 2) ? (
                   <SlotChoices
@@ -1347,7 +1435,7 @@ function Workspace({ cat }: { cat: Catalog }) {
               <Num label="Turn RNG seed" value={turnSeed} max={4294967295} onChange={setTurnSeed} />
               <button
                 className="advance-button"
-                disabled={!inspection || advanceBusy || busy}
+                disabled={!inspection || advanceBusy || busy || awaitingReplacement}
                 onClick={advance}
               >
                 {advanceBusy ? <LoaderCircle size={15} className="spin" /> : <Swords size={15} />}

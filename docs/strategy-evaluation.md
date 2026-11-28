@@ -33,6 +33,65 @@ For a two-player constant-sum root with player-one payoff matrix \(A\) and strat
 
 Use `--reference-seed` to rotate the audit seed for confirmation after choosing a candidate. Both interval methods measure Monte Carlo error under the frozen continuation policy. Follow-up policy bias and whole-battle deviations require separate checks. When introducing sparse search, extend the evaluator with full-reference scoring of omitted actions and explicit coverage before comparing results to the dense baseline.
 
+## Replacement and published-roster pilot
+
+The pilot uses published sets from the pinned catalog. It fixes four brought Pokémon and their
+lead order for each roster. The opponents are simulated agents. Team preview, hidden information
+and human play are outside this experiment.
+[Fixtures and reports](../benchmarks/decision-evaluation/) ·
+[KingYabber’s MC65 rain](https://pokepast.es/6c092ddbec51ef61) ·
+[U_DonPM’s MC24 sand](https://pokepast.es/fdc2970699476b2c) ·
+[Simon Van Der Borght’s MC1 Trick Room](https://pokepast.es/f088ca02dfea05be)
+
+Use simulated full games for playing-strength estimates and separately audit individual decisions
+on independent terminal rollouts. Freeze a test split by team ID, then keep all seeds, replay
+descendants, and lead permutations of those teams out of development. Include weather, speed
+control, offensive and defensive cores, and breakout sets for replacements, pivots and ordinary
+turns. Track paired win/draw/loss with uncertainty, reference deviation gains, coverage,
+timeout rate and decision latency. Compare changes against the previous release at fixed rollout
+counts and within the same time budget.
+
+The first whole-game pilot gave Tactical 165 wins and 155 losses against Greedy on rain
+versus sand, and 166 wins and 154 losses on Trick Room versus rain. Both 95% paired
+intervals include 50%. The CLI one-rollout re-solving agent went 3–3 against Tactical
+on each matchup. Those six-game matchup samples are smoke tests. The CLI agent uses
+its own matrix-solver settings, so the matches do not measure the web UI's latency.
+
+The replacement pilot compares one and 128 rollout samples per action pair using the same three
+candidate seeds and an independent 4,096-rollout reference per pair. It repeats the audit with
+greedy and tactical continuation. Both fixtures have two legal choices and a waiting opponent.
+The knockout fixture has a weakened lead to reliably exercise the replacement state. The pivot
+fixture begins with Volt Switch and pauses with moves still queued.
+
+- On the pivot, the greedy reference estimated Clefable at **95.8%** utility and Charizard at
+  **79.5%**. Tactical continuation estimated **96.9%** and **80.5%**, respectively.
+- At seed 1, a single rollout gave both pivot options a win. The solver returned a 50/50 mix
+  with 100% estimated utility for each. At audit seeds 29 and 47, one rollout picked Charizard
+  and gave up roughly 16 percentage points on the independent reference.
+- With 128 rollouts, all three audit seeds picked Clefable. The two fixtures took roughly
+  0.13–0.16 seconds per measured solve in the greedy-reference run. The pivot gap's conservative
+  upper bound was still about 6.1 percentage points under the greedy reference.
+- On the knockout, all tested sample counts and seeds picked the same option as both references.
+
+```sh
+d=benchmarks/decision-evaluation
+python3 scripts/evaluate_strategy.py --profile deep --samples 1 --compare-samples 128 \
+  --reference-samples 4096 --threads 1 --candidate-config "$d/web-config.json" \
+  --fixture "$d/fixtures/knockout.json" --fixture "$d/fixtures/pivot.json" \
+  --output .cache/replacement-rerun.json
+target/release/vgc-gto-solver match "$d/fixtures/rain-sand.json" \
+  --a tactical --b greedy --pairs 160 --seed 6127
+```
+
+Prioritize extra rollouts at low-branching decisions first. Coverage remains the first objective
+on large openings. Evaluate adaptive refinement for plausible best responses after full coverage,
+scoring every legal deviation on the independent reference. If a ranking depends on the frozen
+follow-up policy, test improvements to that policy under paired whole-game play before expanding
+the search. Both current rollout heuristics give switches zero features, so pure replacement
+choices in later turns are sampled uniformly. A concrete next comparison is a replacement-aware
+continuation policy scored against Greedy and Tactical on these frozen rosters. Whole-game
+optimality needs a different validation target.
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.

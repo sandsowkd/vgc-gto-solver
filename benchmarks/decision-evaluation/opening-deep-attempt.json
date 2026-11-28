@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "status": "timed_out",
+  "created_utc": "2026-11-28T20:28:43.588358+00:00",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "profile": "quick",
+  "gap_target": 0.05,
+  "interval_method": "Fixed-work weighted Hoeffding with simultaneous coverage across the reported fixtures and candidate seeds",
+  "candidate_binary_sha256": "cb31b7cb41d079292fe909f3833113330ae92a02c571e0adb2ebe255883f9bf0",
+  "reference_binary_sha256": "cb31b7cb41d079292fe909f3833113330ae92a02c571e0adb2ebe255883f9bf0",
+  "fixtures": [],
+  "failure": {
+    "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+    "stage": "reference",
+    "action_matrix_shape": [
+      118,
+      178
+    ],
+    "timeout_seconds": 300,
+    "samples_per_action_pair_requested": 32,
+    "threads": 2,
+    "seed": 810271,
+    "policy": "greedy"
+  }
+}

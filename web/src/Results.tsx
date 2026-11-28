@@ -23,14 +23,14 @@ export function ActionText({
   compact?: boolean;
 }) {
   return (
-    <div className={'action-text ' + (compact ? 'compact' : '')}>
+    <span className={'action-text ' + (compact ? 'compact' : '')}>
       {action.description.map((d, i) => {
         const match = d.match(/^(.+?): (.+?) \(target (-?\d+)\)$/);
         if (!match)
           return (
-            <div key={i} className="muted">
+            <span key={i} className="muted">
               {d}
-            </div>
+            </span>
           );
         const mega = match[2].includes(' + Mega Evolution');
         const name = match[2].replace(' + Mega Evolution', '');
@@ -39,7 +39,7 @@ export function ActionText({
         const target =
           t > 0 ? names[1 - side]?.[t - 1] : t < 0 ? names[side]?.[-t - 1] : 'field / auto';
         return (
-          <div key={i}>
+          <span key={i}>
             <span className="action-slot">
               {side + 1}
               {i === 0 ? 'a' : 'b'}
@@ -53,25 +53,27 @@ export function ActionText({
             <span className="target" title={target}>
               {target || 'empty slot'}
             </span>
-          </div>
+          </span>
         );
       })}
-    </div>
+    </span>
   );
 }
 function Strategies({
   r,
   cat,
   names,
+  replacement,
   onUse,
 }: {
   r: SearchResult;
   cat: Catalog;
   names: string[][];
+  replacement: boolean;
   onUse: (a: [string, string]) => void;
 }) {
-  const [side, setSide] = useState(0),
-    [all, setAll] = useState(false),
+  const [side, setSide] = useState(replacement && r.actions[0][0]?.choice === '' ? 1 : 0),
+    [all, setAll] = useState(replacement),
     [sort, setSort] = useState('frequency'),
     [filter, setFilter] = useState(''),
     [marginal, setMarginal] = useState(false);
@@ -82,6 +84,10 @@ function Strategies({
       ? s.player1_action_values
       : s.player2_action_values_in_player1_utility.map((v) => 1 - v);
   const best = Math.max(...values);
+  const waitingOpponent =
+    replacement && r.actions[1 - side].length === 1 && r.actions[1 - side][0].choice === '';
+  const opponent = side === 0 ? s.player2 : s.player1;
+  const other = opponent.indexOf(Math.max(...opponent));
   const rows = r.actions[side]
     .map((a, i) => ({ a, p: probs[i], ev: values[i] }))
     .filter(
@@ -159,43 +165,60 @@ function Strategies({
             <span />
           </div>
           <div className="strategy-list">
-            {rows.map(({ a, p, ev }) => (
-              <div className="strategy-row" key={a.index}>
-                <ActionText action={a} side={side} cat={cat} names={names} />
-                <div className="frequency">
-                  <b>{pct(p)}</b>
-                  <span>
-                    <i className={'p' + side} style={{ width: pct(p) }} />
-                  </span>
-                </div>
-                <strong className="ev">{pct(ev)}</strong>
-                <span className="ev-loss">
-                  {((best - ev) * 100).toFixed(2)}
-                  <small> pp</small>
-                </span>
+            {rows.map(({ a, p, ev }) => {
+              const cell = !waitingOpponent
+                ? null
+                : side === 0
+                  ? r.matrix.cells[a.index][0]
+                  : r.matrix.cells[0][a.index];
+              const wins = cell && (side === 0 ? cell.wins : cell.losses);
+              return (
                 <button
-                  className="icon"
-                  aria-label={`Explore action ${a.index + 1}`}
-                  title="Use this joint action in Turn explorer"
-                  onClick={() => {
-                    const opponent = side === 0 ? s.player2 : s.player1;
-                    const other = opponent.indexOf(Math.max(...opponent));
+                  type="button"
+                  className="strategy-row"
+                  key={a.index}
+                  aria-label={`Explore ${a.description.join(' + ')} in Turn explorer`}
+                  title="Load this action and the opponent’s most frequent reply"
+                  onClick={() =>
                     onUse(
                       side === 0
                         ? [a.choice, r.actions[1][other].choice]
                         : [r.actions[0][other].choice, a.choice],
-                    );
-                  }}
+                    )
+                  }
                 >
-                  <ChevronRight size={16} />
+                  <span className="strategy-choice">
+                    <ActionText action={a} side={side} cat={cat} names={names} />
+                    {cell && (
+                      <small>
+                        {wins} wins · {cell.draws} draws · {cell.samples} rollouts
+                      </small>
+                    )}
+                  </span>
+                  <span className="frequency">
+                    <b>{pct(p)}</b>
+                    <span>
+                      <i className={'p' + side} style={{ width: pct(p) }} />
+                    </span>
+                  </span>
+                  <strong className="ev">{pct(ev)}</strong>
+                  <span className="ev-loss">
+                    {((best - ev) * 100).toFixed(2)}
+                    <small> pp</small>
+                  </span>
+                  <ChevronRight className="strategy-arrow" size={16} aria-hidden="true" />
                 </button>
-              </div>
-            ))}
+              );
+            })}
             {!rows.length && <p className="empty">No actions match this filter.</p>}
           </div>
           <div className="list-footer">
             {rows.length} of {r.actions[side].length} legal joint actions · utility includes ½ draw
-            credit<span>EV loss is relative to the best action against this solved mix.</span>
+            credit
+            <span>
+              {replacement ? 'Small utility gaps can be sampling noise. ' : ''}Click a combo to load
+              it in Turn explorer.
+            </span>
           </div>
         </>
       )}
@@ -466,11 +489,13 @@ export default function Results({
   r,
   cat,
   names,
+  replacement,
   onUse,
 }: {
   r: SearchResult;
   cat: Catalog;
   names: string[][];
+  replacement: boolean;
   onUse: (a: [string, string]) => void;
 }) {
   const [tab, setTab] = useState('strategies');
@@ -587,7 +612,7 @@ export default function Results({
       ) : tab === 'lock' ? (
         <NodeLock r={r} cat={cat} names={names} />
       ) : (
-        <Strategies r={r} cat={cat} names={names} onUse={onUse} />
+        <Strategies r={r} cat={cat} names={names} replacement={replacement} onUse={onUse} />
       )}
       <details className="interpretation">
         <summary>

@@ -1134,12 +1134,30 @@ main {
   border-bottom: 1px solid #2b3747;
 }
 .strategy-row {
-  height: 72px;
+  width: 100%;
+  text-align: left;
+  white-space: normal;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  min-height: 72px;
   border-bottom: 1px solid #2c3745;
   transition: background 0.1s;
 }
 .strategy-row:hover {
   background: #222c38;
+}
+.strategy-row:focus-visible {
+  outline-offset: -2px;
+}
+.strategy-choice {
+  min-width: 0;
+}
+.strategy-choice small {
+  display: block;
+  margin-top: 4px;
+  color: #aebdce;
+  font-size: 10px;
 }
 .action-text {
   display: flex;
@@ -1147,7 +1165,7 @@ main {
   gap: 7px;
   min-width: 0;
 }
-.action-text > div {
+.action-text > span {
   display: flex;
   align-items: center;
   gap: 7px;
@@ -1225,7 +1243,7 @@ main {
   color: #5f738f;
   font-size: 9px;
 }
-.strategy-row .icon {
+.strategy-row .strategy-arrow {
   border: 0;
   color: #667d99;
 }
@@ -1411,7 +1429,7 @@ main {
 .cell-detail h3 span {
   color: #647c9c;
 }
-.cell-detail .action-text > div {
+.cell-detail .action-text > span {
   font-size: 10px;
   gap: 5px;
 }
@@ -1575,6 +1593,47 @@ main {
   display: grid;
   min-width: 0;
   gap: 5px;
+}
+.replacement-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 13px;
+  border: 1px solid #5b7049;
+  border-radius: 4px;
+  background: #212d23;
+}
+.replacement-choices {
+  min-width: 0;
+  margin: 0;
+  padding: 4px 0 0;
+  display: grid;
+  gap: 5px;
+  border: 0;
+}
+.replacement-choices legend {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.replacement-choices button {
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  white-space: normal;
+  font-size: 12px;
+}
+.replacement-choices button[aria-pressed='true'] {
+  border-color: #8bac5c;
+  background: #293c2a;
+  color: #e2f0ce;
+}
+.replacement-choices button small {
+  color: #aebdce;
+  margin-right: 4px;
 }
 .turn-waiting {
   align-self: center;
@@ -2537,12 +2596,12 @@ main {
     display: none;
   }
   .strategy-row {
-    height: 76px;
+    min-height: 76px;
   }
   .strategy-row > .ev-loss {
     display: none;
   }
-  .action-text > div {
+  .action-text > span {
     gap: 4px;
     font-size: 10px;
     flex-wrap: nowrap;
@@ -2569,7 +2628,7 @@ main {
   .frequency > span {
     height: 3px;
   }
-  .strategy-row .icon {
+  .strategy-row .strategy-arrow {
     padding: 2px;
     min-width: 20px;
   }
