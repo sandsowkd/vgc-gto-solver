@@ -542,7 +542,25 @@ rollouts resolved. Formatting, Clippy, 35 release tests and eight pinned Showdow
 games passed. The candidate remains experimental.
 [Paired games, frozen trials and replay audit](benchmarks/decision-evaluation/voluntary-switch-confirmation/)
 
-Next, reuse the continuation feature cache and tie buffer across matrix rollouts
-within a Rayon task. Compare fixed-work payloads and timing against the deployed
-`70b37d5` solver on Rain–sand, Gengar–snow, the small knockout control and
-Tactical doubles. Check the full 30-second production request if a gain repeats.
+## Reusing allocation buffers across matrix rollouts
+
+A Rayon task reused Greedy/Tactical scoring scratch across rollouts. With the
+deployed `70b37d5` solver frozen as the baseline, all fixed-work outputs matched
+and all 1,189,848 rollouts resolved. Median sampling time rose 5.4% on Rain–sand
+and 1.2% on one-thread Gengar–snow. Tactical doubles was 4.3% faster. At a fresh
+seed and two threads Gengar–snow rose 9.4%, with overlapping timing ranges.
+Formatting and Clippy passed. Keep the candidate experimental.
+[Fixed-work hashes, timings and candidate patch](benchmarks/decision-evaluation/matrix-rollout-scratch/)
+
+## Reusing the first-slot feature lookup
+
+The candidate reused features for consecutive actions with the same first-slot
+choice. Fixed-work payloads matched `70b37d5` across 1,189,848 resolved rollouts.
+One-thread Gengar–snow was effectively unchanged. At two threads its median
+fell 1.9% with overlapping ranges. Rain–sand and Tactical doubles medians rose
+10.7% and 18.0%. Formatting and Clippy passed. Keep the candidate experimental.
+[Frozen workload, timing ranges and patch](benchmarks/decision-evaluation/first-slot-features/)
+
+Next, encode streamed solve events directly from typed payloads. Require byte
+parity with the current event records and measure encoding time on complete
+Rain–sand and Gengar–snow results before deploying an app change.

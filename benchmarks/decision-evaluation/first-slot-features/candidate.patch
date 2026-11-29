@@ -1,0 +1,35 @@
+diff --git a/src/policy.rs b/src/policy.rs
+index 6bb575c..bd07826 100644
+--- a/src/policy.rs
++++ b/src/policy.rs
+@@ -72,14 +72,27 @@ impl PolicyKind {
+         cache.clear();
+         picks.clear();
+         let mut best = f64::NEG_INFINITY;
++        // Joint choices usually group consecutive actions by their first slot.
++        // Recompute if that choice changes, without depending on the grouping.
++        let mut first_slot = None;
+         for (index, a) in legal.iter().enumerate() {
+             let mut damage = [0.0; 2];
+             let mut ko = [0.0; 2];
+             let mut score = 0.0;
+             for (slot, &c) in a.iter().enumerate() {
+-                let f = cache
+-                    .entry((slot, c))
+-                    .or_insert_with(|| features(probe, side, slot, c, tactical));
++                let f = if slot == 0 {
++                    let (previous, cached) = first_slot
++                        .get_or_insert_with(|| (c, features(probe, side, slot, c, tactical)));
++                    if *previous != c {
++                        *cached = features(probe, side, slot, c, tactical);
++                        *previous = c;
++                    }
++                    cached
++                } else {
++                    cache
++                        .entry((slot, c))
++                        .or_insert_with(|| features(probe, side, slot, c, tactical))
++                };
+                 score += f.bonus;
+                 for j in 0..2 {
+                     damage[j] += f.damage[j];

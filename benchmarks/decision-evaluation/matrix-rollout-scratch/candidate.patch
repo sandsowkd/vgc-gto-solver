@@ -1,0 +1,129 @@
+diff --git a/src/matrix.rs b/src/matrix.rs
+index bdf8764..1098cbf 100644
+--- a/src/matrix.rs
++++ b/src/matrix.rs
+@@ -1,5 +1,9 @@
+ //! Reproducible independent Monte Carlo streams and explicit censoring bounds.
+-use crate::{actions::JointAction, policy::PolicyKind, rollout};
++use crate::{
++    actions::JointAction,
++    policy::{PolicyKind, PolicyScratch},
++    rollout,
++};
+ use ninjask::Battle;
+ use rayon::prelude::*;
+ use serde::{Deserialize, Serialize};
+@@ -134,6 +138,12 @@ pub fn estimate_controlled(
+         .build()
+         .map_err(|e| e.to_string())?;
+     let mut cells = vec![Cell::default(); m * n];
++    // Check the sampling deadline before each rollout. Started samples finish unless cancelled.
++    let limits = rollout::RolloutLimits {
++        max_turns: config.max_turns,
++        deadline: None,
++        control,
++    };
+     // One complete sweep before refinement: no action is pruned to meet a budget.
+     for round in 0..config.samples_per_cell {
+         if let Some(c) = control {
+@@ -143,10 +153,9 @@ pub fn estimate_controlled(
+             break;
+         }
+         pool.install(|| {
+-            cells
+-                .par_iter_mut()
+-                .enumerate()
+-                .try_for_each(|(index, cell)| -> crate::Result<()> {
++            cells.par_iter_mut().enumerate().try_for_each_init(
++                PolicyScratch::default,
++                |scratch, (index, cell)| -> crate::Result<()> {
+                     if let Some(c) = control {
+                         c.check()?;
+                     }
+@@ -154,14 +163,13 @@ pub fn estimate_controlled(
+                         return Ok(());
+                     }
+                     let first = [actions[0][index / n].clone(), actions[1][index % n].clone()];
+-                    let result = rollout::play_controlled(
++                    let result = rollout::play_with_scratch(
+                         root,
+                         Some(first),
+                         config.policies,
+                         rollout::sample_seed(config.seed, index, round),
+-                        config.max_turns,
+-                        None,
+-                        control,
++                        limits,
++                        scratch,
+                     )?;
+                     cell.simulated_turns += u64::from(result.turns);
+                     cell.simulated_decisions += u64::from(result.decisions);
+@@ -183,7 +191,8 @@ pub fn estimate_controlled(
+                         None => cell.truncated += 1,
+                     }
+                     Ok(())
+-                })
++                },
++            )
+         })?;
+     }
+     for c in &mut cells {
+diff --git a/src/rollout.rs b/src/rollout.rs
+index d80a6b1..6116e1e 100644
+--- a/src/rollout.rs
++++ b/src/rollout.rs
+@@ -46,10 +46,44 @@ pub fn play_controlled(
+     deadline: Option<Instant>,
+     control: Option<&crate::control::Control>,
+ ) -> crate::Result<Rollout> {
++    play_with_scratch(
++        root,
++        first,
++        policies,
++        seed,
++        RolloutLimits {
++            max_turns,
++            deadline,
++            control,
++        },
++        &mut PolicyScratch::default(),
++    )
++}
++
++/// Limits are shared by matrix samples. Scratch holds only reusable allocations.
++#[derive(Clone, Copy)]
++pub(crate) struct RolloutLimits<'a> {
++    pub(crate) max_turns: u32,
++    pub(crate) deadline: Option<Instant>,
++    pub(crate) control: Option<&'a crate::control::Control>,
++}
++
++pub(crate) fn play_with_scratch(
++    root: &Battle,
++    first: Option<[JointAction; 2]>,
++    policies: [PolicyKind; 2],
++    seed: u64,
++    limits: RolloutLimits<'_>,
++    scratch: &mut PolicyScratch,
++) -> crate::Result<Rollout> {
++    let RolloutLimits {
++        max_turns,
++        deadline,
++        control,
++    } = limits;
+     let mut b = root.clone();
+     b.rng = Rng::new(mix(seed));
+     let mut prng = [Rng::new(mix(seed ^ 0xa1)), Rng::new(mix(seed ^ 0xb2))];
+-    let mut scratch = PolicyScratch::default();
+     let start = b.turn;
+     let mut decisions = 0;
+     if let Some(c) = first {
+@@ -71,7 +105,7 @@ pub fn play_controlled(
+                 cancelled_for_budget: true,
+             });
+         }
+-        let choices = PolicyKind::choose_pair(policies, &b, &mut prng, &mut scratch)?;
++        let choices = PolicyKind::choose_pair(policies, &b, &mut prng, scratch)?;
+         actions::apply(&mut b, choices);
+         decisions += 1;
+     }

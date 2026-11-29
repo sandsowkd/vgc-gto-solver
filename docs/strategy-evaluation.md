@@ -478,6 +478,42 @@ Scrafty → Dragonite had negative intervals under both. Its Tactical effect was
 the saved interventions.
 [Frozen inputs, paired outcomes and terminal audits](../benchmarks/decision-evaluation/voluntary-switch-confirmation/)
 
+### Reusing scoring allocations across matrix rollouts
+
+The candidate reused scoring scratch within each Rayon task. Both arms resolved
+all 1,189,848 rollouts and matched every non-timing output. Three alternating
+pairs per setting produced the following median payoff-estimation times.
+
+| Fixture | Threads | Baseline → candidate |
+| --- | ---: | ---: |
+| Rain–sand, one Greedy sample per cell | 1 | 7.62 → 8.03 s |
+| Gengar–snow, one Greedy sample per cell | 1 | 31.22 → 31.61 s |
+| Knockout, 128 Greedy samples per cell | 1 | 81.72 → 82.46 ms |
+| Doubles, eight Tactical samples per cell | 1 | 4.56 → 4.36 s |
+| Gengar–snow, one Greedy sample per cell, fresh seed 9526603 | 2 | 19.16 → 20.96 s |
+
+Timing ranges overlapped across the arms on all settings. The large opening
+showed no repeatable saving. Keep the candidate experimental.
+[Raw timings, output hashes and source](../benchmarks/decision-evaluation/matrix-rollout-scratch/)
+
+### Reusing first-slot features for consecutive actions
+
+The candidate reused the last feature calculation for the first active slot
+within a decision. Action order, tie-break draws and all 1,189,848 fixed-work
+rollout outcomes matched the deployed baseline.
+
+| Fixture | Threads | Baseline → candidate median payoff estimation |
+| --- | ---: | ---: |
+| Rain–sand, Greedy | 1 | 7.76 → 8.59 s |
+| Gengar–snow, Greedy | 1 | 31.22 → 31.26 s |
+| Knockout, Greedy | 1 | 79.01 → 73.10 ms |
+| Doubles, Tactical | 1 | 4.33 → 5.10 s |
+| Gengar–snow, Greedy, fresh seed 9584147 | 2 | 20.80 → 20.40 s |
+
+Every timing range overlapped. The larger medians on Rain–sand and Tactical
+doubles and the small large-opening difference support keeping this experimental.
+[Fixed-work hashes, timing samples and source](../benchmarks/decision-evaluation/first-slot-features/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.
