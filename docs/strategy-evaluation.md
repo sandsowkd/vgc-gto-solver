@@ -593,6 +593,54 @@ produced coverage diagnostics and no mixed strategy. The 13.9 MB stream arrived 
 time. Host scheduling and request latency can vary.
 [Request settings and result](../benchmarks/decision-evaluation/live-large-solve/gengar-snow.json)
 
+### Move scoring allocations
+
+The continuation scorer reads the move target and name from the immutable Pokédex.
+It uses the simulator's fixed-capacity active list for targets. Target order, score
+arithmetic and RNG draws are unchanged. Three alternating one-thread pairs used
+seed 6313504 for Greedy and 6313505 for Tactical.
+
+| Position | Rollouts per action pair | Baseline sampling median | Candidate sampling median |
+| --- | ---: | ---: | ---: |
+| Rain–sand opening | 1 | 10.25 s | 7.29 s |
+| Gengar–snow opening | 1 | 38.18 s | 26.93 s |
+| Knockout replacement | 128 | 96.91 ms | 70.12 ms |
+| Tactical doubles control | 8 | 6.12 s | 4.15 s |
+
+All non-timing outputs matched baseline `5737d7b` and all rollouts resolved.
+The timings had disjoint ranges except for the small knockout. At fresh seed
+6313597, two Gengar–snow pairs reduced median sampling time from 39.22 to 26.79
+seconds with disjoint timing ranges and identical outputs. These measurements
+run each arm to full coverage at fixed work. Production coverage under its own
+deadline was measured separately. After deploying `f57524c`, the identical default
+Gengar–snow API request sampled 41,929 of 65,484 pairs (64.0%), versus 31,680 (48.4%)
+in the earlier production request. Both returned diagnostics within 30 seconds.
+A separate 390px browser run rendered diagnostics in 28.63 seconds with 42,238 pairs
+covered and zero censored rollouts. The production requests are single observations,
+and the app still lacks full coverage on this opening.
+[Fixtures, seeds, timings and result hashes](../benchmarks/decision-evaluation/lean-move-features/)
+[Production request and phone records](../benchmarks/decision-evaluation/live-large-solve/)
+
+### Feature-cache hashing
+
+This experimental change replaces the standard hash map with FxHashMap for slot
+features. The cache keys represent internal legal slot choices and the scorer
+accesses entries by key. Relative to `f57524c`, three alternating one-thread
+pairs produced these sampling medians.
+
+| Position | Rollouts per action pair | Standard map | FxHashMap |
+| --- | ---: | ---: | ---: |
+| Rain–sand opening | 1 | 7.41 s | 6.56 s |
+| Gengar–snow opening | 1 | 27.61 s | 24.10 s |
+| Knockout replacement | 128 | 67.29 ms | 66.95 ms |
+| Tactical doubles control | 8 | 3.99 s | 3.55 s |
+
+Rain–sand and the knockout timing ranges overlapped. A two-pair Gengar–snow
+confirmation at seed 6313609 reduced the median from 26.31 to 23.65 seconds,
+with disjoint timing ranges. All 1,058,880 rollouts resolved and every non-timing
+result matched. Production validation is pending.
+[Raw timings, output hashes and candidate patch](../benchmarks/decision-evaluation/rollout-feature-hash/)
+
 ### Spread damage batching trial
 
 The candidate used the engine's batch damage calculation for moves with multiple live

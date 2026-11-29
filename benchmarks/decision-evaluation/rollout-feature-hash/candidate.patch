@@ -1,0 +1,47 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 5bf48cd..d36be4f 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1593,6 +1593,7 @@ dependencies = [
+  "ninjask",
+  "rayon",
+  "reqwest",
++ "rustc-hash",
+  "serde",
+  "serde_json",
+  "tokio",
+diff --git a/Cargo.toml b/Cargo.toml
+index dfa2653..e233900 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -8,6 +8,7 @@ publish = false
+ default-run = "vgc-gto-solver"
+ 
+ [dependencies]
++rustc-hash = "2.1.3"
+ ninjask = { git = "https://github.com/dcabatin/Ninjask", rev = "8a59175f3915771285cd16fce5d7f788610ff242" }
+ serde = { version = "1", features = ["derive"] }
+ serde_json = { version = "1", features = ["preserve_order"] }
+diff --git a/src/policy.rs b/src/policy.rs
+index 2e1d485..6bb575c 100644
+--- a/src/policy.rs
++++ b/src/policy.rs
+@@ -1,8 +1,8 @@
+ //! Baselines see the current perfect-information position, never a pending opponent choice.
+ use crate::actions::{self, JointAction};
+ use ninjask::{Battle, battle::ActiveList, dex::types::Target, rng::Rng, state::SlotChoice};
++use rustc_hash::FxHashMap;
+ use serde::{Deserialize, Serialize};
+-use std::collections::HashMap;
+ 
+ #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, clap::ValueEnum)]
+ #[serde(rename_all = "snake_case")]
+@@ -19,7 +19,7 @@ pub trait Policy {
+ 
+ #[derive(Default)]
+ pub(crate) struct PolicyScratch {
+-    cache: HashMap<(usize, SlotChoice), Features>,
++    cache: FxHashMap<(usize, SlotChoice), Features>,
+     picks: Vec<usize>,
+ }
+ 

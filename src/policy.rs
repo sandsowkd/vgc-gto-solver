@@ -1,6 +1,6 @@
 //! Baselines see the current perfect-information position, never a pending opponent choice.
 use crate::actions::{self, JointAction};
-use ninjask::{Battle, dex::types::Target, rng::Rng, state::SlotChoice};
+use ninjask::{Battle, battle::ActiveList, dex::types::Target, rng::Rng, state::SlotChoice};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -141,8 +141,8 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
     let Some(id) = id else {
         return f;
     };
-    let mv = b.dex.mv(id).clone();
-    let targets: Vec<_> = match mv.target {
+    let move_target = b.dex.mv(id).target;
+    let targets: ActiveList = match move_target {
         Target::AllAdjacent | Target::All => {
             b.all_active().into_iter().filter(|&t| t != r).collect()
         }
@@ -152,10 +152,12 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
             .into_iter()
             .collect(),
         _ if target < 0 => b.active(side, (-target - 1) as usize).into_iter().collect(),
-        Target::SelfTarget | Target::AllySide | Target::AllyTeam | Target::Allies => vec![r],
+        Target::SelfTarget | Target::AllySide | Target::AllyTeam | Target::Allies => {
+            std::iter::once(r).collect()
+        }
         _ => b.all_active().into_iter().filter(|t| t.0 != side).collect(),
     };
-    let target_weight = if mv.target == Target::RandomNormal && !targets.is_empty() {
+    let target_weight = if move_target == Target::RandomNormal && !targets.is_empty() {
         1.0 / targets.len() as f64
     } else {
         1.0
@@ -187,7 +189,7 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
     }
     if tactical {
         let hp = f64::from(b.mon(r).hp) / f64::from(b.mon(r).maxhp);
-        match mv.id.as_str() {
+        match b.dex.mv(id).id.as_str() {
             "recover" | "roost" | "slackoff" | "softboiled" | "synthesis" => {
                 f.bonus += (1.0 - hp).min(0.5)
             }

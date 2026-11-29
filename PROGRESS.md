@@ -419,6 +419,43 @@ The 13.9 MB response size and 28.70 seconds measure the API transfer. Browser pa
 and rendering were outside this measurement.
 [Request settings and result](benchmarks/decision-evaluation/live-large-solve/gengar-snow.json)
 
-Next, remove the temporary move clone and heap target list from policy scoring.
-Compare fixed-work runtime and complete non-timing outputs against this revision on
-Rain–sand, Gengar–snow, the knockout fixture and the Tactical doubles control.
+## Move scoring allocations
+
+Policy scoring reads immutable move data by ID and uses the simulator's fixed-capacity
+active target list. In three one-thread fixed-work pairs, median sampling time fell
+28.9% on Rain–sand, 29.5% on Gengar–snow, 27.6% on the knockout and 32.2% on the
+Tactical doubles control. The knockout timing ranges overlapped. A fresh two-pair
+Gengar–snow comparison cut median sampling time by 31.7%. All runs completed with
+identical non-timing output hashes and no censored rollouts.
+[Fixed-work evidence](benchmarks/decision-evaluation/lean-move-features/)
+
+Solver revision `f57524c` is live at `https://jeremyhua.ng/vgc` through site revision
+`510de42`. All 35 Rust tests, seven Playwright tests and the pinned Showdown check passed.
+The live page, assets, API health, streamed 60×96 solve and phone-sized replacement flow
+passed. The seven checked routes outside VGC matched the previous responses.
+
+The identical default production request covered 41,929 of 65,484 pairs (64.0%),
+up from 31,680 (48.4%) in the earlier request. It returned coverage diagnostics in
+28.29 seconds. A separate 390px browser run rendered diagnostics in 28.63 seconds
+with 42,238 pairs covered and zero censored rollouts. These single requests describe
+observed coverage. Full production coverage on this opening remains unmet.
+[Production request and phone records](benchmarks/decision-evaluation/live-large-solve/)
+
+## Faster feature-cache hashing
+
+The candidate uses FxHashMap for the rollout policy's internal slot-choice cache.
+All 1,058,880 fixed-work rollouts in both arms resolved and every non-timing solve
+result matched baseline `f57524c`. Median sampling time fell 11.6% on Rain–sand,
+12.7% on Gengar–snow and 10.9% on the Tactical doubles control. The small knockout
+median changed by less than 1%. Rain–sand and the knockout had overlapping ranges.
+Two fresh Gengar–snow pairs reduced the median from 26.31 to 23.65 seconds
+(10.1%) with disjoint ranges.
+The candidate passed formatting, Clippy, all 11 release library tests and the
+pinned Showdown check across eight games and 146 states.
+[Candidate patch, seeds and timing reports](benchmarks/decision-evaluation/rollout-feature-hash/)
+
+Next, apply `benchmarks/decision-evaluation/rollout-feature-hash/candidate.patch`
+to a clean current checkout. Complete the release and browser suites in
+`AGENTS.md` before adopting it. If those pass, deploy the tested revision,
+verify health and the phone-sized replacement workflow, then repeat the default
+Gengar–snow API and 390px checks against the archived `f57524c` measurements.
