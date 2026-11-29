@@ -174,14 +174,27 @@ def summarize(run):
     matrix, solution = run["matrix"], run["solution"]
     result = {"actions": run["actions"], "cells": matrix["cells"], "solution": solution}
     result_digest = hashlib.sha256(json.dumps(result, sort_keys=True, allow_nan=False).encode()).hexdigest()
-    return {"config": run["config"], "simulator_commit": run["simulator_commit"],
-            "showdown_commit": run["showdown_commit"], "format": run["format"],
-            "shape": [matrix["rows"], matrix["columns"]], "samples": matrix["samples"],
-            "coverage_complete": matrix["coverage_complete"], "truncations": matrix["truncations"],
-            "requested_samples_complete": matrix["requested_samples_complete"],
-            "cancelled_for_budget": matrix["cancelled_for_budget"],
-            "elapsed_ms": run["elapsed_ms"], "runtime": run["runtime"],
-            "matrix_gap": solution["nash_gap"] if solution else None, "result_sha256": result_digest}
+    report = {
+        "config": run["config"], "simulator_commit": run["simulator_commit"],
+        "showdown_commit": run["showdown_commit"], "format": run["format"],
+        "shape": [matrix["rows"], matrix["columns"]], "samples": matrix["samples"],
+        "coverage_complete": matrix["coverage_complete"], "truncations": matrix["truncations"],
+        "requested_samples_complete": matrix["requested_samples_complete"],
+        "cancelled_for_budget": matrix["cancelled_for_budget"],
+        "elapsed_ms": run["elapsed_ms"], "runtime": run["runtime"],
+        "matrix_gap": solution["nash_gap"] if solution else None, "result_sha256": result_digest,
+    }
+    rows, columns = report["shape"]
+    if min(rows, columns) == 1 and max(rows, columns) > 1:
+        side = 0 if columns == 1 else 1
+        cells = [row[0] for row in matrix["cells"]] if side == 0 else matrix["cells"][0]
+        report["unilateral"] = {
+            "player": side + 1,
+            "choices": [action["choice"] for action in run["actions"][side]],
+            "player_one_cells": cells,
+            "strategy": solution[f"player{side + 1}"] if solution else None,
+        }
+    return report
 
 
 def positive_int(value):

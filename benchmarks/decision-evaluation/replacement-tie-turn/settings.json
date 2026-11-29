@@ -1,0 +1,15 @@
+{
+  "candidate": "replacement-tie-turn",
+  "incumbents": [
+    "replacement-matchup",
+    "replacement-entry-turn"
+  ],
+  "opponent": "tactical",
+  "published_seed": 1389371853,
+  "published_pairs": 16384,
+  "replay_seed": 981650318,
+  "replay_pairs": 4096,
+  "baseline_revision": "b77636e61a8b2910e59e03b4a63bcb5ac3a5cb5d",
+  "baseline_binary_sha256": "f0178540ac518b28f3c298a0c7977d1c2a1d3ac8cfcf2972efabbf868dcd8ce8",
+  "candidate_binary_sha256": "e613b91ffdd30ebd8674f8d9b097bfc6257937a0bb786d21f9075b6a51b44fbb"
+}

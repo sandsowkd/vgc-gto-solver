@@ -1,0 +1,171 @@
+{
+  "baseline_revision": "710f08914303151b10a7ca1983d5182dcf28b8e6",
+  "max_decisions": 128,
+  "rosters": [
+    {
+      "opening": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "opening_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "games": [
+        {
+          "seed": 849561204,
+          "policies": [
+            "greedy",
+            "tactical"
+          ],
+          "decisions": 1,
+          "status": "collected",
+          "replacement": {
+            "player": 1,
+            "turn": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-849561204-greedy.json",
+            "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057"
+          }
+        },
+        {
+          "seed": 849561204,
+          "policies": [
+            "tactical",
+            "greedy"
+          ],
+          "decisions": 1,
+          "status": "collected",
+          "replacement": {
+            "player": 1,
+            "turn": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-849561204-greedy.json",
+            "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057"
+          }
+        },
+        {
+          "seed": 275451887,
+          "policies": [
+            "greedy",
+            "tactical"
+          ],
+          "decisions": 1,
+          "status": "collected",
+          "replacement": {
+            "player": 1,
+            "turn": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-275451887-greedy.json",
+            "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2"
+          }
+        },
+        {
+          "seed": 275451887,
+          "policies": [
+            "tactical",
+            "greedy"
+          ],
+          "decisions": 1,
+          "status": "collected",
+          "replacement": {
+            "player": 1,
+            "turn": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-275451887-greedy.json",
+            "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2"
+          }
+        }
+      ]
+    },
+    {
+      "opening": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "opening_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "games": [
+        {
+          "seed": 849561204,
+          "policies": [
+            "greedy",
+            "tactical"
+          ],
+          "decisions": 2,
+          "status": "collected",
+          "replacement": {
+            "player": 2,
+            "turn": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-849561204-greedy.json",
+            "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df"
+          }
+        },
+        {
+          "seed": 849561204,
+          "policies": [
+            "tactical",
+            "greedy"
+          ],
+          "decisions": 2,
+          "status": "collected",
+          "replacement": {
+            "player": 2,
+            "turn": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-849561204-tactical.json",
+            "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf"
+          }
+        },
+        {
+          "seed": 275451887,
+          "policies": [
+            "greedy",
+            "tactical"
+          ],
+          "decisions": 1,
+          "status": "collected",
+          "replacement": {
+            "player": 2,
+            "turn": 1,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-275451887-greedy.json",
+            "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642"
+          }
+        },
+        {
+          "seed": 275451887,
+          "policies": [
+            "tactical",
+            "greedy"
+          ],
+          "decisions": 1,
+          "status": "collected",
+          "replacement": {
+            "player": 2,
+            "turn": 1,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-275451887-greedy.json",
+            "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642"
+          }
+        }
+      ]
+    }
+  ],
+  "collector_binary_sha256": "3946bb3b9030fc9105e73b28e4e528b680813fbd9174206b2a54ba67e0a0c264"
+}

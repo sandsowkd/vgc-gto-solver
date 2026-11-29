@@ -92,6 +92,9 @@ enum Command {
         /// Include agent A's per-game utility in both assignments for each paired seed.
         #[arg(long)]
         record_pairs: bool,
+        /// Record both assignments' opening choice for a unilateral replacement position.
+        #[arg(long)]
+        record_opening_replacements: bool,
     },
 }
 fn read<T: serde::de::DeserializeOwned>(p: &Path) -> vgc_gto_solver::Result<T> {
@@ -269,14 +272,18 @@ fn run() -> vgc_gto_solver::Result<()> {
             seed,
             solver_samples,
             record_pairs,
-        } => output(&vgc_gto_solver::benchmark::matches_with_pairs(
+            record_opening_replacements,
+        } => output(&vgc_gto_solver::benchmark::matches_with_recording(
             &read(&input)?,
             a,
             b,
             pairs,
             seed,
             solver_samples,
-            record_pairs,
+            vgc_gto_solver::benchmark::MatchRecording {
+                pair_utilities: record_pairs,
+                opening_replacements: record_opening_replacements,
+            },
         )?),
     }
 }

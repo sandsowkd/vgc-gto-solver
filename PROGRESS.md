@@ -225,3 +225,47 @@ The small knockout control's timing ranges overlapped. Keep this candidate exper
 The raw timings and exact patch are in `benchmarks/decision-evaluation/spread-batching.json`.
 Next, collect legal knockout replacement choices reached by Greedy and Tactical on the
 published rosters, then audit their terminal utility under both continuation policies.
+
+## Published-roster replacement audit
+
+Collected five distinct replay positions from eight side-swapped Greedy–Tactical game
+scans on rain–sand and Gengar–snow. Both collectors reran byte for byte, and every replay
+matched the engine state and next RNG draw. Independent Greedy and Tactical references
+completed 81,920 terminal rollouts without censoring. In the largest separation, Snow
+estimated 53.6–54.5% utility from Mimikyu and 1.4–1.7% from Mudsdale. The default
+128-sample solve favored Mimikyu on all three seeds for all three Snow positions. In
+both rain positions, assigning the same two incoming Pokémon to opposite slots changed
+estimated utility by less than half a percentage point, with overlapping intervals.
+
+The follow-up compared `replacement-entry-turn` with `replacement-matchup` from these five
+replays. The largest point gain was 4.86 points on rain–sand (simultaneous 95% interval
+−0.23 to +9.94), concentrated on the sand assignment, which was waiting at the opening.
+The other rain estimate was +2.69 points. Gengar–snow estimates were −0.94, 0 and 0.
+All five intervals included zero and entry plus turn took 1.49–1.75× the time.
+
+## Opening replacement trace
+
+The CLI records the actual first replacement from both side assignments before either
+choice is submitted. With seed 981650318, the instrumented build reproduced all 81,920
+frozen game outcomes. Static scoring chose Mimikyu for all 4,096 starts in the clearest
+Snow position. Entry plus turn chose Mudsdale 150 times, giving up 1.90 and 1.94 utility
+points on the Greedy and Tactical terminal references. Both simultaneous intervals were
+below zero for those recorded mixes. The two other Snow positions had identical choices.
+Both Rain opening differences were within 0.01 points under both references, with
+intervals that included zero. No games were censored. The traces and scores are in
+`benchmarks/decision-evaluation/published-replacements/`.
+
+## Static-tie entry trial
+
+`replacement-tie-turn` keeps a unique static winner and runs entry plus one turn among
+actions tied for the highest static score. On the five saved replays, it repaired the Snow
+opening and reproduced the unrestricted Rain opening choices seed for seed. On three
+published openings, whole-game utility was within 0.04 percentage points of static scoring.
+It lost 2.88 points on rain–sand versus unrestricted entry plus turn (simultaneous 95%
+interval −5.30 to −0.46). The Gengar–snow and Trick Room–rain intervals included zero.
+It ran 11–18% faster than unrestricted entry plus turn and 12–34% slower than static
+scoring in these comparisons. All games resolved. Keep the candidate experimental.
+Evidence is in `benchmarks/decision-evaluation/replacement-tie-turn/`.
+
+Next, measure whether sharing one damage-calculation probe per rollout decision preserves
+fixed-work results and reduces solve latency on the published openings.

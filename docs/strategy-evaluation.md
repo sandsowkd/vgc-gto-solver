@@ -100,6 +100,95 @@ choices in later turns are sampled uniformly. A concrete next comparison is a re
 continuation policy scored against Greedy and Tactical on these frozen rosters. Whole-game
 optimality needs a different validation target.
 
+### Knockout decisions reached on published teams
+
+`cargo run --locked --release --example collect_replacements -- OPENING --seed 849561204
+--seed 275451887` collects the first uncontested knockout with at least two legal choices
+and an empty engine queue in each Greedy–Tactical assignment. It confirms that the saved
+replay reproduces the native battle state and next RNG draw. Eight matched game scans
+on rain–sand and Gengar–snow yielded five unique replay positions after deduplication,
+with zero caps. These states came from simulated play on published teams.
+
+The deployed revision `710f089` solved each position at 128 rollouts per action with
+seeds 11, 29 and 47. Independent references used 4,096 rollouts per action and seeds
+785215400 (Greedy) and 785215401 (Tactical). The reports retain terminal counts and
+simultaneous bounds in Player 1's perspective. The table shows the choosing side's
+utility, which includes half credit for a draw.
+
+| Position | Legal alternatives | Greedy reference | Tactical reference |
+| --- | --- | ---: | ---: |
+| Snow, opening seed 275451887 | Mimikyu / Mudsdale | 53.64% / 1.71% | 54.47% / 1.42% |
+| Snow, opening seed 849561204, two distinct replays | Mimikyu / Mudsdale | 9.72% / 0.85–0.90% | 8.03% / 1.20% |
+| Rain, opening seed 275451887 | Rillaboom left / Scizor left | 1.78% / 1.76% | 6.32% / 6.01% |
+| Rain, opening seed 849561204 | Rillaboom left / Scizor left | 2.37% / 2.25% | 7.89% / 7.42% |
+
+Both references clearly separated Mimikyu and Mudsdale at seed 275451887. Intervals
+overlapped for the other positions. The 128-sample solution gave Mimikyu at least 98.6%
+on every Snow seed. The rain cases led to both pure and even strategies across seeds.
+All 81,920 reference rollouts resolved, and 128-sample solves took 111–187 ms with one
+thread. These audits estimate the effect of the replacement under the tested follow-up
+policies. [Replay fixtures and audit reports](../benchmarks/decision-evaluation/published-replacements/)
+
+The follow-up compared static replacement scoring with entry plus one turn from each
+replay, using the same frozen executable and 4,096 side-swapped pairs per position
+against Tactical at seed 981650318. No draws or caps occurred in the 40,960 games per arm.
+
+| Position | Static wins | Entry-plus-turn wins | Utility change (simultaneous 95% interval) |
+| --- | ---: | ---: | ---: |
+| Snow, seed 275451887 | 5,195 | 5,118 | −0.94 pp (−6.03 to +4.15) |
+| Snow, seed 849561204, Greedy initially on Gengar | 4,268 | 4,268 | 0.00 pp (−5.09 to +5.09) |
+| Snow, seed 849561204, Tactical initially on Gengar | 4,267 | 4,267 | 0.00 pp (−5.09 to +5.09) |
+| Rain, seed 275451887 | 3,822 | 4,042 | +2.69 pp (−2.40 to +7.77) |
+| Rain, seed 849561204 | 3,684 | 4,082 | +4.86 pp (−0.23 to +9.94) |
+
+Entry plus turn took 1.49–1.75× as long. Its largest gains came when it played sand,
+which was waiting for rain's opening replacement. A follow-up will record the first
+chosen replacement and score it on the independent reference matrices. The candidate
+stays experimental. [Paired match outcomes](../benchmarks/decision-evaluation/published-replacements/entry-turn-pairs.json.gz)
+
+`evaluate_matches.py --record-opening-replacements` records the unilateral opening
+choice by seed and assignment. The benchmark captures the action from the same RNG
+stream and call that actually plays the game. The traced run reproduced all 81,920
+terminal outcomes from the archived comparison. Static scoring took 2.75–3.73 seconds
+per replay and entry plus turn took 4.88–5.84 seconds, with zero censored games.
+
+On Snow seed 275451887, static scoring always chose Mimikyu. Entry plus turn chose
+Mudsdale in 150 of 4,096 games when it played Snow. Independent scoring of the recorded
+mixes gave an opening utility change of −1.90 points on Greedy (simultaneous 95%
+interval −2.07 to −1.69) and −1.94 on Tactical (−2.10 to −1.73). The two other Snow
+positions had identical choices. On Rain, the policies chose different slot assignments
+in 1,935 and 1,922 seed pairs, but the mixes' reference utility differences were within
+0.01 points and the intervals included zero.
+
+`scripts/audit_opening_replacements.py --matches TRACE --reference GREEDY --reference
+TACTICAL --output AUDIT` checks fixture hashes and legal action alignment. It scores
+the seeded opening frequencies from the choosing player's perspective. Its intervals
+cover fixed-count reference sampling error across all audited cells, conditional on
+those frequencies. [Opening traces and independent scores](../benchmarks/decision-evaluation/published-replacements/)
+
+### Static-tie entry trial
+
+`replacement-tie-turn` uses static scoring for a unique best action. When several actions
+tie for the highest static score, it uses entry plus one turn among those actions. The
+opening traces matched static scoring across all three Snow replays and unrestricted entry
+plus turn across both Rain replays, seed for seed. Against static scoring, the Rain opening
+utility estimates remained within 0.01 points on both references.
+
+The whole-game comparisons used the frozen `b77636e` incumbents, Tactical, seed 1389371853,
+and 16,384 side-swapped pairs per fixture. Both comparisons completed 98,304 games per arm
+without draws or caps.
+
+| Published opening | Utility change vs static (simultaneous 95% interval) | Utility change vs unrestricted entry plus turn (simultaneous 95% interval) |
+| --- | ---: | ---: |
+| Rain–sand | −0.04 pp (−2.46 to +2.38) | −2.88 pp (−5.30 to −0.46) |
+| Gengar–snow | +0.003 pp (−2.41 to +2.42) | −1.46 pp (−3.88 to +0.96) |
+| Trick Room–rain | −0.003 pp (−2.42 to +2.41) | −1.21 pp (−3.62 to +1.21) |
+
+The candidate ran 11–18% faster than unrestricted entry plus turn and 12–34% slower than
+static scoring in these measurements. Restricting simulation to static ties restored the
+best observed Snow opening and gave up the whole-game gain on rain–sand. It stays
+experimental. [Paired games, opening traces and scores](../benchmarks/decision-evaluation/replacement-tie-turn/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.

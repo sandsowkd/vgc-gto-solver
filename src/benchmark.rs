@@ -100,9 +100,26 @@ pub struct MatchResult {
     /// Agent A's utility in the two side assignments for each seed, in seed order.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pair_utilities: Option<Vec<[Option<f64>; 2]>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opening_replacements: Option<OpeningReplacements>,
     #[serde(flatten)]
     pub entry_probes: EntryProbeCounts,
     pub runtime_ms: f64,
+}
+
+#[derive(Default)]
+pub struct MatchRecording {
+    pub pair_utilities: bool,
+    pub opening_replacements: bool,
+}
+
+#[derive(Serialize)]
+pub struct OpeningReplacements {
+    /// The one-based player number of the side making the opening choice.
+    pub player: usize,
+    pub choices: Vec<String>,
+    /// Zero-based choice indices in the same seed and assignment order as pair_utilities.
+    pub pair_choices: Vec<[usize; 2]>,
 }
 
 #[derive(Default, Serialize)]
@@ -113,12 +130,15 @@ pub struct EntryProbeCounts {
     pub entry_only_decisions: u64,
     #[serde(skip_serializing_if = "is_zero")]
     pub entry_only_separations: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub unique_static_decisions: u64,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum EntryHorizon {
     Entry,
     Turn,
+    TurnOnMatchupTie,
 }
 
 fn is_zero(count: &u64) -> bool {
@@ -135,6 +155,7 @@ pub enum Agent {
     ReplacementMatchup,
     ReplacementEntryTurn,
     ReplacementEntryOnly,
+    ReplacementTieTurn,
     Solver,
 }
 
@@ -157,6 +178,9 @@ fn choose(
         }
         Agent::ReplacementEntryOnly => {
             replacement_probe(b, side, rng, EntryHorizon::Entry, entry_probes)
+        }
+        Agent::ReplacementTieTurn => {
+            replacement_probe(b, side, rng, EntryHorizon::TurnOnMatchupTie, entry_probes)
         }
         Agent::Solver => {
             let own = actions::legal(b, side);
@@ -301,6 +325,15 @@ fn replacement_matchup(
     if legal.len() < 2 {
         return PolicyKind::Greedy.choose(battle, side, rng);
     }
+    let tied = best_static_replacements(battle, side, &legal);
+    Ok(legal[tied[rng.random(tied.len() as u32) as usize]].clone())
+}
+
+fn best_static_replacements(
+    battle: &Battle,
+    side: usize,
+    legal: &[actions::JointAction],
+) -> Vec<usize> {
     let team = &battle.sides[side];
     let opponents = &battle.sides[1 - side];
     let foes = &opponents.mons[..opponents.n_active.min(opponents.mons.len())];
@@ -334,7 +367,7 @@ fn replacement_matchup(
             tied.push(index);
         }
     }
-    Ok(legal[tied[rng.random(tied.len() as u32) as usize]].clone())
+    tied
 }
 
 // Evaluate an uncontested entry, optionally followed by one engine-legal joint turn.
@@ -357,6 +390,13 @@ fn replacement_probe(
     if legal.len() < 2 {
         return replacement_matchup(battle, side, rng);
     }
+    let static_ties = (horizon == EntryHorizon::TurnOnMatchupTie)
+        .then(|| best_static_replacements(battle, side, &legal));
+    if let Some([only]) = static_ties.as_deref() {
+        counts.unique_static_decisions += 1;
+        rng.random(1);
+        return Ok(legal[*only].clone());
+    }
 
     // Spend one draw from the real policy stream, just like the static policy.
     // Each hypothetical branch uses common seeds independent of combat's RNG.
@@ -365,6 +405,12 @@ fn replacement_probe(
     let mut best = f64::NEG_INFINITY;
     let mut tied = Vec::new();
     for (index, action) in legal.iter().enumerate() {
+        if static_ties
+            .as_ref()
+            .is_some_and(|best| !best.contains(&index))
+        {
+            continue;
+        }
         let mut probe = battle.clone();
         probe.rng = Rng::new(rollout::mix(seed));
         let mut first = [Vec::new(), Vec::new()];
@@ -373,7 +419,7 @@ fn replacement_probe(
         if !probe.ended && probe.request != RequestState::Move {
             return replacement_matchup(battle, side, &mut tie_break);
         }
-        if !probe.ended && horizon == EntryHorizon::Turn {
+        if !probe.ended && horizon != EntryHorizon::Entry {
             let a =
                 PolicyKind::Greedy.choose(&probe, 0, &mut Rng::new(rollout::mix(seed ^ 0xa1)))?;
             let b =
@@ -417,7 +463,7 @@ fn replacement_probe(
         }
     }
     match horizon {
-        EntryHorizon::Turn => counts.entry_turn_decisions += 1,
+        EntryHorizon::Turn | EntryHorizon::TurnOnMatchupTie => counts.entry_turn_decisions += 1,
         EntryHorizon::Entry => {
             counts.entry_only_decisions += 1;
             if tied.len() == legal.len() {
@@ -435,7 +481,8 @@ fn agent_game(
     seed: u64,
     solver_samples: u64,
     entry_probes: &mut EntryProbeCounts,
-) -> crate::Result<Option<f64>> {
+    opening: Option<(usize, &[actions::JointAction])>,
+) -> crate::Result<(Option<f64>, Option<usize>)> {
     let mut b = root.clone();
     b.rng = Rng::new(rollout::mix(seed));
     let mut rng = [
@@ -444,17 +491,30 @@ fn agent_game(
     ];
     let start = b.turn;
     let mut decisions = 0;
+    let mut opening_choice = None;
     while !b.ended && b.turn.saturating_sub(start) < 256 && decisions < 1024 {
         let a = choose(agents[0], &b, 0, &mut rng[0], solver_samples, entry_probes)?;
         let c = choose(agents[1], &b, 1, &mut rng[1], solver_samples, entry_probes)?;
-        actions::apply(&mut b, [a, c]);
+        let chosen = [a, c];
+        if decisions == 0
+            && let Some((side, legal)) = opening
+        {
+            opening_choice = Some(
+                legal
+                    .iter()
+                    .position(|action| action == &chosen[side])
+                    .ok_or("opening replacement was outside the legal choice list")?,
+            );
+        }
+        actions::apply(&mut b, chosen);
         decisions += 1;
     }
-    Ok(b.ended.then_some(match b.winner {
+    let utility = b.ended.then_some(match b.winner {
         Some(0) => 1.0,
         Some(_) => 0.0,
         None => 0.5,
-    }))
+    });
+    Ok((utility, opening_choice))
 }
 
 pub fn matches(
@@ -477,27 +537,86 @@ pub fn matches_with_pairs(
     solver_samples: u64,
     record_pairs: bool,
 ) -> crate::Result<MatchResult> {
+    matches_with_recording(
+        position,
+        a,
+        b,
+        pairs,
+        seed,
+        solver_samples,
+        MatchRecording {
+            pair_utilities: record_pairs,
+            opening_replacements: false,
+        },
+    )
+}
+
+pub fn matches_with_recording(
+    position: &Position,
+    a: Agent,
+    b: Agent,
+    pairs: u64,
+    seed: u64,
+    solver_samples: u64,
+    recording: MatchRecording,
+) -> crate::Result<MatchResult> {
     if pairs == 0 || solver_samples == 0 {
         return Err("pairs and solver_samples must be positive".into());
     }
     let root = position.build()?;
+    let mut opening_actions = Vec::new();
+    let mut opening_replacements = None;
+    if recording.opening_replacements {
+        let side =
+            match (
+                root.request,
+                root.side_needs_choice(0),
+                root.side_needs_choice(1),
+            ) {
+                (RequestState::Switch, true, false) => 0,
+                (RequestState::Switch, false, true) => 1,
+                _ => return Err(
+                    "opening replacement recording requires one choosing side at a switch request"
+                        .into(),
+                ),
+            };
+        opening_actions = actions::legal(&root, side);
+        if opening_actions.len() < 2 {
+            return Err("opening replacement recording requires at least two legal choices".into());
+        }
+        opening_replacements = Some(OpeningReplacements {
+            player: side + 1,
+            choices: opening_actions
+                .iter()
+                .map(|action| root.choice_string(action))
+                .collect(),
+            pair_choices: Vec::new(),
+        });
+    }
+    let opening = opening_replacements
+        .as_ref()
+        .map(|trace| (trace.player - 1, opening_actions.as_slice()));
     let start = Instant::now();
     let (mut wins, mut losses, mut draws, mut truncated) = (0, 0, 0, 0);
     // Swap policy assignments instead of mutating battle-side bookkeeping.
     // This gives policy A one game with each team on the same initial board.
-    let mut pair_utilities = record_pairs.then(Vec::new);
+    let mut pair_utilities = recording.pair_utilities.then(Vec::new);
     let mut entry_probes = EntryProbeCounts::default();
     for pair in 0..pairs {
         let mut scores = [None; 2];
-        for (score, swap) in scores.iter_mut().zip([false, true]) {
+        let mut choices = [None; 2];
+        for (assignment, score) in scores.iter_mut().enumerate() {
+            let swap = assignment == 1;
             let policies = if swap { [b, a] } else { [a, b] };
-            let result = agent_game(
+            let (result, opening_choice) = agent_game(
                 &root,
                 policies,
                 rollout::mix(seed ^ pair),
                 solver_samples,
                 &mut entry_probes,
+                opening,
             )?;
+            choices[assignment] = opening_choice;
             *score = result.map(|u| if swap { 1.0 - u } else { u });
             match *score {
                 Some(1.0) => wins += 1,
@@ -508,6 +627,12 @@ pub fn matches_with_pairs(
         }
         if let Some(record) = &mut pair_utilities {
             record.push(scores);
+        }
+        if let Some(trace) = &mut opening_replacements {
+            let [Some(first), Some(second)] = choices else {
+                return Err("match did not record both opening replacements".into());
+            };
+            trace.pair_choices.push([first, second]);
         }
     }
     let count = 2 * pairs;
@@ -528,6 +653,7 @@ pub fn matches_with_pairs(
         utility: (truncated == 0).then_some(low),
         paired_utility_interval_95: [(low - radius).max(0.0), (high + radius).min(1.0)],
         pair_utilities,
+        opening_replacements,
         entry_probes,
         runtime_ms: start.elapsed().as_secs_f64() * 1000.0,
     })

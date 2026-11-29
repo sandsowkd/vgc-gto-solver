@@ -16,11 +16,14 @@ def run_match(binary, frozen_digest, fixture, fixture_digest, agent, opponent, a
     require(binary_digest(binary) == frozen_digest, "Solver executable changed during evaluation")
     require(hashlib.sha256(fixture.read_bytes()).hexdigest() == fixture_digest,
             f"Fixture changed during evaluation: {fixture}")
-    result = json.loads(subprocess.check_output([
+    command = [
         str(binary), "match", str(fixture), "--a", agent, "--b", opponent,
         "--pairs", str(args.pairs), "--seed", str(args.seed),
         "--solver-samples", str(args.solver_samples), "--record-pairs",
-    ], cwd=ROOT, timeout=args.timeout))
+    ]
+    if args.record_opening_replacements:
+        command.append("--record-opening-replacements")
+    result = json.loads(subprocess.check_output(command, cwd=ROOT, timeout=args.timeout))
     require(binary_digest(binary) == frozen_digest, "Solver executable changed during evaluation")
     require(hashlib.sha256(fixture.read_bytes()).hexdigest() == fixture_digest,
             f"Fixture changed during evaluation: {fixture}")
@@ -39,6 +42,16 @@ def run_match(binary, frozen_digest, fixture, fixture_digest, agent, opponent, a
     outcomes = Counter(value for pair in recorded for value in pair)
     expected_counts = Counter(dict(zip((1, 0, 0.5, None), counts, strict=True)))
     require(outcomes == expected_counts, "Pair outcomes disagree with game counts")
+    if args.record_opening_replacements:
+        opening = result["opening_replacements"]
+        choices = opening["choices"]
+        records = opening["pair_choices"]
+        require(opening["player"] in (1, 2) and len(choices) >= 2
+                and all(isinstance(choice, str) and choice for choice in choices)
+                and len(set(choices)) == len(choices), "Invalid opening replacement options")
+        require(len(records) == args.pairs and all(
+            len(pair) == 2 and all(type(index) is int and 0 <= index < len(choices) for index in pair)
+            for pair in records), "Invalid opening replacement pair record")
     lo, hi = result["paired_utility_interval_95"]
     require(0 <= lo <= hi <= 1 and math.isfinite(result["runtime_ms"])
             and result["runtime_ms"] >= 0, "Invalid interval or runtime")
@@ -89,6 +102,8 @@ def main():
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--solver-samples", type=positive_int, default=1)
     parser.add_argument("--timeout", type=positive_int, default=300, help="Wall-clock seconds per match")
+    parser.add_argument("--record-opening-replacements", action="store_true",
+                        help="Record both assignments' opening choice on unilateral replacement fixtures")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not 0 <= args.seed < 2**64:
@@ -130,6 +145,10 @@ def main():
                     save_report(output, report)
                     raise
                 save_report(output, report)
+            if args.record_opening_replacements:
+                baseline, candidate = (case[arm]["opening_replacements"] for arm in ("baseline", "candidate"))
+                require(baseline["player"] == candidate["player"] and baseline["choices"] == candidate["choices"],
+                        "Opening replacement options differ across arms")
             gains = [case[arm]["utility"] for arm in ("candidate", "baseline")]
             case["utility_change"] = gains[0] - gains[1] if None not in gains else None
             # Descriptive split in fixture team order. Inference uses the paired interval below.

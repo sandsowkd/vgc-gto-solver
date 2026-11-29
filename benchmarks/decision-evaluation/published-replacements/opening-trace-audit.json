@@ -1,0 +1,572 @@
+{
+  "status": "complete",
+  "match_sha256": "30b09e76e5c51a763070e1c49898a8b20f7fd5afaa9f1f0d3af7eb0d512232db",
+  "reference_sha256": [
+    "c280395a2f0ebc01b9ea6cdc81c343e78472357e2a86e2fd66a8abced309d0f5",
+    "68bb481c3e8c322534323153fbd8f50ed0aea5057702a7c34d40040ff82c4d99"
+  ],
+  "arms": {
+    "baseline": "replacement-matchup",
+    "candidate": "replacement-entry-turn"
+  },
+  "seed": 981650318,
+  "pairs": 4096,
+  "interval_method": "Simultaneous 95% Hoeffding over fixed-count terminal reference cells, conditional on the recorded opening mixes",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          4096,
+          0
+        ],
+        "candidate": [
+          3946,
+          150
+        ]
+      },
+      "different_opening_choices": 150,
+      "references": [
+        {
+          "report_sha256": "c280395a2f0ebc01b9ea6cdc81c343e78472357e2a86e2fd66a8abced309d0f5",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215400,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.536376953125,
+            0.01708984375
+          ],
+          "action_intervals_95": [
+            [
+              0.50781136819247,
+              0.56494253805753
+            ],
+            [
+              0,
+              0.045655428682530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.536376953125,
+            "interval_95": [
+              0.50781136819247,
+              0.56494253805753
+            ]
+          },
+          "candidate": {
+            "utility": 0.5173600912094116,
+            "interval_95": [
+              0.48921476047057777,
+              0.5459256761419417
+            ]
+          },
+          "change": {
+            "utility": -0.01901686191558838,
+            "interval_95": [
+              -0.02068881364956775,
+              -0.01692465598791284
+            ]
+          }
+        },
+        {
+          "report_sha256": "68bb481c3e8c322534323153fbd8f50ed0aea5057702a7c34d40040ff82c4d99",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215401,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.544677734375,
+            0.01416015625
+          ],
+          "action_intervals_95": [
+            [
+              0.51611214944247,
+              0.57324331930753
+            ],
+            [
+              0,
+              0.042725741182530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.544677734375,
+            "interval_95": [
+              0.51611214944247,
+              0.57324331930753
+            ]
+          },
+          "candidate": {
+            "utility": 0.5252496004104614,
+            "interval_95": [
+              0.4972115580322233,
+              0.5538151853429915
+            ]
+          },
+          "change": {
+            "utility": -0.019428133964538574,
+            "interval_95": [
+              -0.020992797337922243,
+              -0.017335928036863034
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          4096,
+          0
+        ],
+        "candidate": [
+          4096,
+          0
+        ]
+      },
+      "different_opening_choices": 0,
+      "references": [
+        {
+          "report_sha256": "c280395a2f0ebc01b9ea6cdc81c343e78472357e2a86e2fd66a8abced309d0f5",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215400,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.09716796875,
+            0.009033203125
+          ],
+          "action_intervals_95": [
+            [
+              0.06860238381746994,
+              0.12573355368253006
+            ],
+            [
+              0,
+              0.037598788057530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.09716796875,
+            "interval_95": [
+              0.06860238381746994,
+              0.12573355368253006
+            ]
+          },
+          "candidate": {
+            "utility": 0.09716796875,
+            "interval_95": [
+              0.06860238381746994,
+              0.12573355368253006
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "report_sha256": "68bb481c3e8c322534323153fbd8f50ed0aea5057702a7c34d40040ff82c4d99",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215401,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.080322265625,
+            0.011962890625
+          ],
+          "action_intervals_95": [
+            [
+              0.051756680692469935,
+              0.10888785055753006
+            ],
+            [
+              0,
+              0.040528475557530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.080322265625,
+            "interval_95": [
+              0.051756680692469935,
+              0.10888785055753006
+            ]
+          },
+          "candidate": {
+            "utility": 0.080322265625,
+            "interval_95": [
+              0.051756680692469935,
+              0.10888785055753006
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          4096,
+          0
+        ],
+        "candidate": [
+          4096,
+          0
+        ]
+      },
+      "different_opening_choices": 0,
+      "references": [
+        {
+          "report_sha256": "c280395a2f0ebc01b9ea6cdc81c343e78472357e2a86e2fd66a8abced309d0f5",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215400,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.09716796875,
+            0.008544921875
+          ],
+          "action_intervals_95": [
+            [
+              0.06860238381746994,
+              0.12573355368253006
+            ],
+            [
+              0,
+              0.037110506807530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.09716796875,
+            "interval_95": [
+              0.06860238381746994,
+              0.12573355368253006
+            ]
+          },
+          "candidate": {
+            "utility": 0.09716796875,
+            "interval_95": [
+              0.06860238381746994,
+              0.12573355368253006
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "report_sha256": "68bb481c3e8c322534323153fbd8f50ed0aea5057702a7c34d40040ff82c4d99",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215401,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.080322265625,
+            0.011962890625
+          ],
+          "action_intervals_95": [
+            [
+              0.051756680692469935,
+              0.10888785055753006
+            ],
+            [
+              0,
+              0.040528475557530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.080322265625,
+            "interval_95": [
+              0.051756680692469935,
+              0.10888785055753006
+            ]
+          },
+          "candidate": {
+            "utility": 0.080322265625,
+            "interval_95": [
+              0.051756680692469935,
+              0.10888785055753006
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "opponent": "tactical",
+      "player": 1,
+      "choices": [
+        "switch 3, switch 4",
+        "switch 4, switch 3"
+      ],
+      "choice_counts": {
+        "baseline": [
+          2047,
+          2049
+        ],
+        "candidate": [
+          2064,
+          2032
+        ]
+      },
+      "different_opening_choices": 1935,
+      "references": [
+        {
+          "report_sha256": "c280395a2f0ebc01b9ea6cdc81c343e78472357e2a86e2fd66a8abced309d0f5",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215400,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.017822265625,
+            0.017578125
+          ],
+          "action_intervals_95": [
+            [
+              0,
+              0.046387850557530065
+            ],
+            [
+              0,
+              0.046143709932530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.017700135707855225,
+            "interval_95": [
+              0.0,
+              0.04626572064038529
+            ]
+          },
+          "candidate": {
+            "utility": 0.017701148986816406,
+            "interval_95": [
+              0.0,
+              0.04626673391934647
+            ]
+          },
+          "change": {
+            "utility": 1.0132789611816406e-06,
+            "interval_95": [
+              -0.00019151442110669216,
+              0.0001925277000678738
+            ]
+          }
+        },
+        {
+          "report_sha256": "68bb481c3e8c322534323153fbd8f50ed0aea5057702a7c34d40040ff82c4d99",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215401,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.063232421875,
+            0.06005859375
+          ],
+          "action_intervals_95": [
+            [
+              0.034666836942469935,
+              0.09179800680753006
+            ],
+            [
+              0.031493008817469935,
+              0.08862417868253006
+            ]
+          ],
+          "baseline": {
+            "utility": 0.06164473295211792,
+            "interval_95": [
+              0.033079148019587855,
+              0.09021031788464798
+            ]
+          },
+          "candidate": {
+            "utility": 0.06165790557861328,
+            "interval_95": [
+              0.033092320646083216,
+              0.09022349051114334
+            ]
+          },
+          "change": {
+            "utility": 1.3172626495361328e-05,
+            "interval_95": [
+              -0.00022394404530786673,
+              0.0002502892982985894
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "opponent": "tactical",
+      "player": 1,
+      "choices": [
+        "switch 3, switch 4",
+        "switch 4, switch 3"
+      ],
+      "choice_counts": {
+        "baseline": [
+          2047,
+          2049
+        ],
+        "candidate": [
+          2005,
+          2091
+        ]
+      },
+      "different_opening_choices": 1922,
+      "references": [
+        {
+          "report_sha256": "c280395a2f0ebc01b9ea6cdc81c343e78472357e2a86e2fd66a8abced309d0f5",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215400,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.023681640625,
+            0.0224609375
+          ],
+          "action_intervals_95": [
+            [
+              0,
+              0.052247225557530065
+            ],
+            [
+              0,
+              0.051026522432530065
+            ]
+          ],
+          "baseline": {
+            "utility": 0.023070991039276123,
+            "interval_95": [
+              0.0,
+              0.05163657597180619
+            ]
+          },
+          "candidate": {
+            "utility": 0.02305847406387329,
+            "interval_95": [
+              0.0,
+              0.051624058996403356
+            ]
+          },
+          "change": {
+            "utility": -1.2516975402832031e-05,
+            "interval_95": [
+              -0.0005357381526895173,
+              0.0005232211772866853
+            ]
+          }
+        },
+        {
+          "report_sha256": "68bb481c3e8c322534323153fbd8f50ed0aea5057702a7c34d40040ff82c4d99",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215401,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.078857421875,
+            0.07421875
+          ],
+          "action_intervals_95": [
+            [
+              0.050291836942469935,
+              0.10742300680753006
+            ],
+            [
+              0.045653165067469935,
+              0.10278433493253006
+            ]
+          ],
+          "baseline": {
+            "utility": 0.07653695344924927,
+            "interval_95": [
+              0.0479713685167192,
+              0.10510253838177933
+            ]
+          },
+          "candidate": {
+            "utility": 0.0764893889427185,
+            "interval_95": [
+              0.04792380401018844,
+              0.10505497387524856
+            ]
+          },
+          "change": {
+            "utility": -4.756450653076172e-05,
+            "interval_95": [
+              -0.0006333821662799135,
+              0.00053825315321839
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
