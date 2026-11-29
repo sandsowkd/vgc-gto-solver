@@ -660,3 +660,42 @@ Next, replay a captured Gengar–snow diagnostics stream and a complete doubles
 solve in Chromium at a 390px viewport. Compare the current parser against
 scanning only newly received chunks, and require identical progress, result
 and error behavior across split delimiters and UTF-8 fragments.
+
+## Parsing solve streams one chunk at a time
+
+The browser scans new stream chunks for frame delimiters and joins the saved
+fragments when a complete frame arrives. Captured production streams replayed
+in Chromium at 390px gave identical progress and result digests. Synthetic
+streams also passed progress, UTF-8, delimiter, error and early-close checks
+with 1-, 2-, 7- and 64-byte chunks.
+
+Each row has five alternating pairs per stream and chunk size. The timings
+include stream decoding and JSON parsing. The input bytes were already in
+browser memory.
+
+| Production stream | Chunk size | Baseline median (range) | Candidate median (range) |
+| --- | ---: | ---: | ---: |
+| Gengar–snow diagnostics, 13.89 MB | 64 KiB | 1,932 ms (1,769–2,080) | 52 ms (47–53) |
+| Gengar–snow diagnostics, 13.89 MB | 16 KiB | 7,360 ms (7,149–7,718) | 61 ms (53–79) |
+| Complete doubles solve, 1.26 MB | 64 KiB | 5.8 ms (5.7–14.5) | 3.7 ms (3.4–4.1) |
+| Complete doubles solve, 1.26 MB | 16 KiB | 15.7 ms (12.5–29.7) | 4.0 ms (3.9–4.1) |
+
+Both captures used seed 1 and had zero censored rollouts. The larger result
+covered 49,862 of 65,484 pairs. The smaller result included a strategy and all
+5,760 samples. Formatting, Clippy, 36 release tests, the production frontend
+build and seven Playwright tests passed.
+[Captured streams, frozen inputs and replay timings](benchmarks/decision-evaluation/solve-stream-parser/)
+
+The recurring improvement task is paused.
+
+Solver `db9db5d` is live through site revision `14df773`. Health and
+assets loaded and the complete 60×96 streamed solve returned all 5,760 samples.
+The 390px replacement and replay flow passed. The published Gengar–snow
+opening displayed its result in 28.45 seconds (51,149 / 65,484 pairs sampled · 0 censored rollouts).
+Seven unrelated routes matched status, redirect location and body hash.
+[Production checks](benchmarks/decision-evaluation/solve-stream-parser/live-verification.json)
+
+If evaluation resumes, compare the current 27.0-second sampling window with a
+27.5-second window inside the same 30-second UI deadline. Freeze the Gengar–snow
+request at seed 1 and use the smaller doubles solve as a control. Measure paired
+coverage and 390px browser completion times before changing the production budget.

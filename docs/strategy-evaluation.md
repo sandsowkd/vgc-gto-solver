@@ -896,9 +896,9 @@ experimental. [Raw timings and candidate patch](../benchmarks/decision-evaluatio
 
 ## Recurring Codex runs
 
-The **Improve VGC Solver** task runs every 40 minutes in the inherited VGC cloud environment.
-Each run starts from the current repository, checks for overlapping work, and works through
-measurable improvements in sequence. After validating and recording one result, it starts the
+The **Improve VGC Solver** task is paused. Its configured cadence is every 40 minutes in the
+inherited VGC cloud environment. When enabled, each run starts from the current repository,
+checks for overlapping work, and works through measurable improvements in sequence. After validating and recording one result, it starts the
 next useful step while time remains. It checkpoints longer work so the next run can resume.
 Reports include the frozen comparison settings, uncertainty and the continuation point.
 Validated app changes use the deployment workflow in `AGENTS.md`.

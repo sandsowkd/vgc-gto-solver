@@ -41,15 +41,21 @@ export async function solveStream(
   }
   if (!response.body) throw new Error('The solver returned no response.');
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  let pending = '';
+  const fragments: string[] = [];
+  let trailingNewline = '';
   try {
     while (true) {
       const { value, done } = await reader.read();
       if (done) throw new Error('The solver connection closed before returning a result.');
-      pending += value;
-      const records = pending.split('\n\n');
-      pending = records.pop() ?? '';
-      for (const record of records) {
+      // Keep frame fragments until a delimiter arrives. A large result can span
+      // many reads, and only a trailing newline can start a split delimiter.
+      const records = (trailingNewline + value).split('\n\n');
+      const tail = records.pop() ?? '';
+      trailingNewline = tail.endsWith('\n') ? '\n' : '';
+      for (const fragment of records) {
+        fragments.push(fragment);
+        const record = fragments.join('');
+        fragments.length = 0;
         if (!record.startsWith('data: ')) continue;
         const event = JSON.parse(record.slice(6)) as {
           progress?: Progress;
@@ -60,6 +66,8 @@ export async function solveStream(
         if (event.result) return event.result;
         if (event.progress) onProgress(event.progress);
       }
+      const fragment = trailingNewline ? tail.slice(0, -1) : tail;
+      if (fragment) fragments.push(fragment);
     }
   } finally {
     await reader.cancel().catch(() => {});

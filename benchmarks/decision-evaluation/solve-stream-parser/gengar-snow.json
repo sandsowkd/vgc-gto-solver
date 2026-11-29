@@ -1,0 +1,302 @@
+{
+  "tested_source_sha256": {
+    "baseline": "1d937867bd578bc37139693d8afab7548ab193e7d5644a66cfd5da357308c02d",
+    "candidate": "b075af2d29ae8ea84d2c1cfa7c9f5fc93bdce1b9d41ffa883667ccc5f1031590"
+  },
+  "capture": {
+    "bytes": 13892969,
+    "sha256": "3c314724553608695fdd8850152f7341a8be9d4a48f0eb8ae4bc415184d9e393",
+    "request_fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+    "request_fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+    "shape": [
+      214,
+      306
+    ],
+    "progress_events": 91,
+    "samples": 49862,
+    "censored": 0,
+    "solution_returned": false
+  },
+  "chromium": "156.0.8078.79",
+  "viewport_width": 390,
+  "checks": [
+    {
+      "arm": "baseline",
+      "chunkBytes": 1,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    },
+    {
+      "arm": "baseline",
+      "chunkBytes": 2,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    },
+    {
+      "arm": "baseline",
+      "chunkBytes": 7,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    },
+    {
+      "arm": "baseline",
+      "chunkBytes": 64,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    },
+    {
+      "arm": "candidate",
+      "chunkBytes": 1,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    },
+    {
+      "arm": "candidate",
+      "chunkBytes": 2,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    },
+    {
+      "arm": "candidate",
+      "chunkBytes": 7,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    },
+    {
+      "arm": "candidate",
+      "chunkBytes": 64,
+      "complete": {
+        "progress": [
+          {
+            "covered": 1
+          }
+        ],
+        "result": {
+          "label": "Flabébé",
+          "text": "a\n\nb"
+        }
+      },
+      "error": "future state",
+      "eof": "The solver connection closed before returning a result."
+    }
+  ],
+  "trials": [
+    {
+      "chunk_bytes": 65536,
+      "pair": 0,
+      "arm": "baseline",
+      "elapsed_ms": 1947.1000000089407,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 0,
+      "arm": "candidate",
+      "elapsed_ms": 46.69999998807907,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 1,
+      "arm": "candidate",
+      "elapsed_ms": 52.3999999910593,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 1,
+      "arm": "baseline",
+      "elapsed_ms": 1768.5,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 2,
+      "arm": "baseline",
+      "elapsed_ms": 1786.3999999910593,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 2,
+      "arm": "candidate",
+      "elapsed_ms": 51.900000005960464,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 3,
+      "arm": "candidate",
+      "elapsed_ms": 46.599999994039536,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 3,
+      "arm": "baseline",
+      "elapsed_ms": 2079.5,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 4,
+      "arm": "baseline",
+      "elapsed_ms": 1932.199999988079,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 65536,
+      "pair": 4,
+      "arm": "candidate",
+      "elapsed_ms": 52.900000005960464,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 0,
+      "arm": "baseline",
+      "elapsed_ms": 7266.5,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 0,
+      "arm": "candidate",
+      "elapsed_ms": 63.900000005960464,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 1,
+      "arm": "candidate",
+      "elapsed_ms": 52.900000005960464,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 1,
+      "arm": "baseline",
+      "elapsed_ms": 7149.100000008941,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 2,
+      "arm": "baseline",
+      "elapsed_ms": 7568.20000000298,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 2,
+      "arm": "candidate",
+      "elapsed_ms": 61,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 3,
+      "arm": "candidate",
+      "elapsed_ms": 58.900000005960464,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 3,
+      "arm": "baseline",
+      "elapsed_ms": 7359.9000000059605,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 4,
+      "arm": "baseline",
+      "elapsed_ms": 7718,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    },
+    {
+      "chunk_bytes": 16384,
+      "pair": 4,
+      "arm": "candidate",
+      "elapsed_ms": 79,
+      "sha256": "07cc49c89c0df86bf9b266ba9b0ea7a5a5bb9d6428703b7986b514be2b368b0a"
+    }
+  ]
+}
