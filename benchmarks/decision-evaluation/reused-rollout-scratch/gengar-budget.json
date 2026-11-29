@@ -1,0 +1,171 @@
+{
+  "baseline_revision": "de46b006cb884874968c0a5456b25b557bf0efc4",
+  "binary_sha256": {
+    "baseline": "76fbc797cf18c4e3220ecbd06ac73c7dec6311823344df2d6ae3fa2b0cf2fe7d",
+    "candidate": "aff9942fcf1c39828c33571f6df141cb427d3ececac32a96d84d555535140e0b"
+  },
+  "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+  "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+  "pairs": [
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "runs": {
+        "baseline": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 1,
+              "max_turns": 256,
+              "seed": 6313581,
+              "threads": 1,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "alternating_rm_plus"
+            },
+            "budget_ms": 30000
+          },
+          "runtime": {
+            "initialization_ms": 25.597105,
+            "enumeration_ms": 0.319553,
+            "payoff_estimation_ms": 26992.240049,
+            "regret_minimization_ms": 0.010795,
+            "total_ms": 27018.193705
+          },
+          "shape": [
+            214,
+            306
+          ],
+          "samples": 42142,
+          "truncations": 0,
+          "coverage_complete": false,
+          "solution": false
+        },
+        "candidate": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 1,
+              "max_turns": 256,
+              "seed": 6313581,
+              "threads": 1,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "alternating_rm_plus"
+            },
+            "budget_ms": 30000
+          },
+          "runtime": {
+            "initialization_ms": 36.839985,
+            "enumeration_ms": 0.364639,
+            "payoff_estimation_ms": 26984.690579,
+            "regret_minimization_ms": 0.010781,
+            "total_ms": 27021.917556999997
+          },
+          "shape": [
+            214,
+            306
+          ],
+          "samples": 41489,
+          "truncations": 0,
+          "coverage_complete": false,
+          "solution": false
+        }
+      }
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "runs": {
+        "candidate": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 1,
+              "max_turns": 256,
+              "seed": 6313581,
+              "threads": 1,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "alternating_rm_plus"
+            },
+            "budget_ms": 30000
+          },
+          "runtime": {
+            "initialization_ms": 38.966204999999995,
+            "enumeration_ms": 0.47849299999999995,
+            "payoff_estimation_ms": 27002.862248,
+            "regret_minimization_ms": 0.039931,
+            "total_ms": 27042.350827
+          },
+          "shape": [
+            214,
+            306
+          ],
+          "samples": 44929,
+          "truncations": 0,
+          "coverage_complete": false,
+          "solution": false
+        },
+        "baseline": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 1,
+              "max_turns": 256,
+              "seed": 6313581,
+              "threads": 1,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "alternating_rm_plus"
+            },
+            "budget_ms": 30000
+          },
+          "runtime": {
+            "initialization_ms": 26.322174,
+            "enumeration_ms": 0.38522300000000004,
+            "payoff_estimation_ms": 27014.257806,
+            "regret_minimization_ms": 0.011181,
+            "total_ms": 27040.980631
+          },
+          "shape": [
+            214,
+            306
+          ],
+          "samples": 42342,
+          "truncations": 0,
+          "coverage_complete": false,
+          "solution": false
+        }
+      }
+    }
+  ]
+}

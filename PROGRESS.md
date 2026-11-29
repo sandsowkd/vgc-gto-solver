@@ -374,7 +374,51 @@ time remained close to strict confirmation. All 98,304 games and both arms' 226,
 verification rollouts resolved. Retain both variants as experimental benchmark agents.
 Evidence is in `benchmarks/decision-evaluation/replacement-veto-turn/`.
 
-Next, test reusing the Greedy and Tactical feature cache and tie list allocations
-within a rollout. Clear their contents before each scoring decision and keep battle
-probes scoped to the original decision. Compare exact result hashes and fixed-work
-latency on Rain–sand, Gengar–snow, the saved knockout and Tactical control.
+## Reusing rollout scoring allocations
+
+Reuse the Greedy and Tactical feature cache and tie list allocations within a rollout,
+with contents cleared before each scoring call and probes scoped to each decision.
+Fixed-work output hashes matched on all four fixtures. Median time was 3.5% lower on
+Rain–sand, 3.8% lower on Gengar–snow and 4.4% lower on Tactical doubles. The fresh
+Gengar–snow two-pair median was 5.9% lower with overlapping ranges. The small knockout
+median rose 5.51 ms with overlapping ranges. The 30-second Gengar–snow coverage result
+was mixed across orderings (42,142 → 41,489 and 42,342 → 44,929 of 65,484). No rollouts
+were censored. All 35 Rust and seven Chromium tests passed. Eight pinned Showdown games
+matched across 146 states. Evidence is in `benchmarks/decision-evaluation/reused-rollout-scratch/`.
+Solver revision `0a3334c` is live at `https://jeremyhua.ng/vgc` through site revision
+`4142296`. The page, assets, API health, streamed 60×96 solve and phone-sized replacement
+workflow passed. All seven checked routes outside VGC matched their previous responses.
+
+## Two-trial terminal veto
+
+`replacement-veto-turn-short` keeps the first matched trial under each of Greedy and
+Tactical. On the three saved replays, it reduced verification rollouts from 112,432 to
+56,140 and wall time by 30–35% on the Sand positions and 3% on Snow. Rain–sand's opening
+choices and whole-game outcomes matched the four-trial rule. The held-out Greedy opening
+reference gained 0.33 points (+0.07 to +0.59), and the Tactical interval included zero.
+Snow lost about 0.30 opening points under both references. Whole-game intervals included
+zero on all three. All 98,304 played games and all verification rollouts resolved.
+Evidence is in `benchmarks/decision-evaluation/replacement-veto-turn-short/`.
+
+## Two-trial veto on full openings
+
+With 16,384 disjoint side-swapped pairs per opening against Tactical, two-trial veto
+changed utility by +0.01 points on Rain–sand, +0.22 on Gengar–snow and −0.02 on the
+held-out Gengar–sand matchup versus unrestricted entry plus turn. All predeclared
+empirical Bernstein intervals and all Hoeffding intervals included zero. Wall time
+rose 14–89%. All 196,608 games and 78,828 verification rollouts resolved. Keep the
+terminal veto experimental. Evidence is in `benchmarks/decision-evaluation/replacement-short-openings/`.
+
+## Live coverage on Gengar–snow
+
+One production request with the default 30-second budget resolved auto threads to two.
+The solve stream returned HTTP 200 in 28.70 seconds after covering 31,680 of 65,484
+action pairs (48.4%). The engine spent 27.01 seconds sampling. No sampled rollouts
+were censored. The final result contained coverage diagnostics and no strategy.
+The 13.9 MB response size and 28.70 seconds measure the API transfer. Browser parsing
+and rendering were outside this measurement.
+[Request settings and result](benchmarks/decision-evaluation/live-large-solve/gengar-snow.json)
+
+Next, remove the temporary move clone and heap target list from policy scoring.
+Compare fixed-work runtime and complete non-timing outputs against this revision on
+Rain–sand, Gengar–snow, the knockout fixture and the Tactical doubles control.

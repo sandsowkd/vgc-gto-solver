@@ -17,9 +17,15 @@ pub trait Policy {
     fn choose(&self, battle: &Battle, side: usize, rng: &mut Rng) -> crate::Result<JointAction>;
 }
 
+#[derive(Default)]
+pub(crate) struct PolicyScratch {
+    cache: HashMap<(usize, SlotChoice), Features>,
+    picks: Vec<usize>,
+}
+
 impl Policy for PolicyKind {
     fn choose(&self, b: &Battle, side: usize, rng: &mut Rng) -> crate::Result<JointAction> {
-        self.choose_with_probe(b, side, rng, &mut None)
+        self.choose_with_probe(b, side, rng, &mut None, &mut PolicyScratch::default())
     }
 }
 
@@ -28,12 +34,13 @@ impl PolicyKind {
         policies: [Self; 2],
         battle: &Battle,
         rngs: &mut [Rng; 2],
+        scratch: &mut PolicyScratch,
     ) -> crate::Result<[JointAction; 2]> {
         // Ninjask's damage probes restore their state and RNG after each calculation.
         let mut probe = None;
         Ok([
-            policies[0].choose_with_probe(battle, 0, &mut rngs[0], &mut probe)?,
-            policies[1].choose_with_probe(battle, 1, &mut rngs[1], &mut probe)?,
+            policies[0].choose_with_probe(battle, 0, &mut rngs[0], &mut probe, scratch)?,
+            policies[1].choose_with_probe(battle, 1, &mut rngs[1], &mut probe, scratch)?,
         ])
     }
 
@@ -43,6 +50,7 @@ impl PolicyKind {
         side: usize,
         rng: &mut Rng,
         probe: &mut Option<Battle>,
+        scratch: &mut PolicyScratch,
     ) -> crate::Result<JointAction> {
         // Enforce the interface invariant even when called from external library code.
         if b.sides.iter().any(|s| s.choice.is_some()) {
@@ -60,9 +68,10 @@ impl PolicyKind {
         // This avoids running expensive damage calculations once per joint action.
         let tactical = matches!(self, Self::Tactical);
         let probe = probe.get_or_insert_with(|| b.clone());
-        let mut cache = HashMap::new();
+        let PolicyScratch { cache, picks } = scratch;
+        cache.clear();
+        picks.clear();
         let mut best = f64::NEG_INFINITY;
-        let mut picks = Vec::new();
         for (index, a) in legal.iter().enumerate() {
             let mut damage = [0.0; 2];
             let mut ko = [0.0; 2];
@@ -197,25 +206,31 @@ mod tests {
     use crate::battle::Position;
 
     #[test]
-    fn paired_policies_match_separate_probes_and_rng_streams() {
+    fn reused_scratch_matches_fresh_scoring_across_decisions() {
         let position: Position =
             serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap();
-        let battle = position.build().unwrap();
+        let mut battle = position.build().unwrap();
         let policies = [PolicyKind::Greedy, PolicyKind::Tactical];
         let mut paired_rngs = [Rng::new(31), Rng::new(47)];
         let mut separate_rngs = paired_rngs.clone();
-        let separate = [
-            policies[0]
-                .choose(&battle, 0, &mut separate_rngs[0])
-                .unwrap(),
-            policies[1]
-                .choose(&battle, 1, &mut separate_rngs[1])
-                .unwrap(),
-        ];
-        assert_eq!(
-            PolicyKind::choose_pair(policies, &battle, &mut paired_rngs).unwrap(),
-            separate
-        );
+        let mut scratch = PolicyScratch::default();
+        for _ in 0..4 {
+            if battle.ended {
+                break;
+            }
+            let separate = [
+                policies[0]
+                    .choose(&battle, 0, &mut separate_rngs[0])
+                    .unwrap(),
+                policies[1]
+                    .choose(&battle, 1, &mut separate_rngs[1])
+                    .unwrap(),
+            ];
+            let paired =
+                PolicyKind::choose_pair(policies, &battle, &mut paired_rngs, &mut scratch).unwrap();
+            assert_eq!(paired, separate);
+            actions::apply(&mut battle, paired);
+        }
         assert_eq!(
             paired_rngs.map(|mut rng| rng.next_u64()),
             separate_rngs.map(|mut rng| rng.next_u64())

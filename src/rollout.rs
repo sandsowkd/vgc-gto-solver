@@ -1,7 +1,7 @@
 //! Terminal-utility sampling. A cutoff is censored, never silently a draw.
 use crate::{
     actions::{self, JointAction},
-    policy::PolicyKind,
+    policy::{PolicyKind, PolicyScratch},
 };
 use ninjask::{Battle, rng::Rng};
 use serde::Serialize;
@@ -49,6 +49,7 @@ pub fn play_controlled(
     let mut b = root.clone();
     b.rng = Rng::new(mix(seed));
     let mut prng = [Rng::new(mix(seed ^ 0xa1)), Rng::new(mix(seed ^ 0xb2))];
+    let mut scratch = PolicyScratch::default();
     let start = b.turn;
     let mut decisions = 0;
     if let Some(c) = first {
@@ -70,7 +71,7 @@ pub fn play_controlled(
                 cancelled_for_budget: true,
             });
         }
-        let choices = PolicyKind::choose_pair(policies, &b, &mut prng)?;
+        let choices = PolicyKind::choose_pair(policies, &b, &mut prng, &mut scratch)?;
         actions::apply(&mut b, choices);
         decisions += 1;
     }

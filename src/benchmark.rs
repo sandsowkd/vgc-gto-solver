@@ -174,6 +174,7 @@ pub enum Agent {
     ReplacementTieTurn,
     ReplacementConfirmedTurn,
     ReplacementVetoTurn,
+    ReplacementVetoTurnShort,
     Solver,
 }
 
@@ -201,10 +202,13 @@ fn choose(
             replacement_probe(b, side, rng, EntryHorizon::TurnOnMatchupTie, entry_probes)
         }
         Agent::ReplacementConfirmedTurn => {
-            replacement_confirmed_turn(b, side, rng, ConfirmationRule::RequireGain, entry_probes)
+            replacement_confirmed_turn(b, side, rng, ConfirmationRule::RequireGain, 2, entry_probes)
         }
         Agent::ReplacementVetoTurn => {
-            replacement_confirmed_turn(b, side, rng, ConfirmationRule::VetoLoss, entry_probes)
+            replacement_confirmed_turn(b, side, rng, ConfirmationRule::VetoLoss, 2, entry_probes)
+        }
+        Agent::ReplacementVetoTurnShort => {
+            replacement_confirmed_turn(b, side, rng, ConfirmationRule::VetoLoss, 1, entry_probes)
         }
         Agent::Solver => {
             let own = actions::legal(b, side);
@@ -508,6 +512,7 @@ fn replacement_confirmed_turn(
     side: usize,
     rng: &mut Rng,
     rule: ConfirmationRule,
+    trials_per_policy: usize,
     counts: &mut EntryProbeCounts,
 ) -> crate::Result<actions::JointAction> {
     if !can_probe_replacement(battle, side) {
@@ -524,8 +529,9 @@ fn replacement_confirmed_turn(
     let mut trials = Rng::new(rollout::mix(shadow.next_u64() ^ 0xab5c_b9d1_2e3f_4c77));
     let mut totals = [0.0; 2];
     for policy in [PolicyKind::Greedy, PolicyKind::Tactical] {
-        for _ in 0..2 {
-            let seed = trials.next_u64();
+        // Preserve each policy's seed assignment across verification budgets.
+        let seeds: [u64; 2] = std::array::from_fn(|_| trials.next_u64());
+        for seed in seeds.into_iter().take(trials_per_policy) {
             for (total, choice) in totals.iter_mut().zip([&static_choice, &turn_choice]) {
                 let mut first = [Vec::new(), Vec::new()];
                 first[side].clone_from(choice);

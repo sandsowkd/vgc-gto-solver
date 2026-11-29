@@ -332,6 +332,43 @@ caps. Elapsed times were 12.66 → 12.73 seconds on Snow, 18.58 → 17.93 on Rai
 and 18.53 → 18.85 on Gengar–sand. Both variants stay experimental.
 [Matched ties, runtime and raw outcomes](../benchmarks/decision-evaluation/replacement-veto-turn/)
 
+### Two-trial terminal veto
+
+`replacement-veto-turn-short` retains the first Greedy and first Tactical trial from
+the four-trial schedule. It uses the same cap fallback and keeps the one-turn choice
+on a tie. The replay check used the same seed, opponent and 8,192 pairs per fixture,
+with both arms on the same `0a3334c` rollout code.
+
+| Replay | Four-trial seconds | Two-trial seconds | Whole-game utility change |
+| --- | ---: | ---: | ---: |
+| Snow 275451887 | 12.32 | 11.90 | −0.14 pp |
+| Rain–sand 1389371860 | 16.11 | 10.55 | 0.00 pp |
+| Gengar–sand 1389371874 | 16.71 | 11.72 | +0.02 pp |
+
+All simultaneous whole-game intervals included zero. On Snow, weaker choices rose
+from 13 to 59 out of 8,192 and opening utility fell 0.29–0.30 points under the two
+independent references. Rain–sand matched the opening choices seed for seed. The
+Gengar–sand opening Greedy reference gained 0.33 points (+0.07 to +0.59), while the
+Tactical opening interval included zero. All 98,304 games resolved. The arms used
+112,432 and 56,140 verification rollouts respectively, without caps. The replay
+results justify testing complete openings. Both variants remain experimental.
+[Paired games and independent opening scores](../benchmarks/decision-evaluation/replacement-veto-turn-short/)
+
+The full-opening comparison used 16,384 disjoint pairs per fixture against Tactical
+with seed 12375217380293691764. Both agents ran on the same executable. The primary
+intervals use the predeclared empirical Bernstein method and are simultaneous at 95%.
+
+| Opening | Utility change vs unrestricted entry plus turn | Elapsed seconds |
+| --- | ---: | ---: |
+| Rain–sand | +0.01 pp (−0.18 to +0.20) | 24.53 → 46.33 |
+| Gengar–snow | +0.22 pp (−0.08 to +0.52) | 30.38 → 36.19 |
+| Gengar–sand | −0.02 pp (−0.22 to +0.17) | 21.74 → 24.88 |
+
+The predeclared and secondary Hoeffding intervals included zero in every case. All
+196,608 games and 78,828 internal verification rollouts resolved. This experiment
+showed higher runtime without a resolved whole-game gain. The veto stays experimental.
+[Disjoint paired games and interval audit](../benchmarks/decision-evaluation/replacement-short-openings/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.
@@ -519,6 +556,42 @@ seconds covered 39,953 versus 42,077 of 65,484 action pairs (61.0% versus 64.3%)
 Both runs returned coverage diagnostics. The measured gain applies to these runs and
 does not establish that the larger opening fits the same deadline on every host.
 [Raw timings and result hashes](../benchmarks/decision-evaluation/shared-rollout-probe/)
+
+### Reusing rollout scoring allocations
+
+The two policies share backing allocations for the feature cache and tied action list
+within each rollout. Each scoring call clears both containers before use. The damage
+probe remains scoped to a single decision. Tests compare against fresh scoring across
+multiple decisions and compare the next draws from both policy RNG streams.
+
+All fixed-work outputs except timing matched the `de46b00` baseline on four fixtures,
+with zero censored rollouts. Three alternating one-thread pairs used seed 6313504 for
+Greedy and seed 6313505 for Tactical.
+
+| Position | Rollouts per action pair | Fresh allocations median | Reused allocations median |
+| --- | ---: | ---: | ---: |
+| Rain–sand opening | 1 | 11.19 s | 10.79 s |
+| Gengar–snow opening | 1 | 41.32 s | 39.75 s |
+| Knockout replacement | 128 | 98.14 ms | 103.65 ms |
+| Tactical doubles control | 8 | 6.54 s | 6.25 s |
+
+The opening timing ranges were disjoint in this batch. The small knockout ranges
+overlapped and its median rose 5.51 ms. A two-pair Gengar–snow confirmation at seed
+6313581 reduced the median from 43.85 to 41.27 seconds with overlapping timing ranges
+and identical output. At the 30-second, one-thread limit, the two application orders
+gave 42,142 → 41,489 and 42,342 → 44,929 covered pairs out of 65,484. All four solves
+returned coverage diagnostics. The time-limited coverage effect remains uncertain.
+[Fixed-work timing and result hashes](../benchmarks/decision-evaluation/reused-rollout-scratch/)
+
+### Production coverage on Gengar–snow
+
+One default solve request at deployed revision `0a3334c` used two threads and returned
+after 28.70 seconds with 31,680 of 65,484 action pairs covered. Native sampling took
+27.01 seconds. All completed rollouts resolved, but the incomplete payoff matrix
+produced coverage diagnostics and no mixed strategy. The 13.9 MB stream arrived within
+30 seconds at the HTTP client. Browser parsing and rendering were outside the measured
+time. Host scheduling and request latency can vary.
+[Request settings and result](../benchmarks/decision-evaluation/live-large-solve/gengar-snow.json)
 
 ### Spread damage batching trial
 

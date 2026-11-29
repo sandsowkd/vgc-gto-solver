@@ -1,0 +1,57 @@
+{
+  "seed": 12375217380293691764,
+  "pairs": 16384,
+  "opponents": [
+    "tactical"
+  ],
+  "independent_of": [
+    {
+      "sha256": "c59f3b12c860d9d962b71621ff38b01274bd97bde1b261d7d28cc575c3373f43",
+      "batches": [
+        {
+          "seed": 1389371891,
+          "pairs": 16384
+        }
+      ]
+    },
+    {
+      "sha256": "d40cf95107922df62776bf34aac890b3f09e5d61989fd2ecb41950a0eb51367f",
+      "batches": [
+        {
+          "seed": 6324738598970211076,
+          "pairs": 16384
+        }
+      ]
+    },
+    {
+      "sha256": "9f73bcef04563777d78c2bd1620118da5372b6b5573456c47fd44e3fd8f7a4ab",
+      "batches": [
+        {
+          "seed": 16032759598261331037,
+          "pairs": 16384
+        }
+      ]
+    },
+    {
+      "sha256": "39eb0ef5bdc99d77160d5d2bf757e4efed2d2a4a9d8457b5ec268ee8e7d240be",
+      "batches": [
+        {
+          "seed": 10863910306725281011,
+          "pairs": 8192
+        }
+      ]
+    },
+    {
+      "sha256": "e958028c82c5161e9a9926262edd3a6ce11915cc42407b332f6bf21a175bc623",
+      "batches": [
+        {
+          "seed": 1389371890,
+          "pairs": 16384
+        }
+      ]
+    }
+  ],
+  "binary_sha256": "37a3213674df4401c00ad288cb5cb1b0aaa0f3b1d04f6acad248f5baf4162824",
+  "solver_revision": "13b1a40896317f23cd6e04a6d2cdcfa2c52bc4f7",
+  "primary_interval": "empirical Bernstein"
+}

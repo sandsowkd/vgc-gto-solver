@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "source_sha256": "92086d72b62180e0bcd9aa0b159c0a7521c111499e90ada6a6ce0d833d435740",
+  "baseline": "replacement-entry-turn",
+  "candidate": "replacement-veto-turn-short",
+  "seed": 12375217380293691764,
+  "confidence": 0.95,
+  "method": "Two one-sided empirical Bernstein bounds on paired censoring endpoints, simultaneous across this report",
+  "method_reference": "https://arxiv.org/abs/0907.3740",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "tactical",
+      "pairs": 16384,
+      "utility_change": 9.1552734375e-05,
+      "censoring_endpoints": [
+        9.1552734375e-05,
+        9.1552734375e-05
+      ],
+      "hoeffding_interval_95": [
+        -0.024083033366168148,
+        0.024266138834918148
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.0018338946174754835,
+        0.0020170000862254835
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "opponent": "tactical",
+      "pairs": 16384,
+      "utility_change": 0.002166748046875,
+      "censoring_endpoints": [
+        0.002166748046875,
+        0.002166748046875
+      ],
+      "hoeffding_interval_95": [
+        -0.022007838053668148,
+        0.026341334147418148
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.0008186458027225471,
+        0.005152141896472547
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+      "fixture_sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d",
+      "opponent": "tactical",
+      "pairs": 16384,
+      "utility_change": -0.000244140625,
+      "censoring_endpoints": [
+        -0.000244140625,
+        -0.000244140625
+      ],
+      "hoeffding_interval_95": [
+        -0.024418726725543148,
+        0.023930445475543148
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.0021832951074137134,
+        0.0016950138574137136
+      ]
+    }
+  ]
+}
