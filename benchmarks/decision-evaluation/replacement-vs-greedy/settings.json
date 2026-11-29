@@ -1,0 +1,11 @@
+{
+  "solver_revision": "1ebd4cb7898141cf9ba768207214c44f84c88431",
+  "protocol_revision": "85c7aba31c6cdaee17d9daf44c7125d09cab46b2",
+  "solver_binary_sha256": "1992390372140fdc2e50583a9c3a1095992f3ec0fb2de327d349ae4b95dbbd7c",
+  "seed": 1389371891,
+  "pairs": 16384,
+  "opponents": [
+    "greedy",
+    "tactical"
+  ]
+}

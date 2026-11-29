@@ -3,6 +3,7 @@
 
 import argparse
 from collections import Counter
+import gzip
 import hashlib
 import json
 import math
@@ -10,6 +11,32 @@ from pathlib import Path
 import subprocess
 
 from evaluate_strategy import ROOT, binary_digest, positive_int, require, save_report
+
+
+def seed_batches_overlap(seed, pairs, other_seed, other_pairs):
+    if pairs > other_pairs:
+        seed, other_seed = other_seed, seed
+        pairs, other_pairs = other_pairs, pairs
+    # The native match loop mixes seed ^ pair_index with a bijective mixer.
+    # Test the inputs to that mixer, including batches that are not powers of two.
+    return any((seed ^ index ^ other_seed) < other_pairs for index in range(pairs))
+
+
+def verify_independent_batches(paths, seed, pairs):
+    checked = []
+    for path in paths:
+        raw = path.read_bytes()
+        reference = json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw)
+        require(reference["status"] == "complete" and reference["matches"],
+                f"Expected a completed paired report: {path}")
+        settings = sorted({(case[arm]["seed"], case[arm]["side_swapped_pairs"])
+                           for case in reference["matches"] for arm in ("baseline", "candidate")})
+        for other_seed, other_pairs in settings:
+            require(not seed_batches_overlap(seed, pairs, other_seed, other_pairs),
+                    f"Pair seeds overlap {path} (seed {other_seed}, {other_pairs} pairs)")
+        checked.append({"sha256": hashlib.sha256(raw).hexdigest(),
+                        "batches": [{"seed": s, "pairs": n} for s, n in settings]})
+    return checked
 
 
 def run_match(binary, frozen_digest, fixture, fixture_digest, agent, opponent, args):
@@ -104,10 +131,16 @@ def main():
     parser.add_argument("--timeout", type=positive_int, default=300, help="Wall-clock seconds per match")
     parser.add_argument("--record-opening-replacements", action="store_true",
                         help="Record both assignments' opening choice on unilateral replacement fixtures")
+    parser.add_argument("--independent-of", action="append", type=Path, default=[],
+                        help="Reject pair-seed reuse with a completed match report (repeatable)")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not 0 <= args.seed < 2**64:
         parser.error("--seed must be a u64")
+    try:
+        independent_of = verify_independent_batches(args.independent_of, args.seed, args.pairs)
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        parser.error(str(error))
     binary = args.binary.resolve()
     baseline_binary = args.baseline_binary.resolve() if args.baseline_binary else binary
     binary_digests = {"candidate": binary_digest(binary), "baseline": binary_digest(baseline_binary)}
@@ -129,6 +162,8 @@ def main():
         "interval_method": "Simultaneous 95% Hoeffding on side-swapped, matched-seed utility changes",
         "matches": [],
     }
+    if independent_of:
+        report["independent_of"] = independent_of
     save_report(output, report)
     for fixture, digest in fixture_digests.items():
         for opponent in report["opponents"]:

@@ -277,7 +277,84 @@ ranges. In the 30-second single-thread check, Gengar–snow coverage rose from 3
 65,484 cells (61.0%) to 42,077 (64.3%). Both runs returned coverage diagnostics. All 35
 Rust tests and seven Chromium tests passed, and eight pinned Showdown replays agreed
 on 146 states.
+Solver revision `1ebd4cb` is live at `https://jeremyhua.ng/vgc` through site revision
+`e72b189`. The live page, assets, API health, 60×96 streamed solve and 390-pixel replacement
+workflow passed. All seven checked routes outside VGC matched their previous responses.
 
-Next, collect the first unilateral single-slot replacement actually chosen by the sand
-player in side-swapped published rain–sand games. This targets the assignment where
-unrestricted entry plus turn gained utility after rain's opening replacement.
+## Single-slot Sand replacement audit
+
+The collector can filter by the original player and require the same single active
+slot in every legal replacement. It reproduced its default Rain–sand output byte
+for byte. In 32 policy-assignment scans, 23 reached an eligible Sand replacement,
+yielding 12 unique replays. Nine finished before one occurred. No scan was capped.
+
+Static scoring selected Armarouge in every replay. Entry plus turn sometimes chose
+Salamence, and three whole-game comparisons against Tactical had positive simultaneous
+95% intervals. The largest gain was 42.91 points (37.42 to 48.40). Both independent
+terminal references showed a positive opening change on four positions. On the strongest
+fixture the reference model estimated Salamence at 99.98–100% versus Armarouge at
+1.90–63.94%, depending on follow-up policy. The 196,608 reference rollouts and 196,608
+played games all resolved. All 35 Rust tests passed. Evidence is in
+`benchmarks/decision-evaluation/sand-knockouts/`.
+
+## Gengar–sand matchup check
+
+The frozen Gengar and Sand teams were combined without set or lead changes. Only two
+of 32 side-swapped scans reached an eligible Sand replacement, and both were distinct.
+On one replay the Greedy reference gave entry plus turn +5.32 opening utility points
+(95% interval +1.25 to +9.39). The Tactical reference interval included zero. Neither
+replay showed a resolved whole-game change. Across full openings, entry plus turn
+gave +0.53 points versus static scoring against Tactical (−1.59 to +2.66), taking 21.67
+seconds versus 17.27. All 98,304 played games and 32,768 terminal reference rollouts
+resolved. Evidence is in `benchmarks/decision-evaluation/gengar-sand-holdout/`.
+
+## Entry plus turn against Greedy
+
+The direct comparison used the `1ebd4cb` CLI, four openings, both opponents and 16,384
+side-swapped pairs per case at seed 1389371891. Gengar–snow gained 4.42 utility points
+against Greedy (simultaneous 95% interval +1.77 to +7.07) and 4.68 against Tactical
+(+2.02 to +7.33). All six other intervals included zero. Elapsed time rose 24–59%.
+All 524,288 games resolved, and paired outcomes are in
+`benchmarks/decision-evaluation/replacement-vs-greedy/`. Keep entry plus turn experimental.
+
+## Variance-sensitive paired intervals
+
+`scripts/audit_paired_intervals.py` checks archived pair outcomes and adds fixed-work
+empirical Bernstein intervals. It keeps both assignments from a seed together and uses
+lower and upper outcome bounds for censored pairs. The audit reproduced the original
+point estimates and Hoeffding intervals byte for byte on rerun. The new intervals were
+71–86% narrower on the eight direct comparisons. As a retrospective check, they showed
+small positive changes against Tactical on rain–sand and Trick Room–rain.
+
+## Independent seed batches and Tactical confirmation
+
+The planned confirmation at seed 1389371892 was an exact permutation of the previous
+batch at 1389371891. The native mixer receives `seed XOR pair_index`, and the two
+16,384-pair ranges matched. The evaluator now accepts `--independent-of` and rejects
+overlap before launching a match, while preserving the legacy scheme for archival
+reproduction. The rejected result and pair permutation are documented.
+
+A disjoint batch at seed 16032759598261331037 confirmed the two Tactical changes under
+the predeclared variance-sensitive method. Rain–sand gained 0.66 points (simultaneous
+95% interval +0.28 to +1.04) and Trick Room–rain gained 0.74 points (+0.39 to +1.10).
+The Hoeffding intervals still included zero. Elapsed time rose 47–61%, and all 131,072
+games resolved. Evidence is in `benchmarks/decision-evaluation/tactical-replacement-confirmation/`.
+
+## Independent Gengar–snow confirmation
+
+At disjoint seed 6324738598970211076, entry plus turn gained 4.61 utility points
+against Greedy (simultaneous 95% Hoeffding interval +2.30 to +6.92) and 4.90 against
+Tactical (+2.59 to +7.21). This repeats the result across two independent batches
+with both opponents. The confirmation took 37–40% longer than Greedy. All 131,072
+games resolved. Keep entry plus turn experimental while testing the cost of wider
+use. Evidence is in `benchmarks/decision-evaluation/gengar-snow-confirmation/`.
+
+Next, test terminal verification only when entry plus turn and static scoring disagree.
+Use two matched terminal rollouts per action under Greedy and two under Tactical,
+sharing the two compared actions' battle seeds while separating probe and live game
+RNG. Begin with Snow replay `gengar-snow-275451887-greedy.json`, Sand replay
+`sand-1389371860-greedy.json`, and held-out Sand replay `sand-1389371874-greedy.json`.
+Compare with unrestricted entry plus turn against Tactical at seed
+10863910306725281011 with 8,192 pairs per replay and `--independent-of` the saved
+comparisons. Score the opening mixes against their archived terminal matrices. Test
+full published openings only if the replay result justifies the added computation.

@@ -1,0 +1,239 @@
+{
+  "status": "complete",
+  "match_sha256": "1a55ebdc1cac9c24669286e792645392abd52cab5580b134ccc3f8bfdd225cb9",
+  "reference_sha256": [
+    "dae0965d630dc5f887dc31446138a3a3af3615b5db59780b4c3624aea6a7b8de",
+    "4d7b5c271453d0a16b1cc9b588d38c9d720af44cd7aa18a94394e602c7c664b0"
+  ],
+  "arms": {
+    "baseline": "replacement-matchup",
+    "candidate": "replacement-entry-turn"
+  },
+  "seed": 981650320,
+  "pairs": 4096,
+  "interval_method": "Simultaneous 95% Hoeffding over fixed-count terminal reference cells, conditional on the recorded opening mixes",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          3141,
+          955
+        ]
+      },
+      "different_opening_choices": 3141,
+      "references": [
+        {
+          "report_sha256": "dae0965d630dc5f887dc31446138a3a3af3615b5db59780b4c3624aea6a7b8de",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215412,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.96484375,
+            0.8955078125
+          ],
+          "action_intervals_95": [
+            [
+              0.9383080995169827,
+              0.9913794004830173
+            ],
+            [
+              0.8689721620169827,
+              0.9220434629830173
+            ]
+          ],
+          "baseline": {
+            "utility": 0.8955078125,
+            "interval_95": [
+              0.8689721620169827,
+              0.9220434629830173
+            ]
+          },
+          "candidate": {
+            "utility": 0.9486777782440186,
+            "interval_95": [
+              0.9221421277610012,
+              0.9752134287270359
+            ]
+          },
+          "change": {
+            "utility": 0.053169965744018555,
+            "interval_95": [
+              0.012472466638961288,
+              0.09386746484907582
+            ]
+          }
+        },
+        {
+          "report_sha256": "4d7b5c271453d0a16b1cc9b588d38c9d720af44cd7aa18a94394e602c7c664b0",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215413,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.8935546875,
+            0.89306640625
+          ],
+          "action_intervals_95": [
+            [
+              0.8670190370169827,
+              0.9200903379830173
+            ],
+            [
+              0.8665307557669827,
+              0.9196020567330173
+            ]
+          ],
+          "baseline": {
+            "utility": 0.89306640625,
+            "interval_95": [
+              0.8665307557669827,
+              0.9196020567330173
+            ]
+          },
+          "candidate": {
+            "utility": 0.893440842628479,
+            "interval_95": [
+              0.8669051921454617,
+              0.9199764931114963
+            ]
+          },
+          "change": {
+            "utility": 0.0003744363784790039,
+            "interval_95": [
+              -0.04032306272657826,
+              0.04107193548353627
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          4096,
+          0
+        ],
+        "candidate": [
+          3680,
+          416
+        ]
+      },
+      "different_opening_choices": 416,
+      "references": [
+        {
+          "report_sha256": "dae0965d630dc5f887dc31446138a3a3af3615b5db59780b4c3624aea6a7b8de",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215412,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9734643495169827,
+              1
+            ],
+            [
+              0.9734643495169827,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9734643495169827,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9734643495169827,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.002695027002181452,
+              0.002695027002181452
+            ]
+          }
+        },
+        {
+          "report_sha256": "4d7b5c271453d0a16b1cc9b588d38c9d720af44cd7aa18a94394e602c7c664b0",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215413,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9734643495169827,
+              1
+            ],
+            [
+              0.9734643495169827,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9734643495169827,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9734643495169827,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.002695027002181452,
+              0.002695027002181452
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

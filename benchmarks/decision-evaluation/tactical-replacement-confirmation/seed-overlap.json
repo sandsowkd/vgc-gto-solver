@@ -1,0 +1,21 @@
+{
+  "archived_report_sha256": "c59f3b12c860d9d962b71621ff38b01274bd97bde1b261d7d28cc575c3373f43",
+  "reordered_report_sha256": "53add82b9c9190806b0f78d5be6d3efdafc39f3eedfd7b20186be26c7d9832b7",
+  "archive_seed": 1389371891,
+  "rejected_confirmation_seed": 1389371892,
+  "pair_index_xor_mask": 7,
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "tactical",
+      "identical_pairs_per_arm_after_xor_permutation": 16384
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/trick-room-rain.json",
+      "fixture_sha256": "6b7f7719631eaf2379e220f0bb0c9fb6a1624ea96652b090343dae7a41ca20d2",
+      "opponent": "tactical",
+      "identical_pairs_per_arm_after_xor_permutation": 16384
+    }
+  ]
+}

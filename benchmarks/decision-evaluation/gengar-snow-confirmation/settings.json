@@ -1,0 +1,30 @@
+{
+  "solver_revision": "1ebd4cb7898141cf9ba768207214c44f84c88431",
+  "protocol_revision": "c80e5db18b034dcc15fb1cc4f973483aedb6b1ac",
+  "seed": 6324738598970211076,
+  "pairs": 16384,
+  "opponents": [
+    "greedy",
+    "tactical"
+  ],
+  "independent_of": [
+    {
+      "sha256": "c59f3b12c860d9d962b71621ff38b01274bd97bde1b261d7d28cc575c3373f43",
+      "batches": [
+        {
+          "seed": 1389371891,
+          "pairs": 16384
+        }
+      ]
+    },
+    {
+      "sha256": "9f73bcef04563777d78c2bd1620118da5372b6b5573456c47fd44e3fd8f7a4ab",
+      "batches": [
+        {
+          "seed": 16032759598261331037,
+          "pairs": 16384
+        }
+      ]
+    }
+  ]
+}

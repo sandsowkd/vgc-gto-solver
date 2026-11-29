@@ -1,0 +1,34 @@
+{
+  "target_player": 2,
+  "single_slot": true,
+  "collection_seed_start": 1389371870,
+  "collection_seed_count": 16,
+  "replay_match_pairs": 4096,
+  "replay_match_seed": 981650320,
+  "opening_match_pairs": 16384,
+  "opening_match_seed": 1389371890,
+  "opponent": "tactical",
+  "reference_samples_per_action": 4096,
+  "reference_seeds": {
+    "greedy": 785215412,
+    "tactical": 785215413
+  },
+  "roster_sources": [
+    {
+      "source": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "source_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "team": 1
+    },
+    {
+      "source": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "source_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "team": 2
+    }
+  ],
+  "opening": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+  "opening_sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d",
+  "solver_revision": "1ebd4cb7898141cf9ba768207214c44f84c88431",
+  "solver_binary_sha256": "1992390372140fdc2e50583a9c3a1095992f3ec0fb2de327d349ae4b95dbbd7c",
+  "collector_revision": "11368a9cfde6882a4794a1d490a758f3cda9e3f8",
+  "collector_binary_sha256": "87b99ba76c077b283c2d684d5093e917deb5cad38eff8e023b21454cc3ab214d"
+}

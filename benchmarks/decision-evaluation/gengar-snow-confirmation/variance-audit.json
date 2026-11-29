@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "source_sha256": "d40cf95107922df62776bf34aac890b3f09e5d61989fd2ecb41950a0eb51367f",
+  "baseline": "greedy",
+  "candidate": "replacement-entry-turn",
+  "seed": 6324738598970211076,
+  "confidence": 0.95,
+  "method": "Two one-sided empirical Bernstein bounds on paired censoring endpoints, simultaneous across this report",
+  "method_reference": "https://arxiv.org/abs/0907.3740",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "opponent": "greedy",
+      "pairs": 16384,
+      "utility_change": 0.04608154296875,
+      "censoring_endpoints": [
+        0.04608154296875,
+        0.04608154296875
+      ],
+      "hoeffding_interval_95": [
+        0.022953305667175027,
+        0.06920978027032497
+      ],
+      "empirical_bernstein_interval_95": [
+        0.0394135609569247,
+        0.0527495249805753
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "opponent": "tactical",
+      "pairs": 16384,
+      "utility_change": 0.04901123046875,
+      "censoring_endpoints": [
+        0.04901123046875,
+        0.04901123046875
+      ],
+      "hoeffding_interval_95": [
+        0.025882993167175027,
+        0.07213946777032497
+      ],
+      "empirical_bernstein_interval_95": [
+        0.042469926874283755,
+        0.055552534063216245
+      ]
+    }
+  ]
+}

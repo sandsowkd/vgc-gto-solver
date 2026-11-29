@@ -1,6 +1,10 @@
 //! Collect replayable, uncontested knockout decisions from seeded policy games.
 use clap::Parser;
-use ninjask::{Battle, rng::Rng, state::RequestState};
+use ninjask::{
+    Battle,
+    rng::Rng,
+    state::{RequestState, SlotChoice},
+};
 use serde::Serialize;
 use std::{fs, path::PathBuf};
 use vgc_gto_solver::{
@@ -15,6 +19,12 @@ struct Args {
     opening: PathBuf,
     #[arg(long, required = true)]
     seed: Vec<u64>,
+    /// Collect decisions for this original team, across both policy assignments.
+    #[arg(long, value_parser = clap::value_parser!(u8).range(1..=2))]
+    player: Option<u8>,
+    /// Require every legal choice to replace the same single active slot.
+    #[arg(long)]
+    single_slot: bool,
 }
 
 #[derive(Serialize)]
@@ -34,7 +44,16 @@ struct Game {
     replacement: Option<Replacement>,
 }
 
-fn replacement_choices(battle: &Battle) -> Option<(usize, Vec<String>)> {
+fn single_switch_slot(action: &[SlotChoice]) -> Option<usize> {
+    let mut slots = action
+        .iter()
+        .enumerate()
+        .filter_map(|(slot, choice)| matches!(choice, SlotChoice::Switch { .. }).then_some(slot));
+    let slot = slots.next()?;
+    slots.next().is_none().then_some(slot)
+}
+
+fn replacement_choices(battle: &Battle, args: &Args) -> Option<(usize, Vec<String>)> {
     if battle.request != RequestState::Switch || !battle.queue.is_empty() {
         return None;
     }
@@ -43,20 +62,35 @@ fn replacement_choices(battle: &Battle) -> Option<(usize, Vec<String>)> {
         [false, true] => 1,
         _ => return None,
     };
-    if battle.sides[side].revival.iter().any(|&revive| revive) {
+    if args
+        .player
+        .is_some_and(|player| usize::from(player) != side + 1)
+        || battle.sides[side].revival.iter().any(|&revive| revive)
+    {
         return None;
     }
     let actions = actions::legal(battle, side);
-    (actions.len() > 1).then(|| {
-        let choices = actions.iter().map(|action| battle.choice_string(action));
-        (side, choices.collect())
-    })
+    if actions.len() < 2 {
+        return None;
+    }
+    if args.single_slot {
+        let slot = single_switch_slot(&actions[0])?;
+        if actions
+            .iter()
+            .any(|action| single_switch_slot(action) != Some(slot))
+        {
+            return None;
+        }
+    }
+    let choices = actions.iter().map(|action| battle.choice_string(action));
+    Some((side, choices.collect()))
 }
 
 fn collect(
     opening: &Position,
     seed: u64,
     policies: [PolicyKind; 2],
+    args: &Args,
 ) -> vgc_gto_solver::Result<Game> {
     let mut position = opening.clone();
     position.seed = seed;
@@ -70,7 +104,7 @@ fn collect(
         replacement: None,
     };
     while !battle.ended && game.decisions < 128 {
-        if let Some((side, choices)) = replacement_choices(&battle) {
+        if let Some((side, choices)) = replacement_choices(&battle, args) {
             let replayed = position.build()?;
             if replayed.state_key() != battle.state_key()
                 || replayed.rng.clone().next_u64() != battle.rng.clone().next_u64()
@@ -115,9 +149,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
     let mut games = Vec::new();
     use PolicyKind::{Greedy, Tactical};
-    for seed in args.seed {
+    for &seed in &args.seed {
         for policies in [[Greedy, Tactical], [Tactical, Greedy]] {
-            games.push(collect(&opening, seed, policies)?);
+            games.push(collect(&opening, seed, policies, &args)?);
         }
     }
     println!("{}", serde_json::to_string_pretty(&games)?);

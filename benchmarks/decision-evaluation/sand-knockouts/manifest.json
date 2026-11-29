@@ -1,0 +1,548 @@
+{
+  "target_player": 2,
+  "single_slot": true,
+  "collection_seed_start": 1389371854,
+  "collection_seed_count": 16,
+  "match_pairs": 4096,
+  "match_seed": 981650319,
+  "opponent": "tactical",
+  "reference_samples_per_action": 4096,
+  "reference_seeds": {
+    "greedy": 785215410,
+    "tactical": 785215411
+  },
+  "baseline_revision": "1ebd4cb7898141cf9ba768207214c44f84c88431",
+  "opening": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+  "opening_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+  "solver_binary_sha256": "1992390372140fdc2e50583a9c3a1095992f3ec0fb2de327d349ae4b95dbbd7c",
+  "collector_binary_sha256": "87b99ba76c077b283c2d684d5093e917deb5cad38eff8e023b21454cc3ab214d",
+  "games": [
+    {
+      "seed": 1389371854,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371854-greedy.json",
+        "fixture_sha256": "c53d25f830f8e66f642c4be2fa4b2e25af639c8441f5b0c297c3c86585399e6f"
+      }
+    },
+    {
+      "seed": 1389371854,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371854-greedy.json",
+        "fixture_sha256": "c53d25f830f8e66f642c4be2fa4b2e25af639c8441f5b0c297c3c86585399e6f"
+      }
+    },
+    {
+      "seed": 1389371855,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371855-greedy.json",
+        "fixture_sha256": "2f2f4145b5b2dc19f101c654a69acc5f516047084926d73f555b7e0266d90298"
+      }
+    },
+    {
+      "seed": 1389371855,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371855-greedy.json",
+        "fixture_sha256": "2f2f4145b5b2dc19f101c654a69acc5f516047084926d73f555b7e0266d90298"
+      }
+    },
+    {
+      "seed": 1389371856,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 6,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 4,
+        "choices": [
+          "pass, switch 3",
+          "pass, switch 4"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371856-greedy.json",
+        "fixture_sha256": "cbcec5c17bcd5a92b177d7b32edd4b7df49cac4bcefe2a6c217947fc5111e7d1"
+      }
+    },
+    {
+      "seed": 1389371856,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371857,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371857-greedy.json",
+        "fixture_sha256": "c20de754e00d94a73ed58d17d52923c55993beaa8df6d863a478438235996790"
+      }
+    },
+    {
+      "seed": 1389371857,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371857-greedy.json",
+        "fixture_sha256": "c20de754e00d94a73ed58d17d52923c55993beaa8df6d863a478438235996790"
+      }
+    },
+    {
+      "seed": 1389371858,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371858-greedy.json",
+        "fixture_sha256": "9a5e8d2fd3a7c1d49d612cb99d3fee8aff894aa44ec8337efff4a9a4d7c6cdc4"
+      }
+    },
+    {
+      "seed": 1389371858,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371858-greedy.json",
+        "fixture_sha256": "9a5e8d2fd3a7c1d49d612cb99d3fee8aff894aa44ec8337efff4a9a4d7c6cdc4"
+      }
+    },
+    {
+      "seed": 1389371859,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 7,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 5,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371859-greedy.json",
+        "fixture_sha256": "9a453b491a9b6a763a9a4ecb87310a7f9662760178b88b22cf5992d63c8e8b20"
+      }
+    },
+    {
+      "seed": 1389371859,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 5,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371859-greedy.json",
+        "fixture_sha256": "9a453b491a9b6a763a9a4ecb87310a7f9662760178b88b22cf5992d63c8e8b20"
+      }
+    },
+    {
+      "seed": 1389371860,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "pass, switch 3",
+          "pass, switch 4"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371860-greedy.json",
+        "fixture_sha256": "69ec7799d0a5b7218a3c855182008b7df1468e85eac71fdedae6a8423c493ddd"
+      }
+    },
+    {
+      "seed": 1389371860,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "pass, switch 3",
+          "pass, switch 4"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371860-greedy.json",
+        "fixture_sha256": "69ec7799d0a5b7218a3c855182008b7df1468e85eac71fdedae6a8423c493ddd"
+      }
+    },
+    {
+      "seed": 1389371861,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371861-greedy.json",
+        "fixture_sha256": "1ecd96892529ff108dc07f15b64addadf213b62b514db691bcaa1957f914dd33"
+      }
+    },
+    {
+      "seed": 1389371861,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371861-greedy.json",
+        "fixture_sha256": "1ecd96892529ff108dc07f15b64addadf213b62b514db691bcaa1957f914dd33"
+      }
+    },
+    {
+      "seed": 1389371862,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371862,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371863,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371863-greedy.json",
+        "fixture_sha256": "cb247b7652639a2c9b9a869f8be5607711ed1e361a1892df4aa285f2360b61b4"
+      }
+    },
+    {
+      "seed": 1389371863,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371863-greedy.json",
+        "fixture_sha256": "cb247b7652639a2c9b9a869f8be5607711ed1e361a1892df4aa285f2360b61b4"
+      }
+    },
+    {
+      "seed": 1389371864,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371864-greedy.json",
+        "fixture_sha256": "6911f30afbcffa134815ac212b1e8b0db93a31ad027ea5970d1d29ddfc09056d"
+      }
+    },
+    {
+      "seed": 1389371864,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371864-greedy.json",
+        "fixture_sha256": "6911f30afbcffa134815ac212b1e8b0db93a31ad027ea5970d1d29ddfc09056d"
+      }
+    },
+    {
+      "seed": 1389371865,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371865,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371866,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371866,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371867,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371867,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371868,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371868-greedy.json",
+        "fixture_sha256": "8db9c7ac5eeebc6c12e90fb74e9b6ee5f942d8a97a4da772178e4d357c92ffd1"
+      }
+    },
+    {
+      "seed": 1389371868,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371868-greedy.json",
+        "fixture_sha256": "8db9c7ac5eeebc6c12e90fb74e9b6ee5f942d8a97a4da772178e4d357c92ffd1"
+      }
+    },
+    {
+      "seed": 1389371869,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371869-greedy.json",
+        "fixture_sha256": "7cc0392ab000116f5098cb9bc1f9f22b2222d3f476f995c5904f61e60388eee5"
+      }
+    },
+    {
+      "seed": 1389371869,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371869-greedy.json",
+        "fixture_sha256": "7cc0392ab000116f5098cb9bc1f9f22b2222d3f476f995c5904f61e60388eee5"
+      }
+    }
+  ]
+}

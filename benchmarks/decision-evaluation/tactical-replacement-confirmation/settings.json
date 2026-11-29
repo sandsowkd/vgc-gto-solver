@@ -1,0 +1,11 @@
+{
+  "seed": 16032759598261331037,
+  "pairs": 16384,
+  "baseline": "greedy",
+  "candidate": "replacement-entry-turn",
+  "opponent": "tactical",
+  "primary_interval": "Empirical Bernstein over the two predeclared fixture comparisons",
+  "rejected_seed": 1389371892,
+  "protocol_revision": "c24c04ea4e3f16e3a1e8c033f982c47194099e3f",
+  "solver_revision": "1ebd4cb7898141cf9ba768207214c44f84c88431"
+}

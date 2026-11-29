@@ -189,6 +189,110 @@ static scoring in these measurements. Restricting simulation to static ties rest
 best observed Snow opening and gave up the whole-game gain on rain–sand. It stays
 experimental. [Paired games, opening traces and scores](../benchmarks/decision-evaluation/replacement-tie-turn/)
 
+### Sand single-slot replacements
+
+`collect_replacements --player 2 --single-slot` filters for the Sand team on the
+published rain–sand fixture. Every accepted choice must fill the same single active
+slot, with at least two engine-legal alternatives and no pending opponent choice.
+Across both policy assignments and seeds 1389371854–1389371869, 23 games reached a
+qualifying position and nine ended first. There were no caps and 12 distinct replays.
+
+The `1ebd4cb` research CLI compared static scoring with entry plus turn from these
+replays against Tactical, with 4,096 side-swapped pairs per fixture and seed 981650319.
+Static scoring always chose Armarouge on the Sand assignment. Entry plus turn switched
+to Salamence on 1,129–3,682 of 4,096 Sand starts per replay. Three whole-game intervals
+excluded zero, all favoring entry plus turn. The two biggest changes were +27.51 points
+(simultaneous 95% interval +22.02 to +33.01) and +42.91 (+37.42 to +48.40).
+
+The independent Greedy and Tactical references each used 4,096 terminal rollouts per
+action. Their simultaneous bounds both favored entry plus turn's recorded opening
+mix on four replays. On the strongest replay, the Greedy model estimated Salamence
+at 100.00% and Armarouge at 63.94%. The Tactical model estimated 99.98% and 1.90%.
+All 196,608 reference rollouts and 196,608 played games resolved. Static run times
+ranged from 0.60 to 1.93 seconds per replay and entry plus turn from 1.12 to 3.03.
+The data isolates decisions with this Sand roster after an eligible knockout against
+Rain. The results need a different matchup to assess generalization.
+[Frozen replays, terminal references and paired games](../benchmarks/decision-evaluation/sand-knockouts/)
+
+### Gengar–sand matchup check
+
+The check paired the frozen Gengar team from Gengar–snow with the frozen Sand team
+from rain–sand, keeping both published sets and lead orders. The same single-slot
+filter found two distinct replays in 32 policy-assignment scans at seeds
+1389371870–1389371885. The other 30 games ended first, and no scan was capped.
+
+Entry plus turn gained 0.37 and 0.00 whole-game points versus static scoring from the
+two replays. Both simultaneous intervals included zero. In replay 1389371874 the
+opening choice mix scored +5.32 points (95% interval +1.25 to +9.39) on the Greedy
+reference and +0.04 (−4.03 to +4.11) on Tactical. Both alternatives resolved favorably
+in every terminal reference rollout on replay 1389371882. The independent references
+used 4,096 rollouts per action and retained all 32,768 terminal outcomes.
+
+At the full opening, 16,384 side-swapped pairs against Tactical gave +0.53 points
+(95% interval −1.59 to +2.66) versus static scoring. Elapsed times were 17.27 and
+21.67 seconds for static and entry plus turn. All 98,304 comparison games resolved.
+The strong effect observed for some Rain–sand replays had weaker support in this
+matchup. [Roster provenance, frozen positions and comparisons](../benchmarks/decision-evaluation/gengar-sand-holdout/)
+
+### Entry plus turn against Greedy
+
+A direct comparison against the Greedy continuation agent used `1ebd4cb`, seed
+1389371891 and 16,384 side-swapped pairs per opening and opponent. Utility changes
+are listed with simultaneous 95% Hoeffding intervals. All 524,288 games resolved
+without draws, and elapsed time rose 24–59% for entry plus turn.
+
+| Opening | Against Greedy | Against Tactical |
+| --- | ---: | ---: |
+| Rain–sand | +0.20 pp (−2.46 to +2.85) | +0.53 pp (−2.13 to +3.18) |
+| Gengar–snow | +4.42 pp (+1.77 to +7.07) | +4.68 pp (+2.02 to +7.33) |
+| Trick Room–rain | +0.23 pp (−2.42 to +2.88) | +0.75 pp (−1.90 to +3.41) |
+| Gengar–sand | −0.29 pp (−2.94 to +2.37) | −0.51 pp (−3.17 to +2.14) |
+
+The Gengar–snow advantage repeated across both opponents. The other opening effects
+remain uncertain, and the runtime cost matters for bounded solves. Entry plus turn
+stays experimental. [Matched outcomes and runtime](../benchmarks/decision-evaluation/replacement-vs-greedy/)
+
+### Variance-sensitive paired intervals
+
+`scripts/audit_paired_intervals.py --matches REPORT --output AUDIT` recomputes the
+archived Hoeffding bounds and adds an empirical Bernstein interval. Each observation is
+the average of the two side-swapped utility differences for one seed. For censored
+games the tool applies one-sided bounds to the per-seed lower and upper differences and
+leaves the point change unresolved. Both tails use a Bonferroni adjustment across the
+fixed comparisons in the report. The `[−1, 1]` range doubles the range term from the
+published `[0, 1]` bound. [Maurer and Pontil, theorem 4](https://arxiv.org/abs/0907.3740)
+
+The eight archived direct comparisons had intervals 71–86% narrower under the
+variance-sensitive method. A retrospective reading gave +0.53 points on rain–sand
+against Tactical (+0.07 to +0.99) and +0.75 points on Trick Room–rain against Tactical
+(+0.34 to +1.17). The archived Hoeffding analysis remains the primary result from that
+run. The two small effects are next tested with fresh seeds and the variance-sensitive
+method chosen before the results. [Interval audit](../benchmarks/decision-evaluation/replacement-vs-greedy/variance-audit.json)
+
+The first confirmation seed (1389371892) reproduced the complete archived pair
+outcomes in permuted order. The independent batch used seed 16032759598261331037 with
+16,384 side-swapped pairs per fixture against Tactical. All 131,072 games resolved.
+
+| Opening | Utility change | Predeclared empirical Bernstein interval | Hoeffding interval |
+| --- | ---: | ---: | ---: |
+| Rain–sand | +0.66 pp | +0.28 to +1.04 | −1.65 to +2.97 |
+| Trick Room–rain | +0.74 pp | +0.39 to +1.10 | −1.57 to +3.06 |
+
+Both intervals in each method are simultaneous at 95%. Rain–sand elapsed time was
+16.73 versus 26.94 seconds, and Trick Room–rain was 18.39 versus 27.09 seconds,
+Greedy versus entry plus turn. The smaller gains repeated under the predeclared method
+and carry a substantial runtime cost. [Independent outcomes and seed-overlap evidence](../benchmarks/decision-evaluation/tactical-replacement-confirmation/)
+
+### Independent Gengar–snow confirmation
+
+The disjoint seed 6324738598970211076 used 16,384 pairs per opponent. Against Greedy,
+entry plus turn gained 4.61 points (simultaneous 95% Hoeffding interval +2.30 to +6.92).
+Against Tactical it gained 4.90 points (+2.59 to +7.21). All 131,072 games resolved.
+The candidate ran 32.93 versus 24.10 seconds against Greedy and 34.58 versus 24.72
+against Tactical. The advantage repeated on this matchup, with a substantial runtime
+cost and a need for further validation on other openings.
+[Raw pairs and both interval methods](../benchmarks/decision-evaluation/gengar-snow-confirmation/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.
@@ -205,6 +309,13 @@ at 95% simultaneous confidence. Pass `--baseline-binary` to compare a frozen exe
 the candidate, including two revisions of the same agent. The report records both executable
 hashes. `utility_change_by_team` gives a descriptive split in fixture team order. A capped game contributes bounds of zero to one, so censoring
 widens the interval and suppresses the point estimate of the change.
+
+For independent replications, pass `--independent-of REPORT` for every prior batch to
+exclude. Each native match pair uses a bijective mix of `seed XOR pair_index`. Two
+nearby seed values can therefore enumerate the same pair seeds in a different order.
+The evaluator checks actual overlap, including non-power-of-two batches, and records
+the verified report hashes. The native scheme remains available for exact archived
+reproduction.
 
 ```sh
 d=benchmarks/decision-evaluation

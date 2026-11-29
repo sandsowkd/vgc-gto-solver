@@ -1,0 +1,50 @@
+{
+  "status": "complete",
+  "source_sha256": "9f73bcef04563777d78c2bd1620118da5372b6b5573456c47fd44e3fd8f7a4ab",
+  "baseline": "greedy",
+  "candidate": "replacement-entry-turn",
+  "seed": 16032759598261331037,
+  "confidence": 0.95,
+  "method": "Two one-sided empirical Bernstein bounds on paired censoring endpoints, simultaneous across this report",
+  "method_reference": "https://arxiv.org/abs/0907.3740",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "tactical",
+      "pairs": 16384,
+      "utility_change": 0.006591796875,
+      "censoring_endpoints": [
+        0.006591796875,
+        0.006591796875
+      ],
+      "hoeffding_interval_95": [
+        -0.016536440426574973,
+        0.029720034176574973
+      ],
+      "empirical_bernstein_interval_95": [
+        0.002754281082382172,
+        0.010429312667617829
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/trick-room-rain.json",
+      "fixture_sha256": "6b7f7719631eaf2379e220f0bb0c9fb6a1624ea96652b090343dae7a41ca20d2",
+      "opponent": "tactical",
+      "pairs": 16384,
+      "utility_change": 0.0074462890625,
+      "censoring_endpoints": [
+        0.0074462890625,
+        0.0074462890625
+      ],
+      "hoeffding_interval_95": [
+        -0.015681948239074973,
+        0.030574526364074973
+      ],
+      "empirical_bernstein_interval_95": [
+        0.0039372199228090475,
+        0.010955358202190953
+      ]
+    }
+  ]
+}

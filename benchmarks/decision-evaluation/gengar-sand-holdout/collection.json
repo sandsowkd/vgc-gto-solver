@@ -1,0 +1,342 @@
+{
+  "games": [
+    {
+      "seed": 1389371870,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371870,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371871,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371871,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371872,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371872,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 6,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371873,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371873,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371874,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371874-greedy.json",
+        "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028"
+      }
+    },
+    {
+      "seed": 1389371874,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371875,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371875,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371876,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371876,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371877,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371877,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371878,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371878,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371879,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371879,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371880,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 10,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371880,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371881,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371881,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371882,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 3,
+      "status": "collected",
+      "replacement": {
+        "player": 2,
+        "turn": 2,
+        "choices": [
+          "switch 3, pass",
+          "switch 4, pass"
+        ],
+        "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371882-greedy.json",
+        "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e"
+      }
+    },
+    {
+      "seed": 1389371882,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 7,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371883,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371883,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371884,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 9,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371884,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 9,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371885,
+      "policies": [
+        "greedy",
+        "tactical"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    },
+    {
+      "seed": 1389371885,
+      "policies": [
+        "tactical",
+        "greedy"
+      ],
+      "decisions": 8,
+      "status": "ended_without_replacement",
+      "replacement": null
+    }
+  ]
+}

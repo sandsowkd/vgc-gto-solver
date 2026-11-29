@@ -1,0 +1,1349 @@
+{
+  "status": "complete",
+  "match_sha256": "cd97ba275c68bd14bc6c09dba3b5b617b0210284d027c939007b6a8fd74b8261",
+  "reference_sha256": [
+    "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+    "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb"
+  ],
+  "arms": {
+    "baseline": "replacement-matchup",
+    "candidate": "replacement-entry-turn"
+  },
+  "seed": 981650319,
+  "pairs": 4096,
+  "interval_method": "Simultaneous 95% Hoeffding over fixed-count terminal reference cells, conditional on the recorded opening mixes",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371854-greedy.json",
+      "fixture_sha256": "c53d25f830f8e66f642c4be2fa4b2e25af639c8441f5b0c297c3c86585399e6f",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          2262,
+          1834
+        ]
+      },
+      "different_opening_choices": 2262,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.937744140625
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9073655069346847,
+              0.9681227743153153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.937744140625,
+            "interval_95": [
+              0.9073655069346847,
+              0.9681227743153153
+            ]
+          },
+          "candidate": {
+            "utility": 0.9721246957778931,
+            "interval_95": [
+              0.9417460620875777,
+              0.9857268476792695
+            ]
+          },
+          "change": {
+            "utility": 0.034380555152893066,
+            "interval_95": [
+              0.0008275915750155516,
+              0.051157036941831824
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.65673828125
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.6263596475596847,
+              0.6871169149403153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.65673828125,
+            "interval_95": [
+              0.6263596475596847,
+              0.6871169149403153
+            ]
+          },
+          "candidate": {
+            "utility": 0.8463032245635986,
+            "interval_95": [
+              0.8159245908732833,
+              0.8599053764649751
+            ]
+          },
+          "change": {
+            "utility": 0.18956494331359863,
+            "interval_95": [
+              0.15601197973572106,
+              0.20634142510253745
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371855-greedy.json",
+      "fixture_sha256": "2f2f4145b5b2dc19f101c654a69acc5f516047084926d73f555b7e0266d90298",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          2355,
+          1741
+        ]
+      },
+      "different_opening_choices": 2355,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.7578125
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.7274338663096847,
+              0.7881911336903153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.7578125,
+            "interval_95": [
+              0.7274338663096847,
+              0.7881911336903153
+            ]
+          },
+          "candidate": {
+            "utility": 0.8970584869384766,
+            "interval_95": [
+              0.8666798532481612,
+              0.9099708895885837
+            ]
+          },
+          "change": {
+            "utility": 0.13924598693847656,
+            "interval_95": [
+              0.10431352485806022,
+              0.15671221797868473
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.016845703125
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0,
+              0.0472243368153153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.016845703125,
+            "interval_95": [
+              0.0,
+              0.0472243368153153
+            ]
+          },
+          "candidate": {
+            "utility": 0.5821114182472229,
+            "interval_95": [
+              0.5574849408347918,
+              0.5950238208973301
+            ]
+          },
+          "change": {
+            "utility": 0.5652657151222229,
+            "interval_95": [
+              0.5303332530418066,
+              0.574951171875
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371856-greedy.json",
+      "fixture_sha256": "cbcec5c17bcd5a92b177d7b32edd4b7df49cac4bcefe2a6c217947fc5111e7d1",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "pass, switch 3",
+        "pass, switch 4"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          1825,
+          2271
+        ]
+      },
+      "different_opening_choices": 1825,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.013535401973834349,
+              0.013535401973834349
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.013535401973834349,
+              0.013535401973834349
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371857-greedy.json",
+      "fixture_sha256": "c20de754e00d94a73ed58d17d52923c55993beaa8df6d863a478438235996790",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          1824,
+          2272
+        ]
+      },
+      "different_opening_choices": 1824,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.013527985315218538,
+              0.013527985315218538
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.013527985315218538,
+              0.013527985315218538
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371858-greedy.json",
+      "fixture_sha256": "9a5e8d2fd3a7c1d49d612cb99d3fee8aff894aa44ec8337efff4a9a4d7c6cdc4",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          2096,
+          2000
+        ]
+      },
+      "different_opening_choices": 2096,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.999755859375,
+            0.980224609375
+          ],
+          "action_intervals_95": [
+            [
+              0.9693772256846847,
+              1
+            ],
+            [
+              0.9498459756846847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 0.980224609375,
+            "interval_95": [
+              0.9498459756846847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 0.9902191162109375,
+            "interval_95": [
+              0.9598404825206222,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0099945068359375,
+            "interval_95": [
+              -0.01567024779416526,
+              0.02566475463010276
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.998779296875,
+            0.865966796875
+          ],
+          "action_intervals_95": [
+            [
+              0.9684006631846847,
+              1
+            ],
+            [
+              0.8355881631846847,
+              0.8963454305653153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.865966796875,
+            "interval_95": [
+              0.8355881631846847,
+              0.8963454305653153
+            ]
+          },
+          "candidate": {
+            "utility": 0.933929443359375,
+            "interval_95": [
+              0.9035508096690597,
+              0.9493874172682204
+            ]
+          },
+          "change": {
+            "utility": 0.067962646484375,
+            "interval_95": [
+              0.03687201356694292,
+              0.08413261962033713
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371859-greedy.json",
+      "fixture_sha256": "9a453b491a9b6a763a9a4ecb87310a7f9662760178b88b22cf5992d63c8e8b20",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          2007,
+          2089
+        ]
+      },
+      "different_opening_choices": 2007,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.014885233841909873,
+              0.014885233841909873
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.014885233841909873,
+              0.014885233841909873
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371860-greedy.json",
+      "fixture_sha256": "69ec7799d0a5b7218a3c855182008b7df1468e85eac71fdedae6a8423c493ddd",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "pass, switch 3",
+        "pass, switch 4"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          3682,
+          414
+        ]
+      },
+      "different_opening_choices": 3682,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.639404296875
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.6090256631846847,
+              0.6697829305653153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.639404296875,
+            "interval_95": [
+              0.6090256631846847,
+              0.6697829305653153
+            ]
+          },
+          "candidate": {
+            "utility": 0.9635530710220337,
+            "interval_95": [
+              0.9331744373317183,
+              0.9666235676889747
+            ]
+          },
+          "change": {
+            "utility": 0.3241487741470337,
+            "interval_95": [
+              0.26953250010028507,
+              0.351456911170408
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.999755859375,
+            0.01904296875
+          ],
+          "action_intervals_95": [
+            [
+              0.9693772256846847,
+              1
+            ],
+            [
+              0,
+              0.0494216024403153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.01904296875,
+            "interval_95": [
+              0.0,
+              0.0494216024403153
+            ]
+          },
+          "candidate": {
+            "utility": 0.9006310701370239,
+            "interval_95": [
+              0.8713981799245627,
+              0.903921031106028
+            ]
+          },
+          "change": {
+            "utility": 0.8815881013870239,
+            "interval_95": [
+              0.8269718273402754,
+              0.89892578125
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371861-greedy.json",
+      "fixture_sha256": "1ecd96892529ff108dc07f15b64addadf213b62b514db691bcaa1957f914dd33",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          1129,
+          2967
+        ]
+      },
+      "different_opening_choices": 1129,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.008373407577237812,
+              0.008373407577237812
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.008373407577237812,
+              0.008373407577237812
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371863-greedy.json",
+      "fixture_sha256": "cb247b7652639a2c9b9a869f8be5607711ed1e361a1892df4aa285f2360b61b4",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          2197,
+          1899
+        ]
+      },
+      "different_opening_choices": 2197,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.980224609375
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9498459756846847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 0.980224609375,
+            "interval_95": [
+              0.9498459756846847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 0.9908316731452942,
+            "interval_95": [
+              0.9604530394549788,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.01060706377029419,
+            "interval_95": [
+              -0.016294398978911828,
+              0.026901462749206018
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.99951171875,
+            0.865966796875
+          ],
+          "action_intervals_95": [
+            [
+              0.9691330850596847,
+              1
+            ],
+            [
+              0.8355881631846847,
+              0.8963454305653153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.865966796875,
+            "interval_95": [
+              0.8355881631846847,
+              0.8963454305653153
+            ]
+          },
+          "candidate": {
+            "utility": 0.9375972151756287,
+            "interval_95": [
+              0.9072185814853133,
+              0.9519433526961752
+            ]
+          },
+          "change": {
+            "utility": 0.07163041830062866,
+            "interval_95": [
+              0.039041620342805006,
+              0.08818672008868356
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371864-greedy.json",
+      "fixture_sha256": "6911f30afbcffa134815ac212b1e8b0db93a31ad027ea5970d1d29ddfc09056d",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          1516,
+          2580
+        ]
+      },
+      "different_opening_choices": 1516,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.999755859375,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9693772256846847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 0.9999096393585205,
+            "interval_95": [
+              0.9695310056682052,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": -9.036064147949219e-05,
+            "interval_95": [
+              -0.01133401510303178,
+              0.011243654461552288
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            1.0
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9696213663096847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 1.0,
+            "interval_95": [
+              0.9696213663096847,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.0,
+            "interval_95": [
+              -0.011243654461552288,
+              0.011243654461552288
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371868-greedy.json",
+      "fixture_sha256": "8db9c7ac5eeebc6c12e90fb74e9b6ee5f942d8a97a4da772178e4d357c92ffd1",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          2217,
+          1879
+        ]
+      },
+      "different_opening_choices": 2217,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.985107421875
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.9547287881846847,
+              1
+            ]
+          ],
+          "baseline": {
+            "utility": 0.985107421875,
+            "interval_95": [
+              0.9547287881846847,
+              1.0
+            ]
+          },
+          "candidate": {
+            "utility": 0.9931681752204895,
+            "interval_95": [
+              0.9627895415301742,
+              1.0
+            ]
+          },
+          "change": {
+            "utility": 0.008060753345489502,
+            "interval_95": [
+              -0.016442732151227824,
+              0.024503485496717325
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.999755859375,
+            0.89208984375
+          ],
+          "action_intervals_95": [
+            [
+              0.9693772256846847,
+              1
+            ],
+            [
+              0.8617112100596847,
+              0.9224684774403153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.89208984375,
+            "interval_95": [
+              0.8617112100596847,
+              0.9224684774403153
+            ]
+          },
+          "candidate": {
+            "utility": 0.9503651261329651,
+            "interval_95": [
+              0.9199864924426497,
+              0.9644331711695197
+            ]
+          },
+          "change": {
+            "utility": 0.05827528238296509,
+            "interval_95": [
+              0.02538981808050944,
+              0.07485015803165995
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371869-greedy.json",
+      "fixture_sha256": "7cc0392ab000116f5098cb9bc1f9f22b2222d3f476f995c5904f61e60388eee5",
+      "opponent": "tactical",
+      "player": 2,
+      "choices": [
+        "switch 3, pass",
+        "switch 4, pass"
+      ],
+      "choice_counts": {
+        "baseline": [
+          0,
+          4096
+        ],
+        "candidate": [
+          2303,
+          1793
+        ]
+      },
+      "different_opening_choices": 2303,
+      "references": [
+        {
+          "report_sha256": "73a4f8ae9fd2c04a41db838cea0e1f92eb20fa6a3cae3f36bc8251aabbd3368e",
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "seed": 785215410,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            1.0,
+            0.9287109375
+          ],
+          "action_intervals_95": [
+            [
+              0.9696213663096847,
+              1
+            ],
+            [
+              0.8983323038096847,
+              0.9590895711903153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.9287109375,
+            "interval_95": [
+              0.8983323038096847,
+              0.9590895711903153
+            ]
+          },
+          "candidate": {
+            "utility": 0.9687936305999756,
+            "interval_95": [
+              0.9384149969096602,
+              0.9820916994981044
+            ]
+          },
+          "change": {
+            "utility": 0.040082693099975586,
+            "interval_95": [
+              0.005921563515602468,
+              0.057163257892162145
+            ]
+          }
+        },
+        {
+          "report_sha256": "24d966570d29488a23f11ea670a192fc8dba97ee34c1ed1d08f76b50f4c8c9bb",
+          "policies": [
+            "tactical",
+            "tactical"
+          ],
+          "seed": 785215411,
+          "samples_per_choice": 4096,
+          "action_utilities": [
+            0.9990234375,
+            0.76025390625
+          ],
+          "action_intervals_95": [
+            [
+              0.9686448038096847,
+              1
+            ],
+            [
+              0.7298752725596847,
+              0.7906325399403153
+            ]
+          ],
+          "baseline": {
+            "utility": 0.76025390625,
+            "interval_95": [
+              0.7298752725596847,
+              0.7906325399403153
+            ]
+          },
+          "candidate": {
+            "utility": 0.8945034742355347,
+            "interval_95": [
+              0.8641248405452193,
+              0.9083506211213344
+            ]
+          },
+          "change": {
+            "utility": 0.13424956798553467,
+            "interval_95": [
+              0.10008843840116155,
+              0.15187921076539213
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
