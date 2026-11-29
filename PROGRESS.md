@@ -584,9 +584,79 @@ before deployment and 28.10 seconds after. Coverage was 44,884 and 41,922 of
 budget. Full live opening coverage remains unmet.
 [Live validation and production measurements](benchmarks/decision-evaluation/solve-stream-encoding/)
 
-Next, test Ninjask damage probes on each rollout's private battle. Compare with
-the deployed `d3e7c12` binary and require unchanged battle state, the next RNG
-draw, and non-timing solve payloads. Start with two alternating one-thread pairs
-on Rain–sand, Gengar–snow and the knockout at seed 6313504 (1, 1 and 128 samples
-per cell), plus Tactical doubles at seed 6313505 (8 samples per cell). Repeat
-at a fresh two-thread seed if the pilot supports continuing.
+## Damage probes on the private rollout battle
+
+The candidate ran Ninjask's restoring damage probe on each rollout's private
+battle. The focused policy test matched decisions, battle state, the next battle
+and policy RNG draws, and log length. All 531,296 fixed-work rollouts resolved
+and all non-timing payloads matched the deployed `d3e7c12` baseline. In two
+alternating one-thread pairs, Rain–sand and Gengar–snow medians fell 5.5% and
+5.8%. The small knockout and Tactical medians rose 11.3% and 3.9%. The
+Gengar–snow timing ranges touched. Formatting and Clippy passed.
+[Pilot timings, frozen baseline and candidate patch](benchmarks/decision-evaluation/in-place-rollout-damage/)
+
+The fresh two-thread Gengar–snow median fell 8.1%, from 16.91 to 15.55 s.
+The timing ranges were disjoint across three pairs. The short Tactical
+control was 5.1% slower and the longer fresh-seed Tactical control was 4.6%
+faster, with overlapping ranges in both. Knockout was 4.3% faster with
+overlapping ranges. All 1,408,200 confirmation rollouts resolved and all
+non-timing payloads matched.
+
+At the 30-second budget and one thread, coverage went from 64,671 to
+65,484 and from 58,628 to 61,628 across two alternating pairs. The first
+candidate run solved the full position. Both arms completed both two-thread
+solves with identical payloads and each won one wall-time comparison.
+All budgeted runs returned zero censored rollouts.
+[Fresh-seed confirmation and budget pairs](benchmarks/decision-evaluation/in-place-rollout-damage/)
+
+The release added a state-restoration regression check covering Stance Change,
+Shell Side Arm and Parental Bond. Formatting, Clippy, all 36 Rust tests,
+the production frontend build, seven Playwright tests and 146 states across
+eight pinned Showdown games passed. The release CLI executable hash matched
+the fixed-work candidate.
+
+Solver revision `a94cc33` is live through site revision `0557c3b`. Health and
+assets loaded, the streamed 60×96 solve finished with all 5,760 samples, and the
+390px replacement and replay flow passed. Seven unrelated routes matched
+response status, redirect location and body hash.
+
+Three sequential requests per release used the same published Gengar–snow
+opening at seed 1 with a 30-second budget. Median coverage rose 12.2%, from
+44,424 (range 43,277–44,663) to 49,862 (49,771–49,879) of 65,484 action pairs.
+Median HTTP time was 28.46 s before and 28.10 s after. Every request returned
+sampling diagnostics with zero censored rollouts. The 390px browser received
+49,883 pairs in 28.49 s. Full live opening coverage remains unmet.
+[Live requests, phone verification and route hashes](benchmarks/decision-evaluation/in-place-rollout-damage/)
+
+Next, test whether Mega and regular move choices can share the same current-form
+damage probe while preserving their separate continuation scores. Freeze
+`a94cc33`, the published fixtures, and the existing Greedy and Tactical
+policies. Compare fixed-work outcomes and timings before a budgeted trial.
+
+## Sharing continuation damage probes across Mega choices
+
+The candidate shares the current-form damage and KO probe between a move and
+its Mega variant. The continuation still scores the Mega preference in the same
+arithmetic order. Against `a94cc33`, all 1,315,872 fixed-work rollouts resolved
+and every result hash matched after timing was removed. Formatting and Clippy passed.
+
+Each comparison used three alternating timing pairs. Greedy used two threads
+and seeds 791362703 and 791362707 on the published rosters. Tactical doubles
+and the Greedy knockout used one thread and seed 791362705.
+
+| Position | First median | Fresh-seed median |
+| --- | ---: | ---: |
+| Rain–sand | 3.83 → 3.24 s | 4.26 → 3.94 s |
+| Gengar–snow | 15.04 → 15.36 s | 14.91 → 14.51 s |
+| Tactical doubles | 3.51 → 3.38 s |  |
+| Knockout replacement | 62.86 → 57.01 ms |  |
+
+The timing ranges overlapped on both published rosters at both seeds. The
+knockout ranges were disjoint and cover a two-cell matrix. Gengar–snow's
+median changed direction and the candidate remains experimental.
+[Timing runs, frozen fixtures, binary hashes and candidate patch](benchmarks/decision-evaluation/mega-damage-probe-cache/)
+
+Next, replay a captured Gengar–snow diagnostics stream and a complete doubles
+solve in Chromium at a 390px viewport. Compare the current parser against
+scanning only newly received chunks, and require identical progress, result
+and error behavior across split delimiters and UTF-8 fragments.

@@ -1,0 +1,78 @@
+{
+  "baseline_solver": "d3e7c12",
+  "baseline_site": "319fa42",
+  "solver": "a94cc333397b084ac2fa1db87f2f2f105034c4eb",
+  "site": "0557c3bbcfeec3c03eedc4db55ca3ee6c71e27e8",
+  "vercel_deployment": "dpl_CWWM27GcuZRqJLymrKW6GWzNY5HU",
+  "verification": {
+    "page": "https://jeremyhua.ng/vgc",
+    "assets": [
+      "/vgc/assets/index-BfZkeBIP.js",
+      "/vgc/assets/index-Do-e06PQ.css",
+      "/vgc/favicon.png"
+    ],
+    "health": {
+      "ok": true,
+      "name": "vgc-gto-solver",
+      "format": "gen9championsvgc2026regmc"
+    },
+    "progress_events": 3,
+    "solve_shape": [
+      60,
+      96
+    ],
+    "samples": 5760,
+    "censored": 0,
+    "solved": true,
+    "solver_ms": 729.6119960000001
+  },
+  "phone_replacement_and_replay": "passed",
+  "phone_opening": {
+    "viewport": {
+      "width": 390,
+      "document_width": 390
+    },
+    "elapsed_ms": 28485.485416,
+    "strategy": false,
+    "diagnostics": true,
+    "browser_timeout": false,
+    "diagnostic_text": "49,883 / 65,484 pairs sampled \u00b7 0 censored rollouts"
+  },
+  "unrelated_routes": {
+    "/": {
+      "status": 200,
+      "sha256": "83a11cbb1e8748f95d562e5ad751b1d263f28229dd96ff7c34563503aaf5d44a",
+      "location": null
+    },
+    "/ranch": {
+      "status": 200,
+      "sha256": "7f977f1fb612c323d58f7ad58664fc9693bc5041c6d677a1350efb895834f31e",
+      "location": null
+    },
+    "/projects/ascii-ranch": {
+      "status": 200,
+      "sha256": "92ae880ff1cb178c4e7b93d0e70dff7c9a063a308ceeeb36fa172a9b3362b3d8",
+      "location": null
+    },
+    "/favicon.svg": {
+      "status": 200,
+      "sha256": "34d1f1e8a6a1a2c7faa3aacd0afa20312acdd6a40139e895699a6c4d3de98d1f",
+      "location": null
+    },
+    "/robots.txt": {
+      "status": 200,
+      "sha256": "568ab3d0e6f5c5409fea121dd5814ab59dc778232f4b090186c72e5ad126aa0d",
+      "location": null
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "sha256": "b18af29c14ea5b81a18d73a3a401f5ecadac0f1352baa21d6f56468762c27803",
+      "location": null
+    },
+    "/crossyroadai": {
+      "status": 308,
+      "sha256": "7c040f8633b8823d72ed63da9b3b2dfe9846e912c66a64c9433ec9c4815d76c2",
+      "location": "https://crossyroadai.com/"
+    }
+  }
+}

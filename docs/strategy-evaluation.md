@@ -534,6 +534,45 @@ Apply the archived benchmark patch at `f89621c` and run the ignored release
 test `web::encoding_benchmark::measure_encoding` to reproduce it.
 [Timing pairs and benchmark patch](../benchmarks/decision-evaluation/solve-stream-encoding/)
 
+### Damage probes on the private rollout battle
+
+The candidate uses Ninjask's restoring damage queries on the rollout's private
+battle. The read-only policy entry point still makes a copy when it needs to
+score an action. Both policies finish choosing before either action is
+submitted. The focused test matched battle state, RNG draws and log length.
+
+| Fixed-work fixture at one thread | Baseline → candidate median |
+| --- | ---: |
+| Rain–sand, one Greedy sample per cell | 8.27 → 7.82 s |
+| Gengar–snow, one Greedy sample per cell | 31.23 → 29.42 s |
+| Knockout, 128 Greedy samples per cell | 71.85 → 79.95 ms |
+| Doubles, eight Tactical samples per cell | 4.23 → 4.40 s |
+
+Each setting used two alternating pairs. All 531,296 rollouts resolved and
+all non-timing results matched.
+[Pilot results, source and fixtures](../benchmarks/decision-evaluation/in-place-rollout-damage/)
+
+The confirmation froze the same two executable hashes and fixtures. Gengar–snow
+used fresh seed 9627379 and two threads. The knockout and short Tactical checks
+used seed 9627381 and one thread. The longer Tactical check used seed 12390759
+and one thread.
+
+| Fixed-work fixture | Paired runs | Baseline sampling median (range) | Candidate sampling median (range) |
+| --- | ---: | ---: | ---: |
+| Gengar–snow, one Greedy sample per cell | 3 | 16.91 s (16.88–17.02) | 15.55 s (14.87–16.29) |
+| Knockout, 128 Greedy samples per cell | 3 | 74.70 ms (74.62–75.05) | 71.48 ms (70.17–75.77) |
+| Doubles, eight Tactical samples per cell | 3 | 4.12 s (4.04–4.14) | 4.33 s (3.67–4.55) |
+| Doubles, 16 Tactical samples per cell | 4 | 7.91 s (7.68–8.32) | 7.55 s (7.35–7.83) |
+
+All 1,408,200 confirmation rollouts resolved with identical non-timing payloads.
+At seed 1 and a 30-second budget, the two one-thread pairs covered 64,671 →
+65,484 and 58,628 → 61,628 of 65,484 actions. The first candidate run returned
+a solution. At two threads each arm completed both runs with the same result
+hash, and the wall-time advantage changed direction with order. These timed
+checks had zero censored rollouts. The evidence supports the large-opening
+fixed-work improvement and leaves the two-thread budget effect uncertain.
+[Confirmation timings and 30-second comparisons](../benchmarks/decision-evaluation/in-place-rollout-damage/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.

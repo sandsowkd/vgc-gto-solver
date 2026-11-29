@@ -1,0 +1,117 @@
+{
+  "status": "complete",
+  "binary_sha256": {
+    "baseline": "a00ff8836eb4f0e7bbbc9aead334ef422f68b8b53858b3f35897ca9f48b07e99",
+    "candidate": "57cc59822033c53b3beb0e137573e47bbe6c6239cef7f2b6d64453d8157be516"
+  },
+  "config": {
+    "solver": {
+      "algorithm": "alternating_rm_plus"
+    }
+  },
+  "config_sha256": "8fd94a7c04446997a20640deeda7d745a1e9c24037e137f270245bdf309e59b5",
+  "policy": "tactical",
+  "threads": 1,
+  "seed": 791362705,
+  "repetitions": 3,
+  "fixtures": [
+    {
+      "fixture": "examples/doubles.json",
+      "sha256": "63715753d5514b798b22329002a9680e79001094616da78baeac06fbed084722",
+      "samples_per_cell": 8,
+      "timings": {
+        "baseline": [
+          {
+            "initialization_ms": 23.866156999999998,
+            "enumeration_ms": 0.09997,
+            "payoff_estimation_ms": 3544.343603,
+            "regret_minimization_ms": 1.162916,
+            "total_ms": 3569.513875,
+            "elapsed_ms": 3618.49319000612,
+            "result_sha256": "dd737d81610055be6f3e95a112b973ed1cfad02dd647ccd345bc91a6615b1652",
+            "samples": 46080,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 24.24421,
+            "enumeration_ms": 0.103275,
+            "payoff_estimation_ms": 3513.2742559999997,
+            "regret_minimization_ms": 1.0524760000000002,
+            "total_ms": 3538.734341,
+            "elapsed_ms": 3590.9561550070066,
+            "result_sha256": "dd737d81610055be6f3e95a112b973ed1cfad02dd647ccd345bc91a6615b1652",
+            "samples": 46080,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 24.126901,
+            "enumeration_ms": 0.134878,
+            "payoff_estimation_ms": 3451.5211040000004,
+            "regret_minimization_ms": 1.280236,
+            "total_ms": 3477.122815,
+            "elapsed_ms": 3515.019147002022,
+            "result_sha256": "dd737d81610055be6f3e95a112b973ed1cfad02dd647ccd345bc91a6615b1652",
+            "samples": 46080,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ],
+        "candidate": [
+          {
+            "initialization_ms": 24.997532,
+            "enumeration_ms": 0.104986,
+            "payoff_estimation_ms": 3451.8063319999997,
+            "regret_minimization_ms": 1.1815110000000002,
+            "total_ms": 3478.132081,
+            "elapsed_ms": 3517.6693290122785,
+            "result_sha256": "dd737d81610055be6f3e95a112b973ed1cfad02dd647ccd345bc91a6615b1652",
+            "samples": 46080,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 23.828064,
+            "enumeration_ms": 0.101878,
+            "payoff_estimation_ms": 3382.558831,
+            "regret_minimization_ms": 1.139368,
+            "total_ms": 3407.723308,
+            "elapsed_ms": 3459.9691680050455,
+            "result_sha256": "dd737d81610055be6f3e95a112b973ed1cfad02dd647ccd345bc91a6615b1652",
+            "samples": 46080,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 25.793028999999997,
+            "enumeration_ms": 0.10298099999999999,
+            "payoff_estimation_ms": 3362.3830030000004,
+            "regret_minimization_ms": 1.537079,
+            "total_ms": 3389.886755,
+            "elapsed_ms": 3438.844632997643,
+            "result_sha256": "dd737d81610055be6f3e95a112b973ed1cfad02dd647ccd345bc91a6615b1652",
+            "samples": 46080,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ]
+      },
+      "result_sha256": "dd737d81610055be6f3e95a112b973ed1cfad02dd647ccd345bc91a6615b1652",
+      "shape": [
+        60,
+        96
+      ],
+      "median_payoff_estimation_ms": {
+        "baseline": 3513.2742559999997,
+        "candidate": 3382.558831
+      }
+    }
+  ]
+}

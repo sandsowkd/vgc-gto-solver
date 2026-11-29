@@ -1,0 +1,84 @@
+diff --git a/src/policy.rs b/src/policy.rs
+index f2690cb..656abb4 100644
+--- a/src/policy.rs
++++ b/src/policy.rs
+@@ -107,10 +107,26 @@ impl PolicyKind {
+             let mut ko = [0.0; 2];
+             let mut score = 0.0;
+             for (slot, &c) in a.iter().enumerate() {
++                // Both variants probe damage from the same current form.
++                let (choice, mega) = match c {
++                    SlotChoice::Move {
++                        slot,
++                        target,
++                        mega: true,
++                    } => (
++                        SlotChoice::Move {
++                            slot,
++                            target,
++                            mega: false,
++                        },
++                        true,
++                    ),
++                    _ => (c, false),
++                };
+                 let f = cache
+-                    .entry((slot, c))
+-                    .or_insert_with(|| features(probe, side, slot, c, tactical));
+-                score += f.bonus;
++                    .entry((slot, choice))
++                    .or_insert_with(|| features(probe, side, slot, choice, tactical));
++                score += if mega { f.mega_bonus } else { f.bonus };
+                 for j in 0..2 {
+                     damage[j] += f.damage[j];
+                     ko[j] += f.ko[j];
+@@ -143,14 +159,13 @@ struct Features {
+     damage: [f64; 2],
+     ko: [f64; 2],
+     bonus: f64,
++    mega_bonus: f64,
+ }
+ 
+ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: bool) -> Features {
+     let mut f = Features::default();
+     let SlotChoice::Move {
+-        slot: ms,
+-        target,
+-        mega,
++        slot: ms, target, ..
+     } = c
+     else {
+         return f;
+@@ -213,20 +228,22 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
+             f.bonus -= d.expected * d.accuracy / f64::from(b.mon(t).maxhp);
+         }
+     }
+-    // Baseline preference only; root strategies always retain all Mega/non-Mega actions.
+-    if mega {
+-        f.bonus += 0.015;
+-    }
++    // Apply the preference before any Tactical bonus, as with separate probes.
++    f.mega_bonus = f.bonus + 0.015;
+     if tactical {
+         let hp = f64::from(b.mon(r).hp) / f64::from(b.mon(r).maxhp);
+-        match b.dex.mv(id).id.as_str() {
++        let bonus = match b.dex.mv(id).id.as_str() {
+             "recover" | "roost" | "slackoff" | "softboiled" | "synthesis" => {
+-                f.bonus += (1.0 - hp).min(0.5)
++                Some((1.0 - hp).min(0.5))
+             }
+-            "tailwind" if b.sides[side].conds.tailwind == 0 => f.bonus += 0.16,
+-            "swordsdance" | "nastyplot" | "calmmind" | "dragondance" if hp > 0.6 => f.bonus += 0.12,
+-            "willowisp" | "thunderwave" | "spore" => f.bonus += 0.12,
+-            _ => {}
++            "tailwind" if b.sides[side].conds.tailwind == 0 => Some(0.16),
++            "swordsdance" | "nastyplot" | "calmmind" | "dragondance" if hp > 0.6 => Some(0.12),
++            "willowisp" | "thunderwave" | "spore" => Some(0.12),
++            _ => None,
++        };
++        if let Some(bonus) = bonus {
++            f.bonus += bonus;
++            f.mega_bonus += bonus;
+         }
+     }
+     f

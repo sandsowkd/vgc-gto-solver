@@ -23,35 +23,58 @@ pub(crate) struct PolicyScratch {
     picks: Vec<usize>,
 }
 
+enum DamageProbe<'a> {
+    Shared(&'a Battle),
+    OwnedRollout(&'a mut Battle),
+}
+
 impl Policy for PolicyKind {
     fn choose(&self, b: &Battle, side: usize, rng: &mut Rng) -> crate::Result<JointAction> {
-        self.choose_with_probe(b, side, rng, &mut None, &mut PolicyScratch::default())
+        self.choose_with_probe(
+            DamageProbe::Shared(b),
+            side,
+            rng,
+            &mut PolicyScratch::default(),
+        )
     }
 }
 
 impl PolicyKind {
     pub(crate) fn choose_pair(
         policies: [Self; 2],
-        battle: &Battle,
+        battle: &mut Battle,
         rngs: &mut [Rng; 2],
         scratch: &mut PolicyScratch,
     ) -> crate::Result<[JointAction; 2]> {
-        // Ninjask's damage probes restore their state and RNG after each calculation.
-        let mut probe = None;
+        // Ninjask restores touched state and RNG after a damage calculation.
+        // Both policies still choose before any action is submitted.
         Ok([
-            policies[0].choose_with_probe(battle, 0, &mut rngs[0], &mut probe, scratch)?,
-            policies[1].choose_with_probe(battle, 1, &mut rngs[1], &mut probe, scratch)?,
+            policies[0].choose_with_probe(
+                DamageProbe::OwnedRollout(&mut *battle),
+                0,
+                &mut rngs[0],
+                scratch,
+            )?,
+            policies[1].choose_with_probe(
+                DamageProbe::OwnedRollout(battle),
+                1,
+                &mut rngs[1],
+                scratch,
+            )?,
         ])
     }
 
     fn choose_with_probe(
         &self,
-        b: &Battle,
+        source: DamageProbe<'_>,
         side: usize,
         rng: &mut Rng,
-        probe: &mut Option<Battle>,
         scratch: &mut PolicyScratch,
     ) -> crate::Result<JointAction> {
+        let b: &Battle = match &source {
+            DamageProbe::Shared(battle) => battle,
+            DamageProbe::OwnedRollout(battle) => battle,
+        };
         // Enforce the interface invariant even when called from external library code.
         if b.sides.iter().any(|s| s.choice.is_some()) {
             return Err("policies must choose before either player's action is submitted".into());
@@ -67,7 +90,14 @@ impl PolicyKind {
         // Evaluate each slot option once, then score the full Cartesian product.
         // This avoids running expensive damage calculations once per joint action.
         let tactical = matches!(self, Self::Tactical);
-        let probe = probe.get_or_insert_with(|| b.clone());
+        let mut cloned;
+        let probe = match source {
+            DamageProbe::Shared(battle) => {
+                cloned = battle.clone();
+                &mut cloned
+            }
+            DamageProbe::OwnedRollout(battle) => battle,
+        };
         let PolicyScratch { cache, picks } = scratch;
         cache.clear();
         picks.clear();
@@ -87,7 +117,7 @@ impl PolicyKind {
                 }
             }
             for j in 0..2 {
-                if let Some(t) = b.sides[1 - side].mons.get(j).filter(|m| !m.fainted) {
+                if let Some(t) = probe.sides[1 - side].mons.get(j).filter(|m| !m.fainted) {
                     // Saturation penalizes wasting both attacks on a target already certain to faint.
                     score +=
                         damage[j].min(f64::from(t.hp)) / f64::from(t.maxhp) + 0.3 * ko[j].min(1.0);
@@ -209,8 +239,47 @@ mod tests {
 
     #[test]
     fn reused_scratch_matches_fresh_scoring_across_decisions() {
-        let position: Position =
-            serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap();
+        let position = serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap();
+        assert_probe_preserves_battle(position);
+    }
+
+    #[test]
+    fn in_place_damage_probes_restore_form_move_and_rng_state() {
+        let position = serde_json::from_value(serde_json::json!({
+            "teams": [
+                [
+                    {
+                        "species": "Aegislash",
+                        "ability": "Stance Change",
+                        "moves": ["Shadow Ball", "King's Shield"]
+                    },
+                    {
+                        "species": "Slowbro-Galar",
+                        "ability": "Quick Draw",
+                        "moves": ["Shell Side Arm", "Protect"]
+                    }
+                ],
+                [
+                    {
+                        "species": "Kangaskhan",
+                        "ability": "Scrappy",
+                        "moves": ["Double-Edge", "Protect"],
+                        "item": "Kangaskhanite",
+                        "mega_evolved": true
+                    },
+                    {
+                        "species": "Garchomp",
+                        "ability": "Rough Skin",
+                        "moves": ["Dragon Claw", "Protect"]
+                    }
+                ]
+            ]
+        }))
+        .unwrap();
+        assert_probe_preserves_battle(position);
+    }
+
+    fn assert_probe_preserves_battle(position: Position) {
         let mut battle = position.build().unwrap();
         let policies = [PolicyKind::Greedy, PolicyKind::Tactical];
         let mut paired_rngs = [Rng::new(31), Rng::new(47)];
@@ -228,9 +297,16 @@ mod tests {
                     .choose(&battle, 1, &mut separate_rngs[1])
                     .unwrap(),
             ];
+            let before = battle.state_key();
+            let next = battle.rng.clone().next_u64();
+            let log_len = battle.log.len();
             let paired =
-                PolicyKind::choose_pair(policies, &battle, &mut paired_rngs, &mut scratch).unwrap();
+                PolicyKind::choose_pair(policies, &mut battle, &mut paired_rngs, &mut scratch)
+                    .unwrap();
             assert_eq!(paired, separate);
+            assert_eq!(battle.state_key(), before);
+            assert_eq!(battle.rng.clone().next_u64(), next);
+            assert_eq!(battle.log.len(), log_len);
             actions::apply(&mut battle, paired);
         }
         assert_eq!(

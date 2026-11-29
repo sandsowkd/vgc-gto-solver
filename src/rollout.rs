@@ -71,7 +71,7 @@ pub fn play_controlled(
                 cancelled_for_budget: true,
             });
         }
-        let choices = PolicyKind::choose_pair(policies, &b, &mut prng, &mut scratch)?;
+        let choices = PolicyKind::choose_pair(policies, &mut b, &mut prng, &mut scratch)?;
         actions::apply(&mut b, choices);
         decisions += 1;
     }
