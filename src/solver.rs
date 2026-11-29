@@ -1,6 +1,24 @@
 //! Generic two-player constant-sum matrix games; no simulator dependencies.
 use serde::{Deserialize, Serialize};
-use std::time::Instant;
+use std::{ops::Range, time::Instant};
+
+pub(crate) struct ColumnGroup {
+    pub columns: Range<usize>,
+    pub probability: f64,
+}
+
+pub(crate) fn weighted_min(values: &[f64], groups: &[ColumnGroup]) -> f64 {
+    groups
+        .iter()
+        .map(|g| {
+            g.probability
+                * values[g.columns.clone()]
+                    .iter()
+                    .copied()
+                    .fold(f64::INFINITY, f64::min)
+        })
+        .sum()
+}
 
 #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "snake_case")]
@@ -80,7 +98,14 @@ pub fn validate(a: &[Vec<f64>]) -> crate::Result<(usize, usize)> {
     Ok((a.len(), n))
 }
 
-fn evaluate(a: &[Vec<f64>], x: Vec<f64>, y: Vec<f64>, iterations: u64, tolerance: f64) -> Solution {
+fn evaluate(
+    a: &[Vec<f64>],
+    x: Vec<f64>,
+    y: Vec<f64>,
+    groups: &[ColumnGroup],
+    iterations: u64,
+    tolerance: f64,
+) -> Solution {
     let rows: Vec<f64> = a
         .iter()
         .map(|r| r.iter().zip(&y).map(|(v, p)| v * p).sum())
@@ -92,7 +117,7 @@ fn evaluate(a: &[Vec<f64>], x: Vec<f64>, y: Vec<f64>, iterations: u64, tolerance
         }
     }
     let value = x.iter().zip(&rows).map(|(p, v)| p * v).sum();
-    let lower = cols.iter().copied().fold(f64::INFINITY, f64::min);
+    let lower = weighted_min(&cols, groups);
     let upper = rows.iter().copied().fold(f64::NEG_INFINITY, f64::max);
     let gap = (upper - lower).max(0.0);
     Solution {
@@ -127,6 +152,22 @@ pub fn solve_controlled(
     deadline: Option<Instant>,
     control: Option<&crate::control::Control>,
 ) -> crate::Result<Solution> {
+    let group = ColumnGroup {
+        columns: 0..a.first().map_or(0, Vec::len),
+        probability: 1.0,
+    };
+    solve_grouped(a, &[group], config, deadline, control)
+}
+
+/// Player one chooses once. Player two can condition on the group.
+/// The returned column masses include the prior.
+pub(crate) fn solve_grouped(
+    a: &[Vec<f64>],
+    groups: &[ColumnGroup],
+    config: &SolverConfig,
+    deadline: Option<Instant>,
+    control: Option<&crate::control::Control>,
+) -> crate::Result<Solution> {
     use std::sync::atomic::Ordering;
     let (m, n) = validate(a)?;
     config.validate()?;
@@ -141,7 +182,15 @@ pub fn solve_controlled(
     let mut total_weight = 0.0;
     for t in 1..=config.iterations {
         strategy(&rx, &mut x);
-        strategy(&ry, &mut y);
+        for g in groups {
+            let range = g.columns.clone();
+            strategy(&ry[range.clone()], &mut y[range.clone()]);
+            if g.probability != 1.0 {
+                for p in &mut y[range] {
+                    *p *= g.probability;
+                }
+            }
+        }
         cols.fill(0.0);
         if alternating {
             for (row, value) in a.iter().zip(&mut rows) {
@@ -157,10 +206,6 @@ pub fn solve_controlled(
                     *col += entry * p;
                 }
             }
-            let value: f64 = y.iter().zip(&cols).map(|(p, v)| p * v).sum();
-            for (regret, col) in ry.iter_mut().zip(&cols) {
-                *regret = (*regret + (value - col)).max(0.0);
-            }
         } else {
             for ((row, value), &p) in a.iter().zip(&mut rows).zip(&x) {
                 *value = 0.0;
@@ -173,11 +218,23 @@ pub fn solve_controlled(
             for (regret, row) in rx.iter_mut().zip(&rows) {
                 *regret += row - value;
             }
-            for (regret, col) in ry.iter_mut().zip(&cols) {
-                *regret += value - col;
-            }
             if plus {
-                rx.iter_mut().chain(&mut ry).for_each(|r| *r = r.max(0.0));
+                rx.iter_mut().for_each(|r| *r = r.max(0.0));
+            }
+        }
+        for g in groups {
+            let range = g.columns.clone();
+            let value = y[range.clone()]
+                .iter()
+                .zip(&cols[range.clone()])
+                .map(|(p, v)| p * v)
+                .sum::<f64>()
+                / g.probability;
+            for (regret, col) in ry[range.clone()].iter_mut().zip(&cols[range]) {
+                *regret += value - col;
+                if plus {
+                    *regret = regret.max(0.0);
+                }
             }
         }
         let weight = if alternating { t as f64 } else { 1.0 };
@@ -196,6 +253,7 @@ pub fn solve_controlled(
                 a,
                 sx.iter().map(|p| p / total_weight).collect(),
                 sy.iter().map(|p| p / total_weight).collect(),
+                groups,
                 t,
                 config.tolerance,
             );
@@ -213,4 +271,49 @@ pub fn solve_controlled(
         }
     }
     unreachable!()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn grouped_game_matches_the_normal_form_of_contingent_replies() {
+        let grouped = vec![vec![1.0, 0.0, 0.5, 0.2], vec![0.0, 1.0, 0.1, 0.7]];
+        let groups = [
+            ColumnGroup {
+                columns: 0..2,
+                probability: 0.25,
+            },
+            ColumnGroup {
+                columns: 2..4,
+                probability: 0.75,
+            },
+        ];
+        let expanded: Vec<Vec<_>> = grouped
+            .iter()
+            .map(|row| {
+                (0..2)
+                    .flat_map(|a| (2..4).map(move |b| 0.25 * row[a] + 0.75 * row[b]))
+                    .collect()
+            })
+            .collect();
+        for algorithm in [
+            Algorithm::RegretMatching,
+            Algorithm::RegretMatchingPlus,
+            Algorithm::AlternatingRmPlus,
+        ] {
+            let config = SolverConfig {
+                algorithm,
+                iterations: 50_000,
+                tolerance: 0.002,
+            };
+            let expected = solve(&expanded, &config).unwrap();
+            let actual = solve_grouped(&grouped, &groups, &config, None, None).unwrap();
+            assert!((expected.value - actual.value).abs() < 0.002);
+            assert!((actual.player2[..2].iter().sum::<f64>() - 0.25).abs() < 1e-12);
+            assert!((actual.player2[2..].iter().sum::<f64>() - 0.75).abs() < 1e-12);
+            assert!(actual.nash_gap < 0.005, "{actual:?}");
+        }
+    }
 }

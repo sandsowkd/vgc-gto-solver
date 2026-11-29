@@ -699,3 +699,35 @@ If evaluation resumes, compare the current 27.0-second sampling window with a
 27.5-second window inside the same 30-second UI deadline. Freeze the Gengar–snow
 request at seed 1 and use the smaller doubles solve as a control. Measure paired
 coverage and 390px browser completion times before changing the production budget.
+
+## Weighted opponent reserves and manually selected outcomes
+
+Player 2 can keep two known leads and enter four predicted sets. The six
+reserve pairs start equally weighted. The solver uses a shared Player 1
+strategy and a conditional Player 2 strategy for each positive-weight pair.
+Turn Explorer can load a strategy line after the user selects a concrete pair.
+
+Manual turns match selected move order, flinches and target outcomes in
+native replays. The saved replay step preserves the matched state across
+reload and undo. The move selectors use Player and slot names for targets.
+The board includes the solve controls, and the Solution presents joint
+strategies with worst-case utility, signed change from the mix and access
+to every legal action.
+
+Formatting, Clippy, all 39 Rust release tests, the frontend build, nine
+Playwright tests, and the pinned Showdown comparison across 146 states
+passed. A weighted smoke test covered all six pairs with 234 terminal
+samples and zero censored rollouts. The matched manual turn reproduced
+Fake Out followed by Rock Slide, Tyranitar's flinch, and Gardevoir's miss.
+A known-reserve solve matched all 5,760 prior-release samples and the
+complete non-timing result digest.
+
+Solver `3d91054` is live through site revision `9612b78`. The new bundle and API health
+passed, along with a complete 60×96 API solve and three live phone-sized
+workflows for known replacements, weighted reserve pairs and manual outcomes.
+Seven unrelated routes matched response status, redirect location and body hash.
+
+A live Rain–sand opening with four reserve candidates drawn from the
+published rosters sampled 71,580 of 126,024 action pairs
+and returned sampling diagnostics. The six possible pairs were equally weighted
+and 0 rollouts were censored.

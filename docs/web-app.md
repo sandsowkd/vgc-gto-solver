@@ -48,6 +48,7 @@ The React/TypeScript app calls the Rust library through Axum; it never starts a 
 | `GET /api/jobs/:id` | Phase, coverage, actual samples, numerical convergence, result/error |
 | `POST /api/jobs/:id/cancel` | Cooperative cancellation |
 | `POST /api/advance` | `{board, step}` → replayed native next state and event log |
+| `POST /api/advance-manual` | `{board, choices, outcomes}` → matching replay step and inspection |
 | `POST /api/import` | Validated PokePaste URL → raw team text |
 
 The workspace starts with one rollout per legal action pair on normal turns and 128 per pair
@@ -75,18 +76,40 @@ Showdown imports use MIT `@pkmn/sets`. Explicit `SPs:` and `Stat Points:` mean C
 a valid pre-Mega ability; imports with a post-Mega-only ability must explicitly choose the base
 ability in the editable paste text. Import up to six, then choose up to four to bring. The first two selected lead. Export uses `SPs:`. Separate sides have separate imports. JSON exports retain seeded history. Text exports retain starting sets.
 
-Strategy rows always describe **correlated joint actions**. Player 2 EVs are converted to Player 2 utility, and action loss compares against that side's best response to the solved opponent mix. Optional individual marginals are explicitly labelled and omit partner correlation. Win/draw/loss bars weight each cell's observed proportions by the solved strategy pair; they are estimates under the continuation policies, not empirical head-to-head tournament results. Utility is win + half draw. It is not strictly win probability.
+Strategy rows always describe **correlated joint actions**. Player 2 EVs are converted to Player 2 utility. Win/draw/loss bars weight each cell's observed proportions by the solved strategy pair; they are estimates under the continuation policies, not empirical head-to-head tournament results. Utility is win + half draw. It is not strictly win probability.
 
-The matrix virtualizes visible cells, supports equilibrium-support filtering/full inspection, probability sorting, hover/select details and conservative confidence intervals. The node-lock view normalizes user-entered Player 2 weights and computes Player 1's pure best response against that fixed distribution using the real estimated matrix. It does not relabel the best response an equilibrium. Statistical error remains present.
+The joint strategy table starts with the most frequent actions. **Show all actions**
+expands the selected player's legal actions. **Worst case** reports the utility against
+the strongest counter, averaged across reserve pairs for Player 1 when applicable.
+**EV change** compares the action's utility with the current player's mix in percentage
+points. The interpretation panel retains the sampling and numerical diagnostics.
 
-Browser storage keeps the active board and named saves. JSON download/upload and position links are available. Links contain the entire starting position and seeded history in the fragment (no server save); long histories should use JSON. Saves do not persist solve results. This is a full-information research tool.
+Browser storage keeps the active board and named saves. JSON download/upload and position links are available. Links contain the entire starting position and seeded history in the fragment (no server save); long histories should use JSON. Saves do not persist solve results.
+
+## Unknown reserves and manual turns
+
+Player 2 can retain two known leads and enter four candidate reserve sets. The six
+pairs start equally weighted. Relative weights are normalized and zero-weight
+pairs are excluded. Player 1 uses one root strategy across the prior. Player 2
+knows its pair and has a conditional strategy with the native legal actions for
+each pair. The continuation policies see each full simulated lineup. Turn explorer
+requires choosing a concrete pair before replay; a selected strategy row carries
+its joint actions into that replay. The prior is preserved in board saves, JSON,
+and position links. Full coverage still requires sampling each enabled lineup
+within the existing time limit.
+
+Manual outcomes match a prefix of move order, inability to act, or per-target
+hits, misses and critical hits against a bounded search of native engine results.
+The matching result retains the engine's HP, effects, PP, and action queue. The
+workspace stores the internal replay step for undo and reload. The search can
+return no match for an inconsistent or sufficiently rare request. Seeded turns
+and native forced replacements are also available.
 
 ## Current limits and WASM investigation
 
-- Pinned Regulation M-C, full information, and up to four brought Pokémon per side. Bring-four choices and leads are selected manually.
+- Pinned Regulation M-C with up to four brought Pokémon per side. Unknown reserves are modeled at setup for Player 2 with a user-specified prior.
 - Root-matrix equilibrium under fixed continuation policies, not exact full-game GTO. Uncertainty can remain very wide at useful interactive budgets. Missing/censored cells return diagnostics, never fabricated recommendations.
 - Setup editing is separate from replay exploration. Return to setup before editing teams/field. Native turn progression preserves additional battle state, including arbitrary current-state volatiles and consumed-item ability flags. No universal projection checkpoint is promised.
-- Node locking currently fixes Player 2 and computes Player 1 best response; reverse locking is a later UI extension.
 - Native engine legality is authoritative for in-battle moves, voluntary switching, pivot moves and forced changes. Web board validation also checks duplicate species and held items within a side.
 - The native simulator's core is a plausible WASM target, but this application has no working WASM build. Axum/reqwest remain server-side, native Rayon threading must be replaced or configured with wasm-bindgen-rayon/SharedArrayBuffer and cross-origin isolation, clocks/cancellation and payload size need profiling. Native deployment preserves current performance and avoids blocking this usable release on that work.
 

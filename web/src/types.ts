@@ -36,13 +36,32 @@ export type Position = {
   turn?: number;
 };
 export type Step = { choices: [string, string]; seed: number };
-export type Board = { position: Position; history: Step[] };
+export const reservePairs = [
+  [0, 1],
+  [0, 2],
+  [0, 3],
+  [1, 2],
+  [1, 3],
+  [2, 3],
+] as const;
+export type UnknownReserves = { candidates: Pokemon[]; weights: number[] };
+export type Board = { position: Position; history: Step[]; unknown_reserves?: UnknownReserves };
+export type HitOutcome = 'hit' | 'miss' | 'critical';
+export type ManualOutcomes = {
+  order: number[];
+  slots: { action: 'used' | 'flinched' | 'prevented' | null; targets: (HitOutcome | null)[] }[];
+};
+export const emptyOutcomes = (): ManualOutcomes => ({
+  order: [],
+  slots: Array.from({ length: 4 }, () => ({ action: null, targets: [null, null, null, null] })),
+});
 export type Datum = {
   id: string;
   name: string;
   description?: string;
   type?: string;
   category?: string;
+  target?: string;
   basePower?: number;
   accuracy?: number | boolean;
   priority?: number;
@@ -141,7 +160,20 @@ export type Solution = {
   iterations: number;
   converged: boolean;
 };
+export type ReserveLineup = {
+  pair: number;
+  names: [string, string];
+  probability: number;
+  first_action: number;
+  action_count: number;
+};
 export type SearchResult = {
+  reserves?: {
+    lineups: ReserveLineup[];
+    covered_pairs: number;
+    worst_case: [number[], number[]] | null;
+    outcomes: [number, number, number] | null;
+  };
   actions: [Action[], Action[]];
   matrix: {
     rows: number;

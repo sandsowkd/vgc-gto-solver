@@ -109,6 +109,20 @@ pub fn estimate_controlled(
     deadline: Option<Instant>,
     control: Option<&crate::control::Control>,
 ) -> crate::Result<Estimate> {
+    let (m, n) = (actions[0].len(), actions[1].len());
+    estimate_pairs(m, n, config, deadline, control, |i, j| {
+        (root, [actions[0][i].clone(), actions[1][j].clone()])
+    })
+}
+
+pub(crate) fn estimate_pairs<'a>(
+    m: usize,
+    n: usize,
+    config: &SamplingConfig,
+    deadline: Option<Instant>,
+    control: Option<&crate::control::Control>,
+    pair: impl Fn(usize, usize) -> (&'a Battle, [JointAction; 2]) + Sync,
+) -> crate::Result<Estimate> {
     use std::sync::atomic::Ordering;
     if config.samples_per_cell == 0
         || config.max_turns == 0
@@ -121,7 +135,6 @@ pub fn estimate_controlled(
                 .into(),
         );
     }
-    let (m, n) = (actions[0].len(), actions[1].len());
     if m == 0 || n == 0 {
         return Err("both sides need legal actions".into());
     }
@@ -153,7 +166,7 @@ pub fn estimate_controlled(
                     if deadline.is_some_and(|d| Instant::now() >= d) {
                         return Ok(());
                     }
-                    let first = [actions[0][index / n].clone(), actions[1][index % n].clone()];
+                    let (root, first) = pair(index / n, index % n);
                     let result = rollout::play_controlled(
                         root,
                         Some(first),
@@ -197,10 +210,12 @@ pub fn estimate_controlled(
         .collect();
     let samples = cells.iter().map(|c| c.samples).sum::<u64>();
     let truncated = cells.iter().map(|c| c.truncated).sum();
+    let cancelled_for_budget = cells.iter().map(|c| c.cancelled_for_budget).sum();
+    let mut cells = cells.into_iter();
     Ok(Estimate {rows:m,columns:n,samples,truncations:truncated,
-        cancelled_for_budget:cells.iter().map(|c|c.cancelled_for_budget).sum(),
+        cancelled_for_budget,
         truncation_rate:if samples>0 {truncated as f64/samples as f64}else{0.0},
-        cells:cells.chunks(n).map(|r|r.to_vec()).collect(), payoff,
+        cells:(0..m).map(|_| cells.by_ref().take(n).collect()).collect(), payoff,
         coverage_complete:coverage,requested_samples_complete:complete,confidence:config.confidence,
         interval_method:"simultaneous anytime Hoeffding bounds across cells and sample counts, with censoring endpoints".into()})
 }

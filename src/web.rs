@@ -4,7 +4,7 @@ use crate::{
     battle::{Pokemon, Position},
     control::{Control, Progress},
     data,
-    search::{self, SearchConfig, SearchResult},
+    search::{self, ReserveRoot, SearchConfig, SearchResult},
 };
 use axum::{
     Json, Router,
@@ -28,6 +28,8 @@ use std::{
     time::{Duration, Instant},
 };
 use tower_http::services::{ServeDir, ServeFile};
+
+mod manual;
 
 type ApiResult<T> = Result<Json<T>, ApiError>;
 pub struct ApiError(StatusCode, String);
@@ -53,6 +55,41 @@ pub struct Board {
     pub position: Position,
     #[serde(default)]
     pub history: Vec<Step>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub unknown_reserves: Option<UnknownReserves>,
+}
+
+const RESERVE_PAIRS: [[usize; 2]; 6] = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+
+#[derive(Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct UnknownReserves {
+    candidates: [Pokemon; 4],
+    #[serde(default = "equal_reserve_weights")]
+    weights: [f64; 6],
+}
+
+fn equal_reserve_weights() -> [f64; 6] {
+    [1.0; 6]
+}
+
+fn species_key(p: &Pokemon) -> String {
+    let dex = data::dex();
+    dex.species_id(&p.species)
+        .map(|i| data::id(&dex.species(i).base_species))
+        .unwrap_or_else(|| data::id(&p.species))
+}
+
+fn unique_species(team: &[Pokemon]) -> crate::Result<()> {
+    let keys: Vec<_> = team.iter().map(species_key).collect();
+    if keys
+        .iter()
+        .enumerate()
+        .any(|(i, key)| keys[..i].contains(key))
+    {
+        return Err("Species Clause: duplicate species on a side".into());
+    }
+    Ok(())
 }
 impl Board {
     fn build(&self) -> crate::Result<Battle> {
@@ -64,17 +101,9 @@ impl Board {
             return Err("Web positions require explicit teams and at most 80 replay steps".into());
         }
         if let Some(teams) = &self.position.teams {
-            let dex = data::dex();
-            let species_key = |p: &Pokemon| {
-                dex.species_id(&p.species)
-                    .map(|i| data::id(&dex.species(i).base_species))
-                    .unwrap_or_else(|| data::id(&p.species))
-            };
             for team in teams {
+                unique_species(team)?;
                 for (i, p) in team.iter().enumerate() {
-                    if team[..i].iter().any(|q| species_key(q) == species_key(p)) {
-                        return Err("Species Clause: duplicate species on a side".into());
-                    }
                     if p.item.as_ref().is_some_and(|item| {
                         team[..i].iter().any(|q| {
                             q.item
@@ -97,21 +126,94 @@ impl Board {
         }
         Ok(b)
     }
+
+    fn reserve_roots(&self) -> crate::Result<Vec<ReserveRoot>> {
+        let Some(unknown) = &self.unknown_reserves else {
+            return Ok(Vec::new());
+        };
+        let mut position = self.position.clone();
+        let teams = position
+            .teams
+            .as_mut()
+            .ok_or("Unknown reserves require explicit teams")?;
+        if teams[1].len() < 2 || !self.history.is_empty() {
+            return Err(
+                "Unknown reserves require two Player 2 leads and a starting position".into(),
+            );
+        }
+        let leads = teams[1][..2].to_vec();
+        let roster = [leads.as_slice(), &unknown.candidates].concat();
+        unique_species(&roster)?;
+        for candidate in &unknown.candidates {
+            validate_mon(candidate)?;
+            if candidate.hp == Some(0) {
+                return Err("A reserve candidate must be able to enter the battle".into());
+            }
+        }
+        let weights = unknown.weights;
+        if weights
+            .iter()
+            .any(|&w| !w.is_finite() || !(0.0..=100.0).contains(&w))
+        {
+            return Err("Reserve weights must be numbers from 0 to 100".into());
+        }
+        let total: f64 = weights.iter().sum();
+        if total == 0.0 {
+            return Err("Give at least one reserve pair positive weight".into());
+        }
+        RESERVE_PAIRS
+            .iter()
+            .zip(weights)
+            .enumerate()
+            .filter(|(_, (_, w))| *w > 0.0)
+            .map(|(pair, (&[i, j], weight))| {
+                let candidates = [&unknown.candidates[i], &unknown.candidates[j]];
+                let mut position = position.clone();
+                let team = &mut position.teams.as_mut().expect("explicit teams")[1];
+                *team = leads.iter().chain(candidates).cloned().collect();
+                let concrete = Board {
+                    position,
+                    history: Vec::new(),
+                    unknown_reserves: None,
+                };
+                let battle = concrete.build().map_err(|e| {
+                    format!(
+                        "{} and {}: {e}",
+                        candidates[0].species, candidates[1].species
+                    )
+                })?;
+                let probability = weight / total;
+                if probability < f64::MIN_POSITIVE {
+                    return Err("A positive reserve weight is too small to represent".into());
+                }
+                Ok(ReserveRoot {
+                    pair,
+                    names: candidates.map(|p| p.species.clone()),
+                    probability,
+                    battle,
+                })
+            })
+            .collect()
+    }
 }
-fn apply_step(b: &mut Battle, step: &Step) -> crate::Result<()> {
+fn select_choices(b: &Battle, choices: &[String; 2]) -> crate::Result<[actions::JointAction; 2]> {
     let mut chosen = [vec![], vec![]];
     for (s, out) in chosen.iter_mut().enumerate() {
         if !b.side_needs_choice(s) {
-            if !step.choices[s].is_empty() {
+            if !choices[s].is_empty() {
                 return Err("Side has no pending choice".into());
             }
             continue;
         }
         *out = actions::legal(b, s)
             .into_iter()
-            .find(|a| b.choice_string(a) == step.choices[s])
+            .find(|a| b.choice_string(a) == choices[s])
             .ok_or_else(|| format!("Player {} choice is no longer legal", s + 1))?;
     }
+    Ok(chosen)
+}
+fn apply_step(b: &mut Battle, step: &Step) -> crate::Result<()> {
+    let chosen = select_choices(b, &step.choices)?;
     b.rng = Rng::new(step.seed);
     actions::apply(b, chosen);
     Ok(())
@@ -251,9 +353,15 @@ async fn validate(Json(p): Json<Pokemon>) -> ApiResult<Value> {
     Ok(Json(json!({"valid":true,"stats":stats})))
 }
 async fn inspect(Json(board): Json<Board>) -> ApiResult<Value> {
-    let b = tokio::task::spawn_blocking(move || board.build())
-        .await
-        .map_err(|e| e.to_string())??;
+    let b = tokio::task::spawn_blocking(move || -> crate::Result<Battle> {
+        if let Some(root) = board.reserve_roots()?.into_iter().next() {
+            Ok(root.battle)
+        } else {
+            board.build()
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())??;
     Ok(Json(view(&b)))
 }
 #[derive(Deserialize)]
@@ -263,6 +371,11 @@ struct Advance {
     step: Step,
 }
 async fn advance(Json(mut r): Json<Advance>) -> ApiResult<Value> {
+    if r.board.unknown_reserves.is_some() {
+        return Err("Select Player 2's actual reserves before advancing"
+            .to_string()
+            .into());
+    }
     r.board.history.push(r.step);
     inspect(Json(r.board)).await
 }
@@ -275,7 +388,14 @@ struct Solve {
 async fn prepare_solve(
     app: &App,
     r: Solve,
-) -> Result<(Battle, SearchConfig, tokio::sync::OwnedSemaphorePermit), ApiError> {
+) -> Result<
+    (
+        SolvePosition,
+        SearchConfig,
+        tokio::sync::OwnedSemaphorePermit,
+    ),
+    ApiError,
+> {
     let mut c = r.config;
     if !(1..=60000).contains(&c.budget_ms.unwrap_or(0))
         || c.sampling.samples_per_cell == 0
@@ -298,25 +418,49 @@ async fn prepare_solve(
             "A solve is already running. Cancel it or wait.".into(),
         )
     })?;
-    let b = tokio::task::spawn_blocking(move || r.board.build())
-        .await
-        .map_err(|e| e.to_string())??;
-    crate::battle::validate_boundary(&b)?;
-    if actions::legal(&b, 0)
-        .len()
-        .saturating_mul(actions::legal(&b, 1).len())
-        > 65536
-    {
-        return Err("This position exceeds the 65,536 action-pair limit"
-            .to_string()
-            .into());
-    }
-    Ok((b, c, permit))
+    let position = tokio::task::spawn_blocking(move || -> crate::Result<SolvePosition> {
+        let mut reserves = r.board.reserve_roots()?;
+        let mut root = match reserves.first() {
+            Some(scenario) => scenario.battle.clone(),
+            None => r.board.build()?,
+        };
+        for b in std::iter::once(&mut root).chain(reserves.iter_mut().map(|r| &mut r.battle)) {
+            crate::battle::validate_boundary(b)?;
+            if actions::legal(b, 0)
+                .len()
+                .saturating_mul(actions::legal(b, 1).len())
+                > 65536
+            {
+                return Err("This position exceeds the 65,536 action-pair limit per lineup".into());
+            }
+            b.log_enabled = false;
+            b.log.clear();
+        }
+        Ok(SolvePosition { root, reserves })
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    Ok((position, c, permit))
 }
 
-fn run_solve(b: &Battle, c: &SearchConfig, control: &Control) -> crate::Result<SearchResult> {
+struct SolvePosition {
+    root: Battle,
+    reserves: Vec<ReserveRoot>,
+}
+
+fn run_solve(
+    position: &SolvePosition,
+    c: &SearchConfig,
+    control: &Control,
+) -> crate::Result<SearchResult> {
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        search::solve_battle(b, c, Instant::now(), Some(control))
+        search::solve_roots(
+            &position.root,
+            &position.reserves,
+            c,
+            Instant::now(),
+            Some(control),
+        )
     }))
     .unwrap_or_else(|_| Err("Simulator failed for this position".into()));
     control.phase.store(3, Ordering::Relaxed);
@@ -529,6 +673,7 @@ pub fn api_router(include_local_jobs: bool) -> crate::Result<Router> {
         .route("/api/validate", post(validate))
         .route("/api/inspect", post(inspect))
         .route("/api/advance", post(advance))
+        .route("/api/advance-manual", post(manual::advance))
         .route("/api/solve-stream", post(solve_stream))
         .route("/api/import", post(paste));
     if include_local_jobs {
@@ -562,6 +707,69 @@ pub async fn serve() -> crate::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn reserve_pairs_use_the_prior_and_keep_player_two_actions_separate() {
+        let mut board: Board = serde_json::from_value(json!({
+            "position":{"teams":[
+                [{"species":"Incineroar","ability":"Intimidate","moves":["Flare Blitz"]}],
+                [
+                    {"species":"Garchomp","ability":"Rough Skin","moves":["Dragon Claw"]},
+                    {"species":"Gardevoir","ability":"Trace","moves":["Moonblast"]}
+                ]
+            ]},
+            "unknown_reserves":{"candidates":[
+                {"species":"Tyranitar","ability":"Sand Stream","moves":["Rock Slide"]},
+                {"species":"Pelipper","ability":"Drizzle","moves":["Weather Ball"]},
+                {"species":"Clefable","ability":"Magic Guard","moves":["Moonblast"]},
+                {"species":"Lucario","ability":"Inner Focus","moves":["Aura Sphere"]}
+            ]}
+        }))
+        .unwrap();
+        let uniform = board.reserve_roots().unwrap();
+        assert_eq!(uniform.len(), 6);
+        assert!(
+            uniform
+                .iter()
+                .all(|scenario| scenario.probability == 1.0 / 6.0)
+        );
+        board.unknown_reserves.as_mut().unwrap().weights = [1.0, 0.0, 3.0, 0.0, 0.0, 0.0];
+        let roots = board.reserve_roots().unwrap();
+        let config = SearchConfig {
+            sampling: crate::matrix::SamplingConfig {
+                samples_per_cell: 1,
+                threads: 1,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        let result =
+            search::solve_roots(&roots[0].battle, &roots, &config, Instant::now(), None).unwrap();
+        let summary = result.reserves.unwrap();
+        assert!(result.matrix.coverage_complete);
+        assert_eq!(
+            summary.covered_pairs,
+            result.matrix.rows * result.matrix.columns
+        );
+        assert_eq!(
+            summary
+                .lineups
+                .iter()
+                .map(|l| (l.pair, l.probability))
+                .collect::<Vec<_>>(),
+            vec![(0, 0.25), (2, 0.75)]
+        );
+        let solution = result.solution.unwrap();
+        let first = summary.lineups[0].action_count;
+        assert!((solution.player2[..first].iter().sum::<f64>() - 0.25).abs() < 1e-12);
+        assert!((solution.player2[first..].iter().sum::<f64>() - 0.75).abs() < 1e-12);
+        assert!(
+            result.actions[1]
+                .iter()
+                .enumerate()
+                .all(|(i, a)| i == a.index)
+        );
+    }
+
     fn board() -> Board {
         serde_json::from_value(json!({"position":{"teams":[[{"species":"Garchomp","ability":"Rough Skin","moves":["Dragon Claw","Protect"],"points":[0,32,0,0,2,32],"nature":"Jolly"}],[{"species":"Charizard","ability":"Blaze","item":"Charizardite Y","moves":["Air Slash","Protect"],"points":[0,0,0,32,2,32],"nature":"Timid"}]],"seed":1},"history":[]})).unwrap()
     }
@@ -694,6 +902,7 @@ mod tests {
         let mut b = Board {
             position: serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap(),
             history: Vec::new(),
+            unknown_reserves: None,
         };
         let threatened = &mut b.position.teams.as_mut().unwrap()[0][1];
         threatened.hp = Some(1);
@@ -757,6 +966,7 @@ mod tests {
         let mut b = Board {
             position: serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap(),
             history: Vec::new(),
+            unknown_reserves: None,
         };
         b.position.teams.as_mut().unwrap()[0][1].moves[0] = "Volt Switch".into();
         b.history.push(Step {

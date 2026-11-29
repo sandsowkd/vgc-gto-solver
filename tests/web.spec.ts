@@ -80,7 +80,7 @@ test('four brought Pokémon switch, replace a knockout and replay on a phone', a
   await solve(page);
   expect((await request).postDataJSON().config.sampling.samples_per_cell).toBe(128);
   const results = page.getByRole('region', { name: 'Solver results' });
-  await expect(results.getByRole('heading', { name: 'Strategy solution' })).toBeVisible();
+  await expect(results.getByRole('heading', { name: 'Solution' })).toBeVisible();
   await expect(results.getByText(/128 rollouts/)).toHaveCount(2);
   await results.getByText('Send in Clefable', { exact: true }).click();
   await expect(explorer).toBeFocused();
@@ -162,23 +162,19 @@ test('edit all four Pokémon, import six sets, configure field, solve, inspect a
   await page.getByLabel('Terrain turns', { exact: true }).fill('4');
   await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
   await solve(page);
-  await expect(page.getByRole('heading', { name: 'Strategy solution' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Solution' })).toBeVisible();
   await expect(page.locator('.strategy-row')).not.toHaveCount(0);
   await page.locator('.strategy-row .action-move').first().click();
   await expect(page.getByRole('region', { name: 'Turn explorer' })).toBeFocused();
   await page.screenshot({ path: 'docs/screenshots/strategy-desktop.png', fullPage: true });
   await page.getByRole('button', { name: 'Player 2', exact: true }).click();
-  await page.getByRole('button', { name: 'Marginals', exact: true }).click();
-  await expect(page.locator('.marginals')).toBeVisible();
-  await page.getByRole('button', { name: 'Payoff matrix', exact: true }).click();
-  await expect(page.locator('.heat-cell').first()).toBeVisible();
-  await page.getByRole('checkbox', { name: /Full matrix/ }).check();
-  await expect(page.locator('.heat-cell')).toHaveCount(await page.locator('.heat-cell').count());
-  await page.locator('.heat-cell').first().click();
-  await page.screenshot({ path: 'docs/screenshots/matrix-desktop.png', fullPage: true });
-  await page.getByRole('button', { name: 'Node locking', exact: true }).click();
-  await page.getByLabel('Weight action 1', { exact: true }).fill('75');
-  await expect(page.getByText('PLAYER 1 BEST RESPONSE', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Node locking', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Payoff matrix', exact: true })).toHaveCount(0);
+  const topCount = await page.locator('.strategy-row').count();
+  await page.getByRole('button', { name: 'Show all actions', exact: true }).click();
+  expect(await page.locator('.strategy-row').count()).toBeGreaterThan(topCount);
+  await expect(page.locator('.strategy-row .sprite').first()).toBeVisible();
+  await expect(page.getByText('Worst case', { exact: true })).toBeVisible();
   const setup = JSON.parse(
     await page.evaluate(() => localStorage.getItem('vgc-gto-solver.workspace.v2')!),
   );
@@ -267,4 +263,125 @@ test('30-second timeout, cancellation, validation, persistence, share and mobile
     data: {},
   });
   expect(origin.status()).toBe(403);
+});
+
+const manualPosition = {
+  teams: [
+    [
+      {
+        species: 'Incineroar',
+        ability: 'Intimidate',
+        moves: ['Fake Out'],
+        nature: 'Hardy',
+        points: [0, 0, 0, 0, 0, 0],
+        item: null,
+      },
+      {
+        species: 'Garchomp',
+        ability: 'Rough Skin',
+        moves: ['Rock Slide'],
+        nature: 'Hardy',
+        points: [0, 0, 0, 0, 0, 0],
+        item: null,
+      },
+    ],
+    [
+      {
+        species: 'Tyranitar',
+        ability: 'Sand Stream',
+        moves: ['Rock Slide'],
+        nature: 'Hardy',
+        points: [0, 0, 0, 0, 0, 0],
+        item: null,
+      },
+      {
+        species: 'Gardevoir',
+        ability: 'Trace',
+        moves: ['Moonblast'],
+        nature: 'Hardy',
+        points: [0, 0, 0, 0, 0, 0],
+        item: null,
+      },
+    ],
+  ],
+  seed: 1,
+};
+
+async function useSmallBoard(page: Page) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript((position) => {
+    const key = 'vgc-gto-solver.workspace.v2';
+    if (!localStorage.getItem(key))
+      localStorage.setItem(key, JSON.stringify({ position, history: [] }));
+  }, manualPosition);
+  await ready(page);
+}
+
+test('weighted Player 2 reserve pairs solve and load a concrete replay on a phone', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await useSmallBoard(page);
+  const board = page.getByRole('region', { name: 'Battle board' });
+  await expect(board.getByRole('button', { name: 'Solve position' })).toBeVisible();
+  await board.getByRole('button', { name: 'Unknown reserves?' }).click();
+  for (const [i, name] of ['Pelipper', 'Rillaboom', 'Clefable', 'Lucario'].entries()) {
+    await page.getByRole('button', { name: 'Add candidate ' + (i + 1) }).click();
+    await picker(page, 'Species', name);
+    await picker(page, 'Held item', 'No item');
+    await page.getByRole('button', { name: 'Apply changes' }).click();
+  }
+  const editor = page.locator('dialog[open]');
+  await expect(editor.getByText('16.7%', { exact: true })).toHaveCount(6);
+  await editor.getByLabel('Pelipper + Rillaboom weight').fill('5');
+  await expect(editor.getByText('50.0%', { exact: true })).toBeVisible();
+  await editor.getByRole('button', { name: 'Use unknown reserves' }).click();
+  await expect(board.getByText('6 possible pairs', { exact: true })).toBeVisible();
+  await expect(board.getByRole('button', { name: 'Solve position' })).toBeEnabled();
+  await solve(page);
+  await expect(page.getByRole('heading', { name: 'Solution', exact: true })).toBeVisible();
+  const results = page.getByRole('region', { name: 'Solver results' });
+  await results.getByRole('button', { name: 'Player 2', exact: true }).click();
+  await expect(results.getByRole('option', { name: 'Pelipper + Rillaboom · 50.0%' })).toHaveCount(
+    1,
+  );
+  await results
+    .getByRole('combobox', { name: 'Player 2 reserves' })
+    .selectOption({ label: 'Clefable + Lucario · 10.0%' });
+  await results.locator('.strategy-row').first().click();
+  const explorer = page.getByRole('region', { name: 'Turn explorer' });
+  await expect(explorer).toBeFocused();
+  await expect(
+    explorer.getByRole('combobox', { name: 'Player 2 reserves for replay' }),
+  ).toHaveValue('5');
+  await explorer.getByRole('button', { name: 'Use pair and load actions' }).click();
+  await expect(board.getByRole('button', { name: 'Edit Player 2 reserve Clefable' })).toBeVisible();
+  await expect(explorer.getByRole('button', { name: 'Advance', exact: true })).toBeEnabled();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test('manual outcomes replay Fake Out and a one-target Rock Slide miss', async ({ page }) => {
+  await useSmallBoard(page);
+  const explorer = page.getByRole('region', { name: 'Turn explorer' });
+  const p1 = explorer.getByLabel('Player 1 turn action');
+  await expect(p1.getByRole('option', { name: /Fake Out \(Player 2 slot A\)/ })).toHaveCount(1);
+  await p1.selectOption('move 1 1, move 1');
+  await explorer.getByLabel('Player 2 turn action').selectOption('move 1, move 1 2');
+  await explorer.getByLabel('Turn outcomes').selectOption('manual');
+  await expect(explorer.getByLabel('Turn RNG seed')).toHaveCount(0);
+  await explorer.getByLabel('First move').selectOption('0');
+  await explorer.getByLabel('Second move').selectOption('1');
+  await explorer.getByLabel('Player 2 slot A move outcome').selectOption('flinched');
+  await explorer.getByLabel('Player 1 slot B Rock Slide vs Player 2 slot A').selectOption('hit');
+  await explorer.getByLabel('Player 1 slot B Rock Slide vs Player 2 slot B').selectOption('miss');
+  await explorer.getByRole('button', { name: 'Advance', exact: true }).click();
+  const flinch = page.getByText(/cant · p2a: Tyranitar · flinch/);
+  const miss = page.getByText(/-miss · p1b: Garchomp · p2b: Gardevoir/);
+  await expect(flinch).toBeVisible();
+  await expect(miss).toBeVisible();
+  await page.reload();
+  await expect(flinch).toBeVisible();
+  await expect(miss).toBeVisible();
+  await explorer.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(flinch).toHaveCount(0);
 });

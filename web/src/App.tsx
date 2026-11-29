@@ -4,7 +4,6 @@ import {
   Check,
   Copy,
   Download,
-  ExternalLink,
   FolderOpen,
   GitBranch,
   Import,
@@ -25,7 +24,9 @@ import {
 import { api, solveStream } from './api';
 import {
   clone,
+  emptyOutcomes,
   id,
+  reservePairs,
   type Action,
   type Board,
   type Catalog,
@@ -36,11 +37,14 @@ import {
   type Pokemon,
   type Progress,
   type SearchResult,
+  type Step,
   type Conditions,
 } from './types';
 import { ItemIcon, Modal, Num, Sprite, TypeBadge } from './ui';
 import Editor, { startingSet } from './Editor';
 import Results from './Results';
+import TurnOutcomes, { formatTurnAction } from './turnOutcomes';
+import UnknownReserveDialog from './UnknownReserves';
 import { exportTeam, importTeam } from './imports';
 const emptyConditions = (): Conditions => ({
   tailwind: 0,
@@ -83,6 +87,15 @@ function example(cat: Catalog): Board {
     history: [],
   };
 }
+function normalizeBoard(board: Board): Board {
+  if (board.unknown_reserves && !board.unknown_reserves.weights) {
+    return {
+      ...board,
+      unknown_reserves: { ...board.unknown_reserves, weights: reservePairs.map(() => 1) },
+    };
+  }
+  return board;
+}
 function loadInitial(cat: Catalog): Board {
   try {
     const raw = location.hash.startsWith('#position=')
@@ -98,7 +111,19 @@ function loadInitial(cat: Catalog): Board {
       b.position.teams.length !== 2
     )
       return example(cat);
-    for (const team of b.position.teams) {
+    const unknown = b.unknown_reserves;
+    if (
+      unknown &&
+      (!Array.isArray(unknown.candidates) ||
+        unknown.candidates.length !== 4 ||
+        (unknown.weights &&
+          (!Array.isArray(unknown.weights) ||
+            unknown.weights.length !== 6 ||
+            unknown.weights.some((w) => typeof w !== 'number' || w < 0 || w > 100))))
+    )
+      return example(cat);
+    const teams = unknown ? [...b.position.teams, unknown.candidates] : b.position.teams;
+    for (const team of teams) {
       if (!Array.isArray(team) || team.length > 4) return example(cat);
       for (const p of team)
         if (
@@ -113,7 +138,7 @@ function loadInitial(cat: Catalog): Board {
         )
           return example(cat);
     }
-    return b;
+    return normalizeBoard(b);
   } catch {
     return example(cat);
   }
@@ -533,7 +558,7 @@ function SlotChoices({
         >
           {[...first].map(([command, label]) => (
             <option key={command} value={command}>
-              {label}
+              {formatTurnAction(label, side)}
             </option>
           ))}
         </select>
@@ -547,7 +572,7 @@ function SlotChoices({
         >
           {second.map((a) => (
             <option key={a.choice} value={a.choice}>
-              {a.description[1]}
+              {formatTurnAction(a.description[1], side)}
             </option>
           ))}
         </select>
@@ -608,10 +633,18 @@ function Workspace({ cat }: { cat: Catalog }) {
     [elapsed, setElapsed] = useState(0),
     [choices, setChoices] = useState<[string, string]>(['', '']),
     [turnSeed, setTurnSeed] = useState(1),
+    [manualMode, setManualMode] = useState(false),
+    [manualOutcomes, setManualOutcomes] = useState(emptyOutcomes),
+    [lineupChoice, setLineupChoice] = useState<number | null>(null),
+    [lineupActions, setLineupActions] = useState<{
+      pair: number;
+      choices: [string, string];
+    } | null>(null),
     [advanceBusy, setAdvanceBusy] = useState(false);
   const version = useRef(0),
     solveRef = useRef<AbortController | null>(null),
-    turnRef = useRef<HTMLElement>(null);
+    turnRef = useRef<HTMLElement>(null),
+    replayChoices = useRef<{ board: Board; choices: [string, string] } | null>(null);
   const notify = useCallback((s: string) => {
     setToast(s);
     setTimeout(() => setToast(''), 3500);
@@ -621,10 +654,13 @@ function Workspace({ cat }: { cat: Catalog }) {
     solveRef.current?.abort();
     solveRef.current = null;
     setBusy(false);
-    setBoard(b);
+    setBoard(normalizeBoard(b));
     setResult(null);
     setProgress(null);
     setError('');
+    setLineupChoice(null);
+    setLineupActions(null);
+    setManualOutcomes(emptyOutcomes());
   }, []);
   useEffect(() => {
     try {
@@ -645,7 +681,16 @@ function Workspace({ cat }: { cat: Catalog }) {
               v.state.requestState === 'switch' && actions.length > 1
                 ? ''
                 : (actions[0]?.choice ?? '');
-            setChoices([initialChoice(v.actions[0]), initialChoice(v.actions[1])]);
+            const pending =
+              replayChoices.current?.board === board ? replayChoices.current.choices : null;
+            replayChoices.current = null;
+            function choose(side: number) {
+              const requested = pending?.[side];
+              return requested !== undefined && v.actions[side].some((a) => a.choice === requested)
+                ? requested
+                : initialChoice(v.actions[side]);
+            }
+            setChoices([choose(0), choose(1)]);
           })
           .catch((e) => {
             if (e.name !== 'AbortError') setError(e.message);
@@ -727,6 +772,7 @@ function Workspace({ cat }: { cat: Catalog }) {
     if (p) b.position.teams[side][slot] = p;
     else b.position.teams[side].splice(slot, 1);
     b.position.teams[side] = b.position.teams[side].filter(Boolean);
+    if (side === 1 && b.position.teams[1].length < 2) delete b.unknown_reserves;
     b.history = [];
     change(b);
     setEditor(null);
@@ -740,6 +786,27 @@ function Workspace({ cat }: { cat: Catalog }) {
     change(b);
   }
   const locked = board.history.length > 0;
+  const unknown = board.unknown_reserves;
+  const candidatePairs = unknown
+    ? reservePairs.flatMap(([a, b], i) =>
+        unknown.weights[i] > 0
+          ? [{ i, names: [unknown.candidates[a].species, unknown.candidates[b].species] }]
+          : [],
+      )
+    : [];
+  function confirmLineup() {
+    if (!unknown || lineupChoice === null) return;
+    const next = clone(board);
+    next.position.teams[1] = [
+      ...next.position.teams[1].slice(0, 2),
+      ...reservePairs[lineupChoice].map((i) => unknown.candidates[i]),
+    ];
+    delete next.unknown_reserves;
+    if (lineupActions?.pair === lineupChoice) {
+      replayChoices.current = { board: next, choices: lineupActions.choices };
+    }
+    change(next);
+  }
   const hasReserves = board.position.teams.some((team) => team.length > 2);
   const replacement = inspection?.state.requestState === 'switch';
   const awaitingReplacement =
@@ -750,6 +817,7 @@ function Workspace({ cat }: { cat: Catalog }) {
     );
   function setSideChoice(side: number, choice: string) {
     setChoices((current) => (side === 0 ? [choice, current[1]] : [current[0], choice]));
+    setManualOutcomes(emptyOutcomes());
   }
   const names = inspection
     ? inspection.state.sides.map((s) => s.pokemon.map((p) => p.species))
@@ -808,8 +876,19 @@ function Workspace({ cat }: { cat: Catalog }) {
     setAdvanceBusy(true);
     setError('');
     try {
-      const step = { choices, seed: turnSeed };
-      const next = await api<Inspection>('advance', { board, step });
+      let step: Step = { choices, seed: turnSeed };
+      let next: Inspection;
+      if (manualMode && !replacement) {
+        const matched = await api<{ step: Step; inspection: Inspection }>('advance-manual', {
+          board,
+          choices,
+          outcomes: manualOutcomes,
+        });
+        step = matched.step;
+        next = matched.inspection;
+      } else {
+        next = await api<Inspection>('advance', { board, step });
+      }
       if (currentVersion !== version.current) return;
       const b = clone(board);
       b.history.push(step);
@@ -940,95 +1019,136 @@ function Workspace({ cat }: { cat: Catalog }) {
                   })}
                   {team.length >= 2 && (!locked || team.length > 2) && (
                     <section className="reserves" aria-label={`Player ${side + 1} reserves`}>
-                      <h3>Reserves</h3>
-                      <div className="reserve-list">
-                        {team.slice(2).map((initialSet, i) => {
-                          const mon = live?.[i + 2];
-                          const set =
-                            (mon && team.find((p) => id(p.species) === id(mon.roster_species))) ??
-                            initialSet;
-                          const name = mon?.species || set.species;
-                          const hp = mon ? `${mon.hp}/${mon.maxhp} HP` : `${set.hp ?? '—'} HP`;
-                          const moves = mon?.moves.map((move) => move.id) ?? set.moves;
-                          const identity = (
-                            <>
-                              <div className="reserve-identity">
-                                <Sprite name={name} />
-                                <div>
-                                  <strong>{name}</strong>
-                                  <small>
-                                    Lv. 50 · {set.nature} · {hp}
-                                  </small>
-                                  {mon?.hp === 0 && <small>Fainted</small>}
-                                  {mon?.hp !== 0 && mon?.status && (
-                                    <small>{mon.status.toUpperCase()}</small>
-                                  )}
-                                </div>
-                              </div>
-                              <div className="reserve-moves">
-                                {moves.map((move) => (
-                                  <span key={move}>{displayName(cat, 'moves', move)}</span>
-                                ))}
-                              </div>
-                            </>
-                          );
-                          if (locked && mon) {
-                            return (
-                              <details className="reserve reserve-details" key={mon.roster_species}>
-                                <summary aria-label={`Inspect Player ${side + 1} reserve ${name}`}>
-                                  {identity}
-                                </summary>
-                                <small>{displayName(cat, 'items', mon.item)}</small>
-                                <ul>
-                                  {mon.moves.map((move) => (
-                                    <li key={move.id}>
-                                      {displayName(cat, 'moves', move.id)} · {move.pp}/{move.maxpp}{' '}
-                                      PP
-                                    </li>
-                                  ))}
-                                </ul>
-                              </details>
-                            );
-                          }
-                          return (
-                            <div className="reserve" key={i}>
-                              <button
-                                type="button"
-                                className="reserve-set"
-                                disabled={locked}
-                                aria-label={`Edit Player ${side + 1} reserve ${name}`}
-                                onClick={() => setEditor([side, i + 2])}
-                              >
-                                {identity}
-                              </button>
-                              {!locked && (
-                                <div className="reserve-leads">
-                                  {['A', 'B'].map((letter, lead) => (
-                                    <button
-                                      type="button"
-                                      key={letter}
-                                      aria-label={`Swap Player ${side + 1} ${name} to lead ${letter}`}
-                                      onClick={() => setLead(side, i + 2, lead)}
-                                    >
-                                      Swap to lead {letter}
-                                    </button>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })}
-                        {!locked && team.length < 4 && (
+                      <div className="reserves-heading">
+                        <h3>Reserves</h3>
+                        {side === 1 && !locked && (
                           <button
                             type="button"
-                            className="add-reserve"
-                            aria-label={`Add Player ${side + 1} reserve`}
-                            onClick={() => setEditor([side, team.length])}
+                            className="subtle"
+                            onClick={() => setModal('unknown-reserves')}
                           >
-                            <Plus size={14} /> Add reserve
+                            {unknown ? 'Edit unknown reserves' : 'Unknown reserves?'}
                           </button>
                         )}
                       </div>
+                      {side === 1 && unknown ? (
+                        <div className="reserve-prior">
+                          <div className="reserve-prior-candidates">
+                            {unknown.candidates.map((p) => (
+                              <span key={p.species}>
+                                <Sprite name={p.species} />
+                                {p.species}
+                              </span>
+                            ))}
+                          </div>
+                          <small className="muted">{candidatePairs.length} possible pairs</small>
+                          <button
+                            type="button"
+                            className="subtle"
+                            onClick={() => {
+                              const next = clone(board);
+                              delete next.unknown_reserves;
+                              change(next);
+                            }}
+                          >
+                            Use known reserves
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="reserve-list">
+                          {team.slice(2).map((initialSet, i) => {
+                            const mon = live?.[i + 2];
+                            const set =
+                              (mon && team.find((p) => id(p.species) === id(mon.roster_species))) ??
+                              initialSet;
+                            const name = mon?.species || set.species;
+                            const hp = mon ? `${mon.hp}/${mon.maxhp} HP` : `${set.hp ?? '—'} HP`;
+                            const moves = mon?.moves.map((move) => move.id) ?? set.moves;
+                            const identity = (
+                              <>
+                                <div className="reserve-identity">
+                                  <Sprite name={name} />
+                                  <div>
+                                    <strong>{name}</strong>
+                                    <small>
+                                      Lv. 50 · {set.nature} · {hp}
+                                    </small>
+                                    {mon?.hp === 0 && <small>Fainted</small>}
+                                    {mon?.hp !== 0 && mon?.status && (
+                                      <small>{mon.status.toUpperCase()}</small>
+                                    )}
+                                  </div>
+                                </div>
+                                <div className="reserve-moves">
+                                  {moves.map((move) => (
+                                    <span key={move}>{displayName(cat, 'moves', move)}</span>
+                                  ))}
+                                </div>
+                              </>
+                            );
+                            if (locked && mon) {
+                              return (
+                                <details
+                                  className="reserve reserve-details"
+                                  key={mon.roster_species}
+                                >
+                                  <summary
+                                    aria-label={`Inspect Player ${side + 1} reserve ${name}`}
+                                  >
+                                    {identity}
+                                  </summary>
+                                  <small>{displayName(cat, 'items', mon.item)}</small>
+                                  <ul>
+                                    {mon.moves.map((move) => (
+                                      <li key={move.id}>
+                                        {displayName(cat, 'moves', move.id)} · {move.pp}/
+                                        {move.maxpp} PP
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </details>
+                              );
+                            }
+                            return (
+                              <div className="reserve" key={i}>
+                                <button
+                                  type="button"
+                                  className="reserve-set"
+                                  disabled={locked}
+                                  aria-label={`Edit Player ${side + 1} reserve ${name}`}
+                                  onClick={() => setEditor([side, i + 2])}
+                                >
+                                  {identity}
+                                </button>
+                                {!locked && (
+                                  <div className="reserve-leads">
+                                    {['A', 'B'].map((letter, lead) => (
+                                      <button
+                                        type="button"
+                                        key={letter}
+                                        aria-label={`Swap Player ${side + 1} ${name} to lead ${letter}`}
+                                        onClick={() => setLead(side, i + 2, lead)}
+                                      >
+                                        Swap to lead {letter}
+                                      </button>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })}
+                          {!locked && team.length < 4 && (
+                            <button
+                              type="button"
+                              className="add-reserve"
+                              aria-label={`Add Player ${side + 1} reserve`}
+                              onClick={() => setEditor([side, team.length])}
+                            >
+                              <Plus size={14} /> Add reserve
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </section>
                   )}
                   <fieldset className="team-conditions" disabled={locked}>
@@ -1159,6 +1279,168 @@ function Workspace({ cat }: { cat: Catalog }) {
               </button>
             </div>
           )}
+          <div className="solve-panel">
+            <details className="solver-settings">
+              <summary>
+                <Settings2 size={13} /> Advanced solver settings
+              </summary>
+              <fieldset disabled={busy}>
+                <div className="settings-grid">
+                  <Num
+                    label="Samples per action pair"
+                    value={config.sampling.samples_per_cell}
+                    min={1}
+                    max={4096}
+                    onChange={(v) =>
+                      setSettings({
+                        ...config,
+                        sampling: { ...config.sampling, samples_per_cell: v },
+                      })
+                    }
+                  />
+                  <Num
+                    label="Simulation seed"
+                    value={config.sampling.seed}
+                    max={4294967295}
+                    onChange={(v) =>
+                      setSettings({ ...config, sampling: { ...config.sampling, seed: v } })
+                    }
+                  />
+                  <Num
+                    label="Threads (0 = auto)"
+                    value={config.sampling.threads}
+                    max={cat.limits.max_threads}
+                    onChange={(v) =>
+                      setSettings({ ...config, sampling: { ...config.sampling, threads: v } })
+                    }
+                  />
+                  <Num
+                    label="Rollout turn cap"
+                    value={config.sampling.max_turns}
+                    min={1}
+                    max={512}
+                    onChange={(v) =>
+                      setSettings({ ...config, sampling: { ...config.sampling, max_turns: v } })
+                    }
+                  />
+                  {[0, 1].map((side) => (
+                    <label key={side}>
+                      Player {side + 1} continuation
+                      <select
+                        aria-label={`Player ${side + 1} continuation`}
+                        value={config.sampling.policies[side]}
+                        onChange={(e) => {
+                          const policies = [...config.sampling.policies] as [string, string];
+                          policies[side] = e.target.value;
+                          setSettings({ ...config, sampling: { ...config.sampling, policies } });
+                        }}
+                      >
+                        <option value="greedy">Greedy damage baseline</option>
+                        <option value="tactical">Tactical heuristic</option>
+                        <option value="random">Uniform random</option>
+                      </select>
+                    </label>
+                  ))}
+                  <label>
+                    Algorithm
+                    <select
+                      aria-label="Solver algorithm"
+                      value={config.solver.algorithm}
+                      onChange={(e) =>
+                        setSettings({
+                          ...config,
+                          solver: { ...config.solver, algorithm: e.target.value },
+                        })
+                      }
+                    >
+                      <option value="alternating_rm_plus">
+                        Alternating regret matching+ (weighted)
+                      </option>
+                      <option value="regret_matching_plus">Regret matching+</option>
+                      <option value="regret_matching">Regret matching</option>
+                    </select>
+                  </label>
+                  <Num
+                    label="Matrix iterations"
+                    value={config.solver.iterations}
+                    min={100}
+                    max={500000}
+                    onChange={(v) =>
+                      setSettings({ ...config, solver: { ...config.solver, iterations: v } })
+                    }
+                  />
+                  <Num
+                    label="Nash gap tolerance"
+                    value={config.solver.tolerance}
+                    min={0}
+                    max={1}
+                    step={0.0001}
+                    onChange={(v) =>
+                      setSettings({ ...config, solver: { ...config.solver, tolerance: v } })
+                    }
+                  />
+                </div>
+                <p className="muted">
+                  The default runs one rollout per action pair, or {replacementSamples} at a
+                  replacement decision. Increase samples for a steadier estimate. Each request has a
+                  30-second limit.
+                </p>
+              </fieldset>
+            </details>
+            <div className="solve-main">
+              <span className="solve-context">
+                {inspection &&
+                  (unknown
+                    ? inspection.actions[0].length +
+                      ' Player 1 actions · ' +
+                      candidatePairs.length +
+                      ' reserve pairs'
+                    : inspection.actions[0].length +
+                      ' × ' +
+                      inspection.actions[1].length +
+                      ' joint actions')}
+              </span>
+              {busy ? (
+                <button className="cancel-button" onClick={cancel}>
+                  <Square size={15} />
+                  Cancel solve
+                </button>
+              ) : (
+                <button
+                  className="primary solve-button"
+                  onClick={solve}
+                  disabled={inspectBusy || !inspection || inspection.ended || advanceBusy}
+                >
+                  <Play size={16} fill="currentColor" />
+                  Solve position
+                </button>
+              )}
+            </div>
+            {busy && (
+              <div className="solve-progress" role="status">
+                <div>
+                  <LoaderCircle size={16} className="spin" />
+                  <strong>
+                    {!progress || progress.phase === 'initializing'
+                      ? 'Starting native solve…'
+                      : progress?.phase === 'solving'
+                        ? 'Minimizing matrix regret…'
+                        : 'Simulating complete battles…'}
+                  </strong>
+                  <span>{(elapsed / 1000).toFixed(1)}s elapsed</span>
+                </div>
+                <progress max={progress?.pairs || 1} value={progress?.covered || 0} />
+                <small>
+                  {progress?.covered.toLocaleString() || 0} /{' '}
+                  {progress?.pairs.toLocaleString() || '—'} pairs covered ·{' '}
+                  {progress?.samples.toLocaleString() || 0} simulations
+                  {progress?.iterations
+                    ? ` · ${progress.iterations.toLocaleString()} iterations · gap ${progress.nash_gap?.toFixed(5)}`
+                    : ''}
+                </small>
+              </div>
+            )}
+          </div>
         </section>
         {replacement && (
           <div className="replacement-notice">
@@ -1168,160 +1450,6 @@ function Workspace({ cat }: { cat: Catalog }) {
             </button>
           </div>
         )}
-        <section className="solve-panel">
-          <div className="solve-main">
-            <span className="solve-context">
-              {inspection &&
-                `${inspection.actions[0].length} × ${inspection.actions[1].length} joint actions`}
-            </span>
-            {busy ? (
-              <button className="cancel-button" onClick={cancel}>
-                <Square size={15} />
-                Cancel solve
-              </button>
-            ) : (
-              <button
-                className="primary solve-button"
-                onClick={solve}
-                disabled={inspectBusy || !inspection || inspection.ended}
-              >
-                <Play size={16} fill="currentColor" />
-                Solve position
-              </button>
-            )}
-          </div>
-          <details className="solver-settings">
-            <summary>
-              <Settings2 size={13} /> Advanced solver settings
-            </summary>
-            <fieldset disabled={busy}>
-              <div className="settings-grid">
-                <Num
-                  label="Samples per action pair"
-                  value={config.sampling.samples_per_cell}
-                  min={1}
-                  max={4096}
-                  onChange={(v) =>
-                    setSettings({
-                      ...config,
-                      sampling: { ...config.sampling, samples_per_cell: v },
-                    })
-                  }
-                />
-                <Num
-                  label="Simulation seed"
-                  value={config.sampling.seed}
-                  max={4294967295}
-                  onChange={(v) =>
-                    setSettings({ ...config, sampling: { ...config.sampling, seed: v } })
-                  }
-                />
-                <Num
-                  label="Threads (0 = auto)"
-                  value={config.sampling.threads}
-                  max={cat.limits.max_threads}
-                  onChange={(v) =>
-                    setSettings({ ...config, sampling: { ...config.sampling, threads: v } })
-                  }
-                />
-                <Num
-                  label="Rollout turn cap"
-                  value={config.sampling.max_turns}
-                  min={1}
-                  max={512}
-                  onChange={(v) =>
-                    setSettings({ ...config, sampling: { ...config.sampling, max_turns: v } })
-                  }
-                />
-                {[0, 1].map((side) => (
-                  <label key={side}>
-                    Player {side + 1} continuation
-                    <select
-                      aria-label={`Player ${side + 1} continuation`}
-                      value={config.sampling.policies[side]}
-                      onChange={(e) => {
-                        const policies = [...config.sampling.policies] as [string, string];
-                        policies[side] = e.target.value;
-                        setSettings({ ...config, sampling: { ...config.sampling, policies } });
-                      }}
-                    >
-                      <option value="greedy">Greedy damage baseline</option>
-                      <option value="tactical">Tactical heuristic</option>
-                      <option value="random">Uniform random</option>
-                    </select>
-                  </label>
-                ))}
-                <label>
-                  Algorithm
-                  <select
-                    aria-label="Solver algorithm"
-                    value={config.solver.algorithm}
-                    onChange={(e) =>
-                      setSettings({
-                        ...config,
-                        solver: { ...config.solver, algorithm: e.target.value },
-                      })
-                    }
-                  >
-                    <option value="alternating_rm_plus">
-                      Alternating regret matching+ (weighted)
-                    </option>
-                    <option value="regret_matching_plus">Regret matching+</option>
-                    <option value="regret_matching">Regret matching</option>
-                  </select>
-                </label>
-                <Num
-                  label="Matrix iterations"
-                  value={config.solver.iterations}
-                  min={100}
-                  max={500000}
-                  onChange={(v) =>
-                    setSettings({ ...config, solver: { ...config.solver, iterations: v } })
-                  }
-                />
-                <Num
-                  label="Nash gap tolerance"
-                  value={config.solver.tolerance}
-                  min={0}
-                  max={1}
-                  step={0.0001}
-                  onChange={(v) =>
-                    setSettings({ ...config, solver: { ...config.solver, tolerance: v } })
-                  }
-                />
-              </div>
-              <p className="muted">
-                The default runs one rollout per action pair, or {replacementSamples} at a
-                replacement decision. Increase samples for a steadier estimate. Each request has a
-                30-second limit.
-              </p>
-            </fieldset>
-          </details>
-          {busy && (
-            <div className="solve-progress" role="status">
-              <div>
-                <LoaderCircle size={16} className="spin" />
-                <strong>
-                  {!progress || progress.phase === 'initializing'
-                    ? 'Starting native solve…'
-                    : progress?.phase === 'solving'
-                      ? 'Minimizing matrix regret…'
-                      : 'Simulating complete battles…'}
-                </strong>
-                <span>{(elapsed / 1000).toFixed(1)}s elapsed</span>
-              </div>
-              <progress max={progress?.pairs || 1} value={progress?.covered || 0} />
-              <small>
-                {progress?.covered.toLocaleString() || 0} /{' '}
-                {progress?.pairs.toLocaleString() || '—'} pairs covered ·{' '}
-                {progress?.samples.toLocaleString() || 0} simulations
-                {progress?.iterations
-                  ? ` · ${progress.iterations.toLocaleString()} iterations · gap ${progress.nash_gap?.toFixed(5)}`
-                  : ''}
-              </small>
-            </div>
-          )}
-        </section>
         {error && (
           <div className="error main-error" role="alert">
             <Info size={17} />
@@ -1337,27 +1465,22 @@ function Workspace({ cat }: { cat: Catalog }) {
             cat={cat}
             names={names}
             replacement={replacement}
-            onUse={(a) => {
-              setChoices(a);
+            onUse={(a, pair) => {
+              setManualOutcomes(emptyOutcomes());
+              if (pair === undefined) {
+                setChoices(a);
+                notify('Joint actions loaded in Turn explorer');
+              } else {
+                setLineupChoice(pair);
+                setLineupActions({ pair, choices: a });
+              }
               goToTurnExplorer();
-              notify('Joint actions loaded in Turn explorer');
             }}
           />
         ) : null}
         <section className="turn-explorer" ref={turnRef} tabIndex={-1} aria-label="Turn explorer">
           <header>
-            <div>
-              <h2>
-                <GitBranch size={17} />
-                Turn explorer
-              </h2>
-              <p>
-                {replacement
-                  ? 'Select a legal replacement below, then send it in.'
-                  : 'Choose both sides’ actions before advancing.'}{' '}
-                Undo replays the same seeded history.
-              </p>
-            </div>
+            <h2>Turn explorer</h2>
             <div className="inline">
               <button
                 disabled={!locked}
@@ -1383,7 +1506,36 @@ function Workspace({ cat }: { cat: Catalog }) {
               </button>
             </div>
           </header>
-          {inspection?.ended ? (
+          {unknown ? (
+            <div className="lineup-confirm">
+              <label>
+                Player 2 reserves for replay
+                <select
+                  value={lineupChoice ?? ''}
+                  onChange={(e) => {
+                    setLineupChoice(e.target.value === '' ? null : Number(e.target.value));
+                  }}
+                >
+                  <option value="">Choose the revealed pair</option>
+                  {candidatePairs.map(({ i, names }) => (
+                    <option key={i} value={i}>
+                      {names.join(' + ')}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                className="advance-button"
+                disabled={lineupChoice === null || advanceBusy}
+                onClick={confirmLineup}
+              >
+                {lineupActions?.pair === lineupChoice && lineupActions
+                  ? 'Use pair and load actions'
+                  : 'Use this pair for replay'}
+              </button>
+            </div>
+          ) : inspection?.ended ? (
             <div className="battle-ended">
               {inspection.winner === null
                 ? 'Battle ended in a draw'
@@ -1425,14 +1577,46 @@ function Workspace({ cat }: { cat: Catalog }) {
                     >
                       {inspection?.actions[side].map((a) => (
                         <option key={a.index} value={a.choice}>
-                          #{a.index + 1} {a.description.join(' + ')}
+                          {a.description.map((d) => formatTurnAction(d, side)).join(' + ')}
                         </option>
                       ))}
                     </select>
                   </label>
                 ),
               )}
-              <Num label="Turn RNG seed" value={turnSeed} max={4294967295} onChange={setTurnSeed} />
+              {!replacement && (
+                <label>
+                  Turn outcomes
+                  <select
+                    aria-label="Turn outcomes"
+                    value={manualMode ? 'manual' : 'seeded'}
+                    onChange={(e) => setManualMode(e.target.value === 'manual')}
+                  >
+                    <option value="seeded">Seeded simulation</option>
+                    <option value="manual">Manual outcomes</option>
+                  </select>
+                </label>
+              )}
+              {(!manualMode || replacement) && (
+                <Num
+                  label="Turn RNG seed"
+                  value={turnSeed}
+                  max={4294967295}
+                  onChange={setTurnSeed}
+                />
+              )}
+              {manualMode && !replacement && inspection && (
+                <TurnOutcomes
+                  cat={cat}
+                  inspection={inspection}
+                  actions={choices.map((choice, side) =>
+                    inspection.actions[side].find((a) => a.choice === choice),
+                  )}
+                  outcomes={manualOutcomes}
+                  onChange={setManualOutcomes}
+                  disabled={advanceBusy || busy}
+                />
+              )}
               <button
                 className="advance-button"
                 disabled={!inspection || advanceBusy || busy || awaitingReplacement}
@@ -1460,9 +1644,9 @@ function Workspace({ cat }: { cat: Catalog }) {
               />
             </details>
           )}
-          {inspection?.events.length ? (
+          {!unknown && inspection?.events.length ? (
             <details className="battle-log" open>
-              <summary>Battle events · {board.history.length} seeded decisions</summary>
+              <summary>Battle events</summary>
               <div>
                 {inspection.events
                   .filter(
@@ -1473,21 +1657,8 @@ function Workspace({ cat }: { cat: Catalog }) {
                   ))}
               </div>
             </details>
-          ) : (
-            <div className="no-events">
-              Turn events will appear here after you advance the battle.
-            </div>
-          )}
+          ) : null}
         </section>
-        <footer className="app-footer">
-          <span>
-            Data snapshot {cat.version} ·{' '}
-            <button onClick={() => setModal('sources')}>Sources & interpretation</button>
-          </span>
-          <span>
-            Saved automatically in this browser <Check size={12} />
-          </span>
-        </footer>
       </main>
       {editor && (
         <Editor
@@ -1519,6 +1690,7 @@ function Workspace({ cat }: { cat: Catalog }) {
           onApply={(p) => {
             const b = clone(board);
             b.position.teams[importSide] = p;
+            if (importSide === 1) delete b.unknown_reserves;
             b.history = [];
             change(b);
             setImportSide(null);
@@ -1560,46 +1732,16 @@ function Workspace({ cat }: { cat: Catalog }) {
           </div>
         </Modal>
       )}
-      {modal === 'sources' && (
-        <Modal title="Data & interpretation" onClose={() => setModal('')}>
-          <div className="modal-body prose">
-            <p>
-              The engine uses the pinned <b>Champions 2026 Regulation M-C</b> snapshot from Ninjask
-              / Pokémon Showdown. This is a fixed research format, not an automatic live rules
-              update.
-            </p>
-            <p>
-              Complete presets come from the published VGCPastes team pool pinned with Ninjask. Each
-              preset links to its team source. Counts describe this curated pool; they are not
-              population usage estimates.
-            </p>
-            <p>
-              Usage percentages:{' '}
-              <a href={cat.provenance.usage.source} target="_blank" rel="noreferrer">
-                Smogon {cat.provenance.usage.month} / 1500 cutoff
-              </a>
-              , {cat.provenance.usage.battles.toLocaleString()} battles. Moves, items, abilities,
-              and spreads are independent marginals.
-            </p>
-            <p>
-              Sprites and item artwork: Pokémon Showdown via MIT <code>@pkmn/img</code>; Pokémon
-              artwork belongs to its respective owners. Text import/export uses MIT{' '}
-              <code>@pkmn/sets</code>. The app requires network access for artwork only; game data
-              and presets are bundled locally.
-            </p>
-            <p>
-              Utility is win + ½ draw. Root equilibria depend on the chosen continuation policies; a
-              small matrix Nash gap does not establish full-game optimality or tournament strength.
-            </p>
-            <p>
-              Replay keeps engine state. Editing a replayed position returns to its setup; arbitrary
-              current-state volatiles and consumed-item snapshots are not editable in this version.
-            </p>
-            <a href="https://github.com/sandsowkd/vgc-gto-solver" target="_blank" rel="noreferrer">
-              Project, sources & licensing <ExternalLink size={12} />
-            </a>
-          </div>
-        </Modal>
+      {modal === 'unknown-reserves' && (
+        <UnknownReserveDialog
+          board={board}
+          cat={cat}
+          onClose={() => setModal('')}
+          onApply={(next) => {
+            change(next);
+            setModal('');
+          }}
+        />
       )}
       {toast && (
         <div className="toast" role="status">

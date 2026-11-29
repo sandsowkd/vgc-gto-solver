@@ -3,8 +3,9 @@ use crate::{
     actions::{self, ActionDescription},
     battle::Position,
     matrix::{self, Estimate, SamplingConfig},
-    solver::{self, Solution, SolverConfig},
+    solver::{self, ColumnGroup, Solution, SolverConfig},
 };
+use ninjask::Battle;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, Instant};
 
@@ -42,6 +43,32 @@ pub struct SearchResult {
     pub nash_gap_upper_confidence_bound: Option<f64>,
     pub warnings: Vec<String>,
     pub runtime: Runtime,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reserves: Option<ReserveResult>,
+}
+
+pub(crate) struct ReserveRoot {
+    pub pair: usize,
+    pub names: [String; 2],
+    pub probability: f64,
+    pub battle: Battle,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct ReserveLineup {
+    pub pair: usize,
+    pub names: [String; 2],
+    pub probability: f64,
+    pub first_action: usize,
+    pub action_count: usize,
+}
+
+#[derive(Clone, Debug, Serialize)]
+pub struct ReserveResult {
+    pub lineups: Vec<ReserveLineup>,
+    pub covered_pairs: usize,
+    pub worst_case: Option<[Vec<f64>; 2]>,
+    pub outcomes: Option<[f64; 3]>,
 }
 fn ms(t: Duration) -> f64 {
     t.as_secs_f64() * 1000.0
@@ -59,6 +86,16 @@ pub fn solve_battle(
     start: Instant,
     control: Option<&crate::control::Control>,
 ) -> crate::Result<SearchResult> {
+    solve_roots(root, &[], config, start, control)
+}
+
+pub(crate) fn solve_roots(
+    root: &Battle,
+    reserves: &[ReserveRoot],
+    config: &SearchConfig,
+    start: Instant,
+    control: Option<&crate::control::Control>,
+) -> crate::Result<SearchResult> {
     if let Some(c) = control {
         c.check()?;
     }
@@ -69,11 +106,52 @@ pub fn solve_battle(
     }
     let init = start.elapsed();
     let t = Instant::now();
-    let choices = [actions::legal(root, 0), actions::legal(root, 1)];
-    let descriptions = [
-        actions::describe(root, 0, &choices[0]),
-        actions::describe(root, 1, &choices[1]),
-    ];
+    let rows = actions::legal(root, 0);
+    let mut descriptions = [actions::describe(root, 0, &rows), Vec::new()];
+    let mut columns = Vec::new();
+    let mut groups = Vec::new();
+    let mut lineups = Vec::new();
+    let mut add_columns =
+        |battle: &Battle, probability| {
+            let legal = actions::legal(battle, 1);
+            let first = columns.len();
+            let count = legal.len();
+            descriptions[1].extend(actions::describe(battle, 1, &legal).into_iter().map(
+                |mut a| {
+                    a.index += first;
+                    a
+                },
+            ));
+            columns.extend(legal);
+            groups.push(ColumnGroup {
+                columns: first..first + count,
+                probability,
+            });
+            (first, count)
+        };
+    if reserves.is_empty() {
+        add_columns(root, 1.0);
+    } else {
+        for scenario in reserves {
+            crate::battle::validate_boundary(&scenario.battle)?;
+            if actions::legal(&scenario.battle, 0) != rows {
+                return Err(
+                    "Player 1 must have the same legal actions for all reserve pairs".into(),
+                );
+            }
+            let (first_action, action_count) = add_columns(&scenario.battle, scenario.probability);
+            if action_count == 0 {
+                return Err("A reserve pair has no legal Player 2 actions".into());
+            }
+            lineups.push(ReserveLineup {
+                pair: scenario.pair,
+                names: scenario.names.clone(),
+                probability: scenario.probability,
+                first_action,
+                action_count,
+            });
+        }
+    }
     let enumeration = t.elapsed();
     let deadline = config
         .budget_ms
@@ -82,8 +160,31 @@ pub fn solve_battle(
         .budget_ms
         .and_then(|b| start.checked_add(Duration::from_secs_f64(b as f64 * 0.0009)));
     let t = Instant::now();
-    let estimate =
-        matrix::estimate_controlled(root, &choices, &config.sampling, sampling_deadline, control)?;
+    let mut estimate = if reserves.is_empty() {
+        matrix::estimate_controlled(
+            root,
+            &[rows, columns],
+            &config.sampling,
+            sampling_deadline,
+            control,
+        )?
+    } else {
+        let battles: Vec<&Battle> = reserves
+            .iter()
+            .zip(&groups)
+            .flat_map(|(scenario, group)| {
+                std::iter::repeat_n(&scenario.battle, group.columns.len())
+            })
+            .collect();
+        matrix::estimate_pairs(
+            rows.len(),
+            columns.len(),
+            &config.sampling,
+            sampling_deadline,
+            control,
+            |i, j| (battles[j], [rows[i].clone(), columns[j].clone()]),
+        )?
+    };
     let sampling = t.elapsed();
     let t = Instant::now();
     if let Some(c) = control {
@@ -93,16 +194,19 @@ pub fn solve_battle(
     let solution = estimate
         .payoff
         .as_ref()
-        .map(|a| solver::solve_controlled(a, &config.solver, deadline, control))
+        .map(|a| solver::solve_grouped(a, &groups, &config.solver, deadline, control))
         .transpose()?;
     let solving = t.elapsed();
     let mut interval = None;
     let mut upper_gap = None;
+    let mut reserve_outcomes = None;
+    let mut worst_case = None;
     if let Some(s) = &solution {
         let mut lo = 0.0;
         let mut hi = 0.0;
         let mut row_upper = vec![0.0; s.player1.len()];
         let mut col_lower = vec![0.0; s.player2.len()];
+        let mut outcomes = [0.0; 3];
         for (i, row) in estimate.cells.iter().enumerate() {
             for (j, c) in row.iter().enumerate() {
                 let [l, h] = c.utility_interval;
@@ -111,15 +215,54 @@ pub fn solve_battle(
                 hi += weight * h;
                 row_upper[i] += s.player2[j] * h;
                 col_lower[j] += s.player1[i] * l;
+                if !reserves.is_empty() {
+                    for (outcome, count) in outcomes.iter_mut().zip([c.wins, c.draws, c.losses]) {
+                        *outcome += weight * count as f64 / c.samples as f64;
+                    }
+                }
             }
         }
         interval = Some([lo, hi]);
+        if !reserves.is_empty() {
+            reserve_outcomes = Some(outcomes);
+        }
         upper_gap = Some(
             (row_upper.into_iter().fold(f64::NEG_INFINITY, f64::max)
-                - col_lower.into_iter().fold(f64::INFINITY, f64::min))
+                - solver::weighted_min(&col_lower, &groups))
             .clamp(0.0, 1.0),
         );
     }
+    if !reserves.is_empty()
+        && let Some(payoff) = &estimate.payoff
+    {
+        let left = payoff
+            .iter()
+            .map(|row| solver::weighted_min(row, &groups))
+            .collect();
+        let mut right = vec![1.0f64; estimate.columns];
+        for row in payoff {
+            for (worst, v) in right.iter_mut().zip(row) {
+                *worst = worst.min(1.0 - v);
+            }
+        }
+        worst_case = Some([left, right]);
+    }
+    let reserve_result = (!reserves.is_empty()).then(|| {
+        let covered_pairs = estimate
+            .cells
+            .iter()
+            .flatten()
+            .filter(|c| c.samples > 0)
+            .count();
+        estimate.cells.clear();
+        estimate.payoff = None;
+        ReserveResult {
+            lineups,
+            covered_pairs,
+            worst_case,
+            outcomes: reserve_outcomes,
+        }
+    });
     let mut warnings=vec!["Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium.".into()];
     if !estimate.coverage_complete {
         warnings.push("Budget expired before every legal action pair had a completed sample. No mixed strategy is returned.".into());
@@ -136,5 +279,6 @@ pub fn solve_battle(
     Ok(SearchResult {schema_version:1,simulator_commit:crate::data::SIMULATOR_COMMIT.into(),showdown_commit:crate::data::SHOWDOWN_COMMIT.into(),
         format:crate::data::FORMAT.into(),config:config.clone(),interpretation:"Expected terminal win/loss/draw utility (1/0/0.5) after a root action pair, then fixed continuation policies. Utility includes draw credit; it is not strictly win probability.".into(),
         actions:descriptions,matrix:estimate,solution,strategy_utility_interval:interval,nash_gap_upper_confidence_bound:upper_gap,warnings,
+        reserves:reserve_result,
         runtime:Runtime {initialization_ms:ms(init),enumeration_ms:ms(enumeration),payoff_estimation_ms:ms(sampling),regret_minimization_ms:ms(solving),total_ms:ms(start.elapsed())}})
 }

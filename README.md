@@ -5,8 +5,8 @@ simultaneous joint actions, estimates expected **terminal battle utility** with 
 Carlo rollouts, and solves the resulting constant-sum matrix using regret matching or RM+.
 
 **Current status:** an interactive React/TypeScript strategy workspace backed by native Rust,
-with an editable battle board, published presets, imports, asynchronous solving, strategy/matrix
-views, node locking and seeded turn exploration. The CLI and research checks remain available. It does **not** solve the full extensive-form
+with an editable battle board, published presets, imports, asynchronous solving, joint strategies,
+weighted opponent reserve pairs and turn exploration. The CLI and research checks remain available. It does **not** solve the full extensive-form
 battle game or establish competitive playing strength. A small matrix Nash gap does not mean
 the sampled payoffs or continuation policies are accurate.
 
@@ -25,7 +25,7 @@ Open **http://127.0.0.1:5173**. The first launch compiles the release-mode Rust 
 Click a Pokémon to edit its set or mark a starting Mega form and Protect streak. Set remaining
 field and side-condition turns directly on the board. Press **Solve position** for the first
 complete sampling pass and a strategy estimate, with a 30-second timeout.
-Use **Turn explorer** to advance real engine actions and re-solve. No account is required.
+Use **Turn explorer** to advance real engine actions with seeded or manually selected outcomes.
 
 The local snapshot includes 293 base species/forms and 565 validated published/suggested
 presets, attributed VGCPastes sources, and October 2026 Smogon Regulation M-C usage. Art loads
