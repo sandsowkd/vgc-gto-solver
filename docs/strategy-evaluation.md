@@ -514,6 +514,26 @@ Every timing range overlapped. The larger medians on Rain–sand and Tactical
 doubles and the small large-opening difference support keeping this experimental.
 [Fixed-work hashes, timing samples and source](../benchmarks/decision-evaluation/first-slot-features/)
 
+### Direct serialization of solve events
+
+The HTTP server serializes typed progress, error and result events directly
+into the server-sent event record. The release benchmark compared them with
+the previous JSON value and formatting path. The escaped error and progress
+records matched byte for byte, as did both complete result events.
+
+| Complete result at seed 1 | Resolved action pairs | Event bytes | Median encoding, old → direct |
+| --- | ---: | ---: | ---: |
+| Rain–sand | 21,004 | 4,549,417 | 74.01 → 6.46 ms |
+| Gengar–snow | 65,484 | 14,140,861 | 236.37 → 25.82 ms |
+
+The timing includes allocation and encoding on the same frozen result. All
+24 alternating pairs favored direct encoding, and the ranges did not overlap.
+Both sampled matrices completed without censoring. This experiment isolates
+serialization, whose wall time is additional to matrix estimation and transport.
+Apply the archived benchmark patch at `f89621c` and run the ignored release
+test `web::encoding_benchmark::measure_encoding` to reproduce it.
+[Timing pairs and benchmark patch](../benchmarks/decision-evaluation/solve-stream-encoding/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.

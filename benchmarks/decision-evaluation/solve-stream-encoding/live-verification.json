@@ -1,0 +1,22 @@
+{
+  "page": "https://jeremyhua.ng/vgc",
+  "assets": [
+    "/vgc/assets/index-BfZkeBIP.js",
+    "/vgc/assets/index-Do-e06PQ.css",
+    "/vgc/favicon.png"
+  ],
+  "health": {
+    "ok": true,
+    "name": "vgc-gto-solver",
+    "format": "gen9championsvgc2026regmc"
+  },
+  "progress_events": 3,
+  "solve_shape": [
+    60,
+    96
+  ],
+  "samples": 5760,
+  "censored": 0,
+  "solved": true,
+  "solver_ms": 827.614483
+}

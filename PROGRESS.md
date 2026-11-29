@@ -561,6 +561,32 @@ fell 1.9% with overlapping ranges. Rain–sand and Tactical doubles medians rose
 10.7% and 18.0%. Formatting and Clippy passed. Keep the candidate experimental.
 [Frozen workload, timing ranges and patch](benchmarks/decision-evaluation/first-slot-features/)
 
-Next, encode streamed solve events directly from typed payloads. Require byte
-parity with the current event records and measure encoding time on complete
-Rain–sand and Gengar–snow results before deploying an app change.
+## Direct encoding for streamed solve results
+
+The server now serializes typed solve events directly into response bytes.
+Progress, escaped errors and both complete result events matched the old encoder
+byte for byte. At seed 1, 12 alternating timing pairs per fixture used the same
+frozen results. Rain–sand’s 4.55 MB result fell from 74.01 to 6.46 ms median
+encoding time. Gengar–snow’s 14.14 MB result fell from 236.37 to 25.82 ms. Both
+fixtures had full coverage and zero censored games. This measures serialization
+after sampling finishes.
+Formatting, Clippy, 35 release tests, the production frontend build, seven
+Playwright tests and 146 states across eight pinned Showdown games passed.
+[Raw encoding timings, fixture hashes and reproduction patch](benchmarks/decision-evaluation/solve-stream-encoding/)
+
+Solver revision `d3e7c12` is live through site revision `319fa42`. The API health
+check, a complete streamed 60×96 solve, and the 390px replacement and replay flow
+passed. Seven unrelated routes matched status, redirect location and body hash.
+The same 30-second Gengar–snow request returned diagnostics in 28.45 seconds
+before deployment and 28.10 seconds after. Coverage was 44,884 and 41,922 of
+65,484 respectively. A separate 390px browser run displayed diagnostics with
+42,595 pairs in 28.32 seconds. These were single observations under a time
+budget. Full live opening coverage remains unmet.
+[Live validation and production measurements](benchmarks/decision-evaluation/solve-stream-encoding/)
+
+Next, test Ninjask damage probes on each rollout's private battle. Compare with
+the deployed `d3e7c12` binary and require unchanged battle state, the next RNG
+draw, and non-timing solve payloads. Start with two alternating one-thread pairs
+on Rain–sand, Gengar–snow and the knockout at seed 6313504 (1, 1 and 128 samples
+per cell), plus Tactical doubles at seed 6313505 (8 samples per cell). Repeat
+at a fresh two-thread seed if the pilot supports continuing.

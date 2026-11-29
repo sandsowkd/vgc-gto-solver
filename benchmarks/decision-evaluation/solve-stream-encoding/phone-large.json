@@ -1,0 +1,11 @@
+{
+  "viewport": {
+    "width": 390,
+    "document_width": 390
+  },
+  "elapsed_ms": 28324.659744,
+  "strategy": false,
+  "diagnostics": true,
+  "browser_timeout": false,
+  "diagnostic_text": "42,595 / 65,484 pairs sampled · 0 censored rollouts"
+}

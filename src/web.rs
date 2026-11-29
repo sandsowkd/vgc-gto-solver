@@ -2,7 +2,7 @@
 use crate::{
     actions,
     battle::{Pokemon, Position},
-    control::Control,
+    control::{Control, Progress},
     data,
     search::{self, SearchConfig, SearchResult},
 };
@@ -331,6 +331,21 @@ impl Drop for CancelOnDrop {
     }
 }
 
+#[derive(Serialize)]
+#[serde(rename_all = "snake_case")]
+enum SolveEvent<'a> {
+    Result(&'a SearchResult),
+    Error(&'a str),
+    Progress(Progress),
+}
+
+fn encode_solve_event(event: SolveEvent<'_>) -> Bytes {
+    let mut bytes = b"data: ".to_vec();
+    serde_json::to_writer(&mut bytes, &event).expect("serialize a solver event into memory");
+    bytes.extend_from_slice(b"\n\n");
+    Bytes::from(bytes)
+}
+
 async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Response, ApiError> {
     let (battle, config, permit) = prepare_solve(&app, r).await?;
     let control = Arc::new(Control::default());
@@ -342,24 +357,21 @@ async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Re
     let ticks = tokio::time::interval(Duration::from_millis(300));
     let events = stream::unfold(Some((guard, task, ticks)), |state| async {
         let (guard, mut task, mut ticks) = state?;
-        let (event, next) = tokio::select! {
+        let (bytes, next) = tokio::select! {
             result = &mut task => {
-                let event = match result {
-                    Ok(Ok(result)) => json!({"result": result}),
-                    Ok(Err(error)) => json!({"error": error}),
-                    Err(_) => json!({"error": "Native solve interrupted"}),
+                let bytes = match result {
+                    Ok(Ok(result)) => encode_solve_event(SolveEvent::Result(&result)),
+                    Ok(Err(error)) => encode_solve_event(SolveEvent::Error(&error)),
+                    Err(_) => encode_solve_event(SolveEvent::Error("Native solve interrupted")),
                 };
-                (event, None)
+                (bytes, None)
             }
             _ = ticks.tick() => {
-                let event = json!({"progress": guard.0.snapshot()});
-                (event, Some((guard, task, ticks)))
+                let bytes = encode_solve_event(SolveEvent::Progress(guard.0.snapshot()));
+                (bytes, Some((guard, task, ticks)))
             }
         };
-        Some((
-            Ok::<_, std::convert::Infallible>(Bytes::from(format!("data: {event}\n\n"))),
-            next,
-        ))
+        Some((Ok::<_, std::convert::Infallible>(bytes), next))
     });
     Ok((
         [
