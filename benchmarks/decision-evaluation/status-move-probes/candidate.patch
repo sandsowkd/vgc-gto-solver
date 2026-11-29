@@ -1,0 +1,36 @@
+diff --git a/src/policy.rs b/src/policy.rs
+index 6bb575c..bb08e93 100644
+--- a/src/policy.rs
++++ b/src/policy.rs
+@@ -1,6 +1,13 @@
+ //! Baselines see the current perfect-information position, never a pending opponent choice.
+ use crate::actions::{self, JointAction};
+-use ninjask::{Battle, battle::ActiveList, dex::types::Target, rng::Rng, state::SlotChoice};
++use ninjask::{
++    Battle,
++    battle::ActiveList,
++    dex::types::{Category, Target},
++    kinds::MoveKind,
++    rng::Rng,
++    state::SlotChoice,
++};
+ use rustc_hash::FxHashMap;
+ use serde::{Deserialize, Serialize};
+ 
+@@ -141,8 +148,15 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
+     let Some(id) = id else {
+         return f;
+     };
+-    let move_target = b.dex.mv(id).target;
++    let mv = b.dex.mv(id);
++    let move_target = mv.target;
+     let targets: ActiveList = match move_target {
++        // The pinned calculator returns zero damage and KO for status moves.
++        _ if mv.category == Category::Status
++            && b.dex.move_kind[id as usize] != MoveKind::ShellSideArm =>
++        {
++            ActiveList::new()
++        }
+         Target::AllAdjacent | Target::All => {
+             b.all_active().into_iter().filter(|&t| t != r).collect()
+         }

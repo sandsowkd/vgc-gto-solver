@@ -450,12 +450,37 @@ result matched baseline `f57524c`. Median sampling time fell 11.6% on Rain–san
 median changed by less than 1%. Rain–sand and the knockout had overlapping ranges.
 Two fresh Gengar–snow pairs reduced the median from 26.31 to 23.65 seconds
 (10.1%) with disjoint ranges.
-The candidate passed formatting, Clippy, all 11 release library tests and the
-pinned Showdown check across eight games and 146 states.
+The change passed formatting, Clippy, all 35 release tests, seven Playwright tests
+and the pinned Showdown check across eight games and 146 states. The rebuilt release
+binary matched the benchmarked candidate byte for byte.
 [Candidate patch, seeds and timing reports](benchmarks/decision-evaluation/rollout-feature-hash/)
 
-Next, apply `benchmarks/decision-evaluation/rollout-feature-hash/candidate.patch`
-to a clean current checkout. Complete the release and browser suites in
-`AGENTS.md` before adopting it. If those pass, deploy the tested revision,
-verify health and the phone-sized replacement workflow, then repeat the default
-Gengar–snow API and 390px checks against the archived `f57524c` measurements.
+Solver revision `70b37d5` is live through site revision `9caae79`. The page, assets,
+API health, streamed 60×96 solve and phone-sized replacement flow passed. All seven
+checked routes outside VGC matched their previous responses.
+
+Two alternating local Gengar–snow pairs at seed 1 and one thread covered all
+65,484 action pairs in both arms. Every run returned a strategy with the same
+Nash gap and zero censored rollouts. Baseline requests took 27.48 and 27.70 seconds
+versus 25.08 and 24.54 seconds for the change. Production covered 43,907 pairs
+(67.1%) in 28.60 seconds, versus 41,929 (64.0%) in the previous deployment.
+The 390px browser rendered diagnostics with 43,937 pairs in 28.69 seconds.
+The two new production requests are single observations with zero censored rollouts.
+Full production coverage remains unmet.
+[Live API and phone records](benchmarks/decision-evaluation/live-large-solve/) ·
+[Local comparison](benchmarks/decision-evaluation/rollout-feature-hash/one-thread-budget.json)
+
+## Skipping status-move damage probes
+
+The candidate avoids probing damage and KOs for status moves and keeps Tactical's
+move bonuses. All 1,058,880 fixed-work rollouts resolved and non-timing outputs
+matched `70b37d5`. Gengar–snow's median sampling time fell 3.5% in the first batch
+and 2.4% at a fresh seed, with overlapping ranges in both. Rain–sand was flat.
+The Tactical control fell 2.6% with disjoint ranges. Keep this candidate experimental
+while the opening speedup remains uncertain.
+[Candidate patch, timing ranges and hashes](benchmarks/decision-evaluation/status-move-probes/)
+
+Next, test a terminal probe for voluntary switches alongside Greedy. Compare the
+incumbent action and legal one-slot switches on matched terminal samples. Keep
+the incumbent on a tie or cap and test the candidate against Greedy and Tactical
+on the published Rain–sand, Gengar–snow and held-out Gengar–sand openings.

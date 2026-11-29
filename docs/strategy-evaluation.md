@@ -623,7 +623,7 @@ and the app still lacks full coverage on this opening.
 
 ### Feature-cache hashing
 
-This experimental change replaces the standard hash map with FxHashMap for slot
+This change replaces the standard hash map with FxHashMap for slot
 features. The cache keys represent internal legal slot choices and the scorer
 accesses entries by key. Relative to `f57524c`, three alternating one-thread
 pairs produced these sampling medians.
@@ -638,8 +638,39 @@ pairs produced these sampling medians.
 Rain–sand and the knockout timing ranges overlapped. A two-pair Gengar–snow
 confirmation at seed 6313609 reduced the median from 26.31 to 23.65 seconds,
 with disjoint timing ranges. All 1,058,880 rollouts resolved and every non-timing
-result matched. Production validation is pending.
+result matched. The release build also passed the Rust, Playwright and pinned
+Showdown suites.
 [Raw timings, output hashes and candidate patch](../benchmarks/decision-evaluation/rollout-feature-hash/)
+
+At one thread and a 30-second local budget, both arms completed the full Gengar–snow
+matrix twice at seed 1. Baseline elapsed times were 27.48 and 27.70 seconds,
+compared with 25.08 and 24.54 seconds after the change. All four Nash gaps matched
+and no rollouts were censored. After deploying `70b37d5`, the API sampled 43,907 of
+65,484 pairs in 28.60 seconds and a separate 390px session rendered diagnostics
+with 43,937 pairs in 28.69 seconds. These production runs report observed coverage
+and both returned diagnostics without a strategy.
+[Local comparison](../benchmarks/decision-evaluation/rollout-feature-hash/one-thread-budget.json) ·
+[Production API and phone records](../benchmarks/decision-evaluation/live-large-solve/)
+
+### Status-move damage probes
+
+The candidate skips the pinned calculator for status moves, which produce zero
+damage and KO features, and keeps Tactical's move bonuses. Shell Side Arm still
+uses the calculator because its move category can change. Compared with `70b37d5`,
+all 1,058,880 fixed-work rollouts resolved and every non-timing output matched.
+
+| Position | Baseline sampling median | Candidate sampling median |
+| --- | ---: | ---: |
+| Rain–sand opening | 6.32 s | 6.33 s |
+| Gengar–snow opening | 24.73 s | 23.87 s |
+| Knockout replacement | 68.70 ms | 67.39 ms |
+| Tactical doubles control | 3.64 s | 3.55 s |
+
+The first three cases had overlapping timing ranges. At fresh seed 6313621,
+Gengar–snow shifted from 25.11 to 24.51 seconds, again with overlapping ranges.
+The published openings provide inconclusive evidence of a speedup. The candidate
+remains experimental.
+[Raw timings and candidate patch](../benchmarks/decision-evaluation/status-move-probes/)
 
 ### Spread damage batching trial
 

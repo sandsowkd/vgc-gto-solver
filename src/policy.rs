@@ -1,8 +1,8 @@
 //! Baselines see the current perfect-information position, never a pending opponent choice.
 use crate::actions::{self, JointAction};
 use ninjask::{Battle, battle::ActiveList, dex::types::Target, rng::Rng, state::SlotChoice};
+use rustc_hash::FxHashMap;
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "snake_case")]
@@ -19,7 +19,7 @@ pub trait Policy {
 
 #[derive(Default)]
 pub(crate) struct PolicyScratch {
-    cache: HashMap<(usize, SlotChoice), Features>,
+    cache: FxHashMap<(usize, SlotChoice), Features>,
     picks: Vec<usize>,
 }
 

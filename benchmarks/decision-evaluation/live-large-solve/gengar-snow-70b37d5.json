@@ -1,0 +1,93 @@
+{
+  "date_utc": "2026-11-29",
+  "endpoint": "https://jeremyhua.ng/vgc/api/solve-stream",
+  "requests": 1,
+  "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+  "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+  "payload_sha256": "a4d796aef41f5bd5f484e931ae773abdfebf1fc82fd07ad1c216e117b6d5a74c",
+  "solver_revision": "70b37d56e4e4577799477da52543b4276d168a0b",
+  "site_revision": "9caae79485848b0dfb75781ce3e5b19f93519eb6",
+  "config": {
+    "budget_ms": 30000,
+    "sampling": {
+      "samples_per_cell": 1,
+      "max_turns": 256,
+      "seed": 1,
+      "threads": 0,
+      "policies": [
+        "greedy",
+        "greedy"
+      ],
+      "confidence": 0.95
+    },
+    "solver": {
+      "iterations": 50000,
+      "tolerance": 0.001,
+      "algorithm": "alternating_rm_plus"
+    }
+  },
+  "transport": {
+    "http_code": 200,
+    "content_type": "text/event-stream",
+    "time_starttransfer": 0.340532,
+    "time_total": 28.598702,
+    "size_download": 13901775
+  },
+  "stream_sha256": "976539f7b2ef6e2c50861909168a438e6c9cd917b88537399248ef80f464ef2e",
+  "stream_events": {
+    "progress": 91,
+    "result": 1
+  },
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "normalized_config": {
+    "sampling": {
+      "samples_per_cell": 1,
+      "max_turns": 256,
+      "seed": 1,
+      "threads": 2,
+      "policies": [
+        "greedy",
+        "greedy"
+      ],
+      "confidence": 0.95
+    },
+    "solver": {
+      "iterations": 50000,
+      "tolerance": 0.001,
+      "algorithm": "alternating_rm_plus"
+    },
+    "budget_ms": 30000
+  },
+  "last_progress": {
+    "phase": "sampling",
+    "pairs": 65484,
+    "covered": 43907,
+    "samples": 43907,
+    "iterations": 0,
+    "nash_gap": null
+  },
+  "matrix": {
+    "rows": 214,
+    "columns": 306,
+    "coverage_complete": false,
+    "requested_samples_complete": false,
+    "samples": 43907,
+    "truncations": 0,
+    "cancelled_for_budget": 0
+  },
+  "covered_pairs": 43907,
+  "solution_returned": false,
+  "runtime_ms": {
+    "initialization_ms": 0.00042100000000000004,
+    "enumeration_ms": 0.730541,
+    "payoff_estimation_ms": 27022.357276000002,
+    "regret_minimization_ms": 0.001131,
+    "total_ms": 27023.093883
+  },
+  "warnings": [
+    "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium.",
+    "Budget expired before every legal action pair had a completed sample. No mixed strategy is returned.",
+    "Sampling stopped before the requested sample count. Fixed-work results are reproducible across thread counts; wall-clock results depend on scheduling."
+  ]
+}

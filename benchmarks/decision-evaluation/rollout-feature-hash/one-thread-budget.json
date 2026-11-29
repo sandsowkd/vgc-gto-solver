@@ -1,0 +1,116 @@
+{
+  "status": "complete",
+  "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+  "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+  "config": "benchmarks/decision-evaluation/web-config.json",
+  "config_sha256": "8fd94a7c04446997a20640deeda7d745a1e9c24037e137f270245bdf309e59b5",
+  "binary_sha256": {
+    "baseline": "a24bf145976e9205164b2f21b2a7d78866c948114a0170cb44cdedd9937f5fe1",
+    "candidate": "cecdff005a6807e2e23eca9c34dea81536bd344ea33714f003294761c8b468ed"
+  },
+  "baseline_revision": "f57524cba4dcfccf896cb02d69691e9a8de1a1ce",
+  "candidate_revision": "70b37d56e4e4577799477da52543b4276d168a0b",
+  "seed": 1,
+  "threads": 1,
+  "budget_ms": 30000,
+  "samples_per_cell": 1,
+  "policy": "greedy",
+  "runs": [
+    {
+      "pair": 1,
+      "arm": "baseline",
+      "elapsed_ms": 27483.448196995596,
+      "runtime": {
+        "initialization_ms": 28.263090000000002,
+        "enumeration_ms": 0.398857,
+        "payoff_estimation_ms": 26710.781517,
+        "regret_minimization_ms": 16.481167000000003,
+        "total_ms": 26756.831676
+      },
+      "covered_pairs": 65484,
+      "matrix": {
+        "rows": 214,
+        "columns": 306,
+        "samples": 65484,
+        "truncations": 0,
+        "cancelled_for_budget": 0,
+        "coverage_complete": true,
+        "requested_samples_complete": true
+      },
+      "solution_returned": true,
+      "nash_gap": 0.0009158847242725643
+    },
+    {
+      "pair": 1,
+      "arm": "candidate",
+      "elapsed_ms": 25081.9881599964,
+      "runtime": {
+        "initialization_ms": 43.438481,
+        "enumeration_ms": 0.717056,
+        "payoff_estimation_ms": 24350.874663,
+        "regret_minimization_ms": 19.638273,
+        "total_ms": 24415.485382
+      },
+      "covered_pairs": 65484,
+      "matrix": {
+        "rows": 214,
+        "columns": 306,
+        "samples": 65484,
+        "truncations": 0,
+        "cancelled_for_budget": 0,
+        "coverage_complete": true,
+        "requested_samples_complete": true
+      },
+      "solution_returned": true,
+      "nash_gap": 0.0009158847242725643
+    },
+    {
+      "pair": 2,
+      "arm": "candidate",
+      "elapsed_ms": 24537.937330002023,
+      "runtime": {
+        "initialization_ms": 40.731058,
+        "enumeration_ms": 0.7530749999999999,
+        "payoff_estimation_ms": 23815.992615,
+        "regret_minimization_ms": 16.475612,
+        "total_ms": 23874.678483
+      },
+      "covered_pairs": 65484,
+      "matrix": {
+        "rows": 214,
+        "columns": 306,
+        "samples": 65484,
+        "truncations": 0,
+        "cancelled_for_budget": 0,
+        "coverage_complete": true,
+        "requested_samples_complete": true
+      },
+      "solution_returned": true,
+      "nash_gap": 0.0009158847242725643
+    },
+    {
+      "pair": 2,
+      "arm": "baseline",
+      "elapsed_ms": 27699.388807996,
+      "runtime": {
+        "initialization_ms": 22.137293999999997,
+        "enumeration_ms": 0.335312,
+        "payoff_estimation_ms": 26986.406355,
+        "regret_minimization_ms": 16.740646,
+        "total_ms": 27026.23339
+      },
+      "covered_pairs": 65484,
+      "matrix": {
+        "rows": 214,
+        "columns": 306,
+        "samples": 65484,
+        "truncations": 0,
+        "cancelled_for_budget": 0,
+        "coverage_complete": true,
+        "requested_samples_complete": true
+      },
+      "solution_returned": true,
+      "nash_gap": 0.0009158847242725643
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "date_utc": "2026-11-29",
+  "url": "https://jeremyhua.ng/vgc",
+  "solver_revision": "70b37d56e4e4577799477da52543b4276d168a0b",
+  "site_revision": "9caae79485848b0dfb75781ce3e5b19f93519eb6",
+  "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+  "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+  "request_config": {
+    "budget_ms": 30000,
+    "sampling": {
+      "samples_per_cell": 1,
+      "max_turns": 256,
+      "seed": 1,
+      "threads": 0,
+      "policies": [
+        "greedy",
+        "greedy"
+      ],
+      "confidence": 0.95
+    },
+    "solver": {
+      "iterations": 50000,
+      "tolerance": 0.001,
+      "algorithm": "alternating_rm_plus"
+    }
+  },
+  "requests": 1,
+  "viewport": {
+    "width": 390,
+    "document_width": 390
+  },
+  "elapsed_ms": 28685.527199999997,
+  "strategy": false,
+  "diagnostics": true,
+  "browser_timeout": false,
+  "diagnostic_text": "43,937 / 65,484 pairs sampled \u00b7 0 censored rollouts"
+}
