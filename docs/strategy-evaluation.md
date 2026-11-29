@@ -184,6 +184,31 @@ was +3.53 points for Gengar and −0.49 for snow. Neither run had censored games
 remains experimental while the strength and runtime trade-off is tested on other rosters.
 [Paired reports](../benchmarks/decision-evaluation/entry-turn/)
 
+### Entry-only ablation
+
+`replacement-entry-only` uses the same eligible positions and seeded entry simulation.
+It ranks immediate terminal outcomes and remaining HP, and uses static scoring on a tie.
+Field effects that leave both measurements unchanged can still matter on the next turn.
+A regression fixture with Stealth Rock verifies that different entry damage can separate
+legal choices.
+
+The baseline executable was built from `73239b7`. Each comparison reused 16,384 paired
+side-swapped seeds against Tactical, with seed 593009661 for rain–sand and 1926635268 for
+Gengar–snow. In both comparisons, the baseline reproduced the previous entry-plus-turn
+pair outcomes and entry-only reproduced the previous static pair outcomes. Entry-only
+found zero separations in 33,967 scored rain–sand decisions and 27,096 Gengar–snow
+decisions. Both comparisons finished with zero draws and zero censored games.
+
+| Matchup | Entry plus turn W–L | Entry only W–L | Utility change (paired 95% interval) | Baseline → candidate wall time |
+| --- | ---: | ---: | ---: | ---: |
+| Rain–sand | 16,096–16,672 | 15,146–17,622 | −2.90 pp (−5.02 to −0.78) | 26.45 → 18.06 s |
+| Gengar–snow | 18,153–14,615 | 17,655–15,113 | −1.52 pp (−3.64 to +0.60) | 31.74 → 25.69 s |
+
+These runs isolate the cost and measured benefit of simulating the first turn after
+entry. Keep both agents experimental. Next, test a fixed-work rollout speedup and require
+identical solve payloads at the same seed before considering adoption.
+[Paired ablation reports](../benchmarks/decision-evaluation/entry-only/)
+
 ### Forced-action runtime
 
 The CLI solver agent now skips matrix estimation if its side has exactly one legal action.
@@ -194,6 +219,58 @@ and wall times of 24.2 and 24.1 seconds. On a purpose-built spread-move fixture 
 one action per side, the two revisions played 2,048 games each. Solver wall time fell from
 2.39 seconds to 11 milliseconds, with identical pair outcomes. These are measurements of
 the benchmark agent. [Forced-action and control reports](../benchmarks/decision-evaluation/entry-turn/)
+
+## Fixed-work rollout latency
+
+The Greedy and Tactical continuation policies now score each legal joint action in a
+single pass. They cache a slot choice’s features on first use and skip scoring when
+there is only one legal action, preserving the tie-break RNG draw and action order.
+
+The frozen baseline was `3496f2a`. With seed 6313504, one thread, and the frozen web
+matrix configuration, three sequential pairs alternated baseline and candidate order
+on each fixture. All fixed-work solves completed, with zero censored rollouts and
+identical result hashes after timing fields were removed.
+
+| Position | Action pairs | Rollouts per pair | Baseline sampling median (range) | Candidate sampling median (range) |
+| --- | ---: | ---: | ---: | ---: |
+| Rain–sand opening | 21,004 | 1 | 11.47 s (11.43–11.83) | 10.47 s (10.44–10.58) |
+| Gengar–snow opening | 65,484 | 1 | 43.81 s (43.06–44.91) | 40.52 s (39.09–46.00) |
+| Knockout replacement | 2 | 128 | 114.19 ms (110.57–134.66) | 107.73 ms (106.66–115.45) |
+
+The Tactical knockout control also kept identical results. The side-swapped Greedy
+versus Tactical check used seed 123527957 and 4,096 pairs per matchup. Both builds
+reproduced every individual game outcome (rain–sand 3,964–4,228 and Gengar–snow
+4,152–4,040). The utility change was zero in each matchup, with simultaneous 95%
+intervals of ±4.63 points and zero draws or censored games.
+
+At a 30-second budget on one thread, Gengar–snow covered 39,427 of 65,484 cells
+(60.2%) on the baseline and 44,001 (67.2%) on the candidate. Neither run covered
+the full matrix, so both returned coverage diagnostics. This was one budgeted
+pair, so the exact coverage is sensitive to available CPU and scheduling.
+
+Run `scripts/compare_solve_runtime.py` with the two frozen executables, `--seed 6313504`,
+`--config benchmarks/decision-evaluation/web-config.json`, and one `--case PATH SAMPLES`
+for each fixture. The tool records per-run timing, coverage, censoring and a digest of
+the entire result excluding timing. These ranges are descriptive for three local runs.
+[Rollout runtime and terminal-outcome reports](../benchmarks/decision-evaluation/policy-runtime/)
+
+### Spread damage batching trial
+
+The candidate used the engine's batch damage calculation for moves with multiple live
+targets. The baseline was the deployed solver at `710f089`. Three one-thread pairs per
+fixture completed with identical non-timing results and zero censored rollouts. Rain–sand
+and Gengar–snow used Greedy and seed 6313504. The Tactical doubles example used seed 6313505.
+
+| Position | Rollouts per pair | Baseline sampling median | Candidate sampling median |
+| --- | ---: | ---: | ---: |
+| Rain–sand opening | 1 | 10.78 s | 10.75 s |
+| Gengar–snow opening | 1 | 40.42 s | 40.34 s |
+| Knockout replacement | 128 | 120.29 ms | 106.44 ms |
+| Doubles example with Tactical | 8 | 6.41 s | 6.45 s |
+
+Timing ranges overlapped on every fixture. The two published openings changed by less
+than 0.4% at the median. The knockout result is based on a two-cell matrix. Keep batching
+experimental. [Raw timings and candidate patch](../benchmarks/decision-evaluation/spread-batching.json)
 
 ## Recurring Codex runs
 

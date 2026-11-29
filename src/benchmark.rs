@@ -100,9 +100,25 @@ pub struct MatchResult {
     /// Agent A's utility in the two side assignments for each seed, in seed order.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pair_utilities: Option<Vec<[Option<f64>; 2]>>,
+    #[serde(flatten)]
+    pub entry_probes: EntryProbeCounts,
+    pub runtime_ms: f64,
+}
+
+#[derive(Default, Serialize)]
+pub struct EntryProbeCounts {
     #[serde(skip_serializing_if = "is_zero")]
     pub entry_turn_decisions: u64,
-    pub runtime_ms: f64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub entry_only_decisions: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub entry_only_separations: u64,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum EntryHorizon {
+    Entry,
+    Turn,
 }
 
 fn is_zero(count: &u64) -> bool {
@@ -118,6 +134,7 @@ pub enum Agent {
     ReplacementLookahead,
     ReplacementMatchup,
     ReplacementEntryTurn,
+    ReplacementEntryOnly,
     Solver,
 }
 
@@ -127,7 +144,7 @@ fn choose(
     side: usize,
     rng: &mut Rng,
     solver_samples: u64,
-    entry_turn_decisions: &mut u64,
+    entry_probes: &mut EntryProbeCounts,
 ) -> crate::Result<actions::JointAction> {
     match agent {
         Agent::Random => PolicyKind::Random.choose(b, side, rng),
@@ -135,7 +152,12 @@ fn choose(
         Agent::Tactical => PolicyKind::Tactical.choose(b, side, rng),
         Agent::ReplacementLookahead => replacement_lookahead(b, side, rng),
         Agent::ReplacementMatchup => replacement_matchup(b, side, rng),
-        Agent::ReplacementEntryTurn => replacement_entry_turn(b, side, rng, entry_turn_decisions),
+        Agent::ReplacementEntryTurn => {
+            replacement_probe(b, side, rng, EntryHorizon::Turn, entry_probes)
+        }
+        Agent::ReplacementEntryOnly => {
+            replacement_probe(b, side, rng, EntryHorizon::Entry, entry_probes)
+        }
         Agent::Solver => {
             let own = actions::legal(b, side);
             let seed = rng.next_u64();
@@ -315,13 +337,13 @@ fn replacement_matchup(
     Ok(legal[tied[rng.random(tied.len() as u32) as usize]].clone())
 }
 
-// Evaluate an uncontested entry and one engine-legal joint turn. Both players'
-// ordinary choices are made at the same boundary, using the existing Greedy policy.
-fn replacement_entry_turn(
+// Evaluate an uncontested entry, optionally followed by one engine-legal joint turn.
+fn replacement_probe(
     battle: &Battle,
     side: usize,
     rng: &mut Rng,
-    decisions: &mut u64,
+    horizon: EntryHorizon,
+    counts: &mut EntryProbeCounts,
 ) -> crate::Result<actions::JointAction> {
     if battle.request != RequestState::Switch
         || !battle.side_needs_choice(side)
@@ -348,10 +370,10 @@ fn replacement_entry_turn(
         let mut first = [Vec::new(), Vec::new()];
         first[side].clone_from(action);
         actions::apply(&mut probe, first);
-        if !probe.ended {
-            if probe.request != RequestState::Move {
-                return replacement_matchup(battle, side, &mut tie_break);
-            }
+        if !probe.ended && probe.request != RequestState::Move {
+            return replacement_matchup(battle, side, &mut tie_break);
+        }
+        if !probe.ended && horizon == EntryHorizon::Turn {
             let a =
                 PolicyKind::Greedy.choose(&probe, 0, &mut Rng::new(rollout::mix(seed ^ 0xa1)))?;
             let b =
@@ -364,6 +386,17 @@ fn replacement_entry_turn(
                 Some(_) => f64::NEG_INFINITY,
                 None => 0.0,
             }
+        } else if horizon == EntryHorizon::Entry {
+            // Fixed-point fractions make equal material compare equally after roster reordering.
+            let remaining = |s: usize| {
+                probe.sides[s]
+                    .mons
+                    .iter()
+                    .filter(|mon| !mon.fainted)
+                    .map(|mon| i64::from(mon.hp) * 1_000_000 / i64::from(mon.maxhp.max(1)))
+                    .sum::<i64>()
+            };
+            (remaining(side) - remaining(1 - side)) as f64
         } else {
             let remaining = |s: usize| {
                 probe.sides[s]
@@ -383,7 +416,16 @@ fn replacement_entry_turn(
             tied.push(index);
         }
     }
-    *decisions += 1;
+    match horizon {
+        EntryHorizon::Turn => counts.entry_turn_decisions += 1,
+        EntryHorizon::Entry => {
+            counts.entry_only_decisions += 1;
+            if tied.len() == legal.len() {
+                return replacement_matchup(battle, side, &mut tie_break);
+            }
+            counts.entry_only_separations += 1;
+        }
+    }
     Ok(legal[tied[tie_break.random(tied.len() as u32) as usize]].clone())
 }
 
@@ -392,7 +434,7 @@ fn agent_game(
     agents: [Agent; 2],
     seed: u64,
     solver_samples: u64,
-    entry_turn_decisions: &mut u64,
+    entry_probes: &mut EntryProbeCounts,
 ) -> crate::Result<Option<f64>> {
     let mut b = root.clone();
     b.rng = Rng::new(rollout::mix(seed));
@@ -403,22 +445,8 @@ fn agent_game(
     let start = b.turn;
     let mut decisions = 0;
     while !b.ended && b.turn.saturating_sub(start) < 256 && decisions < 1024 {
-        let a = choose(
-            agents[0],
-            &b,
-            0,
-            &mut rng[0],
-            solver_samples,
-            entry_turn_decisions,
-        )?;
-        let c = choose(
-            agents[1],
-            &b,
-            1,
-            &mut rng[1],
-            solver_samples,
-            entry_turn_decisions,
-        )?;
+        let a = choose(agents[0], &b, 0, &mut rng[0], solver_samples, entry_probes)?;
+        let c = choose(agents[1], &b, 1, &mut rng[1], solver_samples, entry_probes)?;
         actions::apply(&mut b, [a, c]);
         decisions += 1;
     }
@@ -458,7 +486,7 @@ pub fn matches_with_pairs(
     // Swap policy assignments instead of mutating battle-side bookkeeping.
     // This gives policy A one game with each team on the same initial board.
     let mut pair_utilities = record_pairs.then(Vec::new);
-    let mut entry_turn_decisions = 0;
+    let mut entry_probes = EntryProbeCounts::default();
     for pair in 0..pairs {
         let mut scores = [None; 2];
         for (score, swap) in scores.iter_mut().zip([false, true]) {
@@ -468,7 +496,7 @@ pub fn matches_with_pairs(
                 policies,
                 rollout::mix(seed ^ pair),
                 solver_samples,
-                &mut entry_turn_decisions,
+                &mut entry_probes,
             )?;
             *score = result.map(|u| if swap { 1.0 - u } else { u });
             match *score {
@@ -500,7 +528,43 @@ pub fn matches_with_pairs(
         utility: (truncated == 0).then_some(low),
         paired_utility_interval_95: [(low - radius).max(0.0), (high + radius).min(1.0)],
         pair_utilities,
-        entry_turn_decisions,
+        entry_probes,
         runtime_ms: start.elapsed().as_secs_f64() * 1000.0,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn entry_only_ties_without_hazards_and_uses_engine_rock_damage() {
+        let mut position: Position =
+            serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap();
+        let rotom = &mut position.teams.as_mut().unwrap()[0][1];
+        rotom.hp = Some(1);
+        rotom.item = None;
+        position.seed = 1;
+        position
+            .replay
+            .push(["switch 3, move 1 1".into(), "move 4, move 1 2".into()]);
+        let mut battle = position.build().unwrap();
+        let mut counts = EntryProbeCounts::default();
+        let mut rng = Rng::new(1);
+        let fallback = replacement_matchup(&battle, 0, &mut rng.clone()).unwrap();
+        let choice =
+            replacement_probe(&battle, 0, &mut rng, EntryHorizon::Entry, &mut counts).unwrap();
+        assert_eq!(choice, fallback);
+        assert_eq!(counts.entry_only_decisions, 1);
+        assert_eq!(counts.entry_only_separations, 0);
+
+        battle.sides[0].conds.stealth_rock = true;
+        let before = battle.projection();
+        let choice =
+            replacement_probe(&battle, 0, &mut rng, EntryHorizon::Entry, &mut counts).unwrap();
+        assert_eq!(battle.choice_string(&choice), "pass, switch 3");
+        assert_eq!(counts.entry_only_decisions, 2);
+        assert_eq!(counts.entry_only_separations, 1);
+        assert_eq!(battle.projection(), before);
+    }
 }

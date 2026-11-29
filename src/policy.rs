@@ -2,6 +2,7 @@
 use crate::actions::{self, JointAction};
 use ninjask::{Battle, dex::types::Target, rng::Rng, state::SlotChoice};
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, clap::ValueEnum)]
 #[serde(rename_all = "snake_case")]
@@ -26,36 +27,25 @@ impl Policy for PolicyKind {
         if legal.is_empty() {
             return Err("no legal joint action".into());
         }
-        if matches!(self, Self::Random) {
+        // The forced-action path keeps the tie-break RNG draw.
+        if matches!(self, Self::Random) || legal.len() == 1 {
             return Ok(legal[rng.random(legal.len() as u32) as usize].clone());
         }
         // Evaluate each slot option once, then score the full Cartesian product.
         // This avoids running expensive damage calculations once per joint action.
+        let tactical = matches!(self, Self::Tactical);
         let mut probe = b.clone();
-        let mut cache: Vec<(usize, SlotChoice, Features)> = Vec::new();
-        for a in &legal {
-            for (slot, &c) in a.iter().enumerate() {
-                if !cache.iter().any(|(i, v, _)| *i == slot && *v == c) {
-                    cache.push((
-                        slot,
-                        c,
-                        features(&mut probe, side, slot, c, matches!(self, Self::Tactical)),
-                    ));
-                }
-            }
-        }
+        let mut cache = HashMap::new();
         let mut best = f64::NEG_INFINITY;
         let mut picks = Vec::new();
         for (index, a) in legal.iter().enumerate() {
             let mut damage = [0.0; 2];
             let mut ko = [0.0; 2];
             let mut score = 0.0;
-            for (slot, c) in a.iter().enumerate() {
-                let f = &cache
-                    .iter()
-                    .find(|(i, v, _)| *i == slot && v == c)
-                    .unwrap()
-                    .2;
+            for (slot, &c) in a.iter().enumerate() {
+                let f = cache
+                    .entry((slot, c))
+                    .or_insert_with(|| features(&mut probe, side, slot, c, tactical));
                 score += f.bonus;
                 for j in 0..2 {
                     damage[j] += f.damage[j];
@@ -67,7 +57,7 @@ impl Policy for PolicyKind {
                     // Saturation penalizes wasting both attacks on a target already certain to faint.
                     score +=
                         damage[j].min(f64::from(t.hp)) / f64::from(t.maxhp) + 0.3 * ko[j].min(1.0);
-                    if matches!(self, Self::Tactical) && damage[j] >= f64::from(t.hp) {
+                    if tactical && damage[j] >= f64::from(t.hp) {
                         score += 0.2;
                     }
                 }

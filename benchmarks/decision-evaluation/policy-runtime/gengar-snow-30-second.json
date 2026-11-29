@@ -1,0 +1,82 @@
+{
+  "binary_sha256": {
+    "baseline": "39f3d65329956b5f20d8ee5dce2a8e43406fe73812308367b9771fbafbc9a832",
+    "candidate": "3d6d52ed08eb48678b2ebb97234f2f429070f089aeb4338d61b14e331309059d"
+  },
+  "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+  "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+  "runs": {
+    "baseline": {
+      "config": {
+        "sampling": {
+          "samples_per_cell": 1,
+          "max_turns": 256,
+          "seed": 6313504,
+          "threads": 1,
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "confidence": 0.95
+        },
+        "solver": {
+          "iterations": 50000,
+          "tolerance": 0.001,
+          "algorithm": "alternating_rm_plus"
+        },
+        "budget_ms": 30000
+      },
+      "runtime": {
+        "initialization_ms": 101.505289,
+        "enumeration_ms": 8.654905,
+        "payoff_estimation_ms": 26921.779289,
+        "regret_minimization_ms": 0.011564,
+        "total_ms": 27031.956192999998
+      },
+      "shape": [
+        214,
+        306
+      ],
+      "samples": 39427,
+      "truncations": 0,
+      "coverage_complete": false,
+      "solution": false
+    },
+    "candidate": {
+      "config": {
+        "sampling": {
+          "samples_per_cell": 1,
+          "max_turns": 256,
+          "seed": 6313504,
+          "threads": 1,
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "confidence": 0.95
+        },
+        "solver": {
+          "iterations": 50000,
+          "tolerance": 0.001,
+          "algorithm": "alternating_rm_plus"
+        },
+        "budget_ms": 30000
+      },
+      "runtime": {
+        "initialization_ms": 23.417225,
+        "enumeration_ms": 0.34227599999999997,
+        "payoff_estimation_ms": 27002.022094,
+        "regret_minimization_ms": 0.000704,
+        "total_ms": 27025.801777
+      },
+      "shape": [
+        214,
+        306
+      ],
+      "samples": 44001,
+      "truncations": 0,
+      "coverage_complete": false,
+      "solution": false
+    }
+  }
+}

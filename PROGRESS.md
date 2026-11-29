@@ -186,3 +186,42 @@ The CLI solver skips payoff sampling for forced actions. A 2,048-game forced-onl
 benchmark dropped from 2.39 s to 11 ms with identical per-pair outcomes. The mixed pivot
 and two-hit controls also preserved outcomes. Reports for both experiments are in
 `benchmarks/decision-evaluation/entry-turn/`. All 33 Rust tests passed.
+
+## Replacement entry ablation
+
+Scoring the engine-resolved entry without simulating the next turn was 32% faster on
+rain–sand and 19% faster on Gengar–snow. It found no HP or terminal-outcome difference
+between legal choices across 61,063 scored decisions and reproduced the static scorer's
+outcomes for every pair. Utility fell by 2.90 points on rain–sand (95% interval −5.02 to
+−0.78) and by 1.52 points on Gengar–snow (−3.64 to +0.60), with no censored games.
+The hazard regression covers an entry effect that this scorer does detect. It remains
+experimental. Next, profile fixed-work rollouts on both openings and the knockout fixture
+to look for a speedup that preserves the complete solve results.
+
+## Rollout policy latency
+
+Greedy and Tactical score joint actions in one pass and bypass feature scoring for
+forced actions. On fixed work, median payoff sampling fell 8.7% on rain–sand, 7.5% on
+Gengar–snow, and 5.7% on the knockout replacement. The Gengar–snow timing ranges overlapped.
+The complete solve payloads matched apart from timing, and no rollouts were censored.
+Another 16,384 side-swapped games reproduced all terminal outcomes across revisions.
+At a 30-second budget on one thread, Gengar–snow advanced from 60.2% to 67.2% coverage.
+Both runs returned diagnostics because some legal pairs were unsampled.
+The reusable `scripts/compare_solve_runtime.py` records individual runs and checks payload
+equality at identical seeds. Evidence is in `benchmarks/decision-evaluation/policy-runtime/`.
+All 34 Rust tests and seven Chromium tests passed. The pinned Showdown reference agreed on
+146 states across eight seeded replays, and 128 independent matrix comparisons passed.
+Solver revision `710f089` is live at `https://jeremyhua.ng/vgc` through site revision `9465b8a`.
+The live page, assets, API health and 60×96 streamed solve passed. At a 390-pixel viewport,
+the browser verified knockout replacement, strategy-row navigation and a follow-up solve.
+All seven checked routes outside the solver matched their previous status and body.
+
+## Spread damage batching trial
+
+An isolated candidate used the simulator's `calc_all` for multiple targets. It reproduced
+every fixed-work payload across two published openings, a knockout and a Tactical doubles
+control. Median latency moved by less than 1% on both openings and on the doubles control.
+The small knockout control's timing ranges overlapped. Keep this candidate experimental.
+The raw timings and exact patch are in `benchmarks/decision-evaluation/spread-batching.json`.
+Next, collect legal knockout replacement choices reached by Greedy and Tactical on the
+published rosters, then audit their terminal utility under both continuation policies.
