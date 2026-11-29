@@ -267,5 +267,17 @@ It ran 11–18% faster than unrestricted entry plus turn and 12–34% slower tha
 scoring in these comparisons. All games resolved. Keep the candidate experimental.
 Evidence is in `benchmarks/decision-evaluation/replacement-tie-turn/`.
 
-Next, measure whether sharing one damage-calculation probe per rollout decision preserves
-fixed-work results and reduces solve latency on the published openings.
+## Shared rollout damage probe
+
+Both rollout policies use one lazily cloned battle for damage queries. All non-timing
+fixed-work results matched on four fixtures, and no rollouts were censored. Median sampling
+on Gengar–snow was 3.5% faster across three pairs and 2.5% faster on a fresh two-pair
+confirmation. Rain–sand, the knockout and the Tactical control had overlapping timing
+ranges. In the 30-second single-thread check, Gengar–snow coverage rose from 39,953 of
+65,484 cells (61.0%) to 42,077 (64.3%). Both runs returned coverage diagnostics. All 35
+Rust tests and seven Chromium tests passed, and eight pinned Showdown replays agreed
+on 146 states.
+
+Next, collect the first unilateral single-slot replacement actually chosen by the sand
+player in side-swapped published rain–sand games. This targets the assignment where
+unrestricted entry plus turn gained utility after rain's opening replacement.

@@ -1,0 +1,313 @@
+{
+  "status": "complete",
+  "binary_sha256": {
+    "baseline": "e613b91ffdd30ebd8674f8d9b097bfc6257937a0bb786d21f9075b6a51b44fbb",
+    "candidate": "1992390372140fdc2e50583a9c3a1095992f3ec0fb2de327d349ae4b95dbbd7c"
+  },
+  "config": {
+    "solver": {
+      "algorithm": "alternating_rm_plus"
+    }
+  },
+  "config_sha256": "8fd94a7c04446997a20640deeda7d745a1e9c24037e137f270245bdf309e59b5",
+  "policy": "greedy",
+  "threads": 1,
+  "seed": 6313504,
+  "repetitions": 3,
+  "fixtures": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "samples_per_cell": 1,
+      "timings": {
+        "baseline": [
+          {
+            "initialization_ms": 44.352665,
+            "enumeration_ms": 2.212912,
+            "payoff_estimation_ms": 10601.581189999999,
+            "regret_minimization_ms": 2.841057,
+            "total_ms": 10651.269103,
+            "elapsed_ms": 10796.103683998808,
+            "result_sha256": "f465055988484a9b75823466222a975258547d75013324181899dec8ba377137",
+            "samples": 21004,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 36.033216,
+            "enumeration_ms": 0.48600899999999997,
+            "payoff_estimation_ms": 10579.126449,
+            "regret_minimization_ms": 2.7542310000000003,
+            "total_ms": 10618.641459999999,
+            "elapsed_ms": 10805.972851998376,
+            "result_sha256": "f465055988484a9b75823466222a975258547d75013324181899dec8ba377137",
+            "samples": 21004,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 31.76069,
+            "enumeration_ms": 0.41212699999999997,
+            "payoff_estimation_ms": 10400.987884999999,
+            "regret_minimization_ms": 2.989446,
+            "total_ms": 10436.414305999999,
+            "elapsed_ms": 10582.748548000382,
+            "result_sha256": "f465055988484a9b75823466222a975258547d75013324181899dec8ba377137",
+            "samples": 21004,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ],
+        "candidate": [
+          {
+            "initialization_ms": 33.665206000000005,
+            "enumeration_ms": 0.423404,
+            "payoff_estimation_ms": 10708.259756,
+            "regret_minimization_ms": 2.689894,
+            "total_ms": 10745.335296000001,
+            "elapsed_ms": 10948.511423001037,
+            "result_sha256": "f465055988484a9b75823466222a975258547d75013324181899dec8ba377137",
+            "samples": 21004,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 31.174468,
+            "enumeration_ms": 0.460457,
+            "payoff_estimation_ms": 10222.553764,
+            "regret_minimization_ms": 2.8270880000000003,
+            "total_ms": 10257.23302,
+            "elapsed_ms": 10427.930712998204,
+            "result_sha256": "f465055988484a9b75823466222a975258547d75013324181899dec8ba377137",
+            "samples": 21004,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 35.4672,
+            "enumeration_ms": 0.409958,
+            "payoff_estimation_ms": 10510.204329,
+            "regret_minimization_ms": 2.723184,
+            "total_ms": 10549.067703,
+            "elapsed_ms": 10688.880885998515,
+            "result_sha256": "f465055988484a9b75823466222a975258547d75013324181899dec8ba377137",
+            "samples": 21004,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ]
+      },
+      "result_sha256": "f465055988484a9b75823466222a975258547d75013324181899dec8ba377137",
+      "shape": [
+        118,
+        178
+      ],
+      "median_payoff_estimation_ms": {
+        "baseline": 10579.126449,
+        "candidate": 10510.204329
+      }
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "samples_per_cell": 1,
+      "timings": {
+        "baseline": [
+          {
+            "initialization_ms": 24.975863,
+            "enumeration_ms": 0.35553199999999996,
+            "payoff_estimation_ms": 40018.855305000005,
+            "regret_minimization_ms": 16.914268,
+            "total_ms": 40061.881534,
+            "elapsed_ms": 40692.092877001414,
+            "result_sha256": "f06d1416bfa70d0be97b2617936b8d8300df20b058651d5155f44be50abf680f",
+            "samples": 65484,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 40.494976,
+            "enumeration_ms": 0.816042,
+            "payoff_estimation_ms": 39889.928658000004,
+            "regret_minimization_ms": 35.781448,
+            "total_ms": 39969.307535,
+            "elapsed_ms": 40712.107025003206,
+            "result_sha256": "f06d1416bfa70d0be97b2617936b8d8300df20b058651d5155f44be50abf680f",
+            "samples": 65484,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 27.976838,
+            "enumeration_ms": 0.6424519999999999,
+            "payoff_estimation_ms": 40089.436712999996,
+            "regret_minimization_ms": 17.025948,
+            "total_ms": 40135.80577,
+            "elapsed_ms": 40725.19468899918,
+            "result_sha256": "f06d1416bfa70d0be97b2617936b8d8300df20b058651d5155f44be50abf680f",
+            "samples": 65484,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ],
+        "candidate": [
+          {
+            "initialization_ms": 21.914731,
+            "enumeration_ms": 0.364033,
+            "payoff_estimation_ms": 39005.77616,
+            "regret_minimization_ms": 16.505651,
+            "total_ms": 39045.371343,
+            "elapsed_ms": 39611.862234,
+            "result_sha256": "f06d1416bfa70d0be97b2617936b8d8300df20b058651d5155f44be50abf680f",
+            "samples": 65484,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 23.366037,
+            "enumeration_ms": 0.377749,
+            "payoff_estimation_ms": 38376.543894999995,
+            "regret_minimization_ms": 16.634401999999998,
+            "total_ms": 38417.681934,
+            "elapsed_ms": 39006.1339519998,
+            "result_sha256": "f06d1416bfa70d0be97b2617936b8d8300df20b058651d5155f44be50abf680f",
+            "samples": 65484,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 36.216966000000006,
+            "enumeration_ms": 0.73002,
+            "payoff_estimation_ms": 38611.749299,
+            "regret_minimization_ms": 17.888327,
+            "total_ms": 38667.264642,
+            "elapsed_ms": 39257.548556000984,
+            "result_sha256": "f06d1416bfa70d0be97b2617936b8d8300df20b058651d5155f44be50abf680f",
+            "samples": 65484,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ]
+      },
+      "result_sha256": "f06d1416bfa70d0be97b2617936b8d8300df20b058651d5155f44be50abf680f",
+      "shape": [
+        214,
+        306
+      ],
+      "median_payoff_estimation_ms": {
+        "baseline": 40018.855305000005,
+        "candidate": 38611.749299
+      }
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/knockout.json",
+      "sha256": "9cb4eceb595d8a77a3d80637cc5109e2970a75cbb8c69e5013ff180709b4d55f",
+      "samples_per_cell": 128,
+      "timings": {
+        "baseline": [
+          {
+            "initialization_ms": 31.334739,
+            "enumeration_ms": 0.003787,
+            "payoff_estimation_ms": 112.929822,
+            "regret_minimization_ms": 0.003925,
+            "total_ms": 144.274014,
+            "elapsed_ms": 147.16115099872695,
+            "result_sha256": "9ab3f9e84b35aa35f3b24f241c9dedf7099be757c24d7ae7b851d1b3580dff6e",
+            "samples": 256,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 24.283687,
+            "enumeration_ms": 0.003604,
+            "payoff_estimation_ms": 125.750268,
+            "regret_minimization_ms": 0.004256,
+            "total_ms": 150.04543900000002,
+            "elapsed_ms": 153.07977900010883,
+            "result_sha256": "9ab3f9e84b35aa35f3b24f241c9dedf7099be757c24d7ae7b851d1b3580dff6e",
+            "samples": 256,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 21.764922,
+            "enumeration_ms": 0.003456,
+            "payoff_estimation_ms": 101.409769,
+            "regret_minimization_ms": 0.003006,
+            "total_ms": 123.18227900000001,
+            "elapsed_ms": 126.42100599987316,
+            "result_sha256": "9ab3f9e84b35aa35f3b24f241c9dedf7099be757c24d7ae7b851d1b3580dff6e",
+            "samples": 256,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ],
+        "candidate": [
+          {
+            "initialization_ms": 21.364068,
+            "enumeration_ms": 0.003435,
+            "payoff_estimation_ms": 116.363948,
+            "regret_minimization_ms": 0.004244,
+            "total_ms": 137.73782400000002,
+            "elapsed_ms": 140.75358099944424,
+            "result_sha256": "9ab3f9e84b35aa35f3b24f241c9dedf7099be757c24d7ae7b851d1b3580dff6e",
+            "samples": 256,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 21.675976,
+            "enumeration_ms": 0.0030369999999999998,
+            "payoff_estimation_ms": 103.909889,
+            "regret_minimization_ms": 0.0038959999999999997,
+            "total_ms": 125.59554100000001,
+            "elapsed_ms": 128.41944899992086,
+            "result_sha256": "9ab3f9e84b35aa35f3b24f241c9dedf7099be757c24d7ae7b851d1b3580dff6e",
+            "samples": 256,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          },
+          {
+            "initialization_ms": 22.306959000000003,
+            "enumeration_ms": 0.003463,
+            "payoff_estimation_ms": 97.18766,
+            "regret_minimization_ms": 0.003878,
+            "total_ms": 119.513062,
+            "elapsed_ms": 122.57100199713022,
+            "result_sha256": "9ab3f9e84b35aa35f3b24f241c9dedf7099be757c24d7ae7b851d1b3580dff6e",
+            "samples": 256,
+            "truncations": 0,
+            "coverage_complete": true,
+            "requested_samples_complete": true
+          }
+        ]
+      },
+      "result_sha256": "9ab3f9e84b35aa35f3b24f241c9dedf7099be757c24d7ae7b851d1b3580dff6e",
+      "shape": [
+        2,
+        1
+      ],
+      "median_payoff_estimation_ms": {
+        "baseline": 112.929822,
+        "candidate": 103.909889
+      }
+    }
+  ]
+}

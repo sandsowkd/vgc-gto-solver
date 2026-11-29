@@ -343,6 +343,33 @@ for each fixture. The tool records per-run timing, coverage, censoring and a dig
 the entire result excluding timing. These ranges are descriptive for three local runs.
 [Rollout runtime and terminal-outcome reports](../benchmarks/decision-evaluation/policy-runtime/)
 
+### Shared damage probe
+
+For each simulated decision, both policies use one lazily cloned battle for damage
+queries. Ninjask restores probe state and RNG after each query. Both policies still
+choose from the same pre-submission battle with their own RNG streams. A regression
+test compares the chosen actions and subsequent draws with separate probes.
+
+At fixed work against `d83fdf6`, all non-timing output matched on four fixtures and
+no rollouts were censored. Three alternating one-thread pairs used seed 6313504 for
+Greedy and 6313505 for Tactical.
+
+| Position | Rollouts per action pair | Separate probes median | Shared probe median |
+| --- | ---: | ---: | ---: |
+| Rain–sand opening | 1 | 10.58 s | 10.51 s |
+| Gengar–snow opening | 1 | 40.02 s | 38.61 s |
+| Knockout replacement | 128 | 112.93 ms | 103.91 ms |
+| Tactical doubles control | 8 | 6.18 s | 6.07 s |
+
+The Gengar–snow timing ranges were 39.89–40.09 seconds and 38.38–39.01 seconds.
+The other fixtures had overlapping timing ranges. A fresh two-pair Gengar–snow
+confirmation at seed 6313569 reproduced the complete result and reduced the median
+from 43.76 to 42.67 seconds. In a single one-thread budgeted pair at that seed, 30
+seconds covered 39,953 versus 42,077 of 65,484 action pairs (61.0% versus 64.3%).
+Both runs returned coverage diagnostics. The measured gain applies to these runs and
+does not establish that the larger opening fits the same deadline on every host.
+[Raw timings and result hashes](../benchmarks/decision-evaluation/shared-rollout-probe/)
+
 ### Spread damage batching trial
 
 The candidate used the engine's batch damage calculation for moves with multiple live

@@ -1,0 +1,83 @@
+{
+  "baseline_revision": "d83fdf65dede37eaefb10649d6de5ef2ee27c0ea",
+  "binary_sha256": {
+    "baseline": "e613b91ffdd30ebd8674f8d9b097bfc6257937a0bb786d21f9075b6a51b44fbb",
+    "candidate": "1992390372140fdc2e50583a9c3a1095992f3ec0fb2de327d349ae4b95dbbd7c"
+  },
+  "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+  "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+  "runs": {
+    "baseline": {
+      "config": {
+        "sampling": {
+          "samples_per_cell": 1,
+          "max_turns": 256,
+          "seed": 6313569,
+          "threads": 1,
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "confidence": 0.95
+        },
+        "solver": {
+          "iterations": 50000,
+          "tolerance": 0.001,
+          "algorithm": "alternating_rm_plus"
+        },
+        "budget_ms": 30000
+      },
+      "runtime": {
+        "initialization_ms": 26.745736,
+        "enumeration_ms": 0.345092,
+        "payoff_estimation_ms": 26996.368011000002,
+        "regret_minimization_ms": 0.000363,
+        "total_ms": 27023.463806
+      },
+      "shape": [
+        214,
+        306
+      ],
+      "samples": 39953,
+      "truncations": 0,
+      "coverage_complete": false,
+      "solution": false
+    },
+    "candidate": {
+      "config": {
+        "sampling": {
+          "samples_per_cell": 1,
+          "max_turns": 256,
+          "seed": 6313569,
+          "threads": 1,
+          "policies": [
+            "greedy",
+            "greedy"
+          ],
+          "confidence": 0.95
+        },
+        "solver": {
+          "iterations": 50000,
+          "tolerance": 0.001,
+          "algorithm": "alternating_rm_plus"
+        },
+        "budget_ms": 30000
+      },
+      "runtime": {
+        "initialization_ms": 23.747570999999997,
+        "enumeration_ms": 0.343009,
+        "payoff_estimation_ms": 26986.417683,
+        "regret_minimization_ms": 0.000363,
+        "total_ms": 27010.513494000003
+      },
+      "shape": [
+        214,
+        306
+      ],
+      "samples": 42077,
+      "truncations": 0,
+      "coverage_complete": false,
+      "solution": false
+    }
+  }
+}

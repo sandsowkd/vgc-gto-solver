@@ -19,6 +19,31 @@ pub trait Policy {
 
 impl Policy for PolicyKind {
     fn choose(&self, b: &Battle, side: usize, rng: &mut Rng) -> crate::Result<JointAction> {
+        self.choose_with_probe(b, side, rng, &mut None)
+    }
+}
+
+impl PolicyKind {
+    pub(crate) fn choose_pair(
+        policies: [Self; 2],
+        battle: &Battle,
+        rngs: &mut [Rng; 2],
+    ) -> crate::Result<[JointAction; 2]> {
+        // Ninjask's damage probes restore their state and RNG after each calculation.
+        let mut probe = None;
+        Ok([
+            policies[0].choose_with_probe(battle, 0, &mut rngs[0], &mut probe)?,
+            policies[1].choose_with_probe(battle, 1, &mut rngs[1], &mut probe)?,
+        ])
+    }
+
+    fn choose_with_probe(
+        &self,
+        b: &Battle,
+        side: usize,
+        rng: &mut Rng,
+        probe: &mut Option<Battle>,
+    ) -> crate::Result<JointAction> {
         // Enforce the interface invariant even when called from external library code.
         if b.sides.iter().any(|s| s.choice.is_some()) {
             return Err("policies must choose before either player's action is submitted".into());
@@ -34,7 +59,7 @@ impl Policy for PolicyKind {
         // Evaluate each slot option once, then score the full Cartesian product.
         // This avoids running expensive damage calculations once per joint action.
         let tactical = matches!(self, Self::Tactical);
-        let mut probe = b.clone();
+        let probe = probe.get_or_insert_with(|| b.clone());
         let mut cache = HashMap::new();
         let mut best = f64::NEG_INFINITY;
         let mut picks = Vec::new();
@@ -45,7 +70,7 @@ impl Policy for PolicyKind {
             for (slot, &c) in a.iter().enumerate() {
                 let f = cache
                     .entry((slot, c))
-                    .or_insert_with(|| features(&mut probe, side, slot, c, tactical));
+                    .or_insert_with(|| features(probe, side, slot, c, tactical));
                 score += f.bonus;
                 for j in 0..2 {
                     damage[j] += f.damage[j];
@@ -164,4 +189,36 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
         }
     }
     f
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::battle::Position;
+
+    #[test]
+    fn paired_policies_match_separate_probes_and_rng_streams() {
+        let position: Position =
+            serde_json::from_str(include_str!("../examples/four-v-four.json")).unwrap();
+        let battle = position.build().unwrap();
+        let policies = [PolicyKind::Greedy, PolicyKind::Tactical];
+        let mut paired_rngs = [Rng::new(31), Rng::new(47)];
+        let mut separate_rngs = paired_rngs.clone();
+        let separate = [
+            policies[0]
+                .choose(&battle, 0, &mut separate_rngs[0])
+                .unwrap(),
+            policies[1]
+                .choose(&battle, 1, &mut separate_rngs[1])
+                .unwrap(),
+        ];
+        assert_eq!(
+            PolicyKind::choose_pair(policies, &battle, &mut paired_rngs).unwrap(),
+            separate
+        );
+        assert_eq!(
+            paired_rngs.map(|mut rng| rng.next_u64()),
+            separate_rngs.map(|mut rng| rng.next_u64())
+        );
+    }
 }
