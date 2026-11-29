@@ -1,0 +1,88 @@
+{
+  "collection_seed": 11107051349106021813,
+  "seed": 17951515687340267321,
+  "collection_seeds_per_roster": 16,
+  "collection_opponent": "tactical",
+  "collection_rule": "For each frozen roster and side against Tactical, take the first replayable override in the first eligible game in the frozen seed order.",
+  "opening_fixtures": [
+    {
+      "path": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc"
+    },
+    {
+      "path": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a"
+    },
+    {
+      "path": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+      "fixture_sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d"
+    }
+  ],
+  "reference_rollout_turn_cap": 256,
+  "reference_policies": [
+    "greedy",
+    "tactical"
+  ],
+  "samples_per_case_policy": 8192,
+  "primary_interval": "simultaneous 95% empirical Bernstein over paired terminal utilities",
+  "fixtures": [
+    {
+      "fixture": "rain-sand-player-2.json",
+      "fixture_sha256": "bcd524eae372b7d4c1134d15100b8a7f6b176f39b096ada88a2dc2c200972370",
+      "source": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "source_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "side": 2,
+      "choices": [
+        "move 2 2, move 2 1",
+        "switch 3, move 2 1"
+      ],
+      "collection_seed": 10350258465512204826,
+      "turn": 3,
+      "held_out": false
+    },
+    {
+      "fixture": "gengar-snow-player-1.json",
+      "fixture_sha256": "9cbab080250cfcc2eb901062e612b3de7e3b2e5716932aaab76671a73553d34f",
+      "source": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "source_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "side": 1,
+      "choices": [
+        "move 2 1, move 1 2",
+        "move 2 1, switch 3"
+      ],
+      "collection_seed": 16945176618151605718,
+      "turn": 2,
+      "held_out": false
+    },
+    {
+      "fixture": "gengar-snow-player-2.json",
+      "fixture_sha256": "334b1d9b71be0196c2b77cf2792417d07121a4c540e0bcc5f4a91b6d35df8003",
+      "source": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "source_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "side": 2,
+      "choices": [
+        "move 2, move 1 2",
+        "move 2, switch 3"
+      ],
+      "collection_seed": 11529654561212515937,
+      "turn": 4,
+      "held_out": false
+    },
+    {
+      "fixture": "gengar-sand-player-2.json",
+      "fixture_sha256": "209871d20f156b3c5826099db18e1a3136c322b21c83c23099421ec09a01d851",
+      "source": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+      "source_sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d",
+      "side": 2,
+      "choices": [
+        "move 2 2, move 3 1",
+        "move 2 2, switch 4"
+      ],
+      "collection_seed": 73345977776948569,
+      "turn": 2,
+      "held_out": true
+    }
+  ],
+  "previous_reference_seed": 4709516659156728783,
+  "reference_binary_sha256": "4458368c906ae3a36d430d91c77773439c6c856e23ee7de36cf82b8c38fe4553"
+}

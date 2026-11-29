@@ -1,0 +1,443 @@
+{
+  "status": "complete",
+  "settings_sha256": "457ad69d0fbefb7cf082e9dfc918cee9f87da769aaeb9bcaaf3a60ef2601b215",
+  "binary_sha256": "9da34cb887659dfe659c2b15c87276c20b8437a9c450288fc25c4b135d109ca3",
+  "cases": [
+    {
+      "fixture": "rain-sand-849561204-greedy-before-knockout.json",
+      "fixture_sha256": "51e0a07f454070d11eba73efcde362ba857f16cf57b97d794baabcf89e06930f",
+      "player": 1,
+      "reference": "greedy",
+      "seed": 13009870376434324445,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 75,
+          "losses": 4021,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 75,
+          "losses": 4021,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 1309.4541900000002
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy-before-knockout.json",
+      "fixture_sha256": "51e0a07f454070d11eba73efcde362ba857f16cf57b97d794baabcf89e06930f",
+      "player": 1,
+      "reference": "tactical",
+      "seed": 2022936328016027719,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 242,
+          "losses": 3854,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 242,
+          "losses": 3854,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 1712.008663
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy-before-knockout.json",
+      "fixture_sha256": "6cab6c0a1c08f998425a79887dd32390cb2ec214ebadb3aabb50f5ca0bc5ce61",
+      "player": 1,
+      "reference": "greedy",
+      "seed": 7022778288977660741,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 79,
+          "losses": 4017,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 79,
+          "losses": 4017,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 1475.485199
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy-before-knockout.json",
+      "fixture_sha256": "6cab6c0a1c08f998425a79887dd32390cb2ec214ebadb3aabb50f5ca0bc5ce61",
+      "player": 1,
+      "reference": "tactical",
+      "seed": 6638502945021091601,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 257,
+          "losses": 3839,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 257,
+          "losses": 3839,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 1552.4471279999998
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy-before-knockout.json",
+      "fixture_sha256": "8092412794c9f5d3b63658dd7e89368fe4664e1fd97cc30463e74129ce000d19",
+      "player": 2,
+      "reference": "greedy",
+      "seed": 5093621940542105021,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 2158,
+          "losses": 1938,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 2158,
+          "losses": 1938,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 1673.361296
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy-before-knockout.json",
+      "fixture_sha256": "8092412794c9f5d3b63658dd7e89368fe4664e1fd97cc30463e74129ce000d19",
+      "player": 2,
+      "reference": "tactical",
+      "seed": 11959375748616636053,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 2155,
+          "losses": 1941,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 2155,
+          "losses": 1941,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 1667.680167
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy-before-knockout.json",
+      "fixture_sha256": "2d11e74921bc10e55667936c8ff035fb8b6110bacd1b41b388908d144ebdf931",
+      "player": 2,
+      "reference": "greedy",
+      "seed": 5491257337017156007,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 1304,
+          "losses": 2792,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 1304,
+          "losses": 2792,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 2119.057593
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy-before-knockout.json",
+      "fixture_sha256": "2d11e74921bc10e55667936c8ff035fb8b6110bacd1b41b388908d144ebdf931",
+      "player": 2,
+      "reference": "tactical",
+      "seed": 2249633904600569651,
+      "samples": 4096,
+      "switch_overrides": 0,
+      "outcomes": {
+        "baseline": {
+          "wins": 1235,
+          "losses": 2861,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 1235,
+          "losses": 2861,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.007825564996537757,
+        0.007825564996537757
+      ],
+      "reference_rollouts": 4096,
+      "probe_counts": {},
+      "runtime_ms": 2266.3925369999997
+    },
+    {
+      "fixture": "sand-1389371874-greedy-before-knockout.json",
+      "fixture_sha256": "90633b8fab7a22d633e3db6a5b29c6ee01fbedd1e0cb925c8b9d1fe248066990",
+      "player": 2,
+      "reference": "greedy",
+      "seed": 4251678302802894344,
+      "samples": 4096,
+      "switch_overrides": 262,
+      "outcomes": {
+        "baseline": {
+          "wins": 3883,
+          "losses": 213,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3868,
+          "losses": 228,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": -0.003662109375,
+      "censoring_endpoints": [
+        -0.003662109375,
+        -0.003662109375
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.017417557500431044,
+        0.010093338750431044
+      ],
+      "reference_rollouts": 4358,
+      "probe_counts": {
+        "voluntary_switch_probes": 4096,
+        "voluntary_switch_overrides": 262,
+        "voluntary_switch_rollouts": 40960
+      },
+      "runtime_ms": 8721.718352
+    },
+    {
+      "fixture": "sand-1389371874-greedy-before-knockout.json",
+      "fixture_sha256": "90633b8fab7a22d633e3db6a5b29c6ee01fbedd1e0cb925c8b9d1fe248066990",
+      "player": 2,
+      "reference": "tactical",
+      "seed": 17825297718903726288,
+      "samples": 4096,
+      "switch_overrides": 276,
+      "outcomes": {
+        "baseline": {
+          "wins": 4018,
+          "losses": 78,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3955,
+          "losses": 141,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": -0.015380859375,
+      "censoring_endpoints": [
+        -0.015380859375,
+        -0.015380859375
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.030669931138388635,
+        -9.178761161136514e-05
+      ],
+      "reference_rollouts": 4372,
+      "probe_counts": {
+        "voluntary_switch_probes": 4096,
+        "voluntary_switch_overrides": 276,
+        "voluntary_switch_rollouts": 40960
+      },
+      "runtime_ms": 8245.817318
+    },
+    {
+      "fixture": "sand-1389371882-greedy-before-knockout.json",
+      "fixture_sha256": "02a9d456f8da3a86aa2ca837532d518d8da352e95450eee84bb60cbdced6ed5d",
+      "player": 2,
+      "reference": "greedy",
+      "seed": 2740616072290397279,
+      "samples": 4096,
+      "switch_overrides": 431,
+      "outcomes": {
+        "baseline": {
+          "wins": 3845,
+          "losses": 251,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3777,
+          "losses": 319,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": -0.0166015625,
+      "censoring_endpoints": [
+        -0.0166015625,
+        -0.0166015625
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.03378160665810398,
+        0.0005784816581039798
+      ],
+      "reference_rollouts": 4527,
+      "probe_counts": {
+        "voluntary_switch_probes": 4096,
+        "voluntary_switch_overrides": 431,
+        "voluntary_switch_rollouts": 24576
+      },
+      "runtime_ms": 5266.121510999999
+    },
+    {
+      "fixture": "sand-1389371882-greedy-before-knockout.json",
+      "fixture_sha256": "02a9d456f8da3a86aa2ca837532d518d8da352e95450eee84bb60cbdced6ed5d",
+      "player": 2,
+      "reference": "tactical",
+      "seed": 16726860302750376658,
+      "samples": 4096,
+      "switch_overrides": 436,
+      "outcomes": {
+        "baseline": {
+          "wins": 3704,
+          "losses": 392,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3574,
+          "losses": 522,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": -0.03173828125,
+      "censoring_endpoints": [
+        -0.03173828125,
+        -0.03173828125
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.051966735129683396,
+        -0.011509827370316604
+      ],
+      "reference_rollouts": 4532,
+      "probe_counts": {
+        "voluntary_switch_probes": 4096,
+        "voluntary_switch_overrides": 436,
+        "voluntary_switch_rollouts": 24576
+      },
+      "runtime_ms": 5312.005725999999
+    }
+  ]
+}

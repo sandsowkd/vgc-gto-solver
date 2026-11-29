@@ -1,0 +1,107 @@
+{
+  "fixture_selection": "Every unique published unilateral replacement replay available before this experiment, with the last joint decision removed. Audit the side that was about to replace a knockout. Identical reconstructed positions for the same deciding side share one audit case.",
+  "reference_policies": [
+    "greedy",
+    "tactical"
+  ],
+  "reference_rollout_turn_cap": 256,
+  "samples_per_case_policy": 4096,
+  "seed": 17970569390307462783,
+  "primary_interval": "simultaneous 95% empirical Bernstein over paired terminal utility differences",
+  "fixtures": [
+    {
+      "source": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-849561204-greedy.json",
+      "source_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "fixture": "rain-sand-849561204-greedy-before-knockout.json",
+      "fixture_sha256": "51e0a07f454070d11eba73efcde362ba857f16cf57b97d794baabcf89e06930f",
+      "side": 1,
+      "omitted_choice": [
+        "move 1 2, move 3 1",
+        "move 1 mega, move 1 2"
+      ],
+      "kept_decisions": 0,
+      "held_out": false
+    },
+    {
+      "source": "benchmarks/decision-evaluation/published-replacements/positions/rain-sand-275451887-greedy.json",
+      "source_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "fixture": "rain-sand-275451887-greedy-before-knockout.json",
+      "fixture_sha256": "6cab6c0a1c08f998425a79887dd32390cb2ec214ebadb3aabb50f5ca0bc5ce61",
+      "side": 1,
+      "omitted_choice": [
+        "move 1 2, move 3 1",
+        "move 1 mega, move 1 2"
+      ],
+      "kept_decisions": 0,
+      "held_out": false
+    },
+    {
+      "source": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-849561204-greedy.json",
+      "source_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "fixture": "gengar-snow-849561204-greedy-before-knockout.json",
+      "fixture_sha256": "8092412794c9f5d3b63658dd7e89368fe4664e1fd97cc30463e74129ce000d19",
+      "side": 2,
+      "omitted_choice": [
+        "move 3 2, move 1 1",
+        "move 1, move 1 2"
+      ],
+      "kept_decisions": 1,
+      "held_out": false
+    },
+    {
+      "source": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-275451887-greedy.json",
+      "source_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "fixture": "gengar-snow-275451887-greedy-before-knockout.json",
+      "fixture_sha256": "2d11e74921bc10e55667936c8ff035fb8b6110bacd1b41b388908d144ebdf931",
+      "side": 2,
+      "omitted_choice": [
+        "move 3 1 mega, move 1 2",
+        "move 1 mega, move 2 1"
+      ],
+      "kept_decisions": 0,
+      "held_out": false
+    },
+    {
+      "source": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371874-greedy.json",
+      "source_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "fixture": "sand-1389371874-greedy-before-knockout.json",
+      "fixture_sha256": "90633b8fab7a22d633e3db6a5b29c6ee01fbedd1e0cb925c8b9d1fe248066990",
+      "side": 2,
+      "omitted_choice": [
+        "move 1 1, move 1 2",
+        "move 3 2, move 3 2"
+      ],
+      "kept_decisions": 2,
+      "held_out": true
+    },
+    {
+      "source": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371882-greedy.json",
+      "source_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "fixture": "sand-1389371882-greedy-before-knockout.json",
+      "fixture_sha256": "02a9d456f8da3a86aa2ca837532d518d8da352e95450eee84bb60cbdced6ed5d",
+      "side": 2,
+      "omitted_choice": [
+        "move 1 1, move 1 2",
+        "move 1, move 1 2"
+      ],
+      "kept_decisions": 2,
+      "held_out": true
+    }
+  ],
+  "suppressed_duplicate_replays": [
+    {
+      "source": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-849561204-tactical.json",
+      "source_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "fixture": "gengar-snow-849561204-tactical-before-knockout.json",
+      "fixture_sha256": "8092412794c9f5d3b63658dd7e89368fe4664e1fd97cc30463e74129ce000d19",
+      "side": 2,
+      "omitted_choice": [
+        "move 3 2, move 1 1",
+        "move 1, move 2 2"
+      ],
+      "kept_decisions": 1,
+      "held_out": false,
+      "duplicate_of": "gengar-snow-849561204-greedy-before-knockout.json"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "teams": [
+    [
+      {
+        "species": "Gengar",
+        "ability": "Cursed Body",
+        "item": "Gengarite",
+        "moves": [
+          "Perish Song",
+          "Shadow Ball",
+          "Sludge Bomb",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "points": [
+          30,
+          0,
+          19,
+          1,
+          11,
+          5
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Scrafty",
+        "ability": "Intimidate",
+        "item": "Focus Sash",
+        "moves": [
+          "Close Combat",
+          "Knock Off",
+          "Fake Out",
+          "Protect"
+        ],
+        "nature": "Impish",
+        "points": [
+          32,
+          0,
+          32,
+          0,
+          2,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Dragonite",
+        "ability": "Inner Focus",
+        "item": "Life Orb",
+        "moves": [
+          "Dragon Claw",
+          "Low Kick",
+          "Extreme Speed",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "points": [
+          32,
+          26,
+          0,
+          0,
+          0,
+          8
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Rillaboom",
+        "ability": "Grassy Surge",
+        "item": "Eject Button",
+        "moves": [
+          "Grassy Glide",
+          "U-turn",
+          "Fake Out",
+          "Protect"
+        ],
+        "nature": "Sassy",
+        "points": [
+          32,
+          0,
+          4,
+          0,
+          30,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      }
+    ],
+    [
+      {
+        "species": "Abomasnow",
+        "ability": "Snow Warning",
+        "item": "Abomasite",
+        "moves": [
+          "Blizzard",
+          "Energy Ball",
+          "Earth Power",
+          "Ice Shard"
+        ],
+        "nature": "Quiet",
+        "points": [
+          32,
+          0,
+          1,
+          32,
+          1,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Incineroar",
+        "ability": "Intimidate",
+        "item": "Sitrus Berry",
+        "moves": [
+          "Flare Blitz",
+          "Throat Chop",
+          "Fake Out",
+          "Parting Shot"
+        ],
+        "nature": "Impish",
+        "points": [
+          32,
+          0,
+          20,
+          0,
+          14,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Mimikyu",
+        "ability": "Disguise",
+        "item": "Mental Herb",
+        "moves": [
+          "Shadow Claw",
+          "Play Rough",
+          "Trick Room",
+          "Protect"
+        ],
+        "nature": "Brave",
+        "points": [
+          32,
+          32,
+          0,
+          0,
+          2,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Mudsdale",
+        "ability": "Inner Focus",
+        "item": "Life Orb",
+        "moves": [
+          "High Horsepower",
+          "Rock Slide",
+          "Heavy Slam",
+          "Protect"
+        ],
+        "nature": "Brave",
+        "points": [
+          32,
+          32,
+          0,
+          0,
+          2,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      }
+    ]
+  ],
+  "packed_teams": null,
+  "projection": null,
+  "seed": 275451887,
+  "reference_seed": null,
+  "replay": [],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

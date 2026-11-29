@@ -480,7 +480,69 @@ The Tactical control fell 2.6% with disjoint ranges. Keep this candidate experim
 while the opening speedup remains uncertain.
 [Candidate patch, timing ranges and hashes](benchmarks/decision-evaluation/status-move-probes/)
 
-Next, test a terminal probe for voluntary switches alongside Greedy. Compare the
-incumbent action and legal one-slot switches on matched terminal samples. Keep
-the incumbent on a tie or cap and test the candidate against Greedy and Tactical
-on the published Rain–sand, Gengar–snow and held-out Gengar–sand openings.
+## Terminal rollouts for voluntary switches
+
+The experimental agent considers legal single-slot switches for a weakened lead
+using one matched terminal rollout per action under each of Greedy and Tactical.
+On the disjoint 8,192-pair confirmation, Gengar–snow gained 8.06 utility points
+against Greedy (simultaneous 95% interval +6.79 to +9.34) and 7.07 against Tactical
+(+5.79 to +8.36). Rain–sand gained 1.42 points against Tactical (+0.73 to +2.10).
+Both held-out Gengar–sand intervals included zero. All 294,912 games and 739,480
+internal rollouts across both seed batches resolved. Gengar–snow took 4.8–5.5× as
+long in confirmation.
+
+An independent terminal audit reconstructed six distinct positions one decision
+before an archived knockout, excluding one duplicate. The policy never switched
+in the archived Snow positions. Its changes on the two held-out Sand positions
+reduced utility by 1.54 and 3.17 points under Tactical. Both intervals excluded zero.
+The 49,152 reference pairs had no censors. The candidate remains experimental.
+[Whole-game and terminal audit evidence](benchmarks/decision-evaluation/voluntary-terminal-switch/)
+
+## Terminal audits of actual switch overrides
+
+The frozen seed list produced a replayable first override in four of six roster
+and side slots. There were 58 collection attempts and no caps. Each fixed action
+pair received 4,096 independent matched terminal samples under each reference.
+All 32,768 pairs resolved. On Gengar–snow, Incineroar → Mimikyu gained 77.88 and
+79.10 utility points under Greedy and Tactical. Scrafty → Dragonite lost 4.66
+and 15.89 points, respectively. The audited Rain–sand and held-out Gengar–sand
+switches gained under both references. All eight simultaneous intervals excluded
+zero. The four cases describe selected interventions and leave the general switch
+policy experimental.
+All 35 release tests passed on the audit checkout. The pinned Showdown check
+matched 146 states across eight games. The updated reference runner reproduced
+the previous audit results with the same fixtures and binary.
+[Captured replays, fixed actions and reference outcomes](benchmarks/decision-evaluation/voluntary-switch-overrides/)
+
+## Skipping switch probes at maximum sampled utility
+
+The experimental switch agent can keep the incumbent immediately when it wins
+both matched trials. The original and updated binaries reproduced every outcome
+and override count across 32,768 game executions on Gengar–snow. Two execution
+orders reused 2,048 side-swapped pairs per opponent at seed 14586308856242233061.
+The shortcut saved 39.0% of internal rollouts against Greedy and 42.4% against
+Tactical. Median wall time fell 33.0% and 34.1%. No games or rollouts were censored.
+Formatting and Clippy passed. The switch policy remains experimental.
+[Both timing orders, frozen settings and patch](benchmarks/decision-evaluation/voluntary-switch-short-circuit/)
+
+## Four-trial voluntary-switch confirmation
+
+Two extra matched trials were used only after the faster two-trial agent proposed
+a switch. Every whole-game interval included zero in the six comparisons on the
+three published rosters. The confirmation vetoed 1,772 of 13,276 proposals and
+used 336,060 internal rollouts versus 286,014 for the baseline. Runtime rose
+3.7–22.0%. All 196,608 games and all internal rollouts resolved.
+
+Replaying the four collected decisions reproduced the original proposals. The
+candidate kept all four. With 8,192 fresh paired terminal samples per reference,
+Scrafty → Dragonite again lost utility under Greedy (−3.09 points, simultaneous
+95% interval −5.70 to −0.48) and Tactical (−15.00, −17.47 to −12.53). Three
+other switches retained positive reference intervals. All 131,072 reference
+rollouts resolved. Formatting, Clippy, 35 release tests and eight pinned Showdown
+games passed. The candidate remains experimental.
+[Paired games, frozen trials and replay audit](benchmarks/decision-evaluation/voluntary-switch-confirmation/)
+
+Next, reuse the continuation feature cache and tie buffer across matrix rollouts
+within a Rayon task. Compare fixed-work payloads and timing against the deployed
+`70b37d5` solver on Rain–sand, Gengar–snow, the small knockout control and
+Tactical doubles. Check the full 30-second production request if a gain repeats.

@@ -1,0 +1,1492 @@
+{
+  "protocol_sha256": "9d78bf9549cbedc5f8e04765072aba9c5343c451f76be8dca5d82477c27c6b5c",
+  "collector_sha256": "473116963c43f2c6509d00c3de47674a76c6fe07c972263a033d30fd52b7999d",
+  "rosters": [
+    {
+      "path": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "seeds": [
+        10350258465512204826,
+        17896931635961813700,
+        17766899413748861669,
+        14009625002672428639,
+        16143929649880318430,
+        13218013287944816386,
+        9202559868190644722,
+        1567833772774377866,
+        5567920268127289885,
+        8856030173991445097,
+        10738960756466097590,
+        985994752401282334,
+        1691711630145198159,
+        3731563911234763230,
+        11097605781047563435,
+        4826142005244685994
+      ],
+      "games": [
+        {
+          "player": 1,
+          "seed": 10350258465512204826,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 17896931635961813700,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 17766899413748861669,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 14009625002672428639,
+          "decisions": 4,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 16143929649880318430,
+          "decisions": 4,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 13218013287944816386,
+          "decisions": 6,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 9202559868190644722,
+          "decisions": 6,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 1567833772774377866,
+          "decisions": 6,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 5567920268127289885,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 8856030173991445097,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 10738960756466097590,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 985994752401282334,
+          "decisions": 6,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 1691711630145198159,
+          "decisions": 6,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 3731563911234763230,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 11097605781047563435,
+          "decisions": 4,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 4826142005244685994,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 10350258465512204826,
+          "decisions": 4,
+          "status": "collected",
+          "switch": {
+            "turn": 3,
+            "choices": [
+              "move 2 2, move 2 1",
+              "switch 3, move 2 1"
+            ],
+            "position": {
+              "teams": [
+                [
+                  {
+                    "species": "Pelipper",
+                    "ability": "Drizzle",
+                    "item": "Focus Sash",
+                    "moves": [
+                      "Hurricane",
+                      "Weather Ball",
+                      "Tailwind",
+                      "Protect"
+                    ],
+                    "nature": "Timid",
+                    "points": [
+                      2,
+                      0,
+                      0,
+                      32,
+                      0,
+                      32
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Archaludon",
+                    "ability": "Stamina",
+                    "item": "Leftovers",
+                    "moves": [
+                      "Electro Shot",
+                      "Dragon Pulse",
+                      "Flash Cannon",
+                      "Protect"
+                    ],
+                    "nature": "Modest",
+                    "points": [
+                      32,
+                      0,
+                      0,
+                      5,
+                      26,
+                      3
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Rillaboom",
+                    "ability": "Grassy Surge",
+                    "item": "Sitrus Berry",
+                    "moves": [
+                      "Wood Hammer",
+                      "U-turn",
+                      "Grassy Glide",
+                      "Fake Out"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      26,
+                      25,
+                      5,
+                      0,
+                      5,
+                      5
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Scizor",
+                    "ability": "Technician",
+                    "item": "Scizorite",
+                    "moves": [
+                      "Bug Bite",
+                      "Bullet Punch",
+                      "Swords Dance",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      32,
+                      32,
+                      0,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ],
+                [
+                  {
+                    "species": "Tyranitar",
+                    "ability": "Sand Stream",
+                    "item": "Tyranitarite",
+                    "moves": [
+                      "Rock Slide",
+                      "Knock Off",
+                      "Low Kick",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      22,
+                      16,
+                      0,
+                      0,
+                      0,
+                      28
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Excadrill",
+                    "ability": "Sand Rush",
+                    "item": "Life Orb",
+                    "moves": [
+                      "High Horsepower",
+                      "Earthquake",
+                      "Iron Head",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      2,
+                      32,
+                      0,
+                      0,
+                      0,
+                      32
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Salamence",
+                    "ability": "Intimidate",
+                    "item": "Salamencite",
+                    "moves": [
+                      "Hyper Voice",
+                      "Draco Meteor",
+                      "Tailwind",
+                      "Protect"
+                    ],
+                    "nature": "Timid",
+                    "points": [
+                      2,
+                      0,
+                      0,
+                      32,
+                      0,
+                      32
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Armarouge",
+                    "ability": "Weak Armor",
+                    "item": "Focus Sash",
+                    "moves": [
+                      "Expanding Force",
+                      "Armor Cannon",
+                      "Aura Sphere",
+                      "Protect"
+                    ],
+                    "nature": "Modest",
+                    "points": [
+                      2,
+                      0,
+                      0,
+                      32,
+                      0,
+                      32
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ]
+              ],
+              "packed_teams": null,
+              "projection": null,
+              "seed": 10350258465512204826,
+              "reference_seed": null,
+              "replay": [
+                [
+                  "move 1 2, move 3 1",
+                  "move 1 mega, move 1 2"
+                ],
+                [
+                  "switch 3, switch 4",
+                  ""
+                ],
+                [
+                  "move 1 2, move 1 1 mega",
+                  "move 1, move 1 2"
+                ],
+                [
+                  "",
+                  "pass, switch 4"
+                ]
+              ],
+              "field": null,
+              "side_conditions": null,
+              "turn": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "seeds": [
+        4551224001497239665,
+        11529654561212515937,
+        7342207202535020839,
+        126964876875873377,
+        781856278839422066,
+        16408725319848460219,
+        11414390541292921666,
+        16945176618151605718,
+        16438056607701920163,
+        11918073653686196171,
+        4065392861597709151,
+        12366971391649330024,
+        16969882199348409690,
+        1082410531818609693,
+        6024523568478837449,
+        5890968700629443044
+      ],
+      "games": [
+        {
+          "player": 1,
+          "seed": 4551224001497239665,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 11529654561212515937,
+          "decisions": 11,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 7342207202535020839,
+          "decisions": 10,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 126964876875873377,
+          "decisions": 10,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 781856278839422066,
+          "decisions": 12,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 16408725319848460219,
+          "decisions": 9,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 11414390541292921666,
+          "decisions": 9,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 16945176618151605718,
+          "decisions": 2,
+          "status": "collected",
+          "switch": {
+            "turn": 2,
+            "choices": [
+              "move 2 1, move 1 2",
+              "move 2 1, switch 3"
+            ],
+            "position": {
+              "teams": [
+                [
+                  {
+                    "species": "Gengar",
+                    "ability": "Cursed Body",
+                    "item": "Gengarite",
+                    "moves": [
+                      "Perish Song",
+                      "Shadow Ball",
+                      "Sludge Bomb",
+                      "Protect"
+                    ],
+                    "nature": "Modest",
+                    "points": [
+                      30,
+                      0,
+                      19,
+                      1,
+                      11,
+                      5
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Scrafty",
+                    "ability": "Intimidate",
+                    "item": "Focus Sash",
+                    "moves": [
+                      "Close Combat",
+                      "Knock Off",
+                      "Fake Out",
+                      "Protect"
+                    ],
+                    "nature": "Impish",
+                    "points": [
+                      32,
+                      0,
+                      32,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Dragonite",
+                    "ability": "Inner Focus",
+                    "item": "Life Orb",
+                    "moves": [
+                      "Dragon Claw",
+                      "Low Kick",
+                      "Extreme Speed",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      32,
+                      26,
+                      0,
+                      0,
+                      0,
+                      8
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Rillaboom",
+                    "ability": "Grassy Surge",
+                    "item": "Eject Button",
+                    "moves": [
+                      "Grassy Glide",
+                      "U-turn",
+                      "Fake Out",
+                      "Protect"
+                    ],
+                    "nature": "Sassy",
+                    "points": [
+                      32,
+                      0,
+                      4,
+                      0,
+                      30,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ],
+                [
+                  {
+                    "species": "Abomasnow",
+                    "ability": "Snow Warning",
+                    "item": "Abomasite",
+                    "moves": [
+                      "Blizzard",
+                      "Energy Ball",
+                      "Earth Power",
+                      "Ice Shard"
+                    ],
+                    "nature": "Quiet",
+                    "points": [
+                      32,
+                      0,
+                      1,
+                      32,
+                      1,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Incineroar",
+                    "ability": "Intimidate",
+                    "item": "Sitrus Berry",
+                    "moves": [
+                      "Flare Blitz",
+                      "Throat Chop",
+                      "Fake Out",
+                      "Parting Shot"
+                    ],
+                    "nature": "Impish",
+                    "points": [
+                      32,
+                      0,
+                      20,
+                      0,
+                      14,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Mimikyu",
+                    "ability": "Disguise",
+                    "item": "Mental Herb",
+                    "moves": [
+                      "Shadow Claw",
+                      "Play Rough",
+                      "Trick Room",
+                      "Protect"
+                    ],
+                    "nature": "Brave",
+                    "points": [
+                      32,
+                      32,
+                      0,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Mudsdale",
+                    "ability": "Inner Focus",
+                    "item": "Life Orb",
+                    "moves": [
+                      "High Horsepower",
+                      "Rock Slide",
+                      "Heavy Slam",
+                      "Protect"
+                    ],
+                    "nature": "Brave",
+                    "points": [
+                      32,
+                      32,
+                      0,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ]
+              ],
+              "packed_teams": null,
+              "projection": null,
+              "seed": 16945176618151605718,
+              "reference_seed": null,
+              "replay": [
+                [
+                  "move 3 1 mega, move 1 2",
+                  "move 1 mega, move 2 1"
+                ],
+                [
+                  "",
+                  "switch 4, pass"
+                ]
+              ],
+              "field": null,
+              "side_conditions": null,
+              "turn": null
+            }
+          }
+        },
+        {
+          "player": 2,
+          "seed": 4551224001497239665,
+          "decisions": 9,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 11529654561212515937,
+          "decisions": 5,
+          "status": "collected",
+          "switch": {
+            "turn": 4,
+            "choices": [
+              "move 2, move 1 2",
+              "move 2, switch 3"
+            ],
+            "position": {
+              "teams": [
+                [
+                  {
+                    "species": "Gengar",
+                    "ability": "Cursed Body",
+                    "item": "Gengarite",
+                    "moves": [
+                      "Perish Song",
+                      "Shadow Ball",
+                      "Sludge Bomb",
+                      "Protect"
+                    ],
+                    "nature": "Modest",
+                    "points": [
+                      30,
+                      0,
+                      19,
+                      1,
+                      11,
+                      5
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Scrafty",
+                    "ability": "Intimidate",
+                    "item": "Focus Sash",
+                    "moves": [
+                      "Close Combat",
+                      "Knock Off",
+                      "Fake Out",
+                      "Protect"
+                    ],
+                    "nature": "Impish",
+                    "points": [
+                      32,
+                      0,
+                      32,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Dragonite",
+                    "ability": "Inner Focus",
+                    "item": "Life Orb",
+                    "moves": [
+                      "Dragon Claw",
+                      "Low Kick",
+                      "Extreme Speed",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      32,
+                      26,
+                      0,
+                      0,
+                      0,
+                      8
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Rillaboom",
+                    "ability": "Grassy Surge",
+                    "item": "Eject Button",
+                    "moves": [
+                      "Grassy Glide",
+                      "U-turn",
+                      "Fake Out",
+                      "Protect"
+                    ],
+                    "nature": "Sassy",
+                    "points": [
+                      32,
+                      0,
+                      4,
+                      0,
+                      30,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ],
+                [
+                  {
+                    "species": "Abomasnow",
+                    "ability": "Snow Warning",
+                    "item": "Abomasite",
+                    "moves": [
+                      "Blizzard",
+                      "Energy Ball",
+                      "Earth Power",
+                      "Ice Shard"
+                    ],
+                    "nature": "Quiet",
+                    "points": [
+                      32,
+                      0,
+                      1,
+                      32,
+                      1,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Incineroar",
+                    "ability": "Intimidate",
+                    "item": "Sitrus Berry",
+                    "moves": [
+                      "Flare Blitz",
+                      "Throat Chop",
+                      "Fake Out",
+                      "Parting Shot"
+                    ],
+                    "nature": "Impish",
+                    "points": [
+                      32,
+                      0,
+                      20,
+                      0,
+                      14,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Mimikyu",
+                    "ability": "Disguise",
+                    "item": "Mental Herb",
+                    "moves": [
+                      "Shadow Claw",
+                      "Play Rough",
+                      "Trick Room",
+                      "Protect"
+                    ],
+                    "nature": "Brave",
+                    "points": [
+                      32,
+                      32,
+                      0,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Mudsdale",
+                    "ability": "Inner Focus",
+                    "item": "Life Orb",
+                    "moves": [
+                      "High Horsepower",
+                      "Rock Slide",
+                      "Heavy Slam",
+                      "Protect"
+                    ],
+                    "nature": "Brave",
+                    "points": [
+                      32,
+                      32,
+                      0,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ]
+              ],
+              "packed_teams": null,
+              "projection": null,
+              "seed": 11529654561212515937,
+              "reference_seed": null,
+              "replay": [
+                [
+                  "move 3 1 mega, move 1 2",
+                  "move 1 mega, move 2 1"
+                ],
+                [
+                  "move 3 2, move 2 1",
+                  "move 1, move 1 2"
+                ],
+                [
+                  "",
+                  "switch 4, pass"
+                ],
+                [
+                  "move 2 1, move 1 2",
+                  "move 3 2, move 2 1"
+                ],
+                [
+                  "switch 3, switch 4",
+                  ""
+                ]
+              ],
+              "field": null,
+              "side_conditions": null,
+              "turn": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+      "fixture_sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d",
+      "seeds": [
+        10081524625151790329,
+        10232264012522876325,
+        16700797391784007573,
+        17881499909497818806,
+        4347407224670803016,
+        15333319489919334331,
+        10545984739017070805,
+        16703412729900984644,
+        2812392532917352466,
+        5448973253116821250,
+        12311007619970456215,
+        4372806424976805232,
+        10943050423069536521,
+        10866021038747736544,
+        73345977776948569,
+        13317590099217115223
+      ],
+      "games": [
+        {
+          "player": 1,
+          "seed": 10081524625151790329,
+          "decisions": 9,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 10232264012522876325,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 16700797391784007573,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 17881499909497818806,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 4347407224670803016,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 15333319489919334331,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 10545984739017070805,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 16703412729900984644,
+          "decisions": 6,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 2812392532917352466,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 5448973253116821250,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 12311007619970456215,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 4372806424976805232,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 10943050423069536521,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 10866021038747736544,
+          "decisions": 6,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 73345977776948569,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 1,
+          "seed": 13317590099217115223,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 10081524625151790329,
+          "decisions": 9,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 10232264012522876325,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 16700797391784007573,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 17881499909497818806,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 4347407224670803016,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 15333319489919334331,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 10545984739017070805,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 16703412729900984644,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 2812392532917352466,
+          "decisions": 5,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 5448973253116821250,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 12311007619970456215,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 4372806424976805232,
+          "decisions": 8,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 10943050423069536521,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 10866021038747736544,
+          "decisions": 7,
+          "status": "ended_without_override",
+          "switch": null
+        },
+        {
+          "player": 2,
+          "seed": 73345977776948569,
+          "decisions": 2,
+          "status": "collected",
+          "switch": {
+            "turn": 2,
+            "choices": [
+              "move 2 2, move 3 1",
+              "move 2 2, switch 4"
+            ],
+            "position": {
+              "teams": [
+                [
+                  {
+                    "species": "Gengar",
+                    "ability": "Cursed Body",
+                    "item": "Gengarite",
+                    "moves": [
+                      "Perish Song",
+                      "Shadow Ball",
+                      "Sludge Bomb",
+                      "Protect"
+                    ],
+                    "nature": "Modest",
+                    "points": [
+                      30,
+                      0,
+                      19,
+                      1,
+                      11,
+                      5
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Scrafty",
+                    "ability": "Intimidate",
+                    "item": "Focus Sash",
+                    "moves": [
+                      "Close Combat",
+                      "Knock Off",
+                      "Fake Out",
+                      "Protect"
+                    ],
+                    "nature": "Impish",
+                    "points": [
+                      32,
+                      0,
+                      32,
+                      0,
+                      2,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Dragonite",
+                    "ability": "Inner Focus",
+                    "item": "Life Orb",
+                    "moves": [
+                      "Dragon Claw",
+                      "Low Kick",
+                      "Extreme Speed",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      32,
+                      26,
+                      0,
+                      0,
+                      0,
+                      8
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Rillaboom",
+                    "ability": "Grassy Surge",
+                    "item": "Eject Button",
+                    "moves": [
+                      "Grassy Glide",
+                      "U-turn",
+                      "Fake Out",
+                      "Protect"
+                    ],
+                    "nature": "Sassy",
+                    "points": [
+                      32,
+                      0,
+                      4,
+                      0,
+                      30,
+                      0
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ],
+                [
+                  {
+                    "species": "Tyranitar",
+                    "ability": "Sand Stream",
+                    "item": "Tyranitarite",
+                    "moves": [
+                      "Rock Slide",
+                      "Knock Off",
+                      "Low Kick",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      22,
+                      16,
+                      0,
+                      0,
+                      0,
+                      28
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Excadrill",
+                    "ability": "Sand Rush",
+                    "item": "Life Orb",
+                    "moves": [
+                      "High Horsepower",
+                      "Earthquake",
+                      "Iron Head",
+                      "Protect"
+                    ],
+                    "nature": "Adamant",
+                    "points": [
+                      2,
+                      32,
+                      0,
+                      0,
+                      0,
+                      32
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Salamence",
+                    "ability": "Intimidate",
+                    "item": "Salamencite",
+                    "moves": [
+                      "Hyper Voice",
+                      "Draco Meteor",
+                      "Tailwind",
+                      "Protect"
+                    ],
+                    "nature": "Timid",
+                    "points": [
+                      2,
+                      0,
+                      0,
+                      32,
+                      0,
+                      32
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  },
+                  {
+                    "species": "Armarouge",
+                    "ability": "Weak Armor",
+                    "item": "Focus Sash",
+                    "moves": [
+                      "Expanding Force",
+                      "Armor Cannon",
+                      "Aura Sphere",
+                      "Protect"
+                    ],
+                    "nature": "Modest",
+                    "points": [
+                      2,
+                      0,
+                      0,
+                      32,
+                      0,
+                      32
+                    ],
+                    "hp": null,
+                    "status": null,
+                    "status_turns": 0,
+                    "toxic_stage": 0,
+                    "boosts": null,
+                    "pp": null,
+                    "active_turns": null
+                  }
+                ]
+              ],
+              "packed_teams": null,
+              "projection": null,
+              "seed": 73345977776948569,
+              "reference_seed": null,
+              "replay": [
+                [
+                  "move 2 2 mega, move 1 1",
+                  "move 3 2 mega, move 1 1"
+                ],
+                [
+                  "switch 4, pass",
+                  "switch 3, pass"
+                ]
+              ],
+              "field": null,
+              "side_conditions": null,
+              "turn": null
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

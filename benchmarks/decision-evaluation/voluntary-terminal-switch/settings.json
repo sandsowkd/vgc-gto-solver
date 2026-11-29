@@ -1,0 +1,40 @@
+{
+  "baseline_revision": "4f200ae7306a7c85675e233938326370e5d43637",
+  "baseline_binary_revision": "70b37d5",
+  "candidate": "voluntary-terminal-switch",
+  "baseline": "greedy",
+  "seed": 14586308856242233061,
+  "pairs": 4096,
+  "opponents": [
+    "greedy",
+    "tactical"
+  ],
+  "primary_interval": "simultaneous 95% empirical Bernstein over paired utility changes",
+  "fixtures": [
+    {
+      "path": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "held_out": false
+    },
+    {
+      "path": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "held_out": false
+    },
+    {
+      "path": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+      "sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d",
+      "held_out": true
+    }
+  ],
+  "switch_probe": {
+    "eligibility": "At most half HP on an active lead assigned a move by Greedy. Change only that slot to a legal switch into a reserve with a higher HP fraction.",
+    "trial_policies": [
+      "greedy",
+      "tactical"
+    ],
+    "matching": "Each policy provides one independent hypothetical reply and one shared battle seed for all own alternatives at that decision.",
+    "rollout_turn_cap": 64,
+    "selection": "Maximize sampled terminal utility. Preserve the incumbent on a tie with it or if any rollout hits its cap."
+  }
+}

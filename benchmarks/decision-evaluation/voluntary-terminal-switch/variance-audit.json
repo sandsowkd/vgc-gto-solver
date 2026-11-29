@@ -1,0 +1,126 @@
+{
+  "status": "complete",
+  "source_sha256": "0120305ff752d79904ccaf49c78d6886eeb00447d83952557934fb93343bfdbc",
+  "baseline": "greedy",
+  "candidate": "voluntary-terminal-switch",
+  "seed": 14586308856242233061,
+  "confidence": 0.95,
+  "method": "Two one-sided empirical Bernstein bounds on paired censoring endpoints, simultaneous across this report",
+  "method_reference": "https://arxiv.org/abs/0907.3740",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "greedy",
+      "pairs": 4096,
+      "utility_change": 0.00537109375,
+      "censoring_endpoints": [
+        0.00537109375,
+        0.00537109375
+      ],
+      "hoeffding_interval_95": [
+        -0.0463598759324647,
+        0.0571020634324647
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.004683652176345823,
+        0.015425839676345823
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "tactical",
+      "pairs": 4096,
+      "utility_change": 0.015625,
+      "censoring_endpoints": [
+        0.015625,
+        0.015625
+      ],
+      "hoeffding_interval_95": [
+        -0.0361059696824647,
+        0.0673559696824647
+      ],
+      "empirical_bernstein_interval_95": [
+        0.0036980323507022333,
+        0.027551967649297765
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "opponent": "greedy",
+      "pairs": 4096,
+      "utility_change": 0.0762939453125,
+      "censoring_endpoints": [
+        0.0762939453125,
+        0.0762939453125
+      ],
+      "hoeffding_interval_95": [
+        0.024562975630035302,
+        0.1280249149949647
+      ],
+      "empirical_bernstein_interval_95": [
+        0.05622051657887574,
+        0.09636737404612426
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+      "fixture_sha256": "1197d73e69c951af3663198a2c92697ddf44d997ab5d937f76dace29628cee3a",
+      "opponent": "tactical",
+      "pairs": 4096,
+      "utility_change": 0.064453125,
+      "censoring_endpoints": [
+        0.064453125,
+        0.064453125
+      ],
+      "hoeffding_interval_95": [
+        0.012722155317535302,
+        0.1161840946824647
+      ],
+      "empirical_bernstein_interval_95": [
+        0.04426512145744611,
+        0.08464112854255389
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+      "fixture_sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d",
+      "opponent": "greedy",
+      "pairs": 4096,
+      "utility_change": 0.0003662109375,
+      "censoring_endpoints": [
+        0.0003662109375,
+        0.0003662109375
+      ],
+      "hoeffding_interval_95": [
+        -0.0513647587449647,
+        0.0520971806199647
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.009792520495634456,
+        0.010524942370634456
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/gengar-sand.json",
+      "fixture_sha256": "f0428721555d4d8376295157796d80b78f93fc180d48a57b17f327640884283d",
+      "opponent": "tactical",
+      "pairs": 4096,
+      "utility_change": -0.0010986328125,
+      "censoring_endpoints": [
+        -0.0010986328125,
+        -0.0010986328125
+      ],
+      "hoeffding_interval_95": [
+        -0.0528296024949647,
+        0.0506323368699647
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.01208897973557386,
+        0.00989171411057386
+      ]
+    }
+  ]
+}

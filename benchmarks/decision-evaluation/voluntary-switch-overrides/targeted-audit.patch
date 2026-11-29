@@ -1,0 +1,390 @@
+diff --git a/examples/audit_voluntary_switch.rs b/examples/audit_voluntary_switch.rs
+new file mode 100644
+index 0000000..304249a
+--- /dev/null
++++ b/examples/audit_voluntary_switch.rs
+@@ -0,0 +1,133 @@
++use clap::Parser;
++use ninjask::{Battle, rng::Rng, state::RequestState};
++use serde::Serialize;
++use std::{collections::BTreeMap, fs, path::PathBuf, time::Instant};
++use vgc_gto_solver::{
++    actions::{self, JointAction},
++    battle::Position,
++    benchmark::{EntryProbeCounts, voluntary_terminal_switch},
++    policy::{Policy, PolicyKind},
++    rollout,
++};
++
++#[derive(Parser)]
++struct Args {
++    fixture: PathBuf,
++    #[arg(long)]
++    player: usize,
++    #[arg(long, value_enum)]
++    reference: PolicyKind,
++    #[arg(long)]
++    samples: u64,
++    #[arg(long)]
++    seed: u64,
++    #[arg(long, num_args = 2)]
++    choices: Vec<String>,
++}
++
++#[derive(Serialize)]
++struct Report {
++    player: usize,
++    reference: PolicyKind,
++    samples: u64,
++    seed: u64,
++    switches: Vec<([String; 2], u64)>,
++    probe_counts: EntryProbeCounts,
++    reference_rollouts: u64,
++    utilities: Vec<[Option<f64>; 2]>,
++    runtime_ms: f64,
++}
++
++fn terminal_utility(
++    b: &Battle,
++    side: usize,
++    own: &JointAction,
++    reply: &JointAction,
++    reference: PolicyKind,
++    seed: u64,
++) -> vgc_gto_solver::Result<Option<f64>> {
++    let mut first = [Vec::new(), Vec::new()];
++    first[side].clone_from(own);
++    first[1 - side].clone_from(reply);
++    Ok(
++        rollout::play(b, Some(first), [reference; 2], seed, 256, None)?
++            .utility
++            .map(|utility| if side == 0 { utility } else { 1.0 - utility }),
++    )
++}
++
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    let args = Args::parse();
++    if !(1..=2).contains(&args.player) || args.samples == 0 {
++        return Err("Choose player 1 or 2 and a positive sample count".into());
++    }
++    let position: Position = serde_json::from_slice(&fs::read(args.fixture)?)?;
++    let b = position.build()?;
++    if b.request != RequestState::Move {
++        return Err("Expected a move boundary before the knockout".into());
++    }
++    let side = args.player - 1;
++    let fixed = if args.choices.is_empty() {
++        None
++    } else {
++        let legal = actions::legal(&b, side);
++        let find_choice = |name: &str| {
++            legal
++                .iter()
++                .find(|action| b.choice_string(action) == name)
++                .cloned()
++                .ok_or_else(|| format!("The recorded action is unavailable: {name}"))
++        };
++        let incumbent = find_choice(&args.choices[0])?;
++        let candidate = find_choice(&args.choices[1])?;
++        if incumbent == candidate {
++            return Err("The recorded actions must differ".into());
++        }
++        Some([incumbent, candidate])
++    };
++    let start = Instant::now();
++    let mut probes = EntryProbeCounts::default();
++    let mut switches = BTreeMap::new();
++    let mut utilities = Vec::new();
++    let mut reference_rollouts = 0;
++    for sample in 0..args.samples {
++        let mut seeds = Rng::new(rollout::sample_seed(args.seed, side, sample));
++        let mut policy_rng = Rng::new(seeds.next_u64());
++        let [incumbent, candidate] = if let Some(actions) = &fixed {
++            actions.clone()
++        } else {
++            [
++                PolicyKind::Greedy.choose(&b, side, &mut policy_rng.clone())?,
++                voluntary_terminal_switch(&b, side, &mut policy_rng, &mut probes)?,
++            ]
++        };
++        let reply = args
++            .reference
++            .choose(&b, 1 - side, &mut Rng::new(seeds.next_u64()))?;
++        let battle_seed = seeds.next_u64();
++        let baseline = terminal_utility(&b, side, &incumbent, &reply, args.reference, battle_seed)?;
++        reference_rollouts += 1;
++        let changed = if incumbent == candidate {
++            baseline
++        } else {
++            let pair = [b.choice_string(&incumbent), b.choice_string(&candidate)];
++            *switches.entry(pair).or_insert(0) += 1;
++            reference_rollouts += 1;
++            terminal_utility(&b, side, &candidate, &reply, args.reference, battle_seed)?
++        };
++        utilities.push([baseline, changed]);
++    }
++    let report = Report {
++        player: args.player,
++        reference: args.reference,
++        samples: args.samples,
++        seed: args.seed,
++        switches: switches.into_iter().collect(),
++        probe_counts: probes,
++        reference_rollouts,
++        utilities,
++        runtime_ms: start.elapsed().as_secs_f64() * 1000.0,
++    };
++    println!("{}", serde_json::to_string(&report)?);
++    Ok(())
++}
+diff --git a/examples/collect_voluntary_switches.rs b/examples/collect_voluntary_switches.rs
+new file mode 100644
+index 0000000..af9bdad
+--- /dev/null
++++ b/examples/collect_voluntary_switches.rs
+@@ -0,0 +1,110 @@
++use clap::Parser;
++use ninjask::rng::Rng;
++use serde::Serialize;
++use std::{fs, path::PathBuf};
++use vgc_gto_solver::{
++    actions,
++    battle::Position,
++    benchmark::{EntryProbeCounts, voluntary_terminal_switch},
++    policy::{Policy, PolicyKind},
++    rollout::mix,
++};
++
++#[derive(Parser)]
++struct Args {
++    opening: PathBuf,
++    #[arg(long, required = true)]
++    seed: Vec<u64>,
++}
++
++#[derive(Serialize)]
++struct Decision {
++    turn: u32,
++    choices: [String; 2],
++    position: Position,
++}
++
++#[derive(Serialize)]
++struct Game {
++    player: usize,
++    seed: u64,
++    decisions: usize,
++    status: &'static str,
++    switch: Option<Decision>,
++}
++
++fn collect(opening: &Position, side: usize, seed: u64) -> vgc_gto_solver::Result<Game> {
++    let mut position = opening.clone();
++    position.seed = seed;
++    let mut battle = position.build()?;
++    let mut rngs = [Rng::new(mix(seed ^ 0xa1)), Rng::new(mix(seed ^ 0xb2))];
++    let mut probes = EntryProbeCounts::default();
++    let mut game = Game {
++        player: side + 1,
++        seed,
++        decisions: 0,
++        status: "capped",
++        switch: None,
++    };
++    while !battle.ended && game.decisions < 128 {
++        let incumbent = PolicyKind::Greedy.choose(&battle, side, &mut rngs[side].clone())?;
++        let candidate = voluntary_terminal_switch(&battle, side, &mut rngs[side], &mut probes)?;
++        if candidate != incumbent {
++            let replayed = position.build()?;
++            if replayed.state_key() != battle.state_key()
++                || replayed.rng.clone().next_u64() != battle.rng.clone().next_u64()
++            {
++                return Err("Switch replay did not reproduce the live battle".into());
++            }
++            game.status = "collected";
++            game.switch = Some(Decision {
++                turn: battle.turn,
++                choices: [
++                    battle.choice_string(&incumbent),
++                    battle.choice_string(&candidate),
++                ],
++                position,
++            });
++            return Ok(game);
++        }
++        let opponent = 1 - side;
++        let mut choices = [Vec::new(), Vec::new()];
++        choices[side] = incumbent;
++        choices[opponent] = PolicyKind::Tactical.choose(&battle, opponent, &mut rngs[opponent])?;
++        position.replay.push(
++            choices
++                .each_ref()
++                .map(|choice| battle.choice_string(choice)),
++        );
++        actions::apply(&mut battle, choices);
++        game.decisions += 1;
++    }
++    if battle.ended {
++        game.status = "ended_without_override";
++    }
++    Ok(game)
++}
++
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    let args = Args::parse();
++    let opening: Position = serde_json::from_slice(&fs::read(args.opening)?)?;
++    if opening.projection.is_some()
++        || opening.reference_seed.is_some()
++        || !opening.replay.is_empty()
++    {
++        return Err("Expected an opening with a fresh team position".into());
++    }
++    let mut games = Vec::new();
++    for side in 0..2 {
++        for &seed in &args.seed {
++            let game = collect(&opening, side, seed)?;
++            let collected = game.switch.is_some();
++            games.push(game);
++            if collected {
++                break;
++            }
++        }
++    }
++    println!("{}", serde_json::to_string(&games)?);
++    Ok(())
++}
+diff --git a/src/benchmark.rs b/src/benchmark.rs
+index 75846e3..4a5a61b 100644
+--- a/src/benchmark.rs
++++ b/src/benchmark.rs
+@@ -142,6 +142,14 @@ pub struct EntryProbeCounts {
+     pub terminal_confirmed: u64,
+     #[serde(skip_serializing_if = "is_zero")]
+     pub terminal_ties: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_probes: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_overrides: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_rollouts: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_censored: u64,
+ }
+ 
+ #[derive(Clone, Copy, PartialEq, Eq)]
+@@ -175,6 +183,7 @@ pub enum Agent {
+     ReplacementConfirmedTurn,
+     ReplacementVetoTurn,
+     ReplacementVetoTurnShort,
++    VoluntaryTerminalSwitch,
+     Solver,
+ }
+ 
+@@ -210,6 +219,7 @@ fn choose(
+         Agent::ReplacementVetoTurnShort => {
+             replacement_confirmed_turn(b, side, rng, ConfirmationRule::VetoLoss, 1, entry_probes)
+         }
++        Agent::VoluntaryTerminalSwitch => voluntary_terminal_switch(b, side, rng, entry_probes),
+         Agent::Solver => {
+             let own = actions::legal(b, side);
+             let seed = rng.next_u64();
+@@ -558,6 +568,99 @@ fn replacement_confirmed_turn(
+     Ok(static_choice)
+ }
+ 
++// Benchmark-only override of a move from a weakened lead. Preserve the partner's action.
++pub fn voluntary_terminal_switch(
++    battle: &Battle,
++    side: usize,
++    rng: &mut Rng,
++    counts: &mut EntryProbeCounts,
++) -> crate::Result<actions::JointAction> {
++    let incumbent = PolicyKind::Greedy.choose(battle, side, rng)?;
++    if battle.request != RequestState::Move {
++        return Ok(incumbent);
++    }
++    let team = &battle.sides[side].mons;
++    let weakened = |slot| {
++        team.get(slot).is_some_and(|mon: &Mon| {
++            !mon.fainted && mon.hp > 0 && 2 * i64::from(mon.hp) <= i64::from(mon.maxhp)
++        })
++    };
++    if !incumbent
++        .iter()
++        .enumerate()
++        .any(|(slot, choice)| weakened(slot) && matches!(choice, SlotChoice::Move { .. }))
++    {
++        return Ok(incumbent);
++    }
++    let alternatives: Vec<_> = actions::legal(battle, side)
++        .into_iter()
++        .filter(|action| {
++            let mut changes = incumbent
++                .iter()
++                .zip(action)
++                .enumerate()
++                .filter(|(_, (old, new))| old != new);
++            let Some((slot, (SlotChoice::Move { .. }, SlotChoice::Switch { index }))) =
++                changes.next()
++            else {
++                return false;
++            };
++            let (outgoing, incoming) = (&team[slot], &team[*index]);
++            weakened(slot)
++                && changes.next().is_none()
++                && i64::from(incoming.hp) * i64::from(outgoing.maxhp)
++                    > i64::from(outgoing.hp) * i64::from(incoming.maxhp)
++        })
++        .collect();
++    if alternatives.is_empty() {
++        return Ok(incumbent);
++    }
++
++    // Each alternative sees the same two hypothetical replies and battle seeds.
++    // The live policy RNG has advanced only for the incumbent's tie break.
++    counts.voluntary_switch_probes += 1;
++    let mut trial_rng = Rng::new(rollout::mix(rng.clone().next_u64() ^ 0xe50a_b6d3_740e_c1f5));
++    let mut trials = Vec::with_capacity(2);
++    for policy in [PolicyKind::Greedy, PolicyKind::Tactical] {
++        let reply = policy.choose(battle, 1 - side, &mut Rng::new(trial_rng.next_u64()))?;
++        trials.push((policy, trial_rng.next_u64(), reply));
++    }
++    let mut score = |action: &actions::JointAction| -> crate::Result<Option<f64>> {
++        let mut total = 0.0;
++        for (policy, seed, reply) in &trials {
++            let mut first = [Vec::new(), Vec::new()];
++            first[side].clone_from(action);
++            first[1 - side].clone_from(reply);
++            let trial = rollout::play(battle, Some(first), [*policy; 2], *seed, 64, None)?;
++            counts.voluntary_switch_rollouts += 1;
++            let Some(utility) = trial.utility else {
++                counts.voluntary_switch_censored += 1;
++                return Ok(None);
++            };
++            total += if side == 0 { utility } else { 1.0 - utility };
++        }
++        Ok(Some(total))
++    };
++    let Some(mut best) = score(&incumbent)? else {
++        return Ok(incumbent);
++    };
++    let mut replacement = None;
++    for action in alternatives {
++        let Some(value) = score(&action)? else {
++            return Ok(incumbent);
++        };
++        if value > best {
++            replacement = Some(action);
++            best = value;
++        }
++    }
++    if let Some(action) = replacement {
++        counts.voluntary_switch_overrides += 1;
++        return Ok(action);
++    }
++    Ok(incumbent)
++}
++
+ fn agent_game(
+     root: &Battle,
+     agents: [Agent; 2],

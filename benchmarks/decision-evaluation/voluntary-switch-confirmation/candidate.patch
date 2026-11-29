@@ -1,0 +1,183 @@
+diff --git a/src/benchmark.rs b/src/benchmark.rs
+index 75846e3..00538f7 100644
+--- a/src/benchmark.rs
++++ b/src/benchmark.rs
+@@ -142,6 +142,22 @@ pub struct EntryProbeCounts {
+     pub terminal_confirmed: u64,
+     #[serde(skip_serializing_if = "is_zero")]
+     pub terminal_ties: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_probes: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_overrides: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_rollouts: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_incumbent_maximum: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_censored: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_confirmations: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_confirmation_rollouts: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub voluntary_switch_confirmation_caps: u64,
+ }
+ 
+ #[derive(Clone, Copy, PartialEq, Eq)]
+@@ -175,6 +191,8 @@ pub enum Agent {
+     ReplacementConfirmedTurn,
+     ReplacementVetoTurn,
+     ReplacementVetoTurnShort,
++    VoluntaryTerminalSwitch,
++    VoluntaryConfirmedSwitch,
+     Solver,
+ }
+ 
+@@ -210,6 +228,12 @@ fn choose(
+         Agent::ReplacementVetoTurnShort => {
+             replacement_confirmed_turn(b, side, rng, ConfirmationRule::VetoLoss, 1, entry_probes)
+         }
++        Agent::VoluntaryTerminalSwitch => {
++            voluntary_terminal_switch(b, side, rng, entry_probes, false)
++        }
++        Agent::VoluntaryConfirmedSwitch => {
++            voluntary_terminal_switch(b, side, rng, entry_probes, true)
++        }
+         Agent::Solver => {
+             let own = actions::legal(b, side);
+             let seed = rng.next_u64();
+@@ -558,6 +582,133 @@ fn replacement_confirmed_turn(
+     Ok(static_choice)
+ }
+ 
++// Benchmark-only override of a move from a weakened lead. Preserve the partner's action.
++fn voluntary_terminal_switch(
++    battle: &Battle,
++    side: usize,
++    rng: &mut Rng,
++    counts: &mut EntryProbeCounts,
++    confirm: bool,
++) -> crate::Result<actions::JointAction> {
++    let incumbent = PolicyKind::Greedy.choose(battle, side, rng)?;
++    if battle.request != RequestState::Move {
++        return Ok(incumbent);
++    }
++    let team = &battle.sides[side].mons;
++    let weakened = |slot| {
++        team.get(slot).is_some_and(|mon: &Mon| {
++            !mon.fainted && mon.hp > 0 && 2 * i64::from(mon.hp) <= i64::from(mon.maxhp)
++        })
++    };
++    if !incumbent
++        .iter()
++        .enumerate()
++        .any(|(slot, choice)| weakened(slot) && matches!(choice, SlotChoice::Move { .. }))
++    {
++        return Ok(incumbent);
++    }
++    let alternatives: Vec<_> = actions::legal(battle, side)
++        .into_iter()
++        .filter(|action| {
++            let mut changes = incumbent
++                .iter()
++                .zip(action)
++                .enumerate()
++                .filter(|(_, (old, new))| old != new);
++            let Some((slot, (SlotChoice::Move { .. }, SlotChoice::Switch { index }))) =
++                changes.next()
++            else {
++                return false;
++            };
++            let (outgoing, incoming) = (&team[slot], &team[*index]);
++            weakened(slot)
++                && changes.next().is_none()
++                && i64::from(incoming.hp) * i64::from(outgoing.maxhp)
++                    > i64::from(outgoing.hp) * i64::from(incoming.maxhp)
++        })
++        .collect();
++    if alternatives.is_empty() {
++        return Ok(incumbent);
++    }
++
++    // Each alternative sees the same two hypothetical replies and battle seeds.
++    // The live policy RNG has advanced only for the incumbent's tie break.
++    counts.voluntary_switch_probes += 1;
++    let mut trial_rng = Rng::new(rollout::mix(rng.clone().next_u64() ^ 0xe50a_b6d3_740e_c1f5));
++    let mut draw_trials = || -> crate::Result<Vec<_>> {
++        let mut trials = Vec::with_capacity(2);
++        for policy in [PolicyKind::Greedy, PolicyKind::Tactical] {
++            let reply = policy.choose(battle, 1 - side, &mut Rng::new(trial_rng.next_u64()))?;
++            trials.push((policy, trial_rng.next_u64(), reply));
++        }
++        Ok(trials)
++    };
++    let trials = draw_trials()?;
++    let mut score = |action: &actions::JointAction,
++                     trials: &[(PolicyKind, u64, actions::JointAction)],
++                     confirming: bool|
++     -> crate::Result<Option<f64>> {
++        let mut total = 0.0;
++        for (policy, seed, reply) in trials {
++            let mut first = [Vec::new(), Vec::new()];
++            first[side].clone_from(action);
++            first[1 - side].clone_from(reply);
++            let trial = rollout::play(battle, Some(first), [*policy; 2], *seed, 64, None)?;
++            counts.voluntary_switch_rollouts += 1;
++            if confirming {
++                counts.voluntary_switch_confirmation_rollouts += 1;
++            }
++            let Some(utility) = trial.utility else {
++                counts.voluntary_switch_censored += 1;
++                if confirming {
++                    counts.voluntary_switch_confirmation_caps += 1;
++                }
++                return Ok(None);
++            };
++            total += if side == 0 { utility } else { 1.0 - utility };
++        }
++        Ok(Some(total))
++    };
++    let Some(incumbent_score) = score(&incumbent, &trials, false)? else {
++        return Ok(incumbent);
++    };
++    let mut best = incumbent_score;
++    // Each terminal trial awards at most one point. A tie keeps the incumbent.
++    if best == trials.len() as f64 {
++        counts.voluntary_switch_incumbent_maximum += 1;
++        return Ok(incumbent);
++    }
++    let mut replacement = None;
++    for action in alternatives {
++        let Some(value) = score(&action, &trials, false)? else {
++            return Ok(incumbent);
++        };
++        if value > best {
++            replacement = Some(action);
++            best = value;
++        }
++    }
++    let Some(action) = replacement else {
++        return Ok(incumbent);
++    };
++    if confirm {
++        let confirmation = draw_trials()?;
++        let incumbent_extra = score(&incumbent, &confirmation, true)?;
++        let Some(incumbent_extra) = incumbent_extra else {
++            counts.voluntary_switch_confirmations += 1;
++            return Ok(incumbent);
++        };
++        let alternative_extra = score(&action, &confirmation, true)?;
++        counts.voluntary_switch_confirmations += 1;
++        if !alternative_extra.is_some_and(|extra| best + extra > incumbent_score + incumbent_extra)
++        {
++            return Ok(incumbent);
++        }
++    }
++    counts.voluntary_switch_overrides += 1;
++    Ok(action)
++}
++
+ fn agent_game(
+     root: &Battle,
+     agents: [Agent; 2],

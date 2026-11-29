@@ -1,0 +1,241 @@
+{
+  "teams": [
+    [
+      {
+        "species": "Gengar",
+        "ability": "Cursed Body",
+        "item": "Gengarite",
+        "moves": [
+          "Perish Song",
+          "Shadow Ball",
+          "Sludge Bomb",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "points": [
+          30,
+          0,
+          19,
+          1,
+          11,
+          5
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Scrafty",
+        "ability": "Intimidate",
+        "item": "Focus Sash",
+        "moves": [
+          "Close Combat",
+          "Knock Off",
+          "Fake Out",
+          "Protect"
+        ],
+        "nature": "Impish",
+        "points": [
+          32,
+          0,
+          32,
+          0,
+          2,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Dragonite",
+        "ability": "Inner Focus",
+        "item": "Life Orb",
+        "moves": [
+          "Dragon Claw",
+          "Low Kick",
+          "Extreme Speed",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "points": [
+          32,
+          26,
+          0,
+          0,
+          0,
+          8
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Rillaboom",
+        "ability": "Grassy Surge",
+        "item": "Eject Button",
+        "moves": [
+          "Grassy Glide",
+          "U-turn",
+          "Fake Out",
+          "Protect"
+        ],
+        "nature": "Sassy",
+        "points": [
+          32,
+          0,
+          4,
+          0,
+          30,
+          0
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      }
+    ],
+    [
+      {
+        "species": "Tyranitar",
+        "ability": "Sand Stream",
+        "item": "Tyranitarite",
+        "moves": [
+          "Rock Slide",
+          "Knock Off",
+          "Low Kick",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "points": [
+          22,
+          16,
+          0,
+          0,
+          0,
+          28
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Excadrill",
+        "ability": "Sand Rush",
+        "item": "Life Orb",
+        "moves": [
+          "High Horsepower",
+          "Earthquake",
+          "Iron Head",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "points": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Salamence",
+        "ability": "Intimidate",
+        "item": "Salamencite",
+        "moves": [
+          "Hyper Voice",
+          "Draco Meteor",
+          "Tailwind",
+          "Protect"
+        ],
+        "nature": "Timid",
+        "points": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      },
+      {
+        "species": "Armarouge",
+        "ability": "Weak Armor",
+        "item": "Focus Sash",
+        "moves": [
+          "Expanding Force",
+          "Armor Cannon",
+          "Aura Sphere",
+          "Protect"
+        ],
+        "nature": "Modest",
+        "points": [
+          2,
+          0,
+          0,
+          32,
+          0,
+          32
+        ],
+        "hp": null,
+        "status": null,
+        "status_turns": 0,
+        "toxic_stage": 0,
+        "boosts": null,
+        "pp": null,
+        "active_turns": null
+      }
+    ]
+  ],
+  "packed_teams": null,
+  "projection": null,
+  "seed": 1389371882,
+  "reference_seed": null,
+  "replay": [
+    [
+      "move 2 2 mega, move 1 1",
+      "move 3 2 mega, move 1 1"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

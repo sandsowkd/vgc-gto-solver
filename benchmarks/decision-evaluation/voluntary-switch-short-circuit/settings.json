@@ -1,0 +1,9 @@
+{
+  "fixture": "benchmarks/decision-evaluation/fixtures/gengar-snow.json",
+  "agent": "voluntary-terminal-switch",
+  "opponents": ["greedy", "tactical"],
+  "seed": 14586308856242233061,
+  "pairs_per_opponent_and_order": 2048,
+  "order": ["original then short-circuit", "short-circuit then original"],
+  "acceptance": "Require identical seed-by-seed game outcomes and zero new censors. Compare elapsed time and terminal rollout counts."
+}

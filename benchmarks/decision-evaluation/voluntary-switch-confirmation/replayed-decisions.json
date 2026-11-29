@@ -1,0 +1,98 @@
+[
+  {
+    "player": 2,
+    "turn": 3,
+    "incumbent": "move 2 2, move 2 1",
+    "proposed": "switch 3, move 2 1",
+    "confirmed": "switch 3, move 2 1",
+    "counts": [
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 4
+      },
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 8,
+        "voluntary_switch_confirmations": 1,
+        "voluntary_switch_confirmation_rollouts": 4
+      }
+    ],
+    "fixture": "rain-sand-player-2.json",
+    "fixture_sha256": "bcd524eae372b7d4c1134d15100b8a7f6b176f39b096ada88a2dc2c200972370",
+    "decision": "kept"
+  },
+  {
+    "player": 1,
+    "turn": 2,
+    "incumbent": "move 2 1, move 1 2",
+    "proposed": "move 2 1, switch 3",
+    "confirmed": "move 2 1, switch 3",
+    "counts": [
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 10
+      },
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 14,
+        "voluntary_switch_confirmations": 1,
+        "voluntary_switch_confirmation_rollouts": 4
+      }
+    ],
+    "fixture": "gengar-snow-player-1.json",
+    "fixture_sha256": "9cbab080250cfcc2eb901062e612b3de7e3b2e5716932aaab76671a73553d34f",
+    "decision": "kept"
+  },
+  {
+    "player": 2,
+    "turn": 4,
+    "incumbent": "move 2, move 1 2",
+    "proposed": "move 2, switch 3",
+    "confirmed": "move 2, switch 3",
+    "counts": [
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 4
+      },
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 8,
+        "voluntary_switch_confirmations": 1,
+        "voluntary_switch_confirmation_rollouts": 4
+      }
+    ],
+    "fixture": "gengar-snow-player-2.json",
+    "fixture_sha256": "334b1d9b71be0196c2b77cf2792417d07121a4c540e0bcc5f4a91b6d35df8003",
+    "decision": "kept"
+  },
+  {
+    "player": 2,
+    "turn": 2,
+    "incumbent": "move 2 2, move 3 1",
+    "proposed": "move 2 2, switch 4",
+    "confirmed": "move 2 2, switch 4",
+    "counts": [
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 4
+      },
+      {
+        "voluntary_switch_probes": 1,
+        "voluntary_switch_overrides": 1,
+        "voluntary_switch_rollouts": 8,
+        "voluntary_switch_confirmations": 1,
+        "voluntary_switch_confirmation_rollouts": 4
+      }
+    ],
+    "fixture": "gengar-sand-player-2.json",
+    "fixture_sha256": "209871d20f156b3c5826099db18e1a3136c322b21c83c23099421ec09a01d851",
+    "decision": "kept"
+  }
+]

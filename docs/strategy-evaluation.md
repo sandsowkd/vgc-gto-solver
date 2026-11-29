@@ -369,6 +369,115 @@ The predeclared and secondary Hoeffding intervals included zero in every case. A
 showed higher runtime without a resolved whole-game gain. The veto stays experimental.
 [Disjoint paired games and interval audit](../benchmarks/decision-evaluation/replacement-short-openings/)
 
+### Voluntary switches for a weakened lead
+
+`voluntary-terminal-switch` starts with Greedy's joint action. When a lead at half
+HP or below is assigned a move, the benchmark agent considers a legal switch to
+a healthier reserve while keeping the partner's action. It scores the incumbent
+and candidates on one terminal sample each under Greedy and Tactical. A policy's
+hypothetical reply and battle seed are matched across actions. The agent requires
+a strict gain and keeps the incumbent if any probe hits the 64-turn cap.
+
+Each arm played both team assignments at the same seeds. The 4,096-pair pilot and
+8,192-pair confirmation used disjoint batches and frozen opponents. The table uses
+the predeclared simultaneous empirical Bernstein intervals from confirmation.
+
+| Opening | Opponent | Utility change and 95% interval | Baseline → candidate elapsed |
+| --- | --- | ---: | ---: |
+| Rain–sand | Greedy | +0.52 pp (−0.05 to +1.09) | 5.01 → 9.94 s |
+| Rain–sand | Tactical | +1.42 pp (+0.73 to +2.10) | 5.54 → 10.85 s |
+| Gengar–snow | Greedy | +8.06 pp (+6.79 to +9.34) | 7.28 → 39.81 s |
+| Gengar–snow | Tactical | +7.07 pp (+5.79 to +8.36) | 7.86 → 37.39 s |
+| Gengar–sand holdout | Greedy | +0.01 pp (−0.59 to +0.61) | 5.01 → 13.76 s |
+| Gengar–sand holdout | Tactical | −0.13 pp (−0.75 to +0.49) | 5.20 → 14.15 s |
+
+All 294,912 games and 739,480 probes resolved. Both Hoeffding intervals also
+excluded zero for Gengar–snow in both batches. The tested gain is matchup-dependent
+and required substantial additional work. Keep the policy experimental.
+
+The independent decision audit removed the last joint action from each archived
+knockout replay. Two source replays produced the same Snow position and deciding
+side, leaving six distinct positions. The 49,152 paired reference samples used
+fresh replies and battle seeds, with a 256-turn cap. The policy never selected a
+switch in the archived Rain or Snow positions. On the two held-out Sand positions,
+the Tactical reference estimated a loss of 1.54 points (−3.07 to −0.01) and 3.17
+points (−5.20 to −1.15). Both Greedy intervals included zero. All reference
+rollouts resolved. An audit of actual switch overrides can measure decisions
+outside this before-knockout slice.
+[Protocol, candidate patches and raw evidence](../benchmarks/decision-evaluation/voluntary-terminal-switch/)
+
+### Independent audits of selected switch overrides
+
+For each published roster and side against Tactical, the collector used a frozen
+list of 16 seeds and saved the first eligible decision at which the policy
+changed Greedy's action. Four of six roster and side slots yielded a decision
+across 58 games. Each replay reproduced the decision state and next battle RNG draw.
+The two frozen joint actions then faced fresh matched replies and battle seeds,
+with 4,096 paired terminal samples per case and reference policy.
+
+| Opening | Switch | Greedy utility delta and 95% interval | Tactical utility delta and 95% interval |
+| --- | --- | ---: | ---: |
+| Rain–sand | Mega Tyranitar → Salamence | +10.16 pp (+7.72 to +12.59) | +40.75 pp (+37.21 to +44.28) |
+| Gengar–snow | Scrafty → Dragonite | −4.66 pp (−8.58 to −0.74) | −15.89 pp (−19.61 to −12.18) |
+| Gengar–snow | Incineroar → Mimikyu | +77.88 pp (+74.63 to +81.14) | +79.10 pp (+75.91 to +82.29) |
+| Gengar–sand holdout | Excadrill → Armarouge | +17.63 pp (+14.68 to +20.58) | +25.71 pp (+22.32 to +29.09) |
+
+All 65,536 reference rollouts resolved. The intervals are simultaneous empirical
+Bernstein intervals for these selected decisions. The audited gains and losses
+show that two favorable probe draws can support an override whose utility is
+lower under independent terminal play. The four decisions cannot estimate the
+frequency of that error across a matchup.
+[Replay positions, audit implementation and outcomes](../benchmarks/decision-evaluation/voluntary-switch-overrides/)
+
+### Skip switch probes when the incumbent wins both trials
+
+The incumbent's score already reaches the maximum sampled utility if it wins
+both matched trials. The experimental shortcut keeps that action before
+evaluating other options. The comparison reused 2,048 side-swapped pairs per
+opponent and ran the two builds in both orders on Gengar–snow. All 32,768 game
+executions reproduced seed-by-seed outcomes and override counts, with zero
+censored games or rollouts.
+
+| Opponent | Original → updated internal rollouts | Median elapsed |
+| --- | ---: | ---: |
+| Greedy | 36,998 → 22,570 | 9.84 → 6.59 s |
+| Tactical | 34,038 → 19,600 | 9.42 → 6.21 s |
+
+The two orders measure runtime repeatability on the same games. The policy's
+quality and uncertainty remain those of the voluntary-switch evaluation.
+[Both execution orders and candidate patch](../benchmarks/decision-evaluation/voluntary-switch-short-circuit/)
+
+### Confirming voluntary switches with two additional trials
+
+At disjoint seed 10800458271676293913, both arms played 8,192 side-swapped pairs
+per roster and opponent. The candidate sampled the incumbent and the proposed
+switch under one extra Greedy and one extra Tactical reply and continuation each.
+The original proposal needed a strict cumulative utility lead over all four
+matched trials. A cap kept the incumbent.
+
+| Opening | Opponent | Utility delta and simultaneous 95% interval | Baseline → candidate elapsed |
+| --- | --- | ---: | ---: |
+| Rain–sand | Greedy | −0.02 pp (−0.42 to +0.37) | 8.34 → 8.65 s |
+| Rain–sand | Tactical | −0.02 pp (−0.42 to +0.38) | 8.26 → 9.86 s |
+| Gengar–snow | Greedy | +0.33 pp (−0.40 to +1.06) | 27.25 → 32.90 s |
+| Gengar–snow | Tactical | +0.30 pp (−0.39 to +0.99) | 25.91 → 31.15 s |
+| Gengar–sand holdout | Greedy | +0.04 pp (−0.43 to +0.52) | 9.95 → 11.00 s |
+| Gengar–sand holdout | Tactical | +0.14 pp (−0.36 to +0.64) | 9.81 → 11.97 s |
+
+All 196,608 games resolved. Confirmation declined 1,772 of 13,276 proposals,
+used 53,104 additional verification rollouts and incurred zero caps. Total
+internal rollouts were 286,014 and 336,060 across the two arms. The paired
+empirical Bernstein intervals support keeping this higher-cost rule experimental.
+
+The four originally captured switch decisions all reproduced and passed the
+confirmation rule. In a fresh equal-work audit of the fixed actions, each action
+received 8,192 matched samples per reference. All 131,072 terminal rollouts
+resolved. Three switches had positive intervals under both references, while
+Scrafty → Dragonite had negative intervals under both. Its Tactical effect was
+−15.00 points (−17.47 to −12.53). The affected-position audit measures only
+the saved interventions.
+[Frozen inputs, paired outcomes and terminal audits](../benchmarks/decision-evaluation/voluntary-switch-confirmation/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.

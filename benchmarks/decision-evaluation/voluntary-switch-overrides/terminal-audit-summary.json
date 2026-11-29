@@ -1,0 +1,287 @@
+{
+  "status": "complete",
+  "settings_sha256": "a3865671573446fa98b47e8a3b1afedade2e8a279144a4b877a3aaf95c29c47a",
+  "binary_sha256": "4458368c906ae3a36d430d91c77773439c6c856e23ee7de36cf82b8c38fe4553",
+  "cases": [
+    {
+      "fixture": "rain-sand-player-2.json",
+      "fixture_sha256": "bcd524eae372b7d4c1134d15100b8a7f6b176f39b096ada88a2dc2c200972370",
+      "player": 2,
+      "reference": "greedy",
+      "seed": 147569555640014887,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 3679,
+          "losses": 417,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 4095,
+          "losses": 1,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.1015625,
+      "censoring_endpoints": [
+        0.1015625,
+        0.1015625
+      ],
+      "empirical_bernstein_interval_95": [
+        0.07718434760977234,
+        0.12594065239022767
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 430.595697
+    },
+    {
+      "fixture": "rain-sand-player-2.json",
+      "fixture_sha256": "bcd524eae372b7d4c1134d15100b8a7f6b176f39b096ada88a2dc2c200972370",
+      "player": 2,
+      "reference": "tactical",
+      "seed": 6703416647936558046,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 2409,
+          "losses": 1687,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 4078,
+          "losses": 18,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.407470703125,
+      "censoring_endpoints": [
+        0.407470703125,
+        0.407470703125
+      ],
+      "empirical_bernstein_interval_95": [
+        0.3721436749985376,
+        0.4427977312514624
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 581.718657
+    },
+    {
+      "fixture": "gengar-snow-player-1.json",
+      "fixture_sha256": "9cbab080250cfcc2eb901062e612b3de7e3b2e5716932aaab76671a73553d34f",
+      "player": 1,
+      "reference": "greedy",
+      "seed": 2664991830626717422,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 3301,
+          "losses": 795,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3110,
+          "losses": 986,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": -0.046630859375,
+      "censoring_endpoints": [
+        -0.046630859375,
+        -0.046630859375
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.0858375811070533,
+        -0.007424137642946686
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 2179.260498
+    },
+    {
+      "fixture": "gengar-snow-player-1.json",
+      "fixture_sha256": "9cbab080250cfcc2eb901062e612b3de7e3b2e5716932aaab76671a73553d34f",
+      "player": 1,
+      "reference": "tactical",
+      "seed": 1286752591888496139,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 3664,
+          "losses": 432,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3013,
+          "losses": 1083,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": -0.158935546875,
+      "censoring_endpoints": [
+        -0.158935546875,
+        -0.158935546875
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.19605914359945098,
+        -0.121811950150549
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 2310.412577
+    },
+    {
+      "fixture": "gengar-snow-player-2.json",
+      "fixture_sha256": "334b1d9b71be0196c2b77cf2792417d07121a4c540e0bcc5f4a91b6d35df8003",
+      "player": 2,
+      "reference": "greedy",
+      "seed": 15789452166764116160,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 611,
+          "losses": 3485,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3801,
+          "losses": 295,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.77880859375,
+      "censoring_endpoints": [
+        0.77880859375,
+        0.77880859375
+      ],
+      "empirical_bernstein_interval_95": [
+        0.7462548750100766,
+        0.8113623124899234
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 1483.638579
+    },
+    {
+      "fixture": "gengar-snow-player-2.json",
+      "fixture_sha256": "334b1d9b71be0196c2b77cf2792417d07121a4c540e0bcc5f4a91b6d35df8003",
+      "player": 2,
+      "reference": "tactical",
+      "seed": 9880142568907675223,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 574,
+          "losses": 3522,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3814,
+          "losses": 282,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.791015625,
+      "censoring_endpoints": [
+        0.791015625,
+        0.791015625
+      ],
+      "empirical_bernstein_interval_95": [
+        0.7591203180277372,
+        0.8229109319722628
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 1404.170592
+    },
+    {
+      "fixture": "gengar-sand-player-2.json",
+      "fixture_sha256": "209871d20f156b3c5826099db18e1a3136c322b21c83c23099421ec09a01d851",
+      "player": 2,
+      "reference": "greedy",
+      "seed": 12762316205733623081,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 3347,
+          "losses": 749,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 4069,
+          "losses": 27,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.17626953125,
+      "censoring_endpoints": [
+        0.17626953125,
+        0.17626953125
+      ],
+      "empirical_bernstein_interval_95": [
+        0.14675711799891922,
+        0.20578194450108078
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 1031.9146269999999
+    },
+    {
+      "fixture": "gengar-sand-player-2.json",
+      "fixture_sha256": "209871d20f156b3c5826099db18e1a3136c322b21c83c23099421ec09a01d851",
+      "player": 2,
+      "reference": "tactical",
+      "seed": 3819453819029632032,
+      "samples": 4096,
+      "switch_overrides": 4096,
+      "outcomes": {
+        "baseline": {
+          "wins": 2945,
+          "losses": 1151,
+          "draws": 0,
+          "censored": 0
+        },
+        "candidate": {
+          "wins": 3998,
+          "losses": 98,
+          "draws": 0,
+          "censored": 0
+        }
+      },
+      "utility_change": 0.257080078125,
+      "censoring_endpoints": [
+        0.257080078125,
+        0.257080078125
+      ],
+      "empirical_bernstein_interval_95": [
+        0.2232337342654597,
+        0.29092642198454033
+      ],
+      "reference_rollouts": 8192,
+      "probe_counts": {},
+      "runtime_ms": 1042.896529
+    }
+  ]
+}

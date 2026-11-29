@@ -1,0 +1,54 @@
+[
+  {
+    "order": "original-first",
+    "opponent": "greedy",
+    "paired_records_identical": true,
+    "games_per_arm": 4096,
+    "original_ms": 9581.511424,
+    "short_circuit_ms": 6578.817714000001,
+    "original_rollouts": 36998,
+    "short_circuit_rollouts": 22570,
+    "early_returns": 2944,
+    "censored_games": 0,
+    "censored_rollouts": 0
+  },
+  {
+    "order": "original-first",
+    "opponent": "tactical",
+    "paired_records_identical": true,
+    "games_per_arm": 4096,
+    "original_ms": 9546.919353,
+    "short_circuit_ms": 6176.74898,
+    "original_rollouts": 34038,
+    "short_circuit_rollouts": 19600,
+    "early_returns": 2676,
+    "censored_games": 0,
+    "censored_rollouts": 0
+  },
+  {
+    "order": "short-circuit-first",
+    "opponent": "greedy",
+    "paired_records_identical": true,
+    "games_per_arm": 4096,
+    "original_ms": 10093.641718,
+    "short_circuit_ms": 6600.679375000001,
+    "original_rollouts": 36998,
+    "short_circuit_rollouts": 22570,
+    "early_returns": 2944,
+    "censored_games": 0,
+    "censored_rollouts": 0
+  },
+  {
+    "order": "short-circuit-first",
+    "opponent": "tactical",
+    "paired_records_identical": true,
+    "games_per_arm": 4096,
+    "original_ms": 9293.205289,
+    "short_circuit_ms": 6237.132479,
+    "original_rollouts": 34038,
+    "short_circuit_rollouts": 19600,
+    "early_returns": 2676,
+    "censored_games": 0,
+    "censored_rollouts": 0
+  }
+]
