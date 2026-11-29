@@ -3,7 +3,7 @@ use crate::{actions::JointAction, policy::PolicyKind, rollout};
 use ninjask::Battle;
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
-use std::time::Instant;
+use std::{sync::atomic::Ordering, time::Instant};
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -115,15 +115,7 @@ pub fn estimate_controlled(
     })
 }
 
-pub(crate) fn estimate_pairs<'a>(
-    m: usize,
-    n: usize,
-    config: &SamplingConfig,
-    deadline: Option<Instant>,
-    control: Option<&crate::control::Control>,
-    pair: impl Fn(usize, usize) -> (&'a Battle, [JointAction; 2]) + Sync,
-) -> crate::Result<Estimate> {
-    use std::sync::atomic::Ordering;
+fn validate_sampling(config: &SamplingConfig) -> crate::Result<()> {
     if config.samples_per_cell == 0
         || config.max_turns == 0
         || config.confidence <= 0.0
@@ -135,6 +127,18 @@ pub(crate) fn estimate_pairs<'a>(
                 .into(),
         );
     }
+    Ok(())
+}
+
+pub(crate) fn estimate_pairs<'a>(
+    m: usize,
+    n: usize,
+    config: &SamplingConfig,
+    deadline: Option<Instant>,
+    control: Option<&crate::control::Control>,
+    pair: impl Fn(usize, usize) -> (&'a Battle, [JointAction; 2]) + Sync,
+) -> crate::Result<Estimate> {
+    validate_sampling(config)?;
     if m == 0 || n == 0 {
         return Err("both sides need legal actions".into());
     }
@@ -199,6 +203,10 @@ pub(crate) fn estimate_pairs<'a>(
                 })
         })?;
     }
+    Ok(finish(cells, m, n, config))
+}
+
+fn finish(mut cells: Vec<Cell>, m: usize, n: usize, config: &SamplingConfig) -> Estimate {
     for c in &mut cells {
         c.finish(m * n, config.confidence);
     }
@@ -212,10 +220,12 @@ pub(crate) fn estimate_pairs<'a>(
     let truncated = cells.iter().map(|c| c.truncated).sum();
     let cancelled_for_budget = cells.iter().map(|c| c.cancelled_for_budget).sum();
     let mut cells = cells.into_iter();
-    Ok(Estimate {rows:m,columns:n,samples,truncations:truncated,
+    Estimate {rows:m,columns:n,samples,truncations:truncated,
         cancelled_for_budget,
         truncation_rate:if samples>0 {truncated as f64/samples as f64}else{0.0},
         cells:(0..m).map(|_| cells.by_ref().take(n).collect()).collect(), payoff,
         coverage_complete:coverage,requested_samples_complete:complete,confidence:config.confidence,
-        interval_method:"simultaneous anytime Hoeffding bounds across cells and sample counts, with censoring endpoints".into()})
+        interval_method:"simultaneous anytime Hoeffding bounds across cells and sample counts, with censoring endpoints".into()}
 }
+
+pub(crate) mod breadth;

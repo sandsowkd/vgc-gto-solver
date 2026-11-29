@@ -134,11 +134,11 @@ function Strategies({
             </button>
           ))}
         </div>
-        {r.reserves && (
+        {Boolean(r.reserves?.lineups.length) && (
           <label className="strategy-lineup">
             {side === 0 ? 'Preview reply with reserves' : 'Player 2 reserves'}
             <select value={lineupIndex} onChange={(e) => setLineupIndex(Number(e.target.value))}>
-              {r.reserves.lineups.map((lineup, i) => (
+              {r.reserves!.lineups.map((lineup, i) => (
                 <option key={lineup.pair} value={i}>
                   {lineup.names.join(' + ')} · {pct(lineup.probability)}
                 </option>
@@ -163,7 +163,13 @@ function Strategies({
         <span>Action</span>
         <span>Frequency</span>
         <span>Utility</span>
-        <span title="Utility against the strongest legal counter, averaged over the reserve prior when applicable">
+        <span
+          title={
+            r.provisional
+              ? 'Utility against the strongest evaluated counter'
+              : 'Utility against the strongest legal counter, averaged over the reserve prior when applicable'
+          }
+        >
           Worst case
         </span>
         <span title="Utility change from the recommended mix, in percentage points">EV change</span>
@@ -233,7 +239,11 @@ function Strategies({
               setAll(!all);
             }}
           >
-            {all ? 'Show top actions' : 'Show all actions'}
+            {all
+              ? 'Show top actions'
+              : r.provisional
+                ? 'Show all evaluated actions'
+                : 'Show all actions'}
           </button>
         </div>
       )}
@@ -254,8 +264,23 @@ export default function Results({
   replacement: boolean;
   onUse: (a: [string, string], pair?: number) => void;
 }) {
-  const s = r.solution;
+  const partial = !r.solution ? r.provisional : undefined;
+  const s = r.solution ?? partial?.solution;
+  const display = partial
+    ? {
+        ...r,
+        actions: partial.actions,
+        solution: partial.solution,
+        reserves: {
+          lineups: partial.lineups,
+          worst_case: partial.worst_case,
+          outcomes: partial.outcomes,
+          covered_pairs: r.coverage?.sampled_pairs ?? 0,
+        },
+      }
+    : r;
   const wld = useMemo(() => {
+    if (partial) return partial.outcomes;
     if (r.reserves?.outcomes) return r.reserves.outcomes;
     const out = [0, 0, 0];
     if (s)
@@ -268,17 +293,33 @@ export default function Results({
         }),
       );
     return out;
-  }, [r, s]);
+  }, [r, s, partial]);
   const covered =
+    r.coverage?.sampled_pairs ??
     r.reserves?.covered_pairs ??
     r.matrix.cells.reduce((sum, row) => sum + row.filter((c) => c.samples > 0).length, 0);
+  const total = r.coverage?.total_pairs ?? r.matrix.rows * r.matrix.columns;
+  const censored = r.coverage?.censored_rollouts ?? r.matrix.truncations;
+  const totalLabel =
+    covered.toLocaleString() +
+    ' / ' +
+    total.toLocaleString() +
+    ' pairs sampled · ' +
+    censored.toLocaleString() +
+    ' censored rollouts';
   return (
     <section className="results" aria-label="Solver results">
       <div className="results-title">
-        <h2>{s ? 'Solution' : 'Sampling diagnostics'}</h2>
+        <h2>{partial ? 'Provisional solution' : s ? 'Solution' : 'Sampling diagnostics'}</h2>
       </div>
       {s ? (
         <>
+          {partial && (
+            <div className="provisional-note">
+              <strong>{totalLabel}</strong>
+              <p>The strategy uses completed comparisons. More actions may change it.</p>
+            </div>
+          )}
           <div className="value-summary">
             <div className="player-value p0">
               <span>PLAYER 1 UTILITY</span>
@@ -301,7 +342,7 @@ export default function Results({
               <strong>{pct(1 - s.value)}</strong>
             </div>
           </div>
-          <Strategies r={r} cat={cat} names={names} replacement={replacement} onUse={onUse} />
+          <Strategies r={display} cat={cat} names={names} replacement={replacement} onUse={onUse} />
         </>
       ) : (
         <div className="diagnostic">
@@ -313,10 +354,7 @@ export default function Results({
                 ? 'The solve reached its time limit before all action pairs were sampled.'
                 : 'At least one rollout reached its turn cap. Try increasing the turn cap.'}
             </p>
-            <span>
-              {covered.toLocaleString()} / {(r.matrix.rows * r.matrix.columns).toLocaleString()}{' '}
-              pairs sampled · {r.matrix.truncations} censored rollouts
-            </span>
+            <span>{totalLabel}</span>
           </div>
         </div>
       )}
@@ -329,17 +367,37 @@ export default function Results({
           {r.config.sampling.policies.join(' / ')} policies. The equilibrium applies to this
           estimated root game.
         </p>
-        {r.reserves && (
+        {display.reserves?.lineups.length ? (
           <p>
             Player 1 commits to a shared strategy across the weighted reserve pairs. Player 2 can
             respond based on the pair they brought.
           </p>
-        )}
+        ) : null}
+        {r.coverage?.groups.length && (r.reserves?.lineups ?? partial?.lineups)?.length ? (
+          <ul className="lineup-coverage">
+            {(r.reserves?.lineups ?? partial?.lineups)?.map((lineup, i) => {
+              const group = r.coverage?.groups[i];
+              return (
+                group && (
+                  <li key={lineup.pair}>
+                    {lineup.names.join(' + ')} · {group.sampled_pairs.toLocaleString()} /{' '}
+                    {group.total_pairs.toLocaleString()} pairs
+                  </li>
+                )
+              );
+            })}
+          </ul>
+        ) : null}
         {s && (
           <p>
-            Matrix Nash gap {s.nash_gap.toFixed(5)} · {s.iterations.toLocaleString()} iterations ·{' '}
-            95% utility interval{' '}
-            {r.strategy_utility_interval?.map((v) => pct(v, 0)).join('–') ?? 'unavailable'}
+            {partial ? 'Evaluated-action' : 'Matrix'} Nash gap {s.nash_gap.toFixed(5)} ·{' '}
+            {s.iterations.toLocaleString()} iterations
+            {!partial && r.strategy_utility_interval && (
+              <>
+                {' '}
+                · 95% utility interval {r.strategy_utility_interval.map((v) => pct(v, 0)).join('–')}
+              </>
+            )}
           </p>
         )}
         {r.warnings.map((warning) => (

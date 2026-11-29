@@ -103,29 +103,7 @@ impl PolicyKind {
         picks.clear();
         let mut best = f64::NEG_INFINITY;
         for (index, a) in legal.iter().enumerate() {
-            let mut damage = [0.0; 2];
-            let mut ko = [0.0; 2];
-            let mut score = 0.0;
-            for (slot, &c) in a.iter().enumerate() {
-                let f = cache
-                    .entry((slot, c))
-                    .or_insert_with(|| features(probe, side, slot, c, tactical));
-                score += f.bonus;
-                for j in 0..2 {
-                    damage[j] += f.damage[j];
-                    ko[j] += f.ko[j];
-                }
-            }
-            for j in 0..2 {
-                if let Some(t) = probe.sides[1 - side].mons.get(j).filter(|m| !m.fainted) {
-                    // Saturation penalizes wasting both attacks on a target already certain to faint.
-                    score +=
-                        damage[j].min(f64::from(t.hp)) / f64::from(t.maxhp) + 0.3 * ko[j].min(1.0);
-                    if tactical && damage[j] >= f64::from(t.hp) {
-                        score += 0.2;
-                    }
-                }
-            }
+            let score = score_action(probe, side, a, tactical, cache);
             if score > best + 1e-10 {
                 best = score;
                 picks.clear();
@@ -136,6 +114,119 @@ impl PolicyKind {
         }
         Ok(legal[picks[rng.random(picks.len() as u32) as usize]].clone())
     }
+}
+
+fn score_action(
+    b: &mut Battle,
+    side: usize,
+    action: &[SlotChoice],
+    tactical: bool,
+    cache: &mut FxHashMap<(usize, SlotChoice), Features>,
+) -> f64 {
+    let mut damage = [0.0; 2];
+    let mut ko = [0.0; 2];
+    let mut score = 0.0;
+    for (slot, &c) in action.iter().enumerate() {
+        let f = cache
+            .entry((slot, c))
+            .or_insert_with(|| features(b, side, slot, c, tactical));
+        score += f.bonus;
+        for j in 0..2 {
+            damage[j] += f.damage[j];
+            ko[j] += f.ko[j];
+        }
+    }
+    for j in 0..2 {
+        if let Some(t) = b.sides[1 - side].mons.get(j).filter(|m| !m.fainted) {
+            // Saturation penalizes wasting both attacks on a target already certain to faint.
+            score += damage[j].min(f64::from(t.hp)) / f64::from(t.maxhp) + 0.3 * ko[j].min(1.0);
+            if tactical && damage[j] >= f64::from(t.hp) {
+                score += 0.2;
+            }
+        }
+    }
+    score
+}
+
+/// Prioritize promising and distinct legal actions for sampling. The score
+/// affects scheduling only. Every payoff is measured by terminal rollouts.
+pub(crate) fn sample_order(
+    b: &Battle,
+    side: usize,
+    legal: &[JointAction],
+    seed: u64,
+) -> Vec<usize> {
+    let mut battle = b.clone();
+    let mut cache = FxHashMap::default();
+    let mut order: Vec<_> = legal
+        .iter()
+        .enumerate()
+        .map(|(index, action)| {
+            let score = score_action(&mut battle, side, action, true, &mut cache);
+            (index, score, crate::rollout::mix(seed ^ index as u64))
+        })
+        .collect();
+    order.sort_unstable_by(|a, b| b.1.total_cmp(&a.1).then(a.2.cmp(&b.2)));
+    let mut ranks = order.into_iter().map(|(index, _, _)| index);
+    let Some(best) = ranks.next() else {
+        return Vec::new();
+    };
+    let ranked: Vec<_> = std::iter::once(best).chain(ranks).collect();
+    let is_switch = |i: usize| {
+        legal[i]
+            .iter()
+            .any(|c| matches!(c, SlotChoice::Switch { .. }))
+    };
+    let is_support = |i: usize| {
+        legal[i].iter().enumerate().any(|(slot, c)| {
+            let SlotChoice::Move { slot: ms, .. } = c else {
+                return false;
+            };
+            b.sides[side]
+                .mons
+                .get(slot)
+                .and_then(|m| m.moves.get(*ms))
+                .is_some_and(|m| b.dex.mv(m.id).category == ninjask::dex::types::Category::Status)
+        })
+    };
+    let mut picks = vec![best];
+    for kind in [&is_switch as &dyn Fn(usize) -> bool, &is_support] {
+        if !kind(best)
+            && let Some(&i) = ranked.iter().find(|&&i| kind(i) && !picks.contains(&i))
+        {
+            picks.push(i);
+        }
+    }
+    let mut seen = rustc_hash::FxHashSet::default();
+    let family = |i: usize| {
+        legal[i]
+            .iter()
+            .map(|&c| match c {
+                SlotChoice::Move { slot, .. } => SlotChoice::Move {
+                    slot,
+                    target: 0,
+                    mega: false,
+                },
+                other => other,
+            })
+            .collect::<Vec<_>>()
+    };
+    let mut selected = vec![false; legal.len()];
+    for &i in &picks {
+        seen.insert(family(i));
+        selected[i] = true;
+    }
+    for &i in &ranked {
+        if seen.insert(family(i)) {
+            picks.push(i);
+            selected[i] = true;
+            if picks.len() >= 8 {
+                break;
+            }
+        }
+    }
+    picks.extend(ranked.into_iter().filter(|&i| !selected[i]));
+    picks
 }
 
 #[derive(Default)]

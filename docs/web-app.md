@@ -43,20 +43,36 @@ The React/TypeScript app calls the Rust library through Axum; it never starts a 
 | `GET /api/catalog` | Locally bundled data, presets, usage, supported selections, limits |
 | `POST /api/validate` | One Pokémon set; returns native Champions stats |
 | `POST /api/inspect` | Board plus history → engine state, complete legal joint actions, events |
-| `POST /api/solve-stream` | `{board, config}` → progress events and final result or error |
+| `POST /api/solve-stream` | `{board, config, anytime?}` → progress and optional checkpoint events and final result or error |
 | `POST /api/solve` | Local job ID. On Vercel this also serves the streaming API. |
 | `GET /api/jobs/:id` | Phase, coverage, actual samples, numerical convergence, result/error |
 | `POST /api/jobs/:id/cancel` | Cooperative cancellation |
 | `POST /api/advance` | `{board, step}` → replayed native next state and event log |
 | `POST /api/advance-manual` | `{board, choices, outcomes}` → matching replay step and inspection |
+| `POST /api/draft` | `{rosters}` → bring-four and lead-two strategies for two six-Pokémon rosters |
 | `POST /api/import` | Validated PokePaste URL → raw team text |
 
-The workspace starts with one rollout per legal action pair on normal turns and 128 per pair
-on replacement decisions, where there are usually very few choices. It returns the first complete
-strategy estimate using linearly weighted alternating regret matching+ and stops once the
-estimated matrix reaches its numerical gap tolerance or exhausts its solver limit. The browser
-ends a request at 30 seconds. Advanced solver settings allow a higher sample count for a
-manual refinement. A first-pass matrix can have substantial sampling uncertainty.
+The workspace starts with one rollout per legal action pair on normal turns and
+128 per pair at replacement decisions. It solves the complete estimated matrix
+with the selected regret-matching algorithm. The timeout defaults to 30 seconds
+and ranges from 1 to 60 seconds in advanced settings.
+
+With interactive sampling enabled, the first stage tests a small rectangle of
+legal moves, support plays and switches. It cycles through every active reserve
+pair before widening the rectangle. The ranking changes sampling order only.
+Payoffs remain terminal win/loss/draw averages. The stream carries progressively wider checkpoints and a final result. A deadline can leave the full matrix unavailable,
+in which case the UI shows a provisional strategy over a completely observed
+subset, plus coverage by reserve pair. The standard solution
+remains empty when the full action matrix is unavailable. Unseen and
+censored outcomes retain their original status.
+
+VGC Draft is a separate workspace at /vgc-draft with its own roster save.
+Import or edit six Pokémon per player. Each side has 90 bring-four, lead-two
+choices, with the order within the lead pair taken from the roster. Draft uses
+native battles with a fixed Greedy continuation for up to three independent
+rollouts per matchup. The 30-second budget prioritizes breadth, and the displayed
+mix and worst case use the evaluated lineups. Draft and the battle app share the
+same hosted API.
 
 A board is `{position: <explicit-teams Position>, history: [{choices: [p1, p2], seed}]}`. History replays from its original setup with the native RNG reset to each recorded decision seed. This preserves hidden engine counters/volatiles without treating the state projection as a lossless save. Undo drops a decision and restart clears history. Battle end is inspectable. A forced replacement can pause within a turn, and a waiting side sends an empty choice. The solver models that side with one no-op action. The UI uses engine choice strings and labels the incoming reserve, move targets and Mega choices. At a replacement request, Turn explorer shows legal send-in choices as
 buttons. A player with multiple choices must pick one before continuing. The strategy rows
@@ -95,8 +111,8 @@ knows its pair and has a conditional strategy with the native legal actions for
 each pair. The continuation policies see each full simulated lineup. Turn explorer
 requires choosing a concrete pair before replay; a selected strategy row carries
 its joint actions into that replay. The prior is preserved in board saves, JSON,
-and position links. Full coverage still requires sampling each enabled lineup
-within the existing time limit.
+and position links. Full coverage still requires sampling every action pair in each enabled lineup
+within the chosen time limit.
 
 Manual outcomes match a prefix of move order, inability to act, or per-target
 hits, misses and critical hits against a bounded search of native engine results.
@@ -108,7 +124,7 @@ and native forced replacements are also available.
 ## Current limits and WASM investigation
 
 - Pinned Regulation M-C with up to four brought Pokémon per side. Unknown reserves are modeled at setup for Player 2 with a user-specified prior.
-- Root-matrix equilibrium under fixed continuation policies, not exact full-game GTO. Uncertainty can remain very wide at useful interactive budgets. Missing/censored cells return diagnostics, never fabricated recommendations.
+- Root-matrix equilibrium under fixed continuation policies, not exact full-game GTO. Uncertainty can remain very wide at useful interactive budgets. An incomplete action matrix can produce a separate provisional strategy over completed comparisons.
 - Setup editing is separate from replay exploration. Return to setup before editing teams/field. Native turn progression preserves additional battle state, including arbitrary current-state volatiles and consumed-item ability flags. No universal projection checkpoint is promised.
 - Native engine legality is authoritative for in-battle moves, voluntary switching, pivot moves and forced changes. Web board validation also checks duplicate species and held items within a side.
 - The native simulator's core is a plausible WASM target, but this application has no working WASM build. Axum/reqwest remain server-side, native Rayon threading must be replaced or configured with wasm-bindgen-rayon/SharedArrayBuffer and cross-origin isolation, clocks/cancellation and payload size need profiling. Native deployment preserves current performance and avoids blocking this usable release on that work.

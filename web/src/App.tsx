@@ -30,6 +30,7 @@ import {
   type Action,
   type Board,
   type Catalog,
+  type Checkpoint,
   type Config,
   type Field,
   type Inspection,
@@ -52,10 +53,9 @@ const emptyConditions = (): Conditions => ({
   light_screen: 0,
   aurora_veil: 0,
 });
-const solveTimeoutMs = 30_000;
 const replacementSamples = 128;
 const defaultConfig: Config = {
-  budget_ms: solveTimeoutMs,
+  budget_ms: 30_000,
   sampling: {
     samples_per_cell: 1,
     max_turns: 256,
@@ -281,16 +281,18 @@ function Card({
     </button>
   );
 }
-function ImportDialog({
+export function ImportDialog({
   side,
   cat,
   onClose,
   onApply,
+  draft = false,
 }: {
   side: number;
   cat: Catalog;
   onClose: () => void;
   onApply: (p: Pokemon[]) => void;
+  draft?: boolean;
 }) {
   const [text, setText] = useState(''),
     [error, setError] = useState(''),
@@ -308,9 +310,11 @@ function ImportDialog({
         setText(source);
       }
       const mons = importTeam(source, cat, confirm);
+      if (draft && mons.length !== 6)
+        throw new Error('VGC Draft requires a roster of exactly six Pokémon.');
       await Promise.all(mons.map((p) => api('validate', p)));
       setRoster(mons);
-      setChosen(mons.slice(0, 2).map((_, i) => i));
+      setChosen(mons.slice(0, draft ? 6 : 2).map((_, i) => i));
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -353,13 +357,19 @@ function ImportDialog({
         {roster.length > 0 && (
           <>
             <h3>
-              Select up to four Pokémon <span>{chosen.length} / 4</span>
+              {draft ? 'Roster' : 'Select up to four Pokémon'}{' '}
+              <span>
+                {chosen.length} / {draft ? 6 : 4}
+              </span>
             </h3>
-            <p className="muted">The first two selected lead. Change leads on the board.</p>
+            {!draft && (
+              <p className="muted">The first two selected lead. Change leads on the board.</p>
+            )}
             <div className="roster">
               {roster.map((p, i) => (
                 <button
                   aria-pressed={chosen.includes(i)}
+                  disabled={draft}
                   key={i}
                   className={chosen.includes(i) ? 'selected' : ''}
                   onClick={() =>
@@ -376,7 +386,9 @@ function ImportDialog({
                   <span>
                     {p.species}
                     <small>
-                      {chosen.includes(i) && (chosen.indexOf(i) < 2 ? 'Lead · ' : 'Reserve · ')}
+                      {!draft &&
+                        chosen.includes(i) &&
+                        (chosen.indexOf(i) < 2 ? 'Lead · ' : 'Reserve · ')}
                       {p.item || 'No item'}
                     </small>
                   </span>
@@ -395,7 +407,7 @@ function ImportDialog({
             disabled={!chosen.length}
             onClick={() => onApply(chosen.map((i) => roster[i]))}
           >
-            Place selected Pokémon <ArrowRight size={15} />
+            {draft ? 'Use roster' : 'Place selected Pokémon'} <ArrowRight size={15} />
           </button>
         ) : (
           <button className="primary" disabled={busy || !text.trim()} onClick={parse}>
@@ -617,6 +629,32 @@ function ReplacementChoices({
   );
 }
 
+function checkpointResult(checkpoint: Checkpoint, config: Config): SearchResult {
+  const { coverage, provisional } = checkpoint;
+  const columns = provisional.actions[1].length;
+  return {
+    coverage,
+    provisional,
+    actions: provisional.actions,
+    matrix: {
+      rows: provisional.actions[0].length,
+      columns,
+      cells: [],
+      payoff: null,
+      samples: coverage.samples,
+      truncations: coverage.censored_rollouts,
+      coverage_complete: false,
+      requested_samples_complete: false,
+    },
+    solution: null,
+    runtime: { total_ms: 0 },
+    strategy_utility_interval: null,
+    nash_gap_upper_confidence_bound: null,
+    warnings: [],
+    config,
+  };
+}
+
 function Workspace({ cat }: { cat: Catalog }) {
   const [board, setBoard] = useState<Board>(() => loadInitial(cat)),
     [inspection, setInspection] = useState<Inspection | null>(null),
@@ -715,14 +753,49 @@ function Workspace({ cat }: { cat: Catalog }) {
     setProgress(null);
     setElapsed(0);
     const start = performance.now();
+    let checkpoint: Checkpoint | undefined;
+    let latestProgress: Progress | undefined;
     const tick = setInterval(() => setElapsed(performance.now() - start), 100);
     const timeout = setTimeout(() => {
       if (solveRef.current !== controller) return;
       controller.abort();
       solveRef.current = null;
       setBusy(false);
-      setError('Solve timed out after 30 seconds.');
-    }, solveTimeoutMs);
+      if (checkpoint) {
+        const coverage = checkpoint.coverage;
+        if (latestProgress && latestProgress.covered > coverage.sampled_pairs) {
+          setResult(
+            checkpointResult(
+              {
+                ...checkpoint,
+                coverage: {
+                  ...coverage,
+                  sampled_pairs: latestProgress.covered,
+                  total_pairs: latestProgress.pairs,
+                  samples: latestProgress.samples,
+                  groups: latestProgress.groups ?? coverage.groups,
+                  censored_rollouts: latestProgress.censored_rollouts ?? coverage.censored_rollouts,
+                },
+              },
+              config,
+            ),
+          );
+        }
+        notify('Time limit reached. Showing the latest provisional strategy.');
+      } else {
+        const seconds = config.budget_ms / 1000;
+        const sampled = latestProgress?.pairs
+          ? ' ' +
+            latestProgress.covered.toLocaleString() +
+            ' / ' +
+            latestProgress.pairs.toLocaleString() +
+            ' pairs sampled.'
+          : '';
+        setError(
+          'Solve timed out after ' + seconds + (seconds === 1 ? ' second.' : ' seconds.') + sampled,
+        );
+      }
+    }, config.budget_ms);
     controller.signal.addEventListener(
       'abort',
       () => {
@@ -737,14 +810,21 @@ function Workspace({ cat }: { cat: Catalog }) {
           ? { ...config, sampling: { ...config.sampling, samples_per_cell: replacementSamples } }
           : config;
       const data = await solveStream(
-        { board, config: effectiveConfig },
+        { board, config: effectiveConfig, anytime: true },
         controller.signal,
-        setProgress,
+        (value) => {
+          latestProgress = value;
+          setProgress(value);
+        },
+        (value) => {
+          checkpoint = value;
+          setResult(checkpointResult(value, effectiveConfig));
+        },
       );
       if (!controller.signal.aborted) {
         setResult(data);
-        if (!data.matrix.coverage_complete) {
-          setError('Solve timed out before all action pairs were sampled.');
+        if (data.provisional) {
+          notify('Showing the best completed comparisons.');
         } else if (data.solution) {
           notify('Solve complete');
         }
@@ -807,7 +887,6 @@ function Workspace({ cat }: { cat: Catalog }) {
     }
     change(next);
   }
-  const hasReserves = board.position.teams.some((team) => team.length > 2);
   const replacement = inspection?.state.requestState === 'switch';
   const awaitingReplacement =
     replacement &&
@@ -920,6 +999,9 @@ function Workspace({ cat }: { cat: Catalog }) {
           <h1>VGC GTO Solver</h1>
         </a>
         <div className="workspace-actions">
+          <a className="draft-link" href="/vgc-draft">
+            VGC Draft
+          </a>
           <button onClick={() => setModal('saved')} aria-label="Positions" title="Positions">
             <FolderOpen size={15} />
             Positions
@@ -1187,79 +1269,238 @@ function Workspace({ cat }: { cat: Catalog }) {
               );
             })}
           </div>
-          <fieldset className="field-controls" disabled={locked}>
-            <legend>
-              Field <small>Turns left</small>
-            </legend>
-            <div className="field-effects">
-              {(
-                [
+          <div className="field-and-solve">
+            <fieldset className="field-controls" disabled={locked}>
+              <legend>
+                Field <small>Turns left</small>
+              </legend>
+              <div className="field-effects">
+                {(
                   [
-                    'weather',
-                    'Weather',
-                    'Clear',
                     [
-                      ['sunnyday', 'Sun'],
-                      ['raindance', 'Rain'],
-                      ['sandstorm', 'Sandstorm'],
-                      ['snowscape', 'Snow'],
+                      'weather',
+                      'Weather',
+                      'Clear',
+                      [
+                        ['sunnyday', 'Sun'],
+                        ['raindance', 'Rain'],
+                        ['sandstorm', 'Sandstorm'],
+                        ['snowscape', 'Snow'],
+                      ],
                     ],
-                  ],
-                  [
-                    'terrain',
-                    'Terrain',
-                    'None',
                     [
-                      ['grassyterrain', 'Grassy'],
-                      ['electricterrain', 'Electric'],
-                      ['psychicterrain', 'Psychic'],
-                      ['mistyterrain', 'Misty'],
+                      'terrain',
+                      'Terrain',
+                      'None',
+                      [
+                        ['grassyterrain', 'Grassy'],
+                        ['electricterrain', 'Electric'],
+                        ['psychicterrain', 'Psychic'],
+                        ['mistyterrain', 'Misty'],
+                      ],
                     ],
-                  ],
-                ] as const
-              ).map(([key, label, empty, options]) => (
-                <div className="field-effect" key={key}>
-                  <label>
-                    {label}
-                    <select
-                      aria-label={label}
-                      value={field[key] || ''}
-                      onChange={(e) =>
-                        updateField({
-                          [key]: e.target.value || null,
-                          [`${key}_turns`]: e.target.value ? 5 : 0,
+                  ] as const
+                ).map(([key, label, empty, options]) => (
+                  <div className="field-effect" key={key}>
+                    <label>
+                      {label}
+                      <select
+                        aria-label={label}
+                        value={field[key] || ''}
+                        onChange={(e) =>
+                          updateField({
+                            [key]: e.target.value || null,
+                            [`${key}_turns`]: e.target.value ? 5 : 0,
+                          })
+                        }
+                      >
+                        <option value="">{empty}</option>
+                        {options.map(([value, name]) => (
+                          <option key={value} value={value}>
+                            {name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <Num
+                      label="Turns left"
+                      ariaLabel={`${label} turns`}
+                      value={field[`${key}_turns`]}
+                      max={8}
+                      disabled={locked || !field[key]}
+                      onChange={(v) =>
+                        updateField({ [`${key}_turns`]: v, [key]: v ? field[key] : null })
+                      }
+                    />
+                  </div>
+                ))}
+                <Num
+                  label="Trick Room"
+                  ariaLabel="Trick Room turns"
+                  value={field.trick_room}
+                  max={5}
+                  onChange={(v) => updateField({ trick_room: v })}
+                />
+              </div>
+            </fieldset>
+            <div className="solve-panel">
+              <div className="solve-main">
+                {busy ? (
+                  <button className="cancel-button" onClick={cancel}>
+                    <Square size={15} />
+                    Cancel solve
+                  </button>
+                ) : (
+                  <button
+                    className="primary solve-button"
+                    onClick={solve}
+                    disabled={inspectBusy || !inspection || inspection.ended || advanceBusy}
+                  >
+                    <Play size={16} fill="currentColor" />
+                    Solve position
+                  </button>
+                )}
+              </div>
+              <details className="solver-settings">
+                <summary>
+                  <Settings2 size={13} /> Advanced solver settings
+                </summary>
+                <fieldset disabled={busy}>
+                  <div className="settings-grid">
+                    <Num
+                      label="Solve timeout (seconds)"
+                      value={config.budget_ms / 1000}
+                      min={1}
+                      max={60}
+                      onChange={(v) => setSettings({ ...config, budget_ms: v * 1000 })}
+                    />
+                    <Num
+                      label="Samples per action pair"
+                      value={config.sampling.samples_per_cell}
+                      min={1}
+                      max={4096}
+                      onChange={(v) =>
+                        setSettings({
+                          ...config,
+                          sampling: { ...config.sampling, samples_per_cell: v },
                         })
                       }
-                    >
-                      <option value="">{empty}</option>
-                      {options.map(([value, name]) => (
-                        <option key={value} value={value}>
-                          {name}
+                    />
+                    <Num
+                      label="Simulation seed"
+                      value={config.sampling.seed}
+                      max={4294967295}
+                      onChange={(v) =>
+                        setSettings({ ...config, sampling: { ...config.sampling, seed: v } })
+                      }
+                    />
+                    <Num
+                      label="Threads (0 = auto)"
+                      value={config.sampling.threads}
+                      max={cat.limits.max_threads}
+                      onChange={(v) =>
+                        setSettings({ ...config, sampling: { ...config.sampling, threads: v } })
+                      }
+                    />
+                    <Num
+                      label="Rollout turn cap"
+                      value={config.sampling.max_turns}
+                      min={1}
+                      max={512}
+                      onChange={(v) =>
+                        setSettings({ ...config, sampling: { ...config.sampling, max_turns: v } })
+                      }
+                    />
+                    {[0, 1].map((side) => (
+                      <label key={side}>
+                        Player {side + 1} continuation
+                        <select
+                          aria-label={`Player ${side + 1} continuation`}
+                          value={config.sampling.policies[side]}
+                          onChange={(e) => {
+                            const policies = [...config.sampling.policies] as [string, string];
+                            policies[side] = e.target.value;
+                            setSettings({ ...config, sampling: { ...config.sampling, policies } });
+                          }}
+                        >
+                          <option value="greedy">Greedy damage baseline</option>
+                          <option value="tactical">Tactical heuristic</option>
+                          <option value="random">Uniform random</option>
+                        </select>
+                      </label>
+                    ))}
+                    <label>
+                      Algorithm
+                      <select
+                        aria-label="Solver algorithm"
+                        value={config.solver.algorithm}
+                        onChange={(e) =>
+                          setSettings({
+                            ...config,
+                            solver: { ...config.solver, algorithm: e.target.value },
+                          })
+                        }
+                      >
+                        <option value="alternating_rm_plus">
+                          Alternating regret matching+ (weighted)
                         </option>
-                      ))}
-                    </select>
-                  </label>
-                  <Num
-                    label="Turns left"
-                    ariaLabel={`${label} turns`}
-                    value={field[`${key}_turns`]}
-                    max={8}
-                    disabled={locked || !field[key]}
-                    onChange={(v) =>
-                      updateField({ [`${key}_turns`]: v, [key]: v ? field[key] : null })
-                    }
-                  />
+                        <option value="regret_matching_plus">Regret matching+</option>
+                        <option value="regret_matching">Regret matching</option>
+                      </select>
+                    </label>
+                    <Num
+                      label="Matrix iterations"
+                      value={config.solver.iterations}
+                      min={100}
+                      max={500000}
+                      onChange={(v) =>
+                        setSettings({ ...config, solver: { ...config.solver, iterations: v } })
+                      }
+                    />
+                    <Num
+                      label="Nash gap tolerance"
+                      value={config.solver.tolerance}
+                      min={0}
+                      max={1}
+                      step={0.0001}
+                      onChange={(v) =>
+                        setSettings({ ...config, solver: { ...config.solver, tolerance: v } })
+                      }
+                    />
+                  </div>
+                  <p className="muted">
+                    The default runs one rollout per action pair, or {replacementSamples} at a
+                    replacement decision. Increase samples for a steadier estimate. Each request has
+                    a configured time limit.
+                  </p>
+                </fieldset>
+              </details>
+              {busy && (
+                <div className="solve-progress" role="status">
+                  <div>
+                    <LoaderCircle size={16} className="spin" />
+                    <strong>
+                      {!progress || progress.phase === 'initializing'
+                        ? 'Starting native solve…'
+                        : progress?.phase === 'solving'
+                          ? 'Minimizing matrix regret…'
+                          : 'Simulating complete battles…'}
+                    </strong>
+                    <span>{(elapsed / 1000).toFixed(1)}s elapsed</span>
+                  </div>
+                  <progress max={progress?.pairs || 1} value={progress?.covered || 0} />
+                  <small>
+                    {progress?.covered.toLocaleString() || 0} /{' '}
+                    {progress?.pairs.toLocaleString() || '—'} pairs covered ·{' '}
+                    {progress?.samples.toLocaleString() || 0} simulations
+                    {progress?.iterations
+                      ? ` · ${progress.iterations.toLocaleString()} iterations · gap ${progress.nash_gap?.toFixed(5)}`
+                      : ''}
+                  </small>
                 </div>
-              ))}
-              <Num
-                label="Trick Room"
-                ariaLabel="Trick Room turns"
-                value={field.trick_room}
-                max={5}
-                onChange={(v) => updateField({ trick_room: v })}
-              />
+              )}
             </div>
-          </fieldset>
+          </div>
           {locked && (
             <div className="history-notice">
               <GitBranch size={14} />
@@ -1279,168 +1520,6 @@ function Workspace({ cat }: { cat: Catalog }) {
               </button>
             </div>
           )}
-          <div className="solve-panel">
-            <details className="solver-settings">
-              <summary>
-                <Settings2 size={13} /> Advanced solver settings
-              </summary>
-              <fieldset disabled={busy}>
-                <div className="settings-grid">
-                  <Num
-                    label="Samples per action pair"
-                    value={config.sampling.samples_per_cell}
-                    min={1}
-                    max={4096}
-                    onChange={(v) =>
-                      setSettings({
-                        ...config,
-                        sampling: { ...config.sampling, samples_per_cell: v },
-                      })
-                    }
-                  />
-                  <Num
-                    label="Simulation seed"
-                    value={config.sampling.seed}
-                    max={4294967295}
-                    onChange={(v) =>
-                      setSettings({ ...config, sampling: { ...config.sampling, seed: v } })
-                    }
-                  />
-                  <Num
-                    label="Threads (0 = auto)"
-                    value={config.sampling.threads}
-                    max={cat.limits.max_threads}
-                    onChange={(v) =>
-                      setSettings({ ...config, sampling: { ...config.sampling, threads: v } })
-                    }
-                  />
-                  <Num
-                    label="Rollout turn cap"
-                    value={config.sampling.max_turns}
-                    min={1}
-                    max={512}
-                    onChange={(v) =>
-                      setSettings({ ...config, sampling: { ...config.sampling, max_turns: v } })
-                    }
-                  />
-                  {[0, 1].map((side) => (
-                    <label key={side}>
-                      Player {side + 1} continuation
-                      <select
-                        aria-label={`Player ${side + 1} continuation`}
-                        value={config.sampling.policies[side]}
-                        onChange={(e) => {
-                          const policies = [...config.sampling.policies] as [string, string];
-                          policies[side] = e.target.value;
-                          setSettings({ ...config, sampling: { ...config.sampling, policies } });
-                        }}
-                      >
-                        <option value="greedy">Greedy damage baseline</option>
-                        <option value="tactical">Tactical heuristic</option>
-                        <option value="random">Uniform random</option>
-                      </select>
-                    </label>
-                  ))}
-                  <label>
-                    Algorithm
-                    <select
-                      aria-label="Solver algorithm"
-                      value={config.solver.algorithm}
-                      onChange={(e) =>
-                        setSettings({
-                          ...config,
-                          solver: { ...config.solver, algorithm: e.target.value },
-                        })
-                      }
-                    >
-                      <option value="alternating_rm_plus">
-                        Alternating regret matching+ (weighted)
-                      </option>
-                      <option value="regret_matching_plus">Regret matching+</option>
-                      <option value="regret_matching">Regret matching</option>
-                    </select>
-                  </label>
-                  <Num
-                    label="Matrix iterations"
-                    value={config.solver.iterations}
-                    min={100}
-                    max={500000}
-                    onChange={(v) =>
-                      setSettings({ ...config, solver: { ...config.solver, iterations: v } })
-                    }
-                  />
-                  <Num
-                    label="Nash gap tolerance"
-                    value={config.solver.tolerance}
-                    min={0}
-                    max={1}
-                    step={0.0001}
-                    onChange={(v) =>
-                      setSettings({ ...config, solver: { ...config.solver, tolerance: v } })
-                    }
-                  />
-                </div>
-                <p className="muted">
-                  The default runs one rollout per action pair, or {replacementSamples} at a
-                  replacement decision. Increase samples for a steadier estimate. Each request has a
-                  30-second limit.
-                </p>
-              </fieldset>
-            </details>
-            <div className="solve-main">
-              <span className="solve-context">
-                {inspection &&
-                  (unknown
-                    ? inspection.actions[0].length +
-                      ' Player 1 actions · ' +
-                      candidatePairs.length +
-                      ' reserve pairs'
-                    : inspection.actions[0].length +
-                      ' × ' +
-                      inspection.actions[1].length +
-                      ' joint actions')}
-              </span>
-              {busy ? (
-                <button className="cancel-button" onClick={cancel}>
-                  <Square size={15} />
-                  Cancel solve
-                </button>
-              ) : (
-                <button
-                  className="primary solve-button"
-                  onClick={solve}
-                  disabled={inspectBusy || !inspection || inspection.ended || advanceBusy}
-                >
-                  <Play size={16} fill="currentColor" />
-                  Solve position
-                </button>
-              )}
-            </div>
-            {busy && (
-              <div className="solve-progress" role="status">
-                <div>
-                  <LoaderCircle size={16} className="spin" />
-                  <strong>
-                    {!progress || progress.phase === 'initializing'
-                      ? 'Starting native solve…'
-                      : progress?.phase === 'solving'
-                        ? 'Minimizing matrix regret…'
-                        : 'Simulating complete battles…'}
-                  </strong>
-                  <span>{(elapsed / 1000).toFixed(1)}s elapsed</span>
-                </div>
-                <progress max={progress?.pairs || 1} value={progress?.covered || 0} />
-                <small>
-                  {progress?.covered.toLocaleString() || 0} /{' '}
-                  {progress?.pairs.toLocaleString() || '—'} pairs covered ·{' '}
-                  {progress?.samples.toLocaleString() || 0} simulations
-                  {progress?.iterations
-                    ? ` · ${progress.iterations.toLocaleString()} iterations · gap ${progress.nash_gap?.toFixed(5)}`
-                    : ''}
-                </small>
-              </div>
-            )}
-          </div>
         </section>
         {replacement && (
           <div className="replacement-notice">
@@ -1557,8 +1636,7 @@ function Workspace({ cat }: { cat: Catalog }) {
                     choice={choices[side]}
                     onChange={(choice) => setSideChoice(side, choice)}
                   />
-                ) : hasReserves &&
-                  inspection?.actions[side].some((a) => a.description.length === 2) ? (
+                ) : inspection?.actions[side].some((a) => a.description.length === 2) ? (
                   <SlotChoices
                     key={side}
                     actions={inspection.actions[side]}

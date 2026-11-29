@@ -731,3 +731,36 @@ A live Rain–sand opening with four reserve candidates drawn from the
 published rosters sampled 71,580 of 126,024 action pairs
 and returned sampling diagnostics. The six possible pairs were equally weighted
 and 0 rollouts were censored.
+
+## Breadth-first solves and VGC Draft
+
+Interactive solves now sample comparable actions across all positive-weight
+reserve pairs before widening their scope. Native terminal rollouts still
+determine every evaluated payoff. The browser receives wider checkpoints and
+retains the latest one if the connection hits its time limit. A restricted
+result uses completed cells, with coverage reported for each enabled pair.
+The default is 30 seconds and advanced settings allow 1–60 seconds next to
+the Field controls. Turn Explorer has separate active-slot choices.
+
+VGC Draft accepts two six-Pokémon rosters and evaluates 90 bring-four and
+lead-two choices per player using fixed Greedy continuation. It uses a
+30-second limit and the same complete-scope checks for provisional guidance.
+
+Formatting, Clippy, all 41 Rust release tests, both frontend builds, all
+11 Playwright tests and the pinned Showdown comparison across 146 states
+passed. The three-second browser test exercised all six reserve groups
+and retained its streamed result through a simulated transport timeout.
+A complete 5,760-rollout solve reproduced its result under the old and
+new sampling orders.
+
+Solver revision `7df4534` is live through site revision `a4e4ff9` at
+/vgc and /vgc-draft. Both entry points and their assets loaded, the Rust
+API was healthy, a complete 60×96 solve passed, and the five live browser
+flows passed. Seven unrelated routes matched their prior responses.
+
+On the six-pair Rain–sand position used in the prior release, the first
+provisional response arrived after 0.28 s with
+384 sampled pairs. The final provisional response arrived
+after 27.83 s with 65,690 of 126,024
+pairs sampled and 2 rollouts stopped before a terminal outcome. All six reserve
+groups had sampled comparisons in the first response and the final report.

@@ -3037,3 +3037,105 @@ main {
   gap: 8px;
   margin-bottom: 8px;
 }
+
+.field-and-solve {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(225px, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding: 0 16px 16px;
+}
+.battle-board .field-and-solve .field-controls {
+  margin: 0;
+}
+.field-and-solve .field-effects {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(64px, 0.42fr);
+  gap: 8px;
+}
+.field-and-solve .solve-panel {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  align-self: stretch;
+  padding: 9px;
+}
+.field-and-solve .solve-main {
+  padding: 0;
+}
+.field-and-solve :is(.solve-button, .cancel-button) {
+  min-width: 0;
+  width: 100%;
+  height: 39px;
+}
+.field-and-solve .solver-settings summary {
+  padding: 9px 3px 2px;
+}
+.field-and-solve .solver-settings .settings-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.field-and-solve .solver-settings fieldset {
+  padding: 9px 2px 2px;
+}
+.field-and-solve .solve-progress {
+  padding-inline: 1px;
+}
+.draft-link {
+  color: #bfccdf;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.turn-explorer h2 {
+  font-size: 19px;
+}
+.turn-explorer .turn-controls label {
+  font-size: 11px;
+  letter-spacing: 0.16px;
+}
+.turn-explorer .turn-controls select {
+  font-size: 13px;
+}
+.turn-explorer .turn-controls input {
+  font-size: 13px;
+}
+.turn-explorer .turn-controls button {
+  font-size: 12px;
+}
+.turn-explorer .battle-log p {
+  font-size: 12px;
+}
+.provisional-note {
+  padding: 10px 18px;
+  background: #a8bf6b12;
+  color: #d0dfb9;
+  border-block: 1px solid #78985744;
+  font-size: 13px;
+}
+.provisional-note p {
+  margin: 4px 0 0;
+  color: #b5c3a4;
+}
+.lineup-coverage {
+  margin: 7px 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: #aebdce;
+}
+@media (max-width: 760px) {
+  .field-and-solve {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 11px 11px;
+    gap: 9px;
+  }
+  .field-and-solve .field-effects {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(57px, 0.48fr);
+  }
+  .field-and-solve .field-effect {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .turn-explorer h2 {
+    font-size: 18px;
+  }
+  .turn-explorer .turn-controls select {
+    font-size: 12px;
+  }
+}

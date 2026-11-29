@@ -10,6 +10,9 @@ async function solve(page: Page) {
   await expect(page.getByRole('region', { name: 'Solver results' })).toBeVisible({
     timeout: 45000,
   });
+  await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled({
+    timeout: 45000,
+  });
 }
 async function picker(page: Page, label: string, value: string) {
   await page.getByRole('button', { name: label, exact: true }).click();
@@ -363,10 +366,12 @@ test('weighted Player 2 reserve pairs solve and load a concrete replay on a phon
 test('manual outcomes replay Fake Out and a one-target Rock Slide miss', async ({ page }) => {
   await useSmallBoard(page);
   const explorer = page.getByRole('region', { name: 'Turn explorer' });
-  const p1 = explorer.getByLabel('Player 1 turn action');
+  const p1 = explorer.getByLabel('Player 1 slot A action');
   await expect(p1.getByRole('option', { name: /Fake Out \(Player 2 slot A\)/ })).toHaveCount(1);
-  await p1.selectOption('move 1 1, move 1');
-  await explorer.getByLabel('Player 2 turn action').selectOption('move 1, move 1 2');
+  await p1.selectOption('move 1 1');
+  await explorer.getByLabel('Player 1 slot B action').selectOption('move 1 1, move 1');
+  await explorer.getByLabel('Player 2 slot A action').selectOption('move 1');
+  await explorer.getByLabel('Player 2 slot B action').selectOption('move 1, move 1 2');
   await explorer.getByLabel('Turn outcomes').selectOption('manual');
   await expect(explorer.getByLabel('Turn RNG seed')).toHaveCount(0);
   await explorer.getByLabel('First move').selectOption('0');
@@ -384,4 +389,168 @@ test('manual outcomes replay Fake Out and a one-target Rock Slide miss', async (
   await expect(miss).toBeVisible();
   await explorer.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(flinch).toHaveCount(0);
+});
+
+test('short reserve solve covers all six lineups and survives a later transport timeout', async ({
+  page,
+}) => {
+  const fixtures = 'benchmarks/decision-evaluation/fixtures/';
+  const position = JSON.parse(readFileSync(fixtures + 'rain-sand.json', 'utf8'));
+  const extra = JSON.parse(readFileSync(fixtures + 'gengar-snow.json', 'utf8')).teams[1];
+  const candidates = [...position.teams[1].splice(2), extra[0], extra[2]];
+  await page.addInitScript(
+    (b) => localStorage.setItem('vgc-gto-solver.workspace.v2', JSON.stringify(b)),
+    {
+      position,
+      history: [],
+      unknown_reserves: { candidates, weights: [1, 1, 1, 1, 1, 1] },
+    },
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ready(page);
+  await page.getByText('Advanced solver settings', { exact: false }).click();
+  await page.getByLabel('Solve timeout (seconds)').fill('3');
+  await page.evaluate(() => {
+    const original = window.fetch;
+    window.fetch = async (input, options) => {
+      const response = await original(input, options);
+      if (String(input).endsWith('/api/solve-stream')) {
+        // Retain complete frames from a cloned reader even when the browser
+        // deadline aborts the original HTTP response.
+        const target = window as Window & { recordedSolve?: Promise<string> };
+        const reader = response.clone().body!.pipeThrough(new TextDecoderStream()).getReader();
+        target.recordedSolve = (async () => {
+          let transcript = '';
+          try {
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) return transcript;
+              transcript += value;
+            }
+          } catch (error) {
+            if (options?.signal?.aborted) return transcript;
+            throw error;
+          } finally {
+            reader.releaseLock();
+          }
+        })();
+      }
+      return response;
+    };
+  });
+  await solve(page);
+  const raw = await page.evaluate(() => {
+    const target = window as Window & { recordedSolve?: Promise<string> };
+    if (!target.recordedSolve) throw new Error('The solve stream was not recorded');
+    return target.recordedSolve;
+  });
+  const events = raw
+    .split('\n\n')
+    .slice(0, -1)
+    .filter((l) => l.startsWith('data: '))
+    .map((l) => JSON.parse(l.slice(6)));
+  const checkpoints = events.filter((event) => event.checkpoint);
+  const checkpoint = checkpoints[0];
+  const result = events.find((event) => event.result)?.result;
+  const lastCheckpoint = checkpoints.at(-1)?.checkpoint;
+  const progress = [...events]
+    .reverse()
+    .find((event) => event.progress?.groups?.length === 6)?.progress;
+  expect(checkpoint).toBeTruthy();
+  const coverage = result?.coverage ?? progress ?? lastCheckpoint.coverage;
+  const provisional = result?.provisional ?? lastCheckpoint.provisional;
+  if (result) {
+    expect(result.solution).toBeNull();
+  } else {
+    await expect(
+      page.getByText('Time limit reached. Showing the latest provisional strategy.'),
+    ).toBeVisible();
+  }
+  expect(provisional.lineups).toHaveLength(6);
+  expect(coverage.groups.every((group: { sampled_pairs: number }) => group.sampled_pairs > 0)).toBe(
+    true,
+  );
+  expect(coverage.sampled_pairs ?? coverage.covered).toBeGreaterThan(
+    checkpoint.checkpoint.coverage.sampled_pairs,
+  );
+  expect(provisional.actions[0].length).toBeGreaterThanOrEqual(
+    checkpoint.checkpoint.provisional.actions[0].length,
+  );
+  const results = page.getByRole('region', { name: 'Solver results' });
+  await expect(
+    results.getByRole('heading', { name: 'Provisional solution', exact: true }),
+  ).toBeVisible();
+  await expect(
+    results.getByRole('combobox', { name: 'Preview reply with reserves' }).getByRole('option'),
+  ).toHaveCount(6);
+  await results.getByText('Interpretation & uncertainty').click();
+  await expect(results.locator('.lineup-coverage li')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+
+  await page.evaluate((event) => {
+    const original = window.fetch;
+    window.fetch = (input, options) => {
+      if (!String(input).endsWith('/api/solve-stream')) return original(input, options);
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode('data: ' + event + '\n\n'));
+          options?.signal?.addEventListener('abort', () =>
+            controller.error(new DOMException('Stopped', 'AbortError')),
+          );
+        },
+      });
+      return Promise.resolve(
+        new Response(stream, { headers: { 'Content-Type': 'text/event-stream' } }),
+      );
+    };
+  }, JSON.stringify(checkpoint));
+  await page.clock.install();
+  await page.getByRole('button', { name: 'Solve position' }).click();
+  await expect(
+    results.getByRole('heading', { name: 'Provisional solution', exact: true }),
+  ).toBeVisible();
+  await page.clock.fastForward(3100);
+  await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
+  await expect(
+    results.getByRole('heading', { name: 'Provisional solution', exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByText('Time limit reached. Showing the latest provisional strategy.'),
+  ).toBeVisible();
+});
+
+test('draft accepts two six-Pokémon rosters and recommends leads and reserves on a phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/vgc-draft');
+  await expect(page).toHaveTitle('VGC Draft');
+  const p1 = page.getByRole('region', { name: 'Player 1 roster' });
+  const p2 = page.getByRole('region', { name: 'Player 2 roster' });
+  for (const roster of [p1, p2])
+    await expect(roster.getByRole('button', { name: /^Edit Player/ })).toHaveCount(6);
+  await p1.getByRole('button', { name: 'Edit Player 1 Pelipper' }).click();
+  await expect(page.getByRole('dialog', { name: 'Pokémon editor' })).toBeVisible();
+  await expect(page.getByText('Already Mega Evolved')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Apply changes' }).click();
+  const response = page.waitForResponse((r) => r.url().endsWith('/api/draft'));
+  await page.getByRole('button', { name: 'Solve draft' }).click();
+  const raw = await response;
+  expect(raw.ok(), await raw.text()).toBe(true);
+  const result = await raw.json();
+  expect(result.coverage.total_pairs).toBe(8100);
+  expect(result.coverage.sampled_pairs).toBeGreaterThan(0);
+  const recommendations = page.getByRole('region', { name: 'Draft recommendations' });
+  await expect(recommendations).toBeVisible();
+  for (const player of [1, 2]) {
+    const side = recommendations.getByRole('region', {
+      name: 'Player ' + player + ' recommendations',
+    });
+    await expect(side.getByText('Leads', { exact: true }).first()).toBeVisible();
+    await expect(side.getByText('Reserves', { exact: true }).first()).toBeVisible();
+    for (const row of result.strategies[player - 1]) {
+      expect(new Set([...row.selection.leads, ...row.selection.reserves]).size).toBe(4);
+    }
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });

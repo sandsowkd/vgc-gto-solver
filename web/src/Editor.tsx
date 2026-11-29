@@ -40,6 +40,7 @@ export default function Editor({
   onSave,
   onClose,
   onRemove,
+  draft = false,
 }: {
   cat: Catalog;
   pokemon: Pokemon;
@@ -49,7 +50,8 @@ export default function Editor({
   slot: number;
   onSave: (p: Pokemon) => void;
   onClose: () => void;
-  onRemove: () => void;
+  onRemove?: () => void;
+  draft?: boolean;
 }) {
   const [p, setP] = useState(() => clone(pokemon)),
     [stats, setStats] = useState<number[]>([]),
@@ -212,7 +214,11 @@ export default function Editor({
           <div>
             <span className={'eyebrow p' + side}>
               PLAYER {side + 1} ·{' '}
-              {slot < 2 ? `SLOT ${slot === 0 ? 'A' : 'B'}` : `RESERVE ${slot - 1}`}
+              {draft
+                ? 'ROSTER ' + (slot + 1)
+                : slot < 2
+                  ? 'SLOT ' + (slot === 0 ? 'A' : 'B')
+                  : 'RESERVE ' + (slot - 1)}
             </span>
             <h2>Edit Pokémon</h2>
           </div>
@@ -244,43 +250,45 @@ export default function Editor({
               setPreset(s.presets[0]?.id || 'custom');
             }}
           />
-          <div className="editor-battle-state">
-            <div>
-              <label className="check">
-                <input
-                  type="checkbox"
-                  checked={p.mega_evolved ?? false}
-                  disabled={!p.mega_evolved && (!mega || otherMega)}
-                  onChange={(e) => patch({ mega_evolved: e.target.checked })}
-                />
-                Already Mega Evolved
-              </label>
-              <small>
-                {otherMega
-                  ? 'A teammate has Mega Evolved.'
-                  : mega
-                    ? mega.name
-                    : 'Choose the matching Mega Stone.'}
-              </small>
+          {!draft && (
+            <div className="editor-battle-state">
+              <div>
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={p.mega_evolved ?? false}
+                    disabled={!p.mega_evolved && (!mega || otherMega)}
+                    onChange={(e) => patch({ mega_evolved: e.target.checked })}
+                  />
+                  Already Mega Evolved
+                </label>
+                <small>
+                  {otherMega
+                    ? 'A teammate has Mega Evolved.'
+                    : mega
+                      ? mega.name
+                      : 'Choose the matching Mega Stone.'}
+                </small>
+              </div>
+              {slot < 2 && (
+                <label>
+                  Protect streak
+                  <select
+                    value={p.protect_streak ?? 0}
+                    disabled={p.hp === 0}
+                    onChange={(e) => patch({ protect_streak: Number(e.target.value) })}
+                  >
+                    <option value={0}>None last turn</option>
+                    {[1, 2, 3, 4, 5, 6].map((count) => (
+                      <option key={count} value={count}>
+                        {count === 6 ? '6+' : count} in a row · next 1/{3 ** count}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </div>
-            {slot < 2 && (
-              <label>
-                Protect streak
-                <select
-                  value={p.protect_streak ?? 0}
-                  disabled={p.hp === 0}
-                  onChange={(e) => patch({ protect_streak: Number(e.target.value) })}
-                >
-                  <option value={0}>None last turn</option>
-                  {[1, 2, 3, 4, 5, 6].map((count) => (
-                    <option key={count} value={count}>
-                      {count === 6 ? '6+' : count} in a row · next 1/{3 ** count}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-          </div>
+          )}
           <section className="preset-box">
             <label>COMPETITIVE PRESET</label>
             <select
@@ -429,112 +437,116 @@ export default function Editor({
           <small className="muted">
             Level 50 · max 32 points per stat · calculated by the native engine
           </small>
-          <h3>Battle state</h3>
-          <div className="form-grid">
-            <Num
-              label="Current HP"
-              value={p.hp ?? stats[0] ?? 0}
-              max={stats[0] || 65535}
-              onChange={(hp) => patch({ hp })}
-            />
-            <Num
-              label="HP percent"
-              value={stats[0] ? Math.round((100 * (p.hp ?? stats[0])) / stats[0]) : 100}
-              max={100}
-              onChange={(v) => patch({ hp: Math.round(((stats[0] || 1) * v) / 100) })}
-            />
-            <label>
-              Status
-              <select
-                aria-label="Status"
-                value={p.status || ''}
-                onChange={(e) => patch({ status: e.target.value || null })}
-              >
-                <option value="">Healthy</option>
-                {[
-                  ['brn', 'Burn'],
-                  ['par', 'Paralysis'],
-                  ['slp', 'Sleep'],
-                  ['frz', 'Freeze'],
-                  ['psn', 'Poison'],
-                  ['tox', 'Toxic'],
-                ].map(([v, n]) => (
-                  <option value={v} key={v}>
-                    {n}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <Num
-              label="Active turns"
-              value={Math.max(p.active_turns ?? 1, minActiveTurns)}
-              min={minActiveTurns}
-              max={65535}
-              onChange={(v) => patch({ active_turns: v })}
-            />
-          </div>
-          <details>
-            <summary>Advanced state · stages & PP</summary>
-            <div className="form-grid pad-top">
-              <Num
-                label="Sleep / freeze turns"
-                value={p.status_turns || 0}
-                max={7}
-                onChange={(v) => patch({ status_turns: v })}
-              />
-              <Num
-                label="Toxic stage"
-                value={p.toxic_stage || 0}
-                max={15}
-                onChange={(v) => patch({ toxic_stage: v })}
-              />
-            </div>
-            <div className="form-grid">
-              {boostNames.map((name, i) => (
+          {!draft && (
+            <>
+              <h3>Battle state</h3>
+              <div className="form-grid">
                 <Num
-                  key={name}
-                  label={`${name} stage`}
-                  value={p.boosts?.[i] ?? entryBoosts[i]}
-                  min={-6}
-                  max={6}
-                  onChange={(v) => {
-                    const b = p.boosts ? [...p.boosts] : [...entryBoosts];
-                    b[i] = v;
-                    patch({ boosts: b });
-                  }}
+                  label="Current HP"
+                  value={p.hp ?? stats[0] ?? 0}
+                  max={stats[0] || 65535}
+                  onChange={(hp) => patch({ hp })}
                 />
-              ))}
-            </div>
-            <div className="form-grid">
-              {p.moves.map((name, i) => {
-                const m = moves.find((m) => m.id === id(name));
-                const max = m?.max_pp || m?.pp || 99;
-                return (
+                <Num
+                  label="HP percent"
+                  value={stats[0] ? Math.round((100 * (p.hp ?? stats[0])) / stats[0]) : 100}
+                  max={100}
+                  onChange={(v) => patch({ hp: Math.round(((stats[0] || 1) * v) / 100) })}
+                />
+                <label>
+                  Status
+                  <select
+                    aria-label="Status"
+                    value={p.status || ''}
+                    onChange={(e) => patch({ status: e.target.value || null })}
+                  >
+                    <option value="">Healthy</option>
+                    {[
+                      ['brn', 'Burn'],
+                      ['par', 'Paralysis'],
+                      ['slp', 'Sleep'],
+                      ['frz', 'Freeze'],
+                      ['psn', 'Poison'],
+                      ['tox', 'Toxic'],
+                    ].map(([v, n]) => (
+                      <option value={v} key={v}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <Num
+                  label="Active turns"
+                  value={Math.max(p.active_turns ?? 1, minActiveTurns)}
+                  min={minActiveTurns}
+                  max={65535}
+                  onChange={(v) => patch({ active_turns: v })}
+                />
+              </div>
+              <details>
+                <summary>Advanced state · stages & PP</summary>
+                <div className="form-grid pad-top">
                   <Num
-                    key={i}
-                    label={`${name} PP`}
-                    value={p.pp?.[i] ?? max}
-                    max={max}
-                    onChange={(v) => {
-                      const pp = p.pp
-                        ? [...p.pp]
-                        : p.moves.map((n) => {
-                            const m = moves.find((m) => m.id === id(n));
-                            return m?.max_pp || m?.pp || 0;
-                          });
-                      pp[i] = v;
-                      patch({ pp });
-                    }}
+                    label="Sleep / freeze turns"
+                    value={p.status_turns || 0}
+                    max={7}
+                    onChange={(v) => patch({ status_turns: v })}
                   />
-                );
-              })}
-            </div>
-            <p className="muted">
-              Set HP to 0 for a fainted slot. Mega Evolution and item consumption are preserved when
-              advancing turns. To start Mega Evolved, advance a legal Mega action; arbitrary
-              volatiles and consumed-item snapshots are not editable here.
-            </p>
-          </details>
+                  <Num
+                    label="Toxic stage"
+                    value={p.toxic_stage || 0}
+                    max={15}
+                    onChange={(v) => patch({ toxic_stage: v })}
+                  />
+                </div>
+                <div className="form-grid">
+                  {boostNames.map((name, i) => (
+                    <Num
+                      key={name}
+                      label={`${name} stage`}
+                      value={p.boosts?.[i] ?? entryBoosts[i]}
+                      min={-6}
+                      max={6}
+                      onChange={(v) => {
+                        const b = p.boosts ? [...p.boosts] : [...entryBoosts];
+                        b[i] = v;
+                        patch({ boosts: b });
+                      }}
+                    />
+                  ))}
+                </div>
+                <div className="form-grid">
+                  {p.moves.map((name, i) => {
+                    const m = moves.find((m) => m.id === id(name));
+                    const max = m?.max_pp || m?.pp || 99;
+                    return (
+                      <Num
+                        key={i}
+                        label={`${name} PP`}
+                        value={p.pp?.[i] ?? max}
+                        max={max}
+                        onChange={(v) => {
+                          const pp = p.pp
+                            ? [...p.pp]
+                            : p.moves.map((n) => {
+                                const m = moves.find((m) => m.id === id(n));
+                                return m?.max_pp || m?.pp || 0;
+                              });
+                          pp[i] = v;
+                          patch({ pp });
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+                <p className="muted">
+                  Set HP to 0 for a fainted slot. Mega Evolution and item consumption are preserved
+                  when advancing turns. To start Mega Evolved, advance a legal Mega action;
+                  arbitrary volatiles and consumed-item snapshots are not editable here.
+                </p>
+              </details>
+            </>
+          )}
           {sp.usage && (
             <details>
               <summary>Observed ladder spreads · {cat.provenance.usage.month}</summary>
@@ -557,9 +569,11 @@ export default function Editor({
           )}
         </div>
         <footer>
-          <button className="subtle danger" onClick={onRemove}>
-            <Trash2 size={15} /> Empty slot
-          </button>
+          {onRemove && (
+            <button className="subtle danger" onClick={onRemove}>
+              <Trash2 size={15} /> Empty slot
+            </button>
+          )}
           <button
             className="subtle"
             onClick={() => {

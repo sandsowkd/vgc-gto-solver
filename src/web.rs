@@ -4,7 +4,9 @@ use crate::{
     battle::{Pokemon, Position},
     control::{Control, Progress},
     data,
-    search::{self, ReserveRoot, SearchConfig, SearchResult},
+    search::{
+        self, ReserveRoot, SamplingMode, SearchConfig, SearchResult, provisional::Checkpoint,
+    },
 };
 use axum::{
     Json, Router,
@@ -29,6 +31,7 @@ use std::{
 };
 use tower_http::services::{ServeDir, ServeFile};
 
+mod draft;
 mod manual;
 
 type ApiResult<T> = Result<Json<T>, ApiError>;
@@ -384,6 +387,8 @@ async fn advance(Json(mut r): Json<Advance>) -> ApiResult<Value> {
 struct Solve {
     board: Board,
     config: SearchConfig,
+    #[serde(default)]
+    anytime: bool,
 }
 async fn prepare_solve(
     app: &App,
@@ -436,7 +441,11 @@ async fn prepare_solve(
             b.log_enabled = false;
             b.log.clear();
         }
-        Ok(SolvePosition { root, reserves })
+        Ok(SolvePosition {
+            root,
+            reserves,
+            anytime: r.anytime,
+        })
     })
     .await
     .map_err(|e| e.to_string())??;
@@ -446,13 +455,20 @@ async fn prepare_solve(
 struct SolvePosition {
     root: Battle,
     reserves: Vec<ReserveRoot>,
+    anytime: bool,
 }
 
 fn run_solve(
     position: &SolvePosition,
     c: &SearchConfig,
     control: &Control,
+    checkpoint: Option<&dyn Fn(Checkpoint)>,
 ) -> crate::Result<SearchResult> {
+    let mode = if position.anytime {
+        SamplingMode::Breadth(checkpoint)
+    } else {
+        SamplingMode::Full
+    };
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
         search::solve_roots(
             &position.root,
@@ -460,6 +476,7 @@ fn run_solve(
             c,
             Instant::now(),
             Some(control),
+            mode,
         )
     }))
     .unwrap_or_else(|_| Err("Simulator failed for this position".into()));
@@ -481,6 +498,7 @@ enum SolveEvent<'a> {
     Result(&'a SearchResult),
     Error(&'a str),
     Progress(Progress),
+    Checkpoint(&'a Checkpoint),
 }
 
 fn encode_solve_event(event: SolveEvent<'_>) -> Bytes {
@@ -494,13 +512,21 @@ async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Re
     let (battle, config, permit) = prepare_solve(&app, r).await?;
     let control = Arc::new(Control::default());
     let guard = CancelOnDrop(control.clone());
+    let (sender, checkpoints) = tokio::sync::mpsc::channel(1);
     let task = tokio::task::spawn_blocking(move || {
         let _permit = permit;
-        run_solve(&battle, &config, &control)
+        run_solve(
+            &battle,
+            &config,
+            &control,
+            Some(&|checkpoint| {
+                let _ = sender.try_send(checkpoint);
+            }),
+        )
     });
     let ticks = tokio::time::interval(Duration::from_millis(300));
-    let events = stream::unfold(Some((guard, task, ticks)), |state| async {
-        let (guard, mut task, mut ticks) = state?;
+    let events = stream::unfold(Some((guard, task, ticks, checkpoints)), |state| async {
+        let (guard, mut task, mut ticks, mut checkpoints) = state?;
         let (bytes, next) = tokio::select! {
             result = &mut task => {
                 let bytes = match result {
@@ -510,9 +536,13 @@ async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Re
                 };
                 (bytes, None)
             }
+            Some(checkpoint) = checkpoints.recv() => {
+                let bytes = encode_solve_event(SolveEvent::Checkpoint(&checkpoint));
+                (bytes, Some((guard, task, ticks, checkpoints)))
+            }
             _ = ticks.tick() => {
                 let bytes = encode_solve_event(SolveEvent::Progress(guard.0.snapshot()));
-                (bytes, Some((guard, task, ticks)))
+                (bytes, Some((guard, task, ticks, checkpoints)))
             }
         };
         Some((Ok::<_, std::convert::Infallible>(bytes), next))
@@ -549,7 +579,7 @@ async fn solve(State(app): State<App>, Json(r): Json<Solve>) -> ApiResult<Value>
     }
     tokio::task::spawn_blocking(move || {
         let _permit = permit;
-        let result = run_solve(&b, &c, &job.control);
+        let result = run_solve(&b, &c, &job.control, None);
         *job.result.lock().expect("result") = Some(result);
     });
     Ok(Json(json!({"id":id})))
@@ -675,6 +705,7 @@ pub fn api_router(include_local_jobs: bool) -> crate::Result<Router> {
         .route("/api/advance", post(advance))
         .route("/api/advance-manual", post(manual::advance))
         .route("/api/solve-stream", post(solve_stream))
+        .route("/api/draft", post(draft::solve))
         .route("/api/import", post(paste));
     if include_local_jobs {
         router = router
@@ -691,9 +722,11 @@ pub fn api_router(include_local_jobs: bool) -> crate::Result<Router> {
 }
 
 pub async fn serve() -> crate::Result<()> {
-    let router = api_router(true)?.fallback_service(
-        ServeDir::new("web/dist").not_found_service(ServeFile::new("web/dist/index.html")),
-    );
+    let router = api_router(true)?
+        .route_service("/vgc-draft", ServeFile::new("web/dist/draft.html"))
+        .fallback_service(
+            ServeDir::new("web/dist").not_found_service(ServeFile::new("web/dist/index.html")),
+        );
     let bind = std::env::var("VGC_BIND").unwrap_or_else(|_| "127.0.0.1:8787".into());
     let listener = tokio::net::TcpListener::bind(&bind)
         .await
@@ -742,8 +775,15 @@ mod tests {
             },
             ..Default::default()
         };
-        let result =
-            search::solve_roots(&roots[0].battle, &roots, &config, Instant::now(), None).unwrap();
+        let result = search::solve_roots(
+            &roots[0].battle,
+            &roots,
+            &config,
+            Instant::now(),
+            None,
+            SamplingMode::Full,
+        )
+        .unwrap();
         let summary = result.reserves.unwrap();
         assert!(result.matrix.coverage_complete);
         assert_eq!(

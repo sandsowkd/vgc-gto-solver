@@ -1,4 +1,4 @@
-import type { Board, Config, Progress, SearchResult } from './types';
+import type { Board, Checkpoint, Config, Progress, SearchResult } from './types';
 
 export async function api<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
   const r = await fetch(`${import.meta.env.BASE_URL}api/${path}`, {
@@ -19,9 +19,10 @@ export async function api<T>(path: string, body?: unknown, signal?: AbortSignal)
 }
 
 export async function solveStream(
-  body: { board: Board; config: Config },
+  body: { board: Board; config: Config; anytime?: boolean },
   signal: AbortSignal,
   onProgress: (progress: Progress) => void,
+  onCheckpoint?: (checkpoint: Checkpoint) => void,
 ): Promise<SearchResult> {
   const response = await fetch(`${import.meta.env.BASE_URL}api/solve-stream`, {
     method: 'POST',
@@ -59,12 +60,14 @@ export async function solveStream(
         if (!record.startsWith('data: ')) continue;
         const event = JSON.parse(record.slice(6)) as {
           progress?: Progress;
+          checkpoint?: Checkpoint;
           result?: SearchResult;
           error?: string;
         };
         if (event.error) throw new Error(event.error);
         if (event.result) return event.result;
         if (event.progress) onProgress(event.progress);
+        if (event.checkpoint) onCheckpoint?.(event.checkpoint);
       }
       const fragment = trailingNewline ? tail.slice(0, -1) : tail;
       if (fragment) fragments.push(fragment);

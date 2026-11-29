@@ -23,9 +23,13 @@ npm run dev
 
 Open **http://127.0.0.1:5173**. The first launch compiles the release-mode Rust backend.
 Click a Pokémon to edit its set or mark a starting Mega form and Protect streak. Set remaining
-field and side-condition turns directly on the board. Press **Solve position** for the first
-complete sampling pass and a strategy estimate, with a 30-second timeout.
+field and side-condition turns directly on the board. **Solve position** samples
+across every enabled reserve pair and streams a provisional strategy while it
+expands the comparison. The default timeout is 30 seconds. Adjust it in the
+advanced settings beside the Field card.
 Use **Turn explorer** to advance real engine actions with seeded or manually selected outcomes.
+**VGC Draft** compares bring-four and lead-two options for two six-Pokémon rosters.
+Open [jeremyhua.ng/vgc-draft](https://jeremyhua.ng/vgc-draft) or the same path in local development.
 
 The local snapshot includes 293 base species/forms and 565 validated published/suggested
 presets, attributed VGCPastes sources, and October 2026 Smogon Regulation M-C usage. Art loads

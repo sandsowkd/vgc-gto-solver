@@ -167,7 +167,24 @@ export type ReserveLineup = {
   first_action: number;
   action_count: number;
 };
+export type Coverage = {
+  sampled_pairs: number;
+  total_pairs: number;
+  samples: number;
+  censored_rollouts: number;
+  groups: { sampled_pairs: number; total_pairs: number }[];
+};
+export type Provisional = {
+  actions: [Action[], Action[]];
+  solution: Solution;
+  lineups: ReserveLineup[];
+  worst_case: [number[], number[]];
+  outcomes: [number, number, number];
+};
+export type Checkpoint = { provisional: Provisional; coverage: Coverage };
 export type SearchResult = {
+  coverage?: Coverage;
+  provisional?: Provisional;
   reserves?: {
     lineups: ReserveLineup[];
     covered_pairs: number;
@@ -211,6 +228,8 @@ export type Progress = {
   samples: number;
   iterations: number;
   nash_gap: number | null;
+  groups?: Coverage['groups'];
+  censored_rollouts?: number;
 };
 export const id = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 export const pct = (v: number, d = 1) => `${(v * 100).toFixed(d)}%`;

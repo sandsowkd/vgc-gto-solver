@@ -2,12 +2,22 @@
 use crate::{
     actions::{self, ActionDescription},
     battle::Position,
-    matrix::{self, Estimate, SamplingConfig},
+    matrix::{self, Estimate, SamplingConfig, breadth},
+    policy, rollout,
     solver::{self, ColumnGroup, Solution, SolverConfig},
 };
 use ninjask::Battle;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, Instant};
+
+pub(crate) mod provisional;
+use provisional::{Checkpoint, Provisional};
+
+#[derive(Clone, Copy)]
+pub(crate) enum SamplingMode<'a> {
+    Full,
+    Breadth(Option<&'a dyn Fn(Checkpoint)>),
+}
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -45,6 +55,10 @@ pub struct SearchResult {
     pub runtime: Runtime,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub reserves: Option<ReserveResult>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub coverage: Option<breadth::Coverage>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub provisional: Option<Provisional>,
 }
 
 pub(crate) struct ReserveRoot {
@@ -86,7 +100,7 @@ pub fn solve_battle(
     start: Instant,
     control: Option<&crate::control::Control>,
 ) -> crate::Result<SearchResult> {
-    solve_roots(root, &[], config, start, control)
+    solve_roots(root, &[], config, start, control, SamplingMode::Full)
 }
 
 pub(crate) fn solve_roots(
@@ -95,6 +109,7 @@ pub(crate) fn solve_roots(
     config: &SearchConfig,
     start: Instant,
     control: Option<&crate::control::Control>,
+    mode: SamplingMode<'_>,
 ) -> crate::Result<SearchResult> {
     if let Some(c) = control {
         c.check()?;
@@ -152,15 +167,115 @@ pub(crate) fn solve_roots(
             });
         }
     }
+    let plan = match mode {
+        SamplingMode::Full => None,
+        SamplingMode::Breadth(_) => Some(breadth::Plan {
+            rows: policy::sample_order(root, 0, &rows, config.sampling.seed),
+            groups: groups
+                .iter()
+                .enumerate()
+                .map(|(i, group)| {
+                    let battle = reserves.get(i).map_or(root, |r| &r.battle);
+                    policy::sample_order(
+                        battle,
+                        1,
+                        &columns[group.columns.clone()],
+                        config.sampling.seed,
+                    )
+                    .into_iter()
+                    .map(|index| group.columns.start + index)
+                    .collect()
+                })
+                .collect(),
+        }),
+    };
     let enumeration = t.elapsed();
-    let deadline = config
-        .budget_ms
-        .and_then(|b| start.checked_add(Duration::from_millis(b)));
-    let sampling_deadline = config
-        .budget_ms
-        .and_then(|b| start.checked_add(Duration::from_secs_f64(b as f64 * 0.0009)));
+    let deadline = config.budget_ms.and_then(|b| {
+        // Leave time to encode and deliver the selected result after the numerical solve.
+        let delivery = if plan.is_some() {
+            (b / 32).clamp(80, 1_250).min(b / 4)
+        } else {
+            0
+        };
+        start.checked_add(Duration::from_millis(b - delivery))
+    });
+    let sampling_deadline = config.budget_ms.and_then(|b| {
+        let reserve = (b / 12).clamp(150, 2_400).min(b / 2);
+        start.checked_add(if plan.is_some() {
+            Duration::from_millis(b - reserve)
+        } else {
+            Duration::from_secs_f64(b as f64 * 0.0009)
+        })
+    });
     let t = Instant::now();
-    let mut estimate = if reserves.is_empty() {
+    let mut coverage = None;
+    let mut subgame = None;
+    let mut checkpoint_result = None;
+    let battles: Vec<&Battle> = reserves
+        .iter()
+        .zip(&groups)
+        .flat_map(|(scenario, group)| std::iter::repeat_n(&scenario.battle, group.columns.len()))
+        .collect();
+    let pair = |i: usize, j: usize| {
+        (
+            battles.get(j).copied().unwrap_or(root),
+            [rows[i].clone(), columns[j].clone()],
+        )
+    };
+    let context = provisional::Context {
+        descriptions: &descriptions,
+        lineups: &lineups,
+        config,
+    };
+    let mut estimate = if let Some(plan) = &plan {
+        let (estimate, samples, completed) = breadth::sample(
+            plan,
+            &config.sampling,
+            sampling_deadline,
+            control,
+            |i, j, seed| {
+                let (b, first) = pair(i, j);
+                rollout::play_controlled(
+                    b,
+                    Some(first),
+                    config.sampling.policies,
+                    seed,
+                    config.sampling.max_turns,
+                    sampling_deadline,
+                    control,
+                )
+            },
+            |sampled| {
+                if let SamplingMode::Breadth(Some(emit)) = mode
+                    && let Some(subgame) = sampled.subgame()
+                {
+                    let checkpoint_deadline = Some(deadline.map_or_else(
+                        || Instant::now() + Duration::from_millis(100),
+                        |d| d.min(Instant::now() + Duration::from_millis(100)),
+                    ));
+                    let pairs =
+                        subgame.rows.len() * subgame.groups.iter().map(Vec::len).sum::<usize>();
+                    if checkpoint_result
+                        .as_ref()
+                        .is_none_or(|old: &Provisional| old.pairs() < pairs)
+                    {
+                        let provisional =
+                            context
+                                .build(&subgame, checkpoint_deadline, |r, c| sampled.cell(r, c))?;
+                        emit(Checkpoint {
+                            provisional: provisional.clone(),
+                            coverage: sampled.coverage(),
+                        });
+                        checkpoint_result = Some(provisional);
+                    }
+                }
+                Ok(())
+            },
+        )?;
+        coverage = Some(samples);
+        subgame = completed;
+        estimate
+    } else if reserves.is_empty() {
         matrix::estimate_controlled(
             root,
             &[rows, columns],
@@ -169,20 +284,13 @@ pub(crate) fn solve_roots(
             control,
         )?
     } else {
-        let battles: Vec<&Battle> = reserves
-            .iter()
-            .zip(&groups)
-            .flat_map(|(scenario, group)| {
-                std::iter::repeat_n(&scenario.battle, group.columns.len())
-            })
-            .collect();
         matrix::estimate_pairs(
             rows.len(),
             columns.len(),
             &config.sampling,
             sampling_deadline,
             control,
-            |i, j| (battles[j], [rows[i].clone(), columns[j].clone()]),
+            pair,
         )?
     };
     let sampling = t.elapsed();
@@ -196,6 +304,17 @@ pub(crate) fn solve_roots(
         .as_ref()
         .map(|a| solver::solve_grouped(a, &groups, &config.solver, deadline, control))
         .transpose()?;
+    let mut provisional = None;
+    if solution.is_none()
+        && let Some(subgame) = &subgame
+    {
+        let built = context.build(subgame, deadline, |r, c| &estimate.cells[r][c])?;
+        provisional = checkpoint_result
+            .filter(|p| p.pairs() > built.pairs())
+            .or(Some(built));
+    } else if solution.is_none() {
+        provisional = checkpoint_result;
+    }
     let solving = t.elapsed();
     let mut interval = None;
     let mut upper_gap = None;
@@ -248,12 +367,17 @@ pub(crate) fn solve_roots(
         worst_case = Some([left, right]);
     }
     let reserve_result = (!reserves.is_empty()).then(|| {
-        let covered_pairs = estimate
-            .cells
-            .iter()
-            .flatten()
-            .filter(|c| c.samples > 0)
-            .count();
+        let covered_pairs = coverage.as_ref().map_or_else(
+            || {
+                estimate
+                    .cells
+                    .iter()
+                    .flatten()
+                    .filter(|c| c.samples > 0)
+                    .count()
+            },
+            |c| c.sampled_pairs,
+        );
         estimate.cells.clear();
         estimate.payoff = None;
         ReserveResult {
@@ -263,12 +387,20 @@ pub(crate) fn solve_roots(
             outcomes: reserve_outcomes,
         }
     });
+    if coverage.is_some() && solution.is_none() {
+        estimate.cells.clear();
+        estimate.payoff = None;
+    }
     let mut warnings=vec!["Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium.".into()];
     if !estimate.coverage_complete {
-        warnings.push("Budget expired before every legal action pair had a completed sample. No mixed strategy is returned.".into());
+        warnings.push(if provisional.is_some() {
+            "The provisional strategy uses completed comparisons. Unchecked actions can change the recommendation.".into()
+        } else {
+            "Budget expired before every legal action pair had a completed sample. No full mixed strategy is returned.".into()
+        });
     }
     if estimate.truncations > 0 {
-        warnings.push("Some rollouts hit the turn/decision cap. They are censored, not draws. No point payoff matrix or mixed strategy is returned; inspect per-cell utility bounds.".into());
+        warnings.push("Some rollouts hit the turn/decision cap. They are censored, not draws. No point payoff matrix or mixed strategy is returned; the coverage report retains attempted comparisons.".into());
     }
     if !estimate.requested_samples_complete {
         warnings.push("Sampling stopped before the requested sample count. Fixed-work results are reproducible across thread counts; wall-clock results depend on scheduling.".into());
@@ -279,6 +411,6 @@ pub(crate) fn solve_roots(
     Ok(SearchResult {schema_version:1,simulator_commit:crate::data::SIMULATOR_COMMIT.into(),showdown_commit:crate::data::SHOWDOWN_COMMIT.into(),
         format:crate::data::FORMAT.into(),config:config.clone(),interpretation:"Expected terminal win/loss/draw utility (1/0/0.5) after a root action pair, then fixed continuation policies. Utility includes draw credit; it is not strictly win probability.".into(),
         actions:descriptions,matrix:estimate,solution,strategy_utility_interval:interval,nash_gap_upper_confidence_bound:upper_gap,warnings,
-        reserves:reserve_result,
+        reserves:reserve_result,coverage,provisional,
         runtime:Runtime {initialization_ms:ms(init),enumeration_ms:ms(enumeration),payoff_estimation_ms:ms(sampling),regret_minimization_ms:ms(solving),total_ms:ms(start.elapsed())}})
 }
