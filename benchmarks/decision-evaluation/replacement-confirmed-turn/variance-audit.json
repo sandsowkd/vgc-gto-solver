@@ -1,0 +1,69 @@
+{
+  "status": "complete",
+  "source_sha256": "0c2b7e0a0d5cbfa1681fe8e22d0edfe6291dd157850a1159256ab93d4dd36ac0",
+  "baseline": "replacement-entry-turn",
+  "candidate": "replacement-confirmed-turn",
+  "seed": 10863910306725281011,
+  "confidence": 0.95,
+  "method": "Two one-sided empirical Bernstein bounds on paired censoring endpoints, simultaneous across this report",
+  "method_reference": "https://arxiv.org/abs/0907.3740",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "opponent": "tactical",
+      "pairs": 8192,
+      "utility_change": 0.010498046875,
+      "censoring_endpoints": [
+        0.010498046875,
+        0.010498046875
+      ],
+      "hoeffding_interval_95": [
+        -0.023689980653144233,
+        0.04468607440314423
+      ],
+      "empirical_bernstein_interval_95": [
+        0.004722225378573365,
+        0.016273868371426636
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371860-greedy.json",
+      "fixture_sha256": "69ec7799d0a5b7218a3c855182008b7df1468e85eac71fdedae6a8423c493ddd",
+      "opponent": "tactical",
+      "pairs": 8192,
+      "utility_change": -6.103515625e-05,
+      "censoring_endpoints": [
+        -6.103515625e-05,
+        -6.103515625e-05
+      ],
+      "hoeffding_interval_95": [
+        -0.03424906268439423,
+        0.03412699237189423
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.003385599181562478,
+        0.003263528869062478
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "opponent": "tactical",
+      "pairs": 8192,
+      "utility_change": -0.0013427734375,
+      "censoring_endpoints": [
+        -0.0013427734375,
+        -0.0013427734375
+      ],
+      "hoeffding_interval_95": [
+        -0.03553080096564423,
+        0.03284525409064423
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.01032207871182271,
+        0.00763653183682271
+      ]
+    }
+  ]
+}

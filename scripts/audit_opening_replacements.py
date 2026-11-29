@@ -70,8 +70,12 @@ def main():
         require(len(records) == len(data["fixtures"]), "Duplicate reference fixture")
         references.append((digest, records))
     require(matches["matches"], "No matches to audit")
-    cells = sum(len(case["baseline"]["opening_replacements"]["choices"]) for case in matches["matches"])
-    log_confidence = math.log(2 * len(references) * cells / 0.05)
+    cells = 0
+    for case in matches["matches"]:
+        available = sum(case["fixture"] in records for _, records in references)
+        require(available, f"No terminal reference for {case['fixture']}")
+        cells += available * len(case["baseline"]["opening_replacements"]["choices"])
+    log_confidence = math.log(2 * cells / 0.05)
     report = {
         "match_sha256": matches_hash,
         "reference_sha256": [digest for digest, _ in references],
@@ -111,6 +115,8 @@ def main():
             "references": [],
         }
         for digest, records in references:
+            if fixture not in records:
+                continue
             sampling, means, intervals = reference_cells(records[fixture], case, player, choices, log_confidence)
             require(sampling["seed"] != matches["seed"], "Use an independent terminal reference seed")
             result["references"].append({

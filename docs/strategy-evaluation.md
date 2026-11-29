@@ -293,6 +293,45 @@ against Tactical. The advantage repeated on this matchup, with a substantial run
 cost and a need for further validation on other openings.
 [Raw pairs and both interval methods](../benchmarks/decision-evaluation/gengar-snow-confirmation/)
 
+### Terminal verification on disagreements
+
+`replacement-confirmed-turn` compares static and entry-plus-turn recommendations only
+when they disagree on an uncontested replacement. It plays both alternatives under
+two Greedy and two Tactical terminal trials, sharing battle seeds across alternatives
+and keeping simulation RNG separate from the benchmark game. It keeps the static
+choice on a score tie or if a verification rollout is capped. Other decisions retain
+the existing fallback. The frozen three-replay comparison used Tactical, 8,192 pairs
+and disjoint seed 10863910306725281011.
+
+| Replay | Opening utility change, Greedy reference | Opening utility change, Tactical reference | Whole-game change vs entry plus turn | Elapsed seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Snow 275451887 | +2.03 pp (+1.81 to +2.20) | +2.07 pp (+1.86 to +2.23) | +1.05 pp | 11.78 → 12.47 |
+| Rain–sand 1389371860 | −0.004 pp (−0.005 to −0.004) | −0.012 pp (−0.012 to −0.011) | −0.006 pp | 5.04 → 16.86 |
+| Gengar–sand 1389371874 | −3.68 pp (−6.59 to −0.77) | −0.03 pp (−2.94 to +2.89) | −0.13 pp | 5.76 → 18.60 |
+
+Opening intervals cover the archived terminal samples and condition on the recorded
+choice mixes. All whole-game Hoeffding intervals included zero. The supplementary
+empirical Bernstein interval excluded zero only on Snow (+0.47 to +1.63). All 98,304
+match games and 114,296 internal verification rollouts resolved. The Snow correction
+and the held-out opening regression motivate testing the tie rule before full-opening
+comparisons. [Frozen games and terminal audits](../benchmarks/decision-evaluation/replacement-confirmed-turn/)
+
+The tie-only follow-up, `replacement-veto-turn`, used the same opponent, pair seeds
+and four terminal trials per action. It retained entry plus turn on tied samples and
+used the prior fallback for caps. The held-out Gengar–sand opening improved 2.81
+points over strict confirmation on the Greedy reference (95% interval +0.59 to +5.04).
+The Tactical opening change was +0.02 (−2.21 to +2.25). Snow gave up about 0.08 points
+under both references and still kept 307 of the 320 changes made by strict confirmation.
+Rain–sand returned to the original opening choices exactly.
+
+Whole-game differences versus strict confirmation were −0.04, +0.006 and +0.18
+points across Snow, Rain–sand and Gengar–sand. All simultaneous Hoeffding and empirical
+Bernstein intervals included zero. Each arm resolved all 49,152 games. Strict
+confirmation used 114,296 verification rollouts and veto-only used 112,432, without
+caps. Elapsed times were 12.66 → 12.73 seconds on Snow, 18.58 → 17.93 on Rain–sand
+and 18.53 → 18.85 on Gengar–sand. Both variants stay experimental.
+[Matched ties, runtime and raw outcomes](../benchmarks/decision-evaluation/replacement-veto-turn/)
+
 ## Evidence for a whole-battle equilibrium
 
 Use `target/release/vgc-gto-solver exact-reference examples/two-hit-race.json --decisions 2` to check a tiny game with a known winner. The reference enumerates precise engine chance outcomes, then works backward through simultaneous decisions using lower and upper payoff matrices. It uses the existing matrix solver’s certified response bounds. A horizon, action-pair or chance-path cutoff leaves the affected value in `[0, 1]`. The report distinguishes those cutoffs and publishes a game-value interval. One decision in the two-hit fixture can only give `[0, 1]`. Two decisions resolve the battle in favor of the faster Pokémon.

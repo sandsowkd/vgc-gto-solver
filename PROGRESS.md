@@ -349,12 +349,32 @@ with both opponents. The confirmation took 37–40% longer than Greedy. All 131,
 games resolved. Keep entry plus turn experimental while testing the cost of wider
 use. Evidence is in `benchmarks/decision-evaluation/gengar-snow-confirmation/`.
 
-Next, test terminal verification only when entry plus turn and static scoring disagree.
-Use two matched terminal rollouts per action under Greedy and two under Tactical,
-sharing the two compared actions' battle seeds while separating probe and live game
-RNG. Begin with Snow replay `gengar-snow-275451887-greedy.json`, Sand replay
-`sand-1389371860-greedy.json`, and held-out Sand replay `sand-1389371874-greedy.json`.
-Compare with unrestricted entry plus turn against Tactical at seed
-10863910306725281011 with 8,192 pairs per replay and `--independent-of` the saved
-comparisons. Score the opening mixes against their archived terminal matrices. Test
-full published openings only if the replay result justifies the added computation.
+## Terminal verification on disagreements
+
+The experimental `replacement-confirmed-turn` uses four matched terminal trials per
+action when static scoring and entry plus turn disagree. It kept static scoring on
+ties or caps. On Snow, it removed all 320 selections of the weaker replacement and
+improved opening utility by 2.03 and 2.07 points on the independent Greedy and Tactical
+references. It preserved all but one of the 7,342 stronger Sand selections on the
+Rain–sand replay. On the held-out Gengar–sand replay, the Greedy reference opening
+utility fell 3.68 points and the Tactical interval included zero. All 98,304 match
+games and 114,296 internal rollouts resolved. The two Sand replays took over three
+times as long as unrestricted entry plus turn. Keep the candidate experimental.
+Evidence is in `benchmarks/decision-evaluation/replacement-confirmed-turn/`.
+
+## Veto rule for tied terminal samples
+
+`replacement-veto-turn` keeps entry plus turn on a tied terminal sample while using
+the same four trials, cap fallback and paired seeds. The held-out Gengar–sand opener
+recovered 2.81 utility points on the Greedy reference (95% interval +0.59 to +5.04).
+Its Tactical interval included zero. Snow gave back 0.08 points and kept 307 of the
+320 corrected choices relative to unrestricted entry plus turn. Rain–sand changed
+one choice. Whole-game intervals included zero on all three replays, and elapsed
+time remained close to strict confirmation. All 98,304 games and both arms' 226,728
+verification rollouts resolved. Retain both variants as experimental benchmark agents.
+Evidence is in `benchmarks/decision-evaluation/replacement-veto-turn/`.
+
+Next, test reusing the Greedy and Tactical feature cache and tie list allocations
+within a rollout. Clear their contents before each scoring decision and keep battle
+probes scoped to the original decision. Compare exact result hashes and fixed-work
+latency on Rain–sand, Gengar–snow, the saved knockout and Tactical control.

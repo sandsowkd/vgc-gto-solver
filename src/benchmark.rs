@@ -132,6 +132,16 @@ pub struct EntryProbeCounts {
     pub entry_only_separations: u64,
     #[serde(skip_serializing_if = "is_zero")]
     pub unique_static_decisions: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub terminal_disagreements: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub terminal_rollouts: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub terminal_censored: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub terminal_confirmed: u64,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub terminal_ties: u64,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -139,6 +149,12 @@ enum EntryHorizon {
     Entry,
     Turn,
     TurnOnMatchupTie,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ConfirmationRule {
+    RequireGain,
+    VetoLoss,
 }
 
 fn is_zero(count: &u64) -> bool {
@@ -156,6 +172,8 @@ pub enum Agent {
     ReplacementEntryTurn,
     ReplacementEntryOnly,
     ReplacementTieTurn,
+    ReplacementConfirmedTurn,
+    ReplacementVetoTurn,
     Solver,
 }
 
@@ -181,6 +199,12 @@ fn choose(
         }
         Agent::ReplacementTieTurn => {
             replacement_probe(b, side, rng, EntryHorizon::TurnOnMatchupTie, entry_probes)
+        }
+        Agent::ReplacementConfirmedTurn => {
+            replacement_confirmed_turn(b, side, rng, ConfirmationRule::RequireGain, entry_probes)
+        }
+        Agent::ReplacementVetoTurn => {
+            replacement_confirmed_turn(b, side, rng, ConfirmationRule::VetoLoss, entry_probes)
         }
         Agent::Solver => {
             let own = actions::legal(b, side);
@@ -370,6 +394,14 @@ fn best_static_replacements(
     tied
 }
 
+fn can_probe_replacement(battle: &Battle, side: usize) -> bool {
+    battle.request == RequestState::Switch
+        && battle.side_needs_choice(side)
+        && !battle.side_needs_choice(1 - side)
+        && battle.queue.is_empty()
+        && !battle.sides[side].revival.iter().any(|&revive| revive)
+}
+
 // Evaluate an uncontested entry, optionally followed by one engine-legal joint turn.
 fn replacement_probe(
     battle: &Battle,
@@ -378,12 +410,7 @@ fn replacement_probe(
     horizon: EntryHorizon,
     counts: &mut EntryProbeCounts,
 ) -> crate::Result<actions::JointAction> {
-    if battle.request != RequestState::Switch
-        || !battle.side_needs_choice(side)
-        || battle.side_needs_choice(1 - side)
-        || !battle.queue.is_empty()
-        || battle.sides[side].revival.iter().any(|&revive| revive)
-    {
+    if !can_probe_replacement(battle, side) {
         return replacement_matchup(battle, side, rng);
     }
     let legal = actions::legal(battle, side);
@@ -473,6 +500,56 @@ fn replacement_probe(
         }
     }
     Ok(legal[tied[tie_break.random(tied.len() as u32) as usize]].clone())
+}
+
+// Confirm a one-turn override with terminal utility on matched chance draws.
+fn replacement_confirmed_turn(
+    battle: &Battle,
+    side: usize,
+    rng: &mut Rng,
+    rule: ConfirmationRule,
+    counts: &mut EntryProbeCounts,
+) -> crate::Result<actions::JointAction> {
+    if !can_probe_replacement(battle, side) {
+        return replacement_matchup(battle, side, rng);
+    }
+    let mut shadow = rng.clone();
+    let static_choice = replacement_matchup(battle, side, &mut shadow)?;
+    let turn_choice = replacement_probe(battle, side, rng, EntryHorizon::Turn, counts)?;
+    if static_choice == turn_choice {
+        return Ok(static_choice);
+    }
+
+    counts.terminal_disagreements += 1;
+    let mut trials = Rng::new(rollout::mix(shadow.next_u64() ^ 0xab5c_b9d1_2e3f_4c77));
+    let mut totals = [0.0; 2];
+    for policy in [PolicyKind::Greedy, PolicyKind::Tactical] {
+        for _ in 0..2 {
+            let seed = trials.next_u64();
+            for (total, choice) in totals.iter_mut().zip([&static_choice, &turn_choice]) {
+                let mut first = [Vec::new(), Vec::new()];
+                first[side].clone_from(choice);
+                let trial = rollout::play(battle, Some(first), [policy; 2], seed, 64, None)?;
+                counts.terminal_rollouts += 1;
+                let Some(utility) = trial.utility else {
+                    counts.terminal_censored += 1;
+                    return Ok(static_choice.clone());
+                };
+                *total += if side == 0 { utility } else { 1.0 - utility };
+            }
+        }
+    }
+    if totals[1] > totals[0] {
+        counts.terminal_confirmed += 1;
+        return Ok(turn_choice);
+    }
+    if totals[1] == totals[0] {
+        counts.terminal_ties += 1;
+        if rule == ConfirmationRule::VetoLoss {
+            return Ok(turn_choice);
+        }
+    }
+    Ok(static_choice)
 }
 
 fn agent_game(

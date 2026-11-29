@@ -1,0 +1,82 @@
+{
+  "baseline_revision": "f0cc4a39ee56ca5c7cd6256d71296a5fb717ba6c",
+  "paired_against_sha256": "0c2b7e0a0d5cbfa1681fe8e22d0edfe6291dd157850a1159256ab93d4dd36ac0",
+  "trials_per_policy": 2,
+  "policies": [
+    "greedy",
+    "tactical"
+  ],
+  "seed": 10863910306725281011,
+  "pairs": 8192,
+  "opponent": "tactical",
+  "fixtures": [
+    {
+      "fixture": "benchmarks/decision-evaluation/published-replacements/positions/gengar-snow-275451887-greedy.json",
+      "sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642"
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/sand-knockouts/positions/sand-1389371860-greedy.json",
+      "sha256": "69ec7799d0a5b7218a3c855182008b7df1468e85eac71fdedae6a8423c493ddd"
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/gengar-sand-holdout/positions/sand-1389371874-greedy.json",
+      "sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028"
+    }
+  ],
+  "independent_of": [
+    {
+      "sha256": "c59f3b12c860d9d962b71621ff38b01274bd97bde1b261d7d28cc575c3373f43",
+      "batches": [
+        {
+          "seed": 1389371891,
+          "pairs": 16384
+        }
+      ]
+    },
+    {
+      "sha256": "9f73bcef04563777d78c2bd1620118da5372b6b5573456c47fd44e3fd8f7a4ab",
+      "batches": [
+        {
+          "seed": 16032759598261331037,
+          "pairs": 16384
+        }
+      ]
+    },
+    {
+      "sha256": "d40cf95107922df62776bf34aac890b3f09e5d61989fd2ecb41950a0eb51367f",
+      "batches": [
+        {
+          "seed": 6324738598970211076,
+          "pairs": 16384
+        }
+      ]
+    },
+    {
+      "sha256": "cd97ba275c68bd14bc6c09dba3b5b617b0210284d027c939007b6a8fd74b8261",
+      "batches": [
+        {
+          "seed": 981650319,
+          "pairs": 4096
+        }
+      ]
+    },
+    {
+      "sha256": "1a55ebdc1cac9c24669286e792645392abd52cab5580b134ccc3f8bfdd225cb9",
+      "batches": [
+        {
+          "seed": 981650320,
+          "pairs": 4096
+        }
+      ]
+    },
+    {
+      "sha256": "30b09e76e5c51a763070e1c49898a8b20f7fd5afaa9f1f0d3af7eb0d512232db",
+      "batches": [
+        {
+          "seed": 981650318,
+          "pairs": 4096
+        }
+      ]
+    }
+  ]
+}
