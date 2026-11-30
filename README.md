@@ -1,16 +1,41 @@
-# vgc-gto-solver
+# VGC GTO Solver
 
-A Rust research solver for restricted Pokémon Champions VGC endgames. It enumerates complete
-simultaneous joint actions, estimates expected **terminal battle utility** with full-game Monte
-Carlo rollouts, and solves the resulting constant-sum matrix using regret matching or RM+.
+A Pokémon Champions VGC position analyzer for finding endgame win conditions. Set up a battle,
+compare what both Pokémon can do together, and replay the turns that decide the game. The Rust
+engine simulates games from the current position and estimates a strategy for the next decision.
 
-**Current status:** an interactive React/TypeScript strategy workspace backed by native Rust,
-with an editable battle board, published presets, imports, asynchronous solving, joint strategies,
-weighted opponent reserve pairs and turn exploration. The CLI and research checks remain available. It does **not** solve the full extensive-form
-battle game or establish competitive playing strength. A small matrix Nash gap does not mean
-the sampled payoffs or continuation policies are accurate.
+[Open the solver](https://jeremyhua.ng/vgc) · [Open VGC Draft](https://jeremyhua.ng/vgc-draft)
 
-## Open the application
+## Ladder notes
+
+I reached **Master Ball 4 with a 13–1 record** while using the solver. That was one ladder run,
+and I found the solver less useful at higher ratings. If I have a good read on what an opponent
+is likely to do, an exploitative line is probably better. It would take many more ladder games
+to measure the difference, and positions with many possible replies can take too many simulations
+to evaluate reliably on the battle clock.
+
+I find it most useful late in a game, when there are only a few plausible replies and I need
+to find a direct win condition. Compare the move pairs that can still win, then use Turn Explorer
+to check the reply you’re most worried about.
+
+## What the results mean
+
+- **Current position.** The solver estimates an equilibrium for the current decision.
+  Fixed policies play the later turns. A small Nash gap describes the estimated payoff matrix.
+  The result carries no guarantee of optimal play across the whole battle.
+- **Time and coverage.** Early turns with many switches, targets, and possible reserve pairs
+  need more simulations. Under the time limit, a provisional result can omit legal actions
+  or change as more comparisons finish.
+- **Opponent assumptions.** Results depend on the sets, HP, field conditions, and reserve odds
+  you enter. For unknown reserves, the solver evaluates the candidate sets and pair weights you supply.
+
+## Use the app
+
+Enter the current board, including remaining HP and field turns, and click **Solve position**.
+Select a strategy row to load its moves in **Turn Explorer**, then test a reply with seeded
+or manual outcomes. Use **Back** to return to the prior decision and try another line.
+
+## Run locally
 
 Install [Rust/rustup](https://rustup.rs/) and Node 24 LTS. Then:
 
@@ -22,14 +47,9 @@ npm run dev
 ```
 
 Open **http://127.0.0.1:5173**. The first launch compiles the release-mode Rust backend.
-Click a Pokémon to edit its set or mark a starting Mega form and Protect streak. Set remaining
-field and side-condition turns directly on the board. **Solve position** samples
-across every enabled reserve pair and streams a provisional strategy while it
-expands the comparison. The default timeout is 30 seconds. Adjust it in the
-advanced settings beside the Field card.
-Use **Turn explorer** to advance real engine actions with seeded or manually selected outcomes.
-**VGC Draft** compares bring-four and lead-two options for two six-Pokémon rosters.
-Open [jeremyhua.ng/vgc-draft](https://jeremyhua.ng/vgc-draft) or the same path in local development.
+The solver defaults to 30 seconds. Adjust the timeout in the advanced settings beside the Field
+card. **VGC Draft** compares bring-four and lead-two options for two six-Pokémon rosters at
+`/vgc-draft`.
 
 The local snapshot includes 293 base species/forms and 565 validated published/suggested
 presets, attributed VGCPastes sources, and October 2026 Smogon Regulation M-C usage. Art loads
@@ -184,19 +204,18 @@ LP comparisons (maximum value error <0.001). See [benchmarks](docs/benchmarks.md
 throughput, budget failures, intervals and playing-strength results. The initial solver has
 **not** demonstrated an advantage over greedy on the small endgame evaluation suite.
 
-## Limitations and next work
+## Research and next work
 
-The solver uses pinned Reg M-C, perfect information, and up to four Pokémon per side. Ninjask owns
-battle mechanics. Seeded comparisons cover specific Showdown traces. Tactical policies are early
-heuristics with limited switch strategy. Large all-pair
-matrices are sample-hungry: 32 samples/cell gave unstable strategies and wide statistical bounds
-despite an estimated matrix gap near 0.001. No learned values, depth search or hidden-set modeling is included. The browser is a research
-interface; arbitrary replay-state edits require returning to setup.
+The solver uses Ninjask battle mechanics with pinned Reg M-C data and up to four Pokémon per side.
+Its follow-up policies are heuristics with limited switch strategy. On large matrices, 32 simulations
+per action pair produced wide statistical bounds and changing strategies even when the estimated
+matrix gap was near 0.001. The evaluation tracks rollout reliability and playing strength separately.
+See the [strategy evaluation framework](docs/strategy-evaluation.md).
 
 Start with [PROGRESS.md](PROGRESS.md), [ROADMAP.md](ROADMAP.md),
 [simulator research](docs/simulator-research.md) and [algorithms](docs/algorithms.md).
-The highest-value next step is reliable held-out strategy evaluation plus variance reduction/
-confidence-driven allocation, followed by stronger continuation policies.
+Next steps include held-out strategy evaluation, better allocation of simulations, and stronger
+follow-up policies.
 
 Dependency/data notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 The owner has not selected a blanket license for vgc-gto-solver's original source yet.
