@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   Check,
   Copy,
@@ -1100,6 +1101,17 @@ function Workspace({ cat }: { cat: Catalog }) {
     setConfig(c);
     setResult(null);
   }
+  const backButton = (
+    <button
+      type="button"
+      className="turn-back-button"
+      disabled={!locked || advanceBusy}
+      onClick={undoTurn}
+    >
+      <ArrowLeft size={14} />
+      Back
+    </button>
+  );
   return (
     <>
       <header className="app-header">
@@ -1714,10 +1726,12 @@ function Workspace({ cat }: { cat: Catalog }) {
             </div>
           ) : inspection?.ended ? (
             <div className="battle-ended">
-              {inspection.winner === null
-                ? 'Battle ended in a draw'
-                : `Player ${inspection.winner + 1} wins`}{' '}
-              · Undo or restart to explore another line.
+              <span>
+                {inspection.winner === null
+                  ? 'Battle ended in a draw'
+                  : `Player ${inspection.winner + 1} wins`}
+              </span>
+              {backButton}
             </div>
           ) : (
             <div className="turn-controls">
@@ -1793,15 +1807,19 @@ function Workspace({ cat }: { cat: Catalog }) {
                   disabled={advanceBusy || busy}
                 />
               )}
-              <button
-                className="advance-button"
-                disabled={!inspection || advanceBusy || busy || awaitingReplacement}
-                onClick={advance}
-              >
-                {advanceBusy ? <LoaderCircle size={15} className="spin" /> : <Swords size={15} />}
-                {replacement ? 'Send replacements' : 'Advance'}
-                <ArrowRight size={14} />
-              </button>
+              <div className="inline turn-navigation" role="group" aria-label="Turn navigation">
+                {backButton}
+                <button
+                  type="button"
+                  className="advance-button"
+                  disabled={!inspection || advanceBusy || busy || awaitingReplacement}
+                  onClick={advance}
+                >
+                  {advanceBusy ? <LoaderCircle size={15} className="spin" /> : <Swords size={15} />}
+                  {replacement ? 'Send replacements' : 'Advance'}
+                  <ArrowRight size={14} />
+                </button>
+              </div>
             </div>
           )}
           {!locked && (

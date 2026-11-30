@@ -1640,9 +1640,12 @@ main {
   align-self: center;
   font-size: 12px;
 }
-.advance-button {
+.advance-button,
+.turn-back-button {
   height: 35px;
   font-size: 11px;
+}
+.advance-button {
   background: #2f3f2b;
   color: #c6dda9;
   border-color: #4d6841;
@@ -1675,6 +1678,10 @@ main {
   overflow-wrap: anywhere;
 }
 .battle-ended {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   padding: 18px;
   background: #a6c67012;
   color: #c6dda9;
@@ -3014,16 +3021,16 @@ main {
 .turn-controls {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 128px 88px auto;
 }
-.turn-controls .advance-button {
-  justify-self: end;
-  align-self: end;
+.turn-navigation {
+  grid-column: -2 / -1;
+  justify-content: end;
 }
 @media (max-width: 760px) {
   .turn-controls {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .turn-controls .advance-button {
-    grid-column: 2;
+  .turn-navigation {
+    grid-column: 1 / -1;
   }
   .action-text .sprite {
     width: 19px;

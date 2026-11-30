@@ -785,3 +785,13 @@ Solver revision `62e2adf` is live at /vgc through site revision
 phone-sized browser flows verified roster recovery, seeded and manual undo,
 and forced replacement undo. The VGC Draft entry and assets loaded, and
 seven unrelated routes matched their previous responses.
+
+## Turn Explorer Back button
+
+Back sits beside Advance and Send replacements. It also appears after the
+battle ends. It restores the same prior decision, solution and turn inputs
+as the header’s Undo button.
+
+The frontend build, all 13 Playwright tests, Rust formatting and Clippy,
+all 41 Rust release tests, and the pinned Showdown comparison across 146
+states passed.

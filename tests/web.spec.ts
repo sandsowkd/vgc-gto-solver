@@ -131,7 +131,7 @@ test('four brought Pokémon switch, replace a knockout and replay on a phone', a
   await expect(
     page.getByRole('button', { name: 'Edit Player 1 Clefable', exact: true }),
   ).toBeVisible();
-  await page.getByRole('button', { name: 'Undo', exact: true }).click();
+  await explorer.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(confirm).toBeEnabled();
   await expect(clefable).toHaveAttribute('aria-pressed', 'true');
   await expect(results.getByText(/128 rollouts/)).toHaveCount(2);
@@ -425,7 +425,7 @@ test('manual outcomes replay Fake Out and a one-target Rock Slide miss', async (
   await expect(flinch).toBeVisible();
   await expect(miss).toBeVisible();
   await explorer.getByLabel('Turn outcomes').selectOption('seeded');
-  await explorer.getByRole('button', { name: 'Undo', exact: true }).click();
+  await explorer.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(results.locator('.value-summary')).toHaveText(summary, { useInnerText: true });
   expect(await results.locator('.strategy-row').allTextContents()).toEqual(strategies);
   await expect(explorer.getByLabel('Turn outcomes')).toHaveValue('manual');
@@ -453,26 +453,30 @@ test('manual outcomes replay Fake Out and a one-target Rock Slide miss', async (
   await expect(flinch).toHaveCount(0);
 });
 
-test('seeded undo restores the previous seed and actions', async ({ page }) => {
+test('turn Back restores the previous seed and actions', async ({ page }) => {
   await useSmallBoard(page);
   const explorer = page.getByRole('region', { name: 'Turn explorer' });
+  const navigation = explorer.getByRole('group', { name: 'Turn navigation' });
+  const back = navigation.getByRole('button', { name: 'Back', exact: true });
+  const advance = navigation.getByRole('button', { name: 'Advance', exact: true });
   const seed = explorer.getByLabel('Turn RNG seed');
   const slotA = explorer.getByLabel('Player 1 slot A action');
   const slotB = explorer.getByLabel('Player 1 slot B action');
+  await expect(back).toBeDisabled();
   await seed.fill('17');
   await slotA.selectOption('move 1 2');
   await slotB.selectOption('move 1 2, move 1');
-  await explorer.getByRole('button', { name: 'Advance', exact: true }).click();
-  const undo = explorer.getByRole('button', { name: 'Undo', exact: true });
-  await expect(undo).toBeEnabled();
+  await advance.click();
+  await expect(back).toBeEnabled();
   await seed.fill('77');
   await explorer.getByLabel('Turn outcomes').selectOption('manual');
-  await undo.click();
-  await expect(undo).toBeDisabled();
+  await back.click();
+  await expect(back).toBeDisabled();
   await expect(explorer.getByLabel('Turn outcomes')).toHaveValue('seeded');
   await expect(seed).toHaveValue('17');
   await expect(slotA).toHaveValue('move 1 2');
   await expect(slotB).toHaveValue('move 1 2, move 1');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
 test('short reserve solve covers all six lineups and survives a later transport timeout', async ({
