@@ -74,7 +74,7 @@ rollouts per matchup. The 30-second budget prioritizes breadth, and the displaye
 mix and worst case use the evaluated lineups. Draft and the battle app share the
 same hosted API.
 
-A board is `{position: <explicit-teams Position>, history: [{choices: [p1, p2], seed}]}`. History replays from its original setup with the native RNG reset to each recorded decision seed. This preserves hidden engine counters/volatiles without treating the state projection as a lossless save. Undo drops a decision and restart clears history. Battle end is inspectable. A forced replacement can pause within a turn, and a waiting side sends an empty choice. The solver models that side with one no-op action. The UI uses engine choice strings and labels the incoming reserve, move targets and Mega choices. At a replacement request, Turn explorer shows legal send-in choices as
+A board is `{position: <explicit-teams Position>, history: [{choices: [p1, p2], seed}]}`. History replays from its original setup with the native RNG reset to each recorded decision seed. This preserves hidden engine counters/volatiles without treating the state projection as a lossless save. **Undo** rolls back one decision and restores the solution and turn inputs from before it in the current playthrough. You can edit the same manual outcomes or replay the same seeded turn. **Restart** in Turn explorer clears history for the same starting position. Battle end is inspectable. A forced replacement can pause within a turn, and a waiting side sends an empty choice. The solver models that side with one no-op action. The UI uses engine choice strings and labels the incoming reserve, move targets and Mega choices. At a replacement request, Turn explorer shows legal send-in choices as
 buttons. A player with multiple choices must pick one before continuing. The strategy rows
 load the selected joint choice and the opponent’s highest-frequency reply, then focus Turn
 explorer. For a replacement against a waiting opponent, the rows show per-choice rollout counts.
@@ -100,7 +100,7 @@ the strongest counter, averaged across reserve pairs for Player 1 when applicabl
 **EV change** compares the action's utility with the current player's mix in percentage
 points. The interpretation panel retains the sampling and numerical diagnostics.
 
-Browser storage keeps the active board and named saves. JSON download/upload and position links are available. Links contain the entire starting position and seeded history in the fragment (no server save); long histories should use JSON. Saves do not persist solve results.
+Browser storage keeps the active board, named saves, and Player 1's last complete four-Pokémon team. The top-right **Restart** begins a fresh battle with those sets in their original lead and reserve order. JSON download/upload and position links are available. Links contain the entire starting position and seeded history in the fragment (no server save). Use JSON for long histories. Solutions and editable manual outcome selections are kept in the current playthrough. Undo on reloaded or imported history restores the recorded actions and replay seed.
 
 ## Unknown reserves and manual turns
 

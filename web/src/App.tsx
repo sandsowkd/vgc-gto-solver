@@ -34,6 +34,7 @@ import {
   type Config,
   type Field,
   type Inspection,
+  type ManualOutcomes,
   type MonView,
   type Pokemon,
   type Progress,
@@ -43,7 +44,7 @@ import {
 } from './types';
 import { ItemIcon, Modal, Num, Sprite, TypeBadge } from './ui';
 import Editor, { startingSet } from './Editor';
-import Results from './Results';
+import Results, { retainResult, type ResultView } from './Results';
 import TurnOutcomes, { formatTurnAction } from './turnOutcomes';
 import UnknownReserveDialog from './UnknownReserves';
 import { exportTeam, importTeam } from './imports';
@@ -67,6 +68,42 @@ const defaultConfig: Config = {
   solver: { iterations: 50000, tolerance: 0.001, algorithm: 'alternating_rm_plus' },
 };
 const storageKey = 'vgc-gto-solver.workspace.v2';
+const lastFourKey = 'vgc-gto-solver.last-player-one-four.v1';
+function startingTeam(team: Pokemon[]): Pokemon[] {
+  return team.map(({ species, ability, item, moves, nature, points }) => ({
+    species,
+    ability,
+    item,
+    moves,
+    nature,
+    points,
+  }));
+}
+function validTeam(team: Pokemon[], cat: Catalog) {
+  return (
+    Array.isArray(team) &&
+    team.length <= 4 &&
+    team.every(
+      (p) =>
+        p &&
+        cat.species.some((s) => s.id === id(p.species || '')) &&
+        typeof p.ability === 'string' &&
+        Array.isArray(p.moves) &&
+        p.moves.every((m) => typeof m === 'string') &&
+        Array.isArray(p.points) &&
+        p.points.length === 6 &&
+        p.points.every((v) => Number.isFinite(v)),
+    )
+  );
+}
+function loadLastFour(cat: Catalog): Pokemon[] | null {
+  try {
+    const team = JSON.parse(localStorage.getItem(lastFourKey) ?? 'null');
+    return validTeam(team, cat) && team.length === 4 ? startingTeam(team) : null;
+  } catch {
+    return null;
+  }
+}
 function example(cat: Catalog): Board {
   const pick = (name: string) =>
     startingSet(
@@ -123,21 +160,7 @@ function loadInitial(cat: Catalog): Board {
     )
       return example(cat);
     const teams = unknown ? [...b.position.teams, unknown.candidates] : b.position.teams;
-    for (const team of teams) {
-      if (!Array.isArray(team) || team.length > 4) return example(cat);
-      for (const p of team)
-        if (
-          !p ||
-          !cat.species.some((s) => s.id === id(p.species || '')) ||
-          typeof p.ability !== 'string' ||
-          !Array.isArray(p.moves) ||
-          p.moves.some((m) => typeof m !== 'string') ||
-          !Array.isArray(p.points) ||
-          p.points.length !== 6 ||
-          p.points.some((v) => !Number.isFinite(v))
-        )
-          return example(cat);
-    }
+    if (!teams.every((team) => validTeam(team, cat))) return example(cat);
     return normalizeBoard(b);
   } catch {
     return example(cat);
@@ -655,6 +678,35 @@ function checkpointResult(checkpoint: Checkpoint, config: Config): SearchResult 
   };
 }
 
+type TurnDraft = {
+  choices: [string, string];
+  seed: number;
+  manual: boolean;
+  outcomes: ManualOutcomes;
+};
+type UndoFrame = {
+  inspection: Inspection;
+  result: ResultView | null;
+  draft: TurnDraft;
+};
+type BoardTransition = {
+  inspection?: Inspection;
+  result?: ResultView | null;
+  draft?: TurnDraft;
+  choices?: [string, string];
+};
+function legalChoices(view: Inspection, preferred?: [string, string]): [string, string] {
+  const choose = (side: number) => {
+    const actions = view.actions[side];
+    const requested = preferred?.[side];
+    if (requested !== undefined && actions.some((action) => action.choice === requested))
+      return requested;
+    return view.state.requestState === 'switch' && actions.length > 1
+      ? ''
+      : (actions[0]?.choice ?? '');
+  };
+  return [choose(0), choose(1)];
+}
 function Workspace({ cat }: { cat: Catalog }) {
   const [board, setBoard] = useState<Board>(() => loadInitial(cat)),
     [inspection, setInspection] = useState<Inspection | null>(null),
@@ -665,7 +717,7 @@ function Workspace({ cat }: { cat: Catalog }) {
     [importSide, setImportSide] = useState<number | null>(null),
     [modal, setModal] = useState(''),
     [config, setConfig] = useState<Config>(defaultConfig),
-    [result, setResult] = useState<SearchResult | null>(null),
+    [result, setResult] = useState<ResultView | null>(null),
     [busy, setBusy] = useState(false),
     [progress, setProgress] = useState<Progress | null>(null),
     [elapsed, setElapsed] = useState(0),
@@ -682,59 +734,92 @@ function Workspace({ cat }: { cat: Catalog }) {
   const version = useRef(0),
     solveRef = useRef<AbortController | null>(null),
     turnRef = useRef<HTMLElement>(null),
-    replayChoices = useRef<{ board: Board; choices: [string, string] } | null>(null);
+    pendingInspection = useRef<{ board: Board; ready: boolean; choices?: [string, string] } | null>(
+      null,
+    ),
+    undoFrames = useRef(new Map<number, UndoFrame>()),
+    lastFourTeam = useRef<Pokemon[] | null>(null);
   const notify = useCallback((s: string) => {
     setToast(s);
     setTimeout(() => setToast(''), 3500);
   }, []);
-  const change = useCallback((b: Board) => {
+  const applyBoard = useCallback((b: Board, next: BoardTransition = {}) => {
     version.current++;
     solveRef.current?.abort();
     solveRef.current = null;
+    const incoming = normalizeBoard(b);
+    const preferred = next.draft?.choices ?? next.choices;
+    pendingInspection.current = {
+      board: incoming,
+      ready: Boolean(next.inspection),
+      choices: preferred,
+    };
     setBusy(false);
-    setBoard(normalizeBoard(b));
-    setResult(null);
+    setBoard(incoming);
+    setInspection(next.inspection ?? null);
+    setInspectBusy(!next.inspection);
+    setChoices(next.inspection ? legalChoices(next.inspection, preferred) : ['', '']);
+    setResult(next.result ?? null);
     setProgress(null);
     setError('');
     setLineupChoice(null);
     setLineupActions(null);
-    setManualOutcomes(emptyOutcomes());
+    setManualOutcomes(next.draft?.outcomes ?? emptyOutcomes());
+    if (next.draft) {
+      setTurnSeed(next.draft.seed);
+      setManualMode(next.draft.manual);
+    }
   }, []);
+  const change = useCallback(
+    (b: Board, preferred?: [string, string]) => {
+      undoFrames.current.clear();
+      applyBoard(b, { choices: preferred });
+    },
+    [applyBoard],
+  );
   useEffect(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(board));
     } catch {
       notify('Browser storage is full; export this position to keep it.');
     }
+    function rememberTeam() {
+      if (board.position.teams[0].length !== 4) return;
+      const team = startingTeam(board.position.teams[0]);
+      const encoded = JSON.stringify(team);
+      if (encoded === JSON.stringify(lastFourTeam.current)) return;
+      lastFourTeam.current = team;
+      try {
+        localStorage.setItem(lastFourKey, encoded);
+      } catch {
+        // Restart can still reuse the team in this workspace.
+      }
+    }
+    const pending = pendingInspection.current;
+    if (pending?.board === board && pending.ready) {
+      rememberTeam();
+      return;
+    }
     const controller = new AbortController();
+    const isCurrent = () =>
+      !controller.signal.aborted &&
+      (!pendingInspection.current || pendingInspection.current.board === board);
     setInspectBusy(true);
-    setInspection(null);
     const timer = setTimeout(
       () =>
         api<Inspection>('inspect', board, controller.signal)
           .then((v) => {
+            if (!isCurrent()) return;
             setInspection(v);
+            setChoices(legalChoices(v, pending?.board === board ? pending.choices : undefined));
             setError('');
-            const initialChoice = (actions: Action[]) =>
-              v.state.requestState === 'switch' && actions.length > 1
-                ? ''
-                : (actions[0]?.choice ?? '');
-            const pending =
-              replayChoices.current?.board === board ? replayChoices.current.choices : null;
-            replayChoices.current = null;
-            function choose(side: number) {
-              const requested = pending?.[side];
-              return requested !== undefined && v.actions[side].some((a) => a.choice === requested)
-                ? requested
-                : initialChoice(v.actions[side]);
-            }
-            setChoices([choose(0), choose(1)]);
+            rememberTeam();
           })
           .catch((e) => {
-            if (e.name !== 'AbortError') setError(e.message);
+            if (isCurrent()) setError(e.message);
           })
           .finally(() => {
-            if (!controller.signal.aborted) setInspectBusy(false);
+            if (isCurrent()) setInspectBusy(false);
           }),
       60,
     );
@@ -882,10 +967,7 @@ function Workspace({ cat }: { cat: Catalog }) {
       ...reservePairs[lineupChoice].map((i) => unknown.candidates[i]),
     ];
     delete next.unknown_reserves;
-    if (lineupActions?.pair === lineupChoice) {
-      replayChoices.current = { board: next, choices: lineupActions.choices };
-    }
-    change(next);
+    change(next, lineupActions?.pair === lineupChoice ? lineupActions.choices : undefined);
   }
   const replacement = inspection?.state.requestState === 'switch';
   const awaitingReplacement =
@@ -951,6 +1033,7 @@ function Workspace({ cat }: { cat: Catalog }) {
     });
   }
   async function advance() {
+    if (!inspection || advanceBusy) return;
     const currentVersion = version.current;
     setAdvanceBusy(true);
     setError('');
@@ -971,7 +1054,12 @@ function Workspace({ cat }: { cat: Catalog }) {
       if (currentVersion !== version.current) return;
       const b = clone(board);
       b.history.push(step);
-      change(b);
+      undoFrames.current.set(board.history.length, {
+        inspection,
+        result: retainResult(result, Boolean(replacement)),
+        draft: { choices, seed: turnSeed, manual: manualMode, outcomes: manualOutcomes },
+      });
+      applyBoard(b, { inspection: next });
       notify(
         next.state.requestState === 'switch'
           ? 'Choose a replacement in Turn explorer'
@@ -981,10 +1069,31 @@ function Workspace({ cat }: { cat: Catalog }) {
       );
       if (next.state.requestState === 'switch') goToTurnExplorer();
     } catch (e) {
-      setError((e as Error).message);
+      if (currentVersion === version.current) setError((e as Error).message);
     } finally {
       setAdvanceBusy(false);
     }
+  }
+  function undoTurn() {
+    const next = clone(board);
+    const step = next.history.pop();
+    if (!step) return;
+    const frame = undoFrames.current.get(next.history.length);
+    undoFrames.current.delete(next.history.length);
+    applyBoard(
+      next,
+      frame ?? {
+        draft: { choices: step.choices, seed: step.seed, manual: false, outcomes: emptyOutcomes() },
+      },
+    );
+  }
+  function restartWorkspace() {
+    const next = example(cat);
+    const roster = lastFourTeam.current ?? loadLastFour(cat) ?? board.position.teams[0];
+    if (roster.length) next.position.teams[0] = startingTeam(roster);
+    change(next);
+    location.hash = '';
+    notify('Battle restarted');
   }
   function setSettings(c: Config) {
     version.current++;
@@ -1039,13 +1148,9 @@ function Workspace({ cat }: { cat: Catalog }) {
           </button>
           <button
             className="icon"
-            aria-label="Reset example"
-            title="Reset to example position"
-            onClick={() => {
-              change(example(cat));
-              location.hash = '';
-              notify('Example position restored');
-            }}
+            aria-label="Restart workspace"
+            title="Restart with your last Player 1 team"
+            onClick={restartWorkspace}
           >
             <RotateCcw size={16} />
           </button>
@@ -1561,14 +1666,7 @@ function Workspace({ cat }: { cat: Catalog }) {
           <header>
             <h2>Turn explorer</h2>
             <div className="inline">
-              <button
-                disabled={!locked}
-                onClick={() => {
-                  const b = clone(board);
-                  b.history.pop();
-                  change(b);
-                }}
-              >
+              <button disabled={!locked || advanceBusy} onClick={undoTurn}>
                 <Undo2 size={14} />
                 Undo
               </button>

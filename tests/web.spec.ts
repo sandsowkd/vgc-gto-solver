@@ -1,6 +1,29 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
+import type { Position } from '../web/src/types';
+
+const workspaceKey = 'vgc-gto-solver.workspace.v2';
+
+async function startFrom(page: Page, position: Position) {
+  await page.addInitScript(
+    ({ key, position }) => {
+      if (!localStorage.getItem(key))
+        localStorage.setItem(key, JSON.stringify({ position, history: [] }));
+    },
+    { key: workspaceKey, position },
+  );
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ready(page);
+}
+
+function fourOnFour(): Position {
+  const fixture = resolve(
+    process.env.VGC_SOLVER_ROOT ?? process.cwd(),
+    'examples/four-v-four.json',
+  );
+  return JSON.parse(readFileSync(fixture, 'utf8'));
+}
 async function ready(page: Page) {
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
@@ -22,25 +45,41 @@ async function picker(page: Page, label: string, value: string) {
     .first()
     .click();
 }
+test('workspace restart uses the last four sets after a reload', async ({ page }) => {
+  const position = fourOnFour();
+  position.teams[0][0].hp = 50;
+  await startFrom(page, position);
+
+  const lead = page.getByRole('button', { name: 'Edit Player 1 Rotom-Wash', exact: true });
+  const clefable = page.getByRole('button', {
+    name: 'Edit Player 1 reserve Clefable',
+    exact: true,
+  });
+  await expect(lead).toBeVisible();
+  await clefable.click();
+  await page.getByRole('button', { name: 'Empty slot' }).click();
+  await expect(clefable).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
+  await expect(clefable).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Restart workspace' }).click();
+  await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
+  await expect(lead).toBeVisible();
+  await expect(clefable).toBeVisible();
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)!), workspaceKey);
+  const expected = structuredClone(position.teams[0]);
+  delete expected[0].hp;
+  expect(saved.position.teams[0]).toEqual(expected);
+  expect(saved.history).toEqual([]);
+});
+
 test('four brought Pokémon switch, replace a knockout and replay on a phone', async ({ page }) => {
-  const fixture = resolve(
-    process.env.VGC_SOLVER_ROOT ?? process.cwd(),
-    'examples/four-v-four.json',
-  );
-  const position = JSON.parse(readFileSync(fixture, 'utf8'));
+  const position = fourOnFour();
   position.teams[0][1].hp = 1;
   position.teams[0][1].item = null;
   position.teams[0].pop();
-  await page.addInitScript((position) => {
-    if (!localStorage.getItem('vgc-gto-solver.workspace.v2')) {
-      localStorage.setItem(
-        'vgc-gto-solver.workspace.v2',
-        JSON.stringify({ position, history: [] }),
-      );
-    }
-  }, position);
-  await page.setViewportSize({ width: 390, height: 844 });
-  await ready(page);
+  await startFrom(page, position);
   await page.getByRole('button', { name: 'Add Player 1 reserve' }).click();
   await picker(page, 'Species', 'Clefable');
   await page.getByRole('button', { name: 'Apply changes' }).click();
@@ -93,7 +132,9 @@ test('four brought Pokémon switch, replace a knockout and replay on a phone', a
     page.getByRole('button', { name: 'Edit Player 1 Clefable', exact: true }),
   ).toBeVisible();
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Send replacements' })).toBeVisible();
+  await expect(confirm).toBeEnabled();
+  await expect(clefable).toHaveAttribute('aria-pressed', 'true');
+  await expect(results.getByText(/128 rollouts/)).toHaveCount(2);
   await page.reload();
   await expect(page.getByText('Player 2 · Waiting', { exact: true })).toBeVisible();
   await expect(confirm).toBeDisabled();
@@ -268,7 +309,7 @@ test('30-second timeout, cancellation, validation, persistence, share and mobile
   expect(origin.status()).toBe(403);
 });
 
-const manualPosition = {
+const manualPosition: Position = {
   teams: [
     [
       {
@@ -311,13 +352,7 @@ const manualPosition = {
 };
 
 async function useSmallBoard(page: Page) {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.addInitScript((position) => {
-    const key = 'vgc-gto-solver.workspace.v2';
-    if (!localStorage.getItem(key))
-      localStorage.setItem(key, JSON.stringify({ position, history: [] }));
-  }, manualPosition);
-  await ready(page);
+  await startFrom(page, manualPosition);
 }
 
 test('weighted Player 2 reserve pairs solve and load a concrete replay on a phone', async ({
@@ -365,6 +400,11 @@ test('weighted Player 2 reserve pairs solve and load a concrete replay on a phon
 
 test('manual outcomes replay Fake Out and a one-target Rock Slide miss', async ({ page }) => {
   await useSmallBoard(page);
+  await solve(page);
+  const results = page.getByRole('region', { name: 'Solver results' });
+  await expect(results.getByRole('heading', { name: 'Solution', exact: true })).toBeVisible();
+  const summary = await results.locator('.value-summary').innerText();
+  const strategies = await results.locator('.strategy-row').allTextContents();
   const explorer = page.getByRole('region', { name: 'Turn explorer' });
   const p1 = explorer.getByLabel('Player 1 slot A action');
   await expect(p1.getByRole('option', { name: /Fake Out \(Player 2 slot A\)/ })).toHaveCount(1);
@@ -384,11 +424,55 @@ test('manual outcomes replay Fake Out and a one-target Rock Slide miss', async (
   const miss = page.getByText(/-miss · p1b: Garchomp · p2b: Gardevoir/);
   await expect(flinch).toBeVisible();
   await expect(miss).toBeVisible();
+  await explorer.getByLabel('Turn outcomes').selectOption('seeded');
+  await explorer.getByRole('button', { name: 'Undo', exact: true }).click();
+  await expect(results.locator('.value-summary')).toHaveText(summary, { useInnerText: true });
+  expect(await results.locator('.strategy-row').allTextContents()).toEqual(strategies);
+  await expect(explorer.getByLabel('Turn outcomes')).toHaveValue('manual');
+  await expect(explorer.getByLabel('Player 1 slot A action')).toHaveValue('move 1 1');
+  await expect(explorer.getByLabel('Player 1 slot B action')).toHaveValue('move 1 1, move 1');
+  await expect(explorer.getByLabel('Player 2 slot B action')).toHaveValue('move 1, move 1 2');
+  await expect(explorer.getByLabel('First move')).toHaveValue('0');
+  await expect(explorer.getByLabel('Second move')).toHaveValue('1');
+  await expect(explorer.getByLabel('Player 2 slot A move outcome')).toHaveValue('flinched');
+  await expect(explorer.getByLabel('Player 1 slot B Rock Slide vs Player 2 slot A')).toHaveValue(
+    'hit',
+  );
+  await expect(explorer.getByLabel('Player 1 slot B Rock Slide vs Player 2 slot B')).toHaveValue(
+    'miss',
+  );
+  await expect(flinch).toHaveCount(0);
+  await expect(miss).toHaveCount(0);
+  await explorer.getByRole('button', { name: 'Advance', exact: true }).click();
+  await expect(flinch).toBeVisible();
+  await expect(miss).toBeVisible();
   await page.reload();
   await expect(flinch).toBeVisible();
   await expect(miss).toBeVisible();
   await explorer.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(flinch).toHaveCount(0);
+});
+
+test('seeded undo restores the previous seed and actions', async ({ page }) => {
+  await useSmallBoard(page);
+  const explorer = page.getByRole('region', { name: 'Turn explorer' });
+  const seed = explorer.getByLabel('Turn RNG seed');
+  const slotA = explorer.getByLabel('Player 1 slot A action');
+  const slotB = explorer.getByLabel('Player 1 slot B action');
+  await seed.fill('17');
+  await slotA.selectOption('move 1 2');
+  await slotB.selectOption('move 1 2, move 1');
+  await explorer.getByRole('button', { name: 'Advance', exact: true }).click();
+  const undo = explorer.getByRole('button', { name: 'Undo', exact: true });
+  await expect(undo).toBeEnabled();
+  await seed.fill('77');
+  await explorer.getByLabel('Turn outcomes').selectOption('manual');
+  await undo.click();
+  await expect(undo).toBeDisabled();
+  await expect(explorer.getByLabel('Turn outcomes')).toHaveValue('seeded');
+  await expect(seed).toHaveValue('17');
+  await expect(slotA).toHaveValue('move 1 2');
+  await expect(slotB).toHaveValue('move 1 2, move 1');
 });
 
 test('short reserve solve covers all six lineups and survives a later transport timeout', async ({

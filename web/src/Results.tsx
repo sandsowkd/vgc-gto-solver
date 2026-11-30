@@ -4,6 +4,62 @@ import { describeMove, formatTurnAction, slotLabel } from './turnOutcomes';
 import { id, pct, type Action, type Catalog, type SearchResult } from './types';
 import { Sprite } from './ui';
 
+export type ResultView = SearchResult & {
+  undoSummary?: { covered: number; outcomes: number[]; worstCase: [number[], number[]] };
+};
+
+function coveredPairs(r: ResultView) {
+  return (
+    r.coverage?.sampled_pairs ??
+    r.reserves?.covered_pairs ??
+    r.undoSummary?.covered ??
+    r.matrix.cells.reduce((sum, row) => sum + row.filter((cell) => cell.samples > 0).length, 0)
+  );
+}
+
+function outcomeDistribution(r: ResultView) {
+  if (r.provisional && !r.solution) return r.provisional.outcomes;
+  if (r.reserves?.outcomes) return r.reserves.outcomes;
+  if (r.undoSummary) return r.undoSummary.outcomes;
+  const out = [0, 0, 0];
+  const s = r.solution;
+  if (s)
+    r.matrix.cells.forEach((row, i) =>
+      row.forEach((c, j) => {
+        const weight = (s.player1[i] * s.player2[j]) / c.samples;
+        out[0] += weight * c.wins;
+        out[1] += weight * c.draws;
+        out[2] += weight * c.losses;
+      }),
+    );
+  return out;
+}
+
+function worstUtilities(r: ResultView, side: number) {
+  if (r.reserves?.worst_case) return r.reserves.worst_case[side];
+  if (r.undoSummary) return r.undoSummary.worstCase[side];
+  const payoff = r.matrix.payoff ?? [];
+  if (side === 0) return payoff.map((row) => row.reduce((lo, v) => Math.min(lo, v), 1));
+  const bounds = Array<number>(r.matrix.columns).fill(1);
+  for (const row of payoff) row.forEach((v, i) => (bounds[i] = Math.min(bounds[i], 1 - v)));
+  return bounds;
+}
+
+// Keep what the result panel displays without keeping every dense matrix in a
+// long replay. Replacement matrices are small and show their rollout counts.
+export function retainResult(r: ResultView | null, replacement: boolean): ResultView | null {
+  if (!r || replacement || !r.matrix.cells.length) return r;
+  return {
+    ...r,
+    undoSummary: {
+      covered: coveredPairs(r),
+      outcomes: outcomeDistribution(r),
+      worstCase: [worstUtilities(r, 0), worstUtilities(r, 1)],
+    },
+    matrix: { ...r.matrix, cells: [], payoff: null },
+  };
+}
+
 function ActionText({
   action,
   side,
@@ -69,7 +125,7 @@ function Strategies({
   replacement,
   onUse,
 }: {
-  r: SearchResult;
+  r: ResultView;
   cat: Catalog;
   names: string[][];
   replacement: boolean;
@@ -98,14 +154,7 @@ function Strategies({
     side === 0
       ? highest(s.player2, lineup?.first_action ?? 0, lineup?.action_count ?? s.player2.length)
       : highest(s.player1, 0, s.player1.length);
-  const worst = useMemo(() => {
-    if (r.reserves?.worst_case) return r.reserves.worst_case[side];
-    const payoff = r.matrix.payoff ?? [];
-    if (side === 0) return payoff.map((row) => row.reduce((lo, v) => Math.min(lo, v), 1));
-    const bounds = Array<number>(r.matrix.columns).fill(1);
-    for (const row of payoff) row.forEach((v, i) => (bounds[i] = Math.min(bounds[i], 1 - v)));
-    return bounds;
-  }, [r, side]);
+  const worst = useMemo(() => worstUtilities(r, side), [r, side]);
   const search = filter.trim().toLowerCase();
   const rows = actions
     .map((a) => ({ a, p: probs[a.index] / mass, ev: values[a.index] }))
@@ -258,7 +307,7 @@ export default function Results({
   replacement,
   onUse,
 }: {
-  r: SearchResult;
+  r: ResultView;
   cat: Catalog;
   names: string[][];
   replacement: boolean;
@@ -279,25 +328,8 @@ export default function Results({
         },
       }
     : r;
-  const wld = useMemo(() => {
-    if (partial) return partial.outcomes;
-    if (r.reserves?.outcomes) return r.reserves.outcomes;
-    const out = [0, 0, 0];
-    if (s)
-      r.matrix.cells.forEach((row, i) =>
-        row.forEach((c, j) => {
-          const weight = (s.player1[i] * s.player2[j]) / c.samples;
-          out[0] += weight * c.wins;
-          out[1] += weight * c.draws;
-          out[2] += weight * c.losses;
-        }),
-      );
-    return out;
-  }, [r, s, partial]);
-  const covered =
-    r.coverage?.sampled_pairs ??
-    r.reserves?.covered_pairs ??
-    r.matrix.cells.reduce((sum, row) => sum + row.filter((c) => c.samples > 0).length, 0);
+  const wld = useMemo(() => outcomeDistribution(r), [r]);
+  const covered = coveredPairs(r);
   const total = r.coverage?.total_pairs ?? r.matrix.rows * r.matrix.columns;
   const censored = r.coverage?.censored_rollouts ?? r.matrix.truncations;
   const totalLabel =

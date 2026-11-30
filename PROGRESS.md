@@ -764,3 +764,17 @@ provisional response arrived after 0.28 s with
 after 27.83 s with 65,690 of 126,024
 pairs sampled and 2 rollouts stopped before a terminal outcome. All six reserve
 groups had sampled comparisons in the first response and the final report.
+
+## Restart and turn undo
+
+The workspace remembers the last valid four-Pokémon Player 1 roster in the
+browser. Restart uses its saved sets and lead order in a fresh battle. Undo
+restores the board, the solution and the turn inputs from before the last
+decision in the current session. This includes replacement choices, manual
+move outcomes and seeded turns. Reloaded history can still undo using the
+recorded choices and seed.
+
+Formatting, Clippy, all 41 Rust release tests, the frontend build, all 13
+Playwright tests, and a differential check against the pinned Showdown
+reference across 146 states passed. The browser suite used installed
+Chromium after the Playwright download returned HTTP 403.
