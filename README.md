@@ -1,10 +1,13 @@
-# VGC GTO Solver
+# VGC GTO Solver (work in progress)
 
 **Play out the late-game turns that decide a Pokémon Champions VGC match.**
 
 Set up a position, compare what your two Pokémon can do together, and replay the
 opponent’s reply. It’s a way to study the turns where a Protect, a switch, or one
 extra turn of weather changes how you win.
+
+Built for **Pokémon Champions Regulation Set M-C**. I haven’t updated it for later
+regulation sets; I’ll get around to that if I find the time.
 
 **[Open the solver](https://huangjeremy.com/vgc)** · **[Try this endgame][endgame]** · **[Compare leads and reserves](https://huangjeremy.com/vgc-draft)**
 

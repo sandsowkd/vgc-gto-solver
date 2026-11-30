@@ -820,3 +820,16 @@ and API health checks passed on the new host.
 
 Next: keep future deployment verification on the new host. The site owner must
 finish the domain move in Google Search Console and update external profile links.
+
+## Regulation scope in project notes — November 30, 2026
+
+The owner requested a casual work-in-progress note on GitHub and the personal
+website. The README now names Pokémon Champions Regulation Set M-C explicitly
+and says later regulation sets have not been added; the owner may revisit them
+when time permits. The website project note carries the same scope and explains
+late-game uses, fixed-policy limitations and the exploitative-play caveat.
+This is a documentation update; solver code, data and application UI are unchanged.
+
+Validation: Rust formatting, strict all-target Clippy and all 41 release tests
+passed. No new simulator behavior or frontend integration was introduced.
+Next: keep this regulation note accurate if the pinned format is updated.
