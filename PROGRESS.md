@@ -795,3 +795,9 @@ as the header’s Undo button.
 The frontend build, all 13 Playwright tests, Rust formatting and Clippy,
 all 41 Rust release tests, and the pinned Showdown comparison across 146
 states passed.
+
+Solver revision `b86ff37` is live at /vgc through site revision
+`5c79ef7`. Three live phone-sized checks verified Back for seeded,
+manual and replacement decisions. Production assets, Rust API health,
+and all 5,760 rollouts of the 60×96 smoke solve passed. VGC Draft loaded
+and seven unrelated routes matched their previous responses.
