@@ -778,3 +778,10 @@ Formatting, Clippy, all 41 Rust release tests, the frontend build, all 13
 Playwright tests, and a differential check against the pinned Showdown
 reference across 146 states passed. The browser suite used installed
 Chromium after the Playwright download returned HTTP 403.
+
+Solver revision `62e2adf` is live at /vgc through site revision
+`b450f0f`. The production assets and Rust health passed, and a
+60×96 solve completed all 5,760 rollouts with zero censored outcomes. Four
+phone-sized browser flows verified roster recovery, seeded and manual undo,
+and forced replacement undo. The VGC Draft entry and assets loaded, and
+seven unrelated routes matched their previous responses.
