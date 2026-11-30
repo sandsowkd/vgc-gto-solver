@@ -64,7 +64,7 @@ The user requested **no intermediate commits**: finish implementation and valida
 ## Deploy app changes
 
 After validating each completed app change, deploy the tested revision to
-`https://jeremyhua.ng/vgc` using the configured hosting workflow. Verify that the app
-loads at that URL and that `https://jeremyhua.ng/vgc/api/health` returns a healthy
+`https://huangjeremy.com/vgc` using the configured hosting workflow. Verify that the app
+loads at that URL and that `https://huangjeremy.com/vgc/api/health` returns a healthy
 Rust API response. Report the deployed revision and URL. If the deployment workflow,
 hosting access, or live verification is unavailable, report the specific blocker.

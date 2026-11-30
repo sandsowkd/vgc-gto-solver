@@ -801,3 +801,22 @@ Solver revision `b86ff37` is live at /vgc through site revision
 manual and replacement decisions. Production assets, Rust API health,
 and all 5,760 rollouts of the 60×96 smoke solve passed. VGC Draft loaded
 and seven unrelated routes matched their previous responses.
+
+
+## Primary website domain — November 30, 2026
+
+The personal site now uses `https://huangjeremy.com/`. The solver and VGC Draft
+are available at `/vgc` and `/vgc-draft` there, and the Rust API health endpoint
+returned `{"ok":true,"name":"vgc-gto-solver","format":"gen9championsvgc2026regmc"}`.
+README demo/endgame links and deployment instructions use the new origin. The
+former domain permanently redirects while preserving paths, queries and methods.
+Older deployment records retain the actual URLs used at the time. This is a
+documentation/link update; the deployed application and solver source are unchanged.
+
+Validation for this documentation/link update: Rust formatting and strict all-target
+Clippy passed, as did all 41 release tests. README text and the encoded example
+state were verified unchanged except for the hostname. Live solver, VGC Draft
+and API health checks passed on the new host.
+
+Next: keep future deployment verification on the new host. The site owner must
+finish the domain move in Google Search Console and update external profile links.

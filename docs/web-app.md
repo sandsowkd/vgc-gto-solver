@@ -25,7 +25,7 @@ Open http://127.0.0.1:8787. Ship `web/dist/`, the native binary and third-party 
 `VGC_BIND` changes the listen address (default loopback). `VGC_THREADS` caps native solve threads (1 through min(8, logical CPUs)); default requests use at most four. `VGC_APP_ORIGIN=https://solver.example` permits a separately hosted frontend. Public deployment needs a TLS reverse proxy, authentication/rate limiting and per-user job ownership before sharing a single service with untrusted users. The current job IDs and one-job admission limit suit a personal local workspace, not multi-tenant hosting. Do not expose the local service directly to the Internet.
 
 The personal site's Vercel project builds the frontend with `npm run build -- --base=/vgc/`
-and serves it at [jeremyhua.ng/vgc](https://jeremyhua.ng/vgc). The site rewrites
+and serves it at [huangjeremy.com/vgc](https://huangjeremy.com/vgc). The site rewrites
 `/vgc/api/*` to the Rust function in `api/vgc.rs`. This function runs the same
 Axum API and native solver. A streaming solve stays in one invocation for its entire
 lifetime. It emits progress and a terminal result or error as server-sent events.
