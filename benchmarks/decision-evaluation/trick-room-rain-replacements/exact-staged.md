@@ -84,9 +84,35 @@ action for the other side in all 41 replays.
 To materialize the evaluation fixtures, serialize each selected
 `replacement.position` using `json.dumps(position, indent=2)` plus a
 trailing newline. The filename is `gengar-snow-SEED-POLICY1-POLICY2.json`.
-Verify it against the frozen manifest before sampling. The next run can
-start with those 28 positions and candidate seeds 11, 29 and 47. Freeze
-128/256 Greedy samples on two threads and independent 4,096-sample
-Greedy and Tactical references at seed `17199735145617740437`. Apply
-the exact gate over the 336 planned tails and record strategy changes,
-observed reference utility, censoring, sample savings and native runtime.
+Verify it against the frozen manifest before sampling. The held-out
+experiment used those 28 positions and candidate seeds 11, 29 and 47.
+It used 128/256 Greedy samples on two threads and independent
+4,096-sample Greedy and Tactical references at seed
+`17199735145617740437`. The exact gate covers 336 planned tails.
+
+## Gengar–snow holdout result
+
+Thirty of 84 prefixes across 11 positions qualified. Four qualified
+strategies changed mixture weights, and every modal action matched.
+Under the independent reference policies, using the gate changed
+estimated utility by −0.037 to +0.027 points under Greedy and −0.053
+to +0.001 under Tactical. The largest observed loss had a simultaneous
+95% interval of [−0.057, −0.049] points. These conditional intervals
+measure terminal reference sampling on the frozen decisions.
+
+The gate would use 35,328 of 43,008 full-budget rollouts, saving 7,680
+(17.86%). Choosing the recorded fixed-work time for the selected solve
+reduced the aggregate from 13.35 s to 11.51 s (13.81%). The reference
+solves took 117.75 native seconds. All 523,264 measured candidate and
+reference rollouts resolved. The larger savings than on Trick Room–rain
+come from more clear separations in this collected matchup.
+[Raw counts, timings and reference intervals](gengar-snow-stage-256.json.gz)
+
+Reproduce from the tracked collection and manifest with
+`gengar_snow_staged.py PINNED_SOLVER OUTPUT`. The runner reconstructs
+the 28 positions and checks the hashes before sampling.
+
+The [native checkpoint benchmark](native-staged.md) measures the real
+cost of verifying and continuing the sampler in process. The
+[continuation audit](gengar-snow-continuation.md) evaluates model changes
+at equal sample count on the same holdout.

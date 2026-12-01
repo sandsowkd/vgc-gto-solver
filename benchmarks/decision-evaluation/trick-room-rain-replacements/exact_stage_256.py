@@ -19,26 +19,27 @@ REFERENCE_POLICIES = ("greedy", "tactical")
 
 
 def verify_prefix(prefix, full):
+    prefix_count = prefix["config"]["sampling"]["samples_per_cell"]
+    full_count = full["config"]["sampling"]["samples_per_cell"]
+    assert 0 < prefix_count < full_count
     head = cells_by_choice(prefix["unilateral"])
     tail = cells_by_choice(full["unilateral"])
     assert tuple(head) == tuple(tail) and len(head) == 2
     assert prefix["unilateral"]["player"] == full["unilateral"]["player"]
     for key in head:
-        assert head[key]["samples"] == 128 and tail[key]["samples"] == 256
+        assert head[key]["samples"] == prefix_count and tail[key]["samples"] == full_count
         assert all(head[key][field] <= tail[key][field] for field in (
             "wins", "draws", "losses", "truncated", "simulated_turns", "simulated_decisions",
         ))
     return head
 
 
-def compare(binary, digest, fixture, archived, configuration, references, tail_count, reverse):
-    seed = archived["config"]["sampling"]["seed"]
-    configuration.write_text(json.dumps(archived["config"]))
-    samples = (256, 128) if reverse else (128, 256)
+def compare(binary, digest, fixture, seed, configuration, references, tail_count, reverse, budgets=(128, 256)):
+    prefix_count, full_count = budgets
+    samples = budgets[::-1] if reverse else budgets
     runs = {count: summarize(solve(binary, digest, fixture, count, seed, "greedy", 2, 120,
                                    config=configuration)) for count in samples}
-    prefix, full = runs[128], runs[256]
-    assert prefix["result_sha256"] == archived["result_sha256"]
+    prefix, full = runs[prefix_count], runs[full_count]
     head = verify_prefix(prefix, full)
     intervals = {key: exact_utility_interval(cell, ALPHA / tail_count) for key, cell in head.items()}
     first, second = intervals.values()
@@ -60,7 +61,8 @@ def compare(binary, digest, fixture, archived, configuration, references, tail_c
         point, interval = utility_difference(cells, baseline, staged, side, math.log(2 * tests / ALPHA) / 2)
         audits[policy] = {"utility_change": point, "simultaneous_95_interval": interval}
     return {"seed": seed, "prefix": prefix, "full": full, "run_order": samples,
-            "prefix_utility_intervals_player_one": intervals, "would_stop_at_128": stops, "audits": audits}
+            "prefix_utility_intervals_player_one": intervals, f"would_stop_at_{prefix_count}": stops,
+            "audits": audits}
 
 
 def run(binary, positions, output):
@@ -87,7 +89,12 @@ def run(binary, positions, output):
             report["fixtures"].append(row)
             assert tuple(item["run"]["config"]["sampling"]["seed"] for item in greedy["candidates"]) == SEEDS
             for item in greedy["candidates"]:
-                row["seeds"].append(compare(binary, digest, fixture, item["run"], config, refs, tail_count, index % 2))
+                archived = item["run"]
+                config.write_text(json.dumps(archived["config"]))
+                seed = archived["config"]["sampling"]["seed"]
+                result = compare(binary, digest, fixture, seed, config, refs, tail_count, index % 2)
+                assert result["prefix"]["result_sha256"] == archived["result_sha256"]
+                row["seeds"].append(result)
                 index += 1
             save_report(output, report)
     report["status"] = "complete"

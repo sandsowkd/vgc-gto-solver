@@ -1041,6 +1041,28 @@ budget. The fresh Gengar–snow collection froze 28 unique replays for
 the next test.
 [Prefix bounds, runtime and frozen follow-up](../benchmarks/decision-evaluation/trick-room-rain-replacements/exact-staged.md)
 
+On Gengar–snow the same gate stopped at 128 in 30 of 84 cases. It saved
+17.86% of a 256-sample rollout budget. Four mixes changed and the modal
+actions stayed the same. The largest observed utility loss under
+either independent reference was 0.053 points. At equal samples,
+128 Tactical and the 64+64 pool also kept every modal action and showed
+small gains and losses under the reference continuations.
+[Gengar–snow holdout and continuation audit](../benchmarks/decision-evaluation/trick-room-rain-replacements/gengar-snow-continuation.md)
+
+The in-process prototype continued from sample 129 when needed. Across
+426 paired timings it saved 17.14% of native time on Gengar–snow and
+1.17% on Trick Room–rain, with a descriptive interval spanning zero
+only on Trick Room–rain. Both arms matched the recorded strategies and
+all rollouts resolved. Keep the 256-sample prototype experimental.
+[Timing orders, uncertainty and patch](../benchmarks/decision-evaluation/trick-room-rain-replacements/native-staged.md)
+
+With the existing 128-sample cap, the 96-sample gate saved 8.33% of
+Gengar–snow rollout work and 0.19% of Trick Room–rain work in fixed-work
+replay. No modal action changed. Keep the candidate experimental and
+measure the in-process 96/128 change with the app's deadline and
+cancellation behavior before considering adoption.
+[Default-budget comparisons and next test](../benchmarks/decision-evaluation/trick-room-rain-replacements/default-budget-staged.md)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes

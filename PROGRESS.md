@@ -1003,3 +1003,36 @@ It executed 99,072 uncensored rollouts. A fresh 64-game Gengar–snow
 collection froze 28 unique replacement positions. Next, run the
 128/256 comparison on that manifest against both frozen references.
 [Exact prefix results and Gengar–snow continuation](benchmarks/decision-evaluation/trick-room-rain-replacements/exact-staged.md)
+
+## Gengar–snow replacement coverage and native checkpoint — December 1, 2026
+
+At pinned solver `b3905f3`, 30 of 84 Gengar–snow fixture–seed decisions
+qualified at 128 instead of 256. Four adjusted small mixture weights
+and all kept the modal action. The worst observed reference utility
+change was −0.053 points (simultaneous 95% interval −0.057 to −0.049).
+The gate saved 17.86% of rollout work on this holdout. All 523,264
+candidate and reference rollouts resolved.
+[Holdout results and raw counts](benchmarks/decision-evaluation/trick-room-rain-replacements/exact-staged.md#gengar-snow-holdout-result)
+
+The continuation audit ran 43,008 uncensored equal-compute rollouts.
+Tactical and pooled 64+64 preserved every modal action, with largest
+observed losses of 0.147 and 0.081 points. Doubling Greedy changed four
+mixtures and no modal action. The Gengar–snow evidence supports keeping
+the 128-Greedy default.
+[Equal-compute continuation evidence](benchmarks/decision-evaluation/trick-room-rain-replacements/gengar-snow-continuation.md)
+
+The native prototype at `369d909` reproduced both fixed-work arms for
+all 426 paired timings and resolved 417,792 rollouts. It saved 17.14%
+of native time on Gengar–snow (descriptive 95% interval +7.58% to
++26.73%) and 1.17% on Trick Room–rain (−3.46% to +5.56%). This measures
+256-sample requests. Keep the patch experimental. Formatting, strict
+Clippy and all 41 Rust release tests passed on the prototype.
+[Native timing trials and experimental patch](benchmarks/decision-evaluation/trick-room-rain-replacements/native-staged.md)
+
+At the current 128-sample budget, a 96-sample gate qualified in 28 of
+84 Gengar–snow cases and one of 129 Trick Room–rain cases. The replay
+saved 8.33% and 0.19% of rollouts respectively and changed no modal
+action. All 95,424 executed rollouts resolved. The next run has frozen
+inputs for an in-process 96/128 timing trial and deadline, cancellation
+and censoring checks.
+[Default-budget results and exact continuation](benchmarks/decision-evaluation/trick-room-rain-replacements/default-budget-staged.md)
