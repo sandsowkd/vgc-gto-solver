@@ -998,6 +998,15 @@ fresh side-swapped games. A single replay does not measure its effect
 on game wins.
 [Crossed action audit and held-out protocol](../benchmarks/decision-evaluation/trick-room-rain-replacements/crossed-actions.md)
 
+The experimental Psychic Terrain scorer changed Tactical's Scizor action
+to Bug Bite, gaining 42.41–43.43 points on independent terminal rollouts
+with a fixed opposing response. On fresh side-swapped Trick Room–rain
+games, the 512-pair confirmation gained 1.46 points against Tactical
+and 0.29 against Greedy. Both simultaneous intervals included zero.
+Rain–sand controls matched every game and all 8,192 confirmation games
+resolved. Keep the candidate experimental.
+[Scorer patch, results and frozen protocol](../benchmarks/decision-evaluation/psychic-terrain/)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes

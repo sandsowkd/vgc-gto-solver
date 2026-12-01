@@ -1,0 +1,88 @@
+{
+  "status": "complete",
+  "source_sha256": "53f6d0e2a3552a388e1785d9e3a240a84ebdbcc457b1eef01cd89164f0d9f2c8",
+  "baseline": "tactical",
+  "candidate": "tactical-psychic-terrain",
+  "seed": 602362368,
+  "confidence": 0.95,
+  "method": "Two one-sided empirical Bernstein bounds on paired censoring endpoints, simultaneous across this report",
+  "method_reference": "https://arxiv.org/abs/0907.3740",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/trick-room-rain.json",
+      "fixture_sha256": "6b7f7719631eaf2379e220f0bb0c9fb6a1624ea96652b090343dae7a41ca20d2",
+      "opponent": "tactical",
+      "pairs": 512,
+      "utility_change": 0.0146484375,
+      "censoring_endpoints": [
+        0.0146484375,
+        0.0146484375
+      ],
+      "hoeffding_interval_95": [
+        -0.12615247768082236,
+        0.15544935268082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.05069960778656943,
+        0.07999648278656943
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/trick-room-rain.json",
+      "fixture_sha256": "6b7f7719631eaf2379e220f0bb0c9fb6a1624ea96652b090343dae7a41ca20d2",
+      "opponent": "greedy",
+      "pairs": 512,
+      "utility_change": 0.0029296875,
+      "censoring_endpoints": [
+        0.0029296875,
+        0.0029296875
+      ],
+      "hoeffding_interval_95": [
+        -0.13787122768082236,
+        0.14373060268082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.05548292595949523,
+        0.06134230095949523
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "tactical",
+      "pairs": 512,
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "hoeffding_interval_95": [
+        -0.14080091518082236,
+        0.14080091518082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.052678730555194266,
+        0.052678730555194266
+      ]
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "greedy",
+      "pairs": 512,
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "hoeffding_interval_95": [
+        -0.14080091518082236,
+        0.14080091518082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.052678730555194266,
+        0.052678730555194266
+      ]
+    }
+  ]
+}

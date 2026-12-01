@@ -956,3 +956,17 @@ active rain let it hit immediately. All 98,304 rollouts resolved in
 8.93 seconds. Next, run a Psychic Terrain-aware Tactical candidate on
 frozen side-swapped Trick Room–rain and rain–sand games before adopting it.
 [Crossed actions, intervals and next seeds](benchmarks/decision-evaluation/trick-room-rain-replacements/crossed-actions.md)
+
+## Psychic Terrain scoring experiment — December 1, 2026
+
+Against `70412af`, the experimental Tactical scorer replaced blocked
+Bullet Punch with Bug Bite on the frozen Scizor replay, gaining
+42.41–43.43 utility points on 4,096 matched samples per action and
+continuation. The full-game pilot lost one extra Trick Room–rain game.
+The fresh 512-pair confirmation gained 1.46 points against Tactical
+(95% simultaneous interval −5.07 to +8.00) and 0.29 against Greedy
+(−5.55 to +6.13). Rain–sand controls matched game by game. No games were
+capped. The full-game evidence is inconclusive and the scorer is archived
+as an experimental patch. Formatting, strict Clippy and all 41 release
+tests passed on the candidate.
+[Protocol, raw results and patch](benchmarks/decision-evaluation/psychic-terrain/)

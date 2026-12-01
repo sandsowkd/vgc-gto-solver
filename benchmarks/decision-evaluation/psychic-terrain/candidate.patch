@@ -1,0 +1,367 @@
+diff --git a/examples/audit_replacement_followup.rs b/examples/audit_replacement_followup.rs
+index 16bcaa2..f600735 100644
+--- a/examples/audit_replacement_followup.rs
++++ b/examples/audit_replacement_followup.rs
+@@ -29,6 +29,9 @@ struct Args {
+     /// Also test legal pairs with just one slot's Tactical action substituted.
+     #[arg(long)]
+     cross_slots: bool,
++    /// Compare the experimental scorer with stock Tactical at the same decision.
++    #[arg(long)]
++    terrain_policy: bool,
+ }
+ 
+ #[derive(Serialize)]
+@@ -53,6 +56,8 @@ struct Disagreement {
+     sample_events: Option<[Vec<String>; 2]>,
+     #[serde(skip_serializing_if = "Vec::is_empty")]
+     crossed: Vec<CrossedActions>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    terrain_policy: Option<TerrainPolicyComparison>,
+ }
+ 
+ #[derive(Serialize)]
+@@ -63,6 +68,14 @@ struct CrossedActions {
+     sample_events: Vec<String>,
+ }
+ 
++#[derive(Serialize)]
++struct TerrainPolicyComparison {
++    candidate: actions::ActionDescription,
++    changed: bool,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    audits_vs_tactical: Option<[Audit; 2]>,
++}
++
+ #[derive(Default, Serialize)]
+ struct Outcomes {
+     wins: u32,
+@@ -97,6 +110,7 @@ struct Budget {
+     reference_seed: u64,
+     radius: f64,
+     cross_slots: bool,
++    terrain_policy: bool,
+ }
+ 
+ fn audit(
+@@ -241,7 +255,8 @@ fn trace(
+         && battle.turn.saturating_sub(root.turn) < TURN_CAP
+         && result.shared_actions.len() < TURN_CAP as usize * 4
+     {
+-        let tactical = PolicyKind::Tactical.choose(&battle, chooser, &mut rng[chooser].clone())?;
++        let mut shadow = rng[chooser].clone();
++        let tactical = PolicyKind::Tactical.choose(&battle, chooser, &mut shadow.clone())?;
+         let mut first = [Vec::new(), Vec::new()];
+         first[chooser] = PolicyKind::Greedy.choose(&battle, chooser, &mut rng[chooser])?;
+         first[opponent] = PolicyKind::Greedy.choose(&battle, opponent, &mut rng[opponent])?;
+@@ -254,6 +269,30 @@ fn trace(
+             } else {
+                 Vec::new()
+             };
++            let terrain_policy = if budget.terrain_policy {
++                let candidate =
++                    PolicyKind::TacticalPsychicTerrain.choose(&battle, chooser, &mut shadow)?;
++                let mut terrain_first = first.clone();
++                terrain_first[chooser] = candidate;
++                let changed = terrain_first != tactical_first;
++                let audits_vs_tactical = if changed {
++                    Some(audit_pair(
++                        &battle,
++                        chooser,
++                        [&tactical_first, &terrain_first],
++                        budget,
++                    )?)
++                } else {
++                    None
++                };
++                Some(TerrainPolicyComparison {
++                    candidate: describe(&battle, chooser, &terrain_first[chooser]),
++                    changed,
++                    audits_vs_tactical,
++                })
++            } else {
++                None
++            };
+             result.status = "disagreement";
+             result.disagreement = Some(Disagreement {
+                 turn: battle.turn,
+@@ -265,6 +304,7 @@ fn trace(
+                     .cross_slots
+                     .then(|| arms.map(|arm| sample_events(&battle, arm, budget))),
+                 crossed,
++                terrain_policy,
+             });
+             return Ok(result);
+         }
+@@ -308,12 +348,13 @@ fn traces(args: &Args) -> Result<Vec<Trace>, Box<dyn std::error::Error>> {
+         }
+     }
+     // Paired differences are in [-1, 1]. Cover both policies and all planned paths.
+-    let comparisons = comparisons_per_trace(args.cross_slots) * paths.len();
++    let comparisons = comparisons_per_trace(args) * paths.len();
+     let budget = Budget {
+         samples: args.samples,
+         reference_seed: args.reference_seed,
+         radius: (2.0 * (2.0 * comparisons as f64 / 0.05).ln() / f64::from(args.samples)).sqrt(),
+         cross_slots: args.cross_slots,
++        terrain_policy: args.terrain_policy,
+     };
+     let work = || {
+         paths
+@@ -329,8 +370,8 @@ fn traces(args: &Args) -> Result<Vec<Trace>, Box<dyn std::error::Error>> {
+         .install(work)?)
+ }
+ 
+-fn comparisons_per_trace(cross_slots: bool) -> usize {
+-    POLICIES.len() * if cross_slots { 3 } else { 1 }
++fn comparisons_per_trace(args: &Args) -> usize {
++    POLICIES.len() * (1 + 2 * usize::from(args.cross_slots) + usize::from(args.terrain_policy))
+ }
+ 
+ fn main() -> Result<(), Box<dyn std::error::Error>> {
+@@ -345,7 +386,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+             "elapsed_seconds": started.elapsed().as_secs_f64(),
+             "threads": args.threads,
+             "turn_cap": TURN_CAP,
+-            "planned_comparisons": traces.len() * comparisons_per_trace(args.cross_slots),
++            "planned_comparisons": traces.len() * comparisons_per_trace(&args),
+             "traces": traces,
+         }),
+     )?;
+diff --git a/src/benchmark.rs b/src/benchmark.rs
+index 75846e3..a64c6b9 100644
+--- a/src/benchmark.rs
++++ b/src/benchmark.rs
+@@ -142,6 +142,10 @@ pub struct EntryProbeCounts {
+     pub terminal_confirmed: u64,
+     #[serde(skip_serializing_if = "is_zero")]
+     pub terminal_ties: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub tactical_priority_into_psychic_terrain: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub guarded_priority_into_psychic_terrain: u64,
+ }
+ 
+ #[derive(Clone, Copy, PartialEq, Eq)]
+@@ -167,6 +171,7 @@ pub enum Agent {
+     Random,
+     Greedy,
+     Tactical,
++    TacticalPsychicTerrain,
+     ReplacementLookahead,
+     ReplacementMatchup,
+     ReplacementEntryTurn,
+@@ -190,6 +195,7 @@ fn choose(
+         Agent::Random => PolicyKind::Random.choose(b, side, rng),
+         Agent::Greedy => PolicyKind::Greedy.choose(b, side, rng),
+         Agent::Tactical => PolicyKind::Tactical.choose(b, side, rng),
++        Agent::TacticalPsychicTerrain => PolicyKind::TacticalPsychicTerrain.choose(b, side, rng),
+         Agent::ReplacementLookahead => replacement_lookahead(b, side, rng),
+         Agent::ReplacementMatchup => replacement_matchup(b, side, rng),
+         Agent::ReplacementEntryTurn => {
+@@ -579,6 +585,16 @@ fn agent_game(
+         let a = choose(agents[0], &b, 0, &mut rng[0], solver_samples, entry_probes)?;
+         let c = choose(agents[1], &b, 1, &mut rng[1], solver_samples, entry_probes)?;
+         let chosen = [a, c];
++        for (side, agent) in agents.into_iter().enumerate() {
++            let count = match agent {
++                Agent::Tactical => &mut entry_probes.tactical_priority_into_psychic_terrain,
++                Agent::TacticalPsychicTerrain => {
++                    &mut entry_probes.guarded_priority_into_psychic_terrain
++                }
++                _ => continue,
++            };
++            *count += crate::policy::chosen_terrain_priority_moves(&b, side, &chosen[side]);
++        }
+         if decisions == 0
+             && let Some((side, legal)) = opening
+         {
+diff --git a/src/policy.rs b/src/policy.rs
+index 0bf6ef9..11232c8 100644
+--- a/src/policy.rs
++++ b/src/policy.rs
+@@ -1,6 +1,12 @@
+ //! Baselines see the current perfect-information position, never a pending opponent choice.
+ use crate::actions::{self, JointAction};
+-use ninjask::{Battle, battle::ActiveList, dex::types::Target, rng::Rng, state::SlotChoice};
++use ninjask::{
++    Battle,
++    battle::ActiveList,
++    dex::types::{Category, MoveId, Target},
++    rng::Rng,
++    state::{SlotChoice, Terrain},
++};
+ use rustc_hash::FxHashMap;
+ use serde::{Deserialize, Serialize};
+ 
+@@ -11,6 +17,8 @@ pub enum PolicyKind {
+     #[default]
+     Greedy,
+     Tactical,
++    /// Experimental Tactical variant for the Psychic Terrain evaluation.
++    TacticalPsychicTerrain,
+ }
+ 
+ pub trait Policy {
+@@ -89,7 +97,6 @@ impl PolicyKind {
+         }
+         // Evaluate each slot option once, then score the full Cartesian product.
+         // This avoids running expensive damage calculations once per joint action.
+-        let tactical = matches!(self, Self::Tactical);
+         let mut cloned;
+         let probe = match source {
+             DamageProbe::Shared(battle) => {
+@@ -103,7 +110,7 @@ impl PolicyKind {
+         picks.clear();
+         let mut best = f64::NEG_INFINITY;
+         for (index, a) in legal.iter().enumerate() {
+-            let score = score_action(probe, side, a, tactical, cache);
++            let score = score_action(probe, side, a, *self, cache);
+             if score > best + 1e-10 {
+                 best = score;
+                 picks.clear();
+@@ -120,7 +127,7 @@ fn score_action(
+     b: &mut Battle,
+     side: usize,
+     action: &[SlotChoice],
+-    tactical: bool,
++    policy: PolicyKind,
+     cache: &mut FxHashMap<(usize, SlotChoice), Features>,
+ ) -> f64 {
+     let mut damage = [0.0; 2];
+@@ -129,7 +136,7 @@ fn score_action(
+     for (slot, &c) in action.iter().enumerate() {
+         let f = cache
+             .entry((slot, c))
+-            .or_insert_with(|| features(b, side, slot, c, tactical));
++            .or_insert_with(|| features(b, side, slot, c, policy));
+         score += f.bonus;
+         for j in 0..2 {
+             damage[j] += f.damage[j];
+@@ -140,7 +147,11 @@ fn score_action(
+         if let Some(t) = b.sides[1 - side].mons.get(j).filter(|m| !m.fainted) {
+             // Saturation penalizes wasting both attacks on a target already certain to faint.
+             score += damage[j].min(f64::from(t.hp)) / f64::from(t.maxhp) + 0.3 * ko[j].min(1.0);
+-            if tactical && damage[j] >= f64::from(t.hp) {
++            if matches!(
++                policy,
++                PolicyKind::Tactical | PolicyKind::TacticalPsychicTerrain
++            ) && damage[j] >= f64::from(t.hp)
++            {
+                 score += 0.2;
+             }
+         }
+@@ -162,7 +173,7 @@ pub(crate) fn sample_order(
+         .iter()
+         .enumerate()
+         .map(|(index, action)| {
+-            let score = score_action(&mut battle, side, action, true, &mut cache);
++            let score = score_action(&mut battle, side, action, PolicyKind::Tactical, &mut cache);
+             (index, score, crate::rollout::mix(seed ^ index as u64))
+         })
+         .collect();
+@@ -236,7 +247,60 @@ struct Features {
+     bonus: f64,
+ }
+ 
+-fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: bool) -> Features {
++fn move_id(b: &Battle, user: (usize, usize), slot: usize) -> Option<MoveId> {
++    let mon = b.mon(user);
++    // Forced move slots are simulator sentinels; do not index them as ordinary moves.
++    if mon.vol.must_recharge > 0 {
++        return None;
++    }
++    if let Some(locked) = mon.vol.two_turn.or(mon.vol.locked_move) {
++        Some(locked)
++    } else if slot == ninjask::state::STRUGGLE {
++        b.dex.move_id("struggle")
++    } else {
++        mon.moves.get(slot).map(|s| s.id)
++    }
++}
++
++fn psychic_terrain_priority_block(b: &Battle, id: MoveId, target: (usize, usize)) -> bool {
++    let mv = b.dex.mv(id);
++    b.field.terrain == Some(Terrain::Psychic)
++        && mv.priority > 0
++        && mv.category != Category::Status
++        && b.is_grounded(target)
++}
++
++pub(crate) fn chosen_terrain_priority_moves(b: &Battle, side: usize, action: &[SlotChoice]) -> u64 {
++    if b.field.terrain != Some(Terrain::Psychic) {
++        return 0;
++    }
++    action
++        .iter()
++        .enumerate()
++        .filter(|&(slot, choice)| {
++            let SlotChoice::Move {
++                slot: ms, target, ..
++            } = *choice
++            else {
++                return false;
++            };
++            target > 0
++                && b.active(1 - side, (target - 1) as usize)
++                    .is_some_and(|foe| {
++                        move_id(b, (side, slot), ms)
++                            .is_some_and(|id| psychic_terrain_priority_block(b, id, foe))
++                    })
++        })
++        .count() as u64
++}
++
++fn features(
++    b: &mut Battle,
++    side: usize,
++    slot: usize,
++    c: SlotChoice,
++    policy: PolicyKind,
++) -> Features {
+     let mut f = Features::default();
+     let SlotChoice::Move {
+         slot: ms,
+@@ -247,19 +311,7 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
+         return f;
+     };
+     let r = (side, slot);
+-    let m = b.mon(r);
+-    // Forced move slots are simulator sentinels; do not index them as ordinary moves.
+-    if m.vol.must_recharge > 0 {
+-        return f;
+-    }
+-    let id = if let Some(locked) = m.vol.two_turn.or(m.vol.locked_move) {
+-        Some(locked)
+-    } else if ms == ninjask::state::STRUGGLE {
+-        b.dex.move_id("struggle")
+-    } else {
+-        m.moves.get(ms).map(|s| s.id)
+-    };
+-    let Some(id) = id else {
++    let Some(id) = move_id(b, r, ms) else {
+         return f;
+     };
+     let move_target = b.dex.mv(id).target;
+@@ -283,10 +335,21 @@ fn features(b: &mut Battle, side: usize, slot: usize, c: SlotChoice, tactical: b
+     } else {
+         1.0
+     };
++    let tactical = matches!(
++        policy,
++        PolicyKind::Tactical | PolicyKind::TacticalPsychicTerrain
++    );
+     for t in targets {
+         if b.mon(t).fainted {
+             continue;
+         }
++        if matches!(policy, PolicyKind::TacticalPsychicTerrain)
++            && target > 0
++            && t.0 != side
++            && psychic_terrain_priority_block(b, id, t)
++        {
++            continue;
++        }
+         let d = b.calc(r, id, t);
+         if t.0 != side {
+             f.damage[t.1] = d.expected * d.accuracy * target_weight;
