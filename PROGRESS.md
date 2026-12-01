@@ -970,3 +970,13 @@ capped. The full-game evidence is inconclusive and the scorer is archived
 as an experimental patch. Formatting, strict Clippy and all 41 release
 tests passed on the candidate.
 [Protocol, raw results and patch](benchmarks/decision-evaluation/psychic-terrain/)
+
+The first-decision follow-up reproduced the pilot loss and two favorable
+games. On the adverse seed, Gallade's critical hit removed Scizor before
+Bug Bite. Independent changes were +1.76 and +0.12 points with Greedy
+and Tactical follow-ups, respectively, with both intervals including
+zero. The other decisions improved one or both continuations. All
+49,152 rollouts resolved. Next, trace the guarded scorer's three
+remaining priority selections against Greedy and test a tie-break on
+fresh seeds 602363392–602363903.
+[Traces, audits and exact continuation](benchmarks/decision-evaluation/psychic-terrain/full-game-followup.md)

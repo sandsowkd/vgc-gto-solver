@@ -1007,6 +1007,14 @@ Rain–sand controls matched every game and all 8,192 confirmation games
 resolved. Keep the candidate experimental.
 [Scorer patch, results and frozen protocol](../benchmarks/decision-evaluation/psychic-terrain/)
 
+The first-decision follow-up replayed one adverse and two favorable
+complete games. Independent sampling on the adverse seed found no clear
+expected utility loss, while one of the favorable seeds improved by
+48.85–50.17 points under the two tested follow-ups. These retrospectively
+selected replays diagnose actions within the published matchup. The next
+test isolates blocked priority selections among tied Tactical actions.
+[Trace results and held-out tie-break protocol](../benchmarks/decision-evaluation/psychic-terrain/full-game-followup.md)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes

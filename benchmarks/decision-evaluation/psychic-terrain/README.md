@@ -77,6 +77,10 @@ candidate binary's telemetry and one run per configuration, so they
 do not establish a latency change. The full-game results are inconclusive.
 Keep the candidate experimental. [Confirmation](confirmation.json.gz) · [Interval audit](confirmation-intervals.json)
 
+The [full-game follow-up](full-game-followup.md) reproduces the sole
+pilot loss and two favorable games, then independently samples the first
+changed decisions. It records the exact next tie-break experiment.
+
 ## Reproduction
 
 Build the pinned stock CLI with `cargo build --locked --release --bin
