@@ -117,11 +117,10 @@ solve took 1.48 s. The held configurations support retaining the
 128-Greedy default. They do not establish which continuation best
 represents a human opponent.
 
-Next, replay the two rain replacement alternatives from 602360043 and
-602360060 and record where the chooser's Greedy and Tactical joint
-moves first diverge. Hold the opposing policy fixed. Compare the
-diverging root moves on shared terminal continuations at equal
-rollouts before attempting a policy change.
+The [first follow-up decision audit](followup.md) evaluates the first
+Greedy–Tactical action disagreement on 602360043 and 602360060 with the
+opposing policy fixed. The largest local loss came immediately after
+Scizor entered in 602360060.
 
 ## Evidence
 

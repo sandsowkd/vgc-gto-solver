@@ -979,10 +979,17 @@ lost 28.04 points with a Greedy chooser under either opposing policy, versus
 +2.21 points with a Tactical chooser. In 602360060 the Tactical chooser
 improved the replacement by 19.60–24.62 points and the Greedy chooser
 changed it by −0.24. In the third position the opposing policy mattered.
-All 98,304 diagnostic rollouts resolved. Next, trace the chooser's first
-divergent joint move after the two rain replacements and replay those
-moves under common terminal continuations.
+All 98,304 diagnostic rollouts resolved.
 [Replays, timings, intervals and protocol](../benchmarks/decision-evaluation/trick-room-rain-replacements/)
+
+An equal-rollout follow-up found the first Greedy–Tactical joint action
+disagreement in 13 of 16 traces on 602360043 and 602360060. On 602360060
+after Scizor entered, the largest Tactical action loss was 40.28 points
+with Greedy follow-up and 41.53 points with Tactical follow-up. Both
+comparisons kept the opposing action fixed. All 212,992 rollouts
+resolved. Next, cross the two slot actions to isolate the loss before
+testing a scorer change on held-out games.
+[First follow-up decision audit](../benchmarks/decision-evaluation/trick-room-rain-replacements/followup.md)
 
 ## Recurring Codex runs
 

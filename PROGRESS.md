@@ -939,8 +939,13 @@ on the third selected replay. All 1,541,120 pure audit rollouts,
 Formatting, strict Clippy, all 41 Rust release tests, and archive
 reproduction checks passed.
 
-Next: replay both legal replacements on rain replays 602360043 and
-602360060, hold the opponent fixed at Greedy, and record the chooser's
-first different Greedy and Tactical joint move. Compare those moves
-under the same downstream terminal policies before changing the scorer.
 [Raw data, fixture hashes and diagnostics](benchmarks/decision-evaluation/trick-room-rain-replacements/)
+
+The follow-up traced both replacements in 602360043 and 602360060 on
+four seeds each. Thirteen traces found a disagreement. Three ended first
+and none reached a cap. On 602360060 after Scizor entered, the Tactical
+turn-two move pair lost 40.28–41.53 utility points under both follow-up
+policies. Two trace seeds repeated the same joint choices. All 212,992
+rollouts resolved in 10.53 seconds on two threads. Next, cross the two
+slot actions at that decision before changing policy scoring.
+[Follow-up protocol, intervals and replay choices](benchmarks/decision-evaluation/trick-room-rain-replacements/followup.md)
