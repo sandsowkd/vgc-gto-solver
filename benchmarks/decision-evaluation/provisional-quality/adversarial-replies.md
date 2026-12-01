@@ -50,9 +50,10 @@ apply to those replies.
 
 ## Reproduce
 
-Copy [the research example](adversarial_replies.rs) under `examples/`
-at the pinned revision. Decompress the input archive and select a new
-report path.
+Use the pinned production source and retain this benchmark directory
+with the results and [shared rollout code](reply_rollouts.rs). Copy
+[the research example](adversarial_replies.rs) under `examples/`.
+Decompress the input archive and select a new report path.
 
 ```sh
 results=benchmarks/decision-evaluation/provisional-quality
@@ -82,3 +83,5 @@ contrast remains depth 8 with four samples versus depth 16 with one.
 Report the lower-work fit too, with simultaneous intervals over all
 36 contrasts. This gives each early-budget arm the same response
 search work and tests whether its gains survive a targeted reply.
+
+[Completed multi-lineup audit](lineup-replies.md)

@@ -1123,6 +1123,30 @@ rollouts resolved. The estimates describe the selected replies under
 the two fixed continuations.
 [Targeted replies and frozen multi-lineup follow-up](../benchmarks/decision-evaluation/provisional-quality/adversarial-replies.md)
 
+The equal-work follow-up let Player 2 pick a separate reply for each
+possible reserve lineup. With fresh terminal outcomes, four of 12
+simultaneous intervals favored repeating samples, two favored breadth
+and six overlapped zero. Gengar–snow reversed across fit seeds under
+both continuations. All 1,145,856 selection and 147,456 validation
+rollouts resolved. The advantage against fixed opponents failed to
+generalize consistently to selected counters.
+[Lineup-specific reply searches and holdout outcomes](../benchmarks/decision-evaluation/provisional-quality/lineup-replies.md)
+
+A shared shortlist scored with 256 fresh samples per reply changed
+65 of 96 selections. Three equal-work intervals favored repetition,
+one favored breadth, and eight overlapped zero. Gengar–snow under
+Greedy still reversed between fit seeds. All 139,776 selection and
+147,456 validation rollouts resolved. Keep the first checkpoint.
+[Shared finalist replies and fresh holdout intervals](../benchmarks/decision-evaluation/provisional-quality/lineup-replies.md#shared-shortlist-follow-up)
+
+An asymmetric 8×16 two-sample prefix used the same 256 rollouts per
+lineup as both earlier fits. Against targeted replies it gained
+9.18–10.69 points over both alternatives on Gengar–snow seed 149 with
+Greedy continuation. Repetition beat it by 5.86 points on Trick
+Room–rain seed 103 with Greedy. Twenty of 24 targeted intervals for
+the asymmetric fit overlapped zero. Keep the candidate experimental.
+[Both reference audits and next weighted-coverage test](../benchmarks/decision-evaluation/provisional-quality/asymmetric-prefix.md)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes

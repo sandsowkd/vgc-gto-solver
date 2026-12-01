@@ -57,7 +57,7 @@ samples over additional breadth at equal work. On Trick Room–rain, one
 interval favored breadth and three included zero. The lower-work
 control also scored better than four samples in three of four Trick
 Room–rain comparisons with intervals excluding zero. Keep the existing
-first checkpoint. The [response-selection follow-up](adversarial-replies.md)
+first checkpoint. The [response-selection follow-up](lineup-replies.md)
 tests whether the small-prefix strategies hold up against a deliberate reply.
 [Raw terminal samples and fit details](early-budget.jsonl.gz)
 

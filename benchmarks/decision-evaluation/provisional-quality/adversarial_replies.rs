@@ -1,83 +1,22 @@
-use ninjask::Battle;
 use rayon::prelude::*;
-use serde::Serialize;
 use serde_json::{Value, json};
 use std::{collections::HashMap, io::Write, path::PathBuf, time::Instant};
-use vgc_gto_solver::{
-    actions::{self, JointAction},
-    battle::Position,
-    policy::PolicyKind,
-    rollout::{mix, play, sample_seed},
-};
+use vgc_gto_solver as engine;
+use vgc_gto_solver::{actions, battle::Position, policy::PolicyKind, rollout::sample_seed};
+
+mod reply_rollouts {
+    include!(concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/benchmarks/decision-evaluation/provisional-quality/reply_rollouts.rs"
+    ));
+}
+use reply_rollouts::{Counts, Mixture, play_triple};
 
 const SELECTION_SEED: u64 = 12_476_982_897_784_155_211;
 const AUDIT_SEED: u64 = 17_204_746_616_972_002_019;
 const SELECTION_TRIALS: usize = 64;
 const TRIALS: usize = 4_096;
 const MAX_TURNS: u32 = 256;
-
-type Mixture<'a> = Vec<(f64, &'a JointAction)>;
-
-#[derive(Clone, Copy, Default, Serialize)]
-struct Counts {
-    wins: usize,
-    losses: usize,
-    draws: usize,
-    censored: usize,
-}
-
-impl Counts {
-    fn add(&mut self, value: Option<f64>) {
-        match value {
-            Some(1.0) => self.wins += 1,
-            Some(0.0) => self.losses += 1,
-            Some(0.5) => self.draws += 1,
-            None => self.censored += 1,
-            _ => panic!("invalid terminal utility"),
-        }
-    }
-
-    fn twice_upper_sum(self) -> usize {
-        2 * self.wins + self.draws + 2 * self.censored
-    }
-}
-
-fn row_from_uniform<'a>(mixture: &Mixture<'a>, unit: f64) -> &'a JointAction {
-    let threshold = unit * mixture.iter().map(|(weight, _)| weight).sum::<f64>();
-    let mut cumulative = 0.0;
-    mixture
-        .iter()
-        .find_map(|(weight, action)| {
-            cumulative += weight;
-            (cumulative > threshold).then_some(*action)
-        })
-        .expect("positive normalized weights")
-}
-
-fn play_triple(
-    root: &Battle,
-    mixtures: &[Mixture<'_>; 3],
-    replies: [&JointAction; 3],
-    policy: PolicyKind,
-    seed: u64,
-) -> [Option<f64>; 3] {
-    let unit = (mix(seed ^ 0x22) >> 11) as f64 / ((1_u64 << 53) as f64);
-    let rollout_seed = mix(seed ^ 0x44);
-    std::array::from_fn(|i| {
-        let row = row_from_uniform(&mixtures[i], unit);
-        let result = play(
-            root,
-            Some([row.clone(), replies[i].clone()]),
-            [policy; 2],
-            rollout_seed,
-            MAX_TURNS,
-            None,
-        )
-        .expect("terminal rollout");
-        assert!(!result.cancelled_for_budget);
-        result.utility
-    })
-}
 
 fn main() {
     let paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();

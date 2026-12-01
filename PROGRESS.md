@@ -1134,3 +1134,37 @@ simultaneous intervals excluded zero. All 117,504 selection and 24,576
 independent validation rollouts resolved. The next experiment applies
 this reply search to the equal-work fits with a reply per hidden lineup.
 [Selected replies, holdout results and exact continuation](benchmarks/decision-evaluation/provisional-quality/adversarial-replies.md)
+
+## Lineup-specific replies against early fits — December 1, 2026
+
+At `12e2165`, the separate reply search by reserve lineup reduced the
+apparent benefit of repeating samples. Four of 12 equal-work intervals
+favored the 8×8 four-sample fit, two favored the 16×16 one-sample fit,
+and six overlapped zero. On Gengar–snow the result reversed across
+fit seeds under both continuations. All 1,145,856 selection and 147,456
+independent validation rollouts resolved. Keep the candidate experimental.
+[Frozen fits, per-lineup replies and paired intervals](benchmarks/decision-evaluation/provisional-quality/lineup-replies.md)
+
+With the same four-to-nine finalist replies for all arms, 256 fresh
+samples per reply changed 65 of 96 selections. Three equal-work
+intervals favored repetition, one favored breadth and eight overlapped
+zero. All 139,776 selection and 147,456 validation rollouts resolved.
+The Gengar–snow split by fit seed persisted under Greedy. The existing
+first checkpoint stays in use. Next, test an 8×16 prefix with two
+samples per pair at the same 256-rollout budget.
+[Shared shortlist and equal-work candidate](benchmarks/decision-evaluation/provisional-quality/lineup-replies.md#shared-shortlist-follow-up)
+
+## Wider opponent prefix at equal work — December 1, 2026
+
+An 8×16 two-sample fit used 256 attempts per lineup, the same as 8×8
+with four samples or 16×16 with one. Against fixed opponents it lost
+three comparisons to repetition and two to the wider fit with
+intervals excluding zero. Targeted replies produced a 9.18–10.69
+point gain over both fits on Gengar–snow seed 149 under Greedy.
+Trick Room–rain seed 103 favored repetition by 5.86 points on that
+reference. Twenty of the 24 targeted comparisons involving the
+asymmetric fit overlapped zero. The 12,288 fit, 1,145,856 reply-search
+and 294,912 independent validation rollouts all resolved. Keep the
+candidate experimental. The next run has a pinned skewed-prior fixture
+and equal-work coverage allocation for the six reserve lineups.
+[Fixed and targeted outcomes, exact next protocol](benchmarks/decision-evaluation/provisional-quality/asymmetric-prefix.md)

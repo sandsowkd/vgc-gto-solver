@@ -17,22 +17,46 @@ from audit_paired_intervals import bernstein_interval  # noqa: E402
 
 REFERENCES = ("greedy", "tactical")
 OPENINGS = ("weighted-rain-sand", "gengar-snow")
+DEPTH_STAGES = ("depth_8", "depth_96", "full")
+BUDGET_STAGES = ("depth_8_single", "depth_8_four", "depth_16_single")
+BUDGET_FIXTURES = (*OPENINGS, "trick-room-rain")
+PROTOCOLS = {
+    "terminal": (DEPTH_STAGES, OPENINGS, (1, 29), {"audit_seed": 6512082103729376555}),
+    "equal-work": (BUDGET_STAGES, BUDGET_FIXTURES, (23, 73), {"audit_seed": 15677661961700238113}),
+    "replies": (DEPTH_STAGES, ("gengar-snow",), (1,),
+                {"audit_seed": 17204746616972002019, "selection_seed": 12476982897784155211,
+                 "selection_trials": 64}),
+    "lineup-replies": (BUDGET_STAGES, BUDGET_FIXTURES, (23, 73),
+                       {"audit_seed": 10587028792631191571, "selection_seed": 3318129907823630969,
+                        "selection_trials": 64}),
+    "shared-replies": (BUDGET_STAGES, BUDGET_FIXTURES, (23, 73),
+                       {"audit_seed": 4927223825110397307, "selection_seed": 15458403699634345001,
+                        "selection_trials": 256}),
+    "asymmetric-prefix": (("depth_8_four", "depth_16_single", "depth_8x16_two"),
+                          BUDGET_FIXTURES, (103, 149), {"audit_seed": 8833587423577708841}),
+    "asymmetric-replies": (("depth_8_four", "depth_16_single", "depth_8x16_two"),
+                           BUDGET_FIXTURES, (103, 149),
+                           {"audit_seed": 4545166403582908583, "selection_seed": 9619193552030454139,
+                            "selection_trials": 64}),
+}
 
 
-def summarize(report, *, equal_work=False, replies=False):
+def validate_selection(selection, draws):
+    counts = selection["response_counts"]
+    indices = selection.get("candidate_indices", list(range(len(counts))))
+    assert counts and len(counts) == len(indices) and indices == sorted(set(indices))
+    assert all(len(row) == 3 for row in counts)
+    assert all(sum(cell.values()) == draws for row in counts for cell in row)
+    assert len(selection["selected"]) == len(selection["selected_choices"]) == 3
+    for arm, selected in enumerate(selection["selected"]):
+        upper = [2 * (row[arm]["wins"] + row[arm]["censored"]) + row[arm]["draws"] for row in counts]
+        assert selected == indices[upper.index(min(upper))]
+
+
+def summarize(report, protocol="terminal"):
     metadata, *audits = (json.loads(line) for line in report.splitlines())
-    stages, seeds = ("depth_8", "depth_96", "full"), (1, 29)
-    fixtures = OPENINGS
-    expected = {"audit_seed": 6512082103729376555, "trials": 4096, "max_turns": 256}
-    if equal_work:
-        stages, seeds = ("depth_8_single", "depth_8_four", "depth_16_single"), (23, 73)
-        fixtures = (*OPENINGS, "trick-room-rain")
-        expected["audit_seed"] = 15677661961700238113
-    if replies:
-        fixtures, seeds = ("gengar-snow",), (1,)
-        expected.update(audit_seed=17204746616972002019, selection_seed=12476982897784155211,
-                        selection_trials=64)
-    assert metadata == expected
+    stages, fixtures, seeds, settings = PROTOCOLS[protocol]
+    assert metadata == {"trials": 4096, "max_turns": 256, **settings}
     comparisons = len(fixtures) * len(seeds) * len(REFERENCES) * 3
     trials = metadata["trials"]
     assert [(a["fixture"], a["fit_seed"]) for a in audits] == list(itertools.product(fixtures, seeds))
@@ -40,14 +64,15 @@ def summarize(report, *, equal_work=False, replies=False):
         assert tuple(s["stage"] for s in audit["strategies"]) == stages
         assert tuple(r["policy"] for r in audit["references"]) == REFERENCES
         for ref in audit["references"]:
-            if replies:
-                fit_counts = ref["response_counts"]
-                assert len(fit_counts) == 306 and all(len(row) == 3 for row in fit_counts)
-                assert all(sum(cell.values()) == metadata["selection_trials"] for row in fit_counts for cell in row)
-                for arm, selected in enumerate(ref["selected"]):
-                    upper = [2 * (row[arm]["wins"] + row[arm]["censored"]) + row[arm]["draws"]
-                             for row in fit_counts]
-                    assert selected == upper.index(min(upper))
+            if protocol == "replies":
+                assert len(ref["response_counts"]) == 306
+                validate_selection(ref, metadata["selection_trials"])
+            if protocol in ("lineup-replies", "shared-replies", "asymmetric-replies"):
+                selections = ref["selections"]
+                assert len(selections) == len(audit["prior"]) == len(ref["lineup_counts"])
+                assert [s["pair"] for s in selections] == list(range(len(selections)))
+                for selected in selections:
+                    validate_selection(selected, metadata["selection_trials"])
             outcomes = ref.pop("outcomes")
             assert len(outcomes) == sum(ref["lineup_counts"]) == trials
             assert all(len(pair) == 3 and set(pair) <= {0.0, 0.5, 1.0, None} for pair in outcomes)
@@ -77,8 +102,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--equal-work", action="store_true")
-    modes.add_argument("--replies", action="store_true")
+    for protocol in PROTOCOLS:
+        if protocol != "terminal":
+            modes.add_argument(f"--{protocol}", dest="protocol", action="store_const", const=protocol)
+    parser.set_defaults(protocol="terminal")
     args = parser.parse_args()
     report = gzip.decompress(args.report.read_bytes()) if args.report.suffix == ".gz" else args.report.read_bytes()
-    print(json.dumps(summarize(report, equal_work=args.equal_work, replies=args.replies), indent=2))
+    print(json.dumps(summarize(report, args.protocol), indent=2))

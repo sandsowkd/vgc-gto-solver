@@ -1,0 +1,12 @@
+diff --git a/src/web.rs b/src/web.rs
+index 6e80f1e..50ec952 100644
+--- a/src/web.rs
++++ b/src/web.rs
+@@ -1134,3 +1134,7 @@ mod tests {
+         );
+     }
+ }
++
++#[cfg(test)]
++#[path = "../benchmarks/decision-evaluation/provisional-quality/lineup_replies.rs"]
++mod lineup_replies;
