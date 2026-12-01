@@ -1,0 +1,12 @@
+{
+  "fixtures": [
+    ["gengar-snow", "../sampling-window/full-payload-request.json"],
+    ["doubles-control", "../solve-stream-parser/complete-request.json"]
+  ],
+  "network": {
+    "latency": 20,
+    "downloadThroughput": 26214400,
+    "uploadThroughput": 5242880
+  },
+  "request_result_format": "display-v1"
+}

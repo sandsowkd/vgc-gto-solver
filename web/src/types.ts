@@ -184,6 +184,7 @@ export type Provisional = {
 export type Checkpoint = { provisional: Provisional; coverage: Coverage };
 export type SearchResult = {
   coverage?: Coverage;
+  display_summary?: { covered: number; outcomes: number[]; worst_case: [number[], number[]] };
   provisional?: Provisional;
   reserves?: {
     lineups: ReserveLineup[];

@@ -4,23 +4,19 @@ import { describeMove, formatTurnAction, slotLabel } from './turnOutcomes';
 import { id, pct, type Action, type Catalog, type SearchResult } from './types';
 import { Sprite } from './ui';
 
-export type ResultView = SearchResult & {
-  undoSummary?: { covered: number; outcomes: number[]; worstCase: [number[], number[]] };
-};
-
-function coveredPairs(r: ResultView) {
+function coveredPairs(r: SearchResult) {
   return (
     r.coverage?.sampled_pairs ??
     r.reserves?.covered_pairs ??
-    r.undoSummary?.covered ??
+    r.display_summary?.covered ??
     r.matrix.cells.reduce((sum, row) => sum + row.filter((cell) => cell.samples > 0).length, 0)
   );
 }
 
-function outcomeDistribution(r: ResultView) {
+function outcomeDistribution(r: SearchResult) {
   if (r.provisional && !r.solution) return r.provisional.outcomes;
   if (r.reserves?.outcomes) return r.reserves.outcomes;
-  if (r.undoSummary) return r.undoSummary.outcomes;
+  if (r.display_summary) return r.display_summary.outcomes;
   const out = [0, 0, 0];
   const s = r.solution;
   if (s)
@@ -35,9 +31,9 @@ function outcomeDistribution(r: ResultView) {
   return out;
 }
 
-function worstUtilities(r: ResultView, side: number) {
+function worstUtilities(r: SearchResult, side: number) {
   if (r.reserves?.worst_case) return r.reserves.worst_case[side];
-  if (r.undoSummary) return r.undoSummary.worstCase[side];
+  if (r.display_summary) return r.display_summary.worst_case[side];
   const payoff = r.matrix.payoff ?? [];
   if (side === 0) return payoff.map((row) => row.reduce((lo, v) => Math.min(lo, v), 1));
   const bounds = Array<number>(r.matrix.columns).fill(1);
@@ -47,14 +43,14 @@ function worstUtilities(r: ResultView, side: number) {
 
 // Keep what the result panel displays without keeping every dense matrix in a
 // long replay. Replacement matrices are small and show their rollout counts.
-export function retainResult(r: ResultView | null, replacement: boolean): ResultView | null {
+export function retainResult(r: SearchResult | null, replacement: boolean): SearchResult | null {
   if (!r || replacement || !r.matrix.cells.length) return r;
   return {
     ...r,
-    undoSummary: {
+    display_summary: {
       covered: coveredPairs(r),
       outcomes: outcomeDistribution(r),
-      worstCase: [worstUtilities(r, 0), worstUtilities(r, 1)],
+      worst_case: [worstUtilities(r, 0), worstUtilities(r, 1)],
     },
     matrix: { ...r.matrix, cells: [], payoff: null },
   };
@@ -125,7 +121,7 @@ function Strategies({
   replacement,
   onUse,
 }: {
-  r: ResultView;
+  r: SearchResult;
   cat: Catalog;
   names: string[][];
   replacement: boolean;
@@ -307,7 +303,7 @@ export default function Results({
   replacement,
   onUse,
 }: {
-  r: ResultView;
+  r: SearchResult;
   cat: Catalog;
   names: string[][];
   replacement: boolean;

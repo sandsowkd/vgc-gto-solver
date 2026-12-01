@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test, expect, type Page } from '@playwright/test';
-import type { Position } from '../web/src/types';
+import type { Position, SearchResult } from '../web/src/types';
 
 const workspaceKey = 'vgc-gto-solver.workspace.v2';
 
@@ -45,6 +45,50 @@ async function picker(page: Page, label: string, value: string) {
     .first()
     .click();
 }
+
+test('complete streamed solves negotiate the display summary and preserve the dense result', async ({
+  request,
+}) => {
+  const path = resolve(process.env.VGC_SOLVER_ROOT ?? process.cwd(), 'examples/doubles.json');
+  const data = {
+    board: { position: JSON.parse(readFileSync(path, 'utf8')), history: [] },
+    anytime: true,
+    config: {
+      budget_ms: 30_000,
+      sampling: { samples_per_cell: 1, threads: 1, seed: 1 },
+      solver: { algorithm: 'alternating_rm_plus' },
+    },
+  };
+  const streamResult = async (headers?: Record<string, string>) => {
+    const response = await request.post('/api/solve-stream', { data, headers });
+    expect(response.ok()).toBeTruthy();
+    const record = (await response.text()).trimEnd().split('\n\n').at(-1)!;
+    expect(record.startsWith('data: ')).toBeTruthy();
+    return (JSON.parse(record.slice(6)) as { result: SearchResult }).result;
+  };
+
+  const { runtime: _denseTime, ...dense } = await streamResult();
+  const {
+    runtime: _displayTime,
+    display_summary: summary,
+    ...display
+  } = await streamResult({
+    'VGC-Result-Format': 'display-v1',
+  });
+  expect(dense.solution).toBeTruthy();
+  expect(dense.display_summary).toBeUndefined();
+  expect(dense.matrix.cells).not.toHaveLength(0);
+  expect(display).toEqual({ ...dense, matrix: { ...dense.matrix, cells: [], payoff: null } });
+  const payoff = dense.matrix.payoff!;
+  expect(summary!.covered).toBe(dense.matrix.rows * dense.matrix.columns);
+  expect(summary!.worst_case[0]).toEqual(payoff.map((row) => Math.min(...row)));
+  expect(summary!.worst_case[1]).toEqual(
+    payoff[0].map((_, column) => Math.min(...payoff.map((row) => 1 - row[column]))),
+  );
+  expect(summary!.outcomes.reduce((sum, outcome) => sum + outcome, 0)).toBeCloseTo(1, 12);
+  expect(summary!.outcomes[0] + summary!.outcomes[1] / 2).toBeCloseTo(dense.solution!.value, 12);
+});
+
 test('workspace restart uses the last four sets after a reload', async ({ page }) => {
   const position = fourOnFour();
   position.teams[0][0].hp = 50;
@@ -120,7 +164,9 @@ test('four brought Pokémon switch, replace a knockout and replay on a phone', a
   await expect(explorer).toBeFocused();
   const request = page.waitForRequest('**/api/solve-stream');
   await solve(page);
-  expect((await request).postDataJSON().config.sampling.samples_per_cell).toBe(128);
+  const replacementRequest = await request;
+  expect(replacementRequest.headers()['vgc-result-format']).toBe('display-v1');
+  expect(replacementRequest.postDataJSON().config.sampling.samples_per_cell).toBe(128);
   const results = page.getByRole('region', { name: 'Solver results' });
   await expect(results.getByRole('heading', { name: 'Solution' })).toBeVisible();
   await expect(results.getByText(/128 rollouts/)).toHaveCount(2);

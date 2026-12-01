@@ -105,6 +105,8 @@ node benchmarks/decision-evaluation/sampling-window/probe-full-payload.mjs \
   /tmp/full-payload-report.json
 ```
 
-Use the baseline Rust server with `web/dist` for this replay. The probe uses
-the [recorded native response](full-payload.sse.gz) and [frozen request](full-payload-request.json).
+Use the baseline Rust server and build `web/dist` from the same pinned
+revision for this replay. The probe uses the prototype's original browser
+field names. The [recorded native response](full-payload.sse.gz) and
+[frozen request](full-payload-request.json) are retained here.
 [Byte counts, hashes and browser checks](full-payload.json).

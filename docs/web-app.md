@@ -57,6 +57,13 @@ The workspace starts with one rollout per legal action pair on normal turns and
 with the selected regret-matching algorithm. The timeout defaults to 30 seconds
 and ranges from 1 to 60 seconds in advanced settings.
 
+The workspace opts into a shorter response with the `VGC-Result-Format: display-v1`
+request header. On a complete ordinary move decision the stream's final result
+includes `display_summary` with sampled-pair count, win/draw/loss distribution
+and worst-case utility by action for each side. This response carries empty
+`matrix.cells` and null `matrix.payoff`. Requests without the header keep their
+existing response, and replacement results include per-choice rollout counts.
+
 With interactive sampling enabled, the first stage tests a small rectangle of
 legal moves, support plays and switches. It cycles through every active reserve
 pair before widening the rectangle. The ranking changes sampling order only.

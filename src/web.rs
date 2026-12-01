@@ -12,13 +12,13 @@ use axum::{
     Json, Router,
     body::{Body, Bytes},
     extract::{DefaultBodyLimit, Path, State},
-    http::{Request, StatusCode},
+    http::{HeaderMap, Request, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{get, post},
 };
 use futures_util::stream;
-use ninjask::{Battle, battle::log::Viewer, rng::Rng};
+use ninjask::{Battle, battle::log::Viewer, rng::Rng, state::RequestState};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
@@ -496,9 +496,51 @@ impl Drop for CancelOnDrop {
 #[serde(rename_all = "snake_case")]
 enum SolveEvent<'a> {
     Result(&'a SearchResult),
+    #[serde(rename = "result")]
+    DisplayResult {
+        #[serde(flatten)]
+        result: &'a SearchResult,
+        display_summary: DisplaySummary,
+    },
     Error(&'a str),
     Progress(Progress),
     Checkpoint(&'a Checkpoint),
+}
+
+#[derive(Serialize)]
+struct DisplaySummary {
+    covered: usize,
+    outcomes: [f64; 3],
+    worst_case: [Vec<f64>; 2],
+}
+
+fn summarize_display(result: &SearchResult) -> Option<DisplaySummary> {
+    let solution = result.solution.as_ref()?;
+    let payoff = result.matrix.payoff.as_ref()?;
+    let mut outcomes = [0.0; 3];
+    let mut worst_case = [
+        vec![1.0_f64; result.matrix.rows],
+        vec![1.0_f64; result.matrix.columns],
+    ];
+    for (i, row) in result.matrix.cells.iter().enumerate() {
+        for (j, cell) in row.iter().enumerate() {
+            let weight = solution.player1[i] * solution.player2[j] / cell.samples as f64;
+            for (outcome, count) in outcomes
+                .iter_mut()
+                .zip([cell.wins, cell.draws, cell.losses])
+            {
+                *outcome += weight * count as f64;
+            }
+            let value = payoff[i][j];
+            worst_case[0][i] = worst_case[0][i].min(value);
+            worst_case[1][j] = worst_case[1][j].min(1.0 - value);
+        }
+    }
+    Some(DisplaySummary {
+        covered: result.matrix.rows * result.matrix.columns,
+        outcomes,
+        worst_case,
+    })
 }
 
 fn encode_solve_event(event: SolveEvent<'_>) -> Bytes {
@@ -508,8 +550,28 @@ fn encode_solve_event(event: SolveEvent<'_>) -> Bytes {
     Bytes::from(bytes)
 }
 
-async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Response, ApiError> {
+fn encode_solve_result(mut result: SearchResult, display_only: bool) -> Bytes {
+    if display_only && let Some(display_summary) = summarize_display(&result) {
+        result.matrix.cells.clear();
+        result.matrix.payoff = None;
+        return encode_solve_event(SolveEvent::DisplayResult {
+            result: &result,
+            display_summary,
+        });
+    }
+    encode_solve_event(SolveEvent::Result(&result))
+}
+
+async fn solve_stream(
+    State(app): State<App>,
+    headers: HeaderMap,
+    Json(r): Json<Solve>,
+) -> Result<Response, ApiError> {
     let (battle, config, permit) = prepare_solve(&app, r).await?;
+    let display_only = battle.root.request == RequestState::Move
+        && headers
+            .get("vgc-result-format")
+            .is_some_and(|format| format == "display-v1");
     let control = Arc::new(Control::default());
     let guard = CancelOnDrop(control.clone());
     let (sender, checkpoints) = tokio::sync::mpsc::channel(1);
@@ -525,28 +587,31 @@ async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Re
         )
     });
     let ticks = tokio::time::interval(Duration::from_millis(300));
-    let events = stream::unfold(Some((guard, task, ticks, checkpoints)), |state| async {
-        let (guard, mut task, mut ticks, mut checkpoints) = state?;
-        let (bytes, next) = tokio::select! {
-            result = &mut task => {
-                let bytes = match result {
-                    Ok(Ok(result)) => encode_solve_event(SolveEvent::Result(&result)),
-                    Ok(Err(error)) => encode_solve_event(SolveEvent::Error(&error)),
-                    Err(_) => encode_solve_event(SolveEvent::Error("Native solve interrupted")),
-                };
-                (bytes, None)
-            }
-            Some(checkpoint) = checkpoints.recv() => {
-                let bytes = encode_solve_event(SolveEvent::Checkpoint(&checkpoint));
-                (bytes, Some((guard, task, ticks, checkpoints)))
-            }
-            _ = ticks.tick() => {
-                let bytes = encode_solve_event(SolveEvent::Progress(guard.0.snapshot()));
-                (bytes, Some((guard, task, ticks, checkpoints)))
-            }
-        };
-        Some((Ok::<_, std::convert::Infallible>(bytes), next))
-    });
+    let events = stream::unfold(
+        Some((guard, task, ticks, checkpoints)),
+        move |state| async move {
+            let (guard, mut task, mut ticks, mut checkpoints) = state?;
+            let (bytes, next) = tokio::select! {
+                result = &mut task => {
+                    let bytes = match result {
+                        Ok(Ok(result)) => encode_solve_result(result, display_only),
+                        Ok(Err(error)) => encode_solve_event(SolveEvent::Error(&error)),
+                        Err(_) => encode_solve_event(SolveEvent::Error("Native solve interrupted")),
+                    };
+                    (bytes, None)
+                }
+                Some(checkpoint) = checkpoints.recv() => {
+                    let bytes = encode_solve_event(SolveEvent::Checkpoint(&checkpoint));
+                    (bytes, Some((guard, task, ticks, checkpoints)))
+                }
+                _ = ticks.tick() => {
+                    let bytes = encode_solve_event(SolveEvent::Progress(guard.0.snapshot()));
+                    (bytes, Some((guard, task, ticks, checkpoints)))
+                }
+            };
+            Some((Ok::<_, std::convert::Infallible>(bytes), next))
+        },
+    );
     Ok((
         [
             ("content-type", "text/event-stream"),

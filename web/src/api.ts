@@ -26,7 +26,7 @@ export async function solveStream(
 ): Promise<SearchResult> {
   const response = await fetch(`${import.meta.env.BASE_URL}api/solve-stream`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'VGC-Result-Format': 'display-v1' },
     body: JSON.stringify(body),
     signal,
   });

@@ -865,3 +865,30 @@ doubles control, and verify that replacement counts are preserved.
 The local environment's request to `huangjeremy.com` returned a proxy
 403 on December 1, so canonical production verification needs access to
 that domain before an app change can be verified from this environment.
+
+
+## Compact result delivery — December 1, 2026
+
+The app opts into a compact display summary for complete ordinary move
+decisions. Legacy clients still receive the dense result and replacement
+choices still show their per-choice rollout counts.
+
+The browser comparison at baseline `a5b743d` used seed 1, unchanged
+30-second solves, and a 390px viewport with a 25 MiB/s download limit.
+Gengar–snow's final event shrank from a median 14.14 MB to 95.7 KB.
+Across three matched full trials, the median paired reduction outside the
+native solve was 868 ms (858–895 ms). The doubles control reduced this
+time by 82 ms across four matched full trials. Strategy hashes matched on
+every complete pair. One baseline Gengar–snow solve finished eight action
+pairs short and is retained in the raw report. All 569,944 sampled rollouts
+resolved across all 16 runs.
+[Experiments](benchmarks/decision-evaluation/compact-delivery/)
+
+Formatting, strict Clippy, all 41 Rust release tests, all 14 Playwright
+tests, the frontend build, and 146 comparisons with the pinned Showdown
+reference passed. The browser suite used installed Chromium after its
+download returned a proxy 403.
+
+The cloud proxy returned HTTP 403 for the canonical domain
+`huangjeremy.com` and the request to add that domain was declined. This
+blocks direct production UI and health checks from the current environment.

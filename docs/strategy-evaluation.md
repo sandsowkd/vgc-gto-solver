@@ -921,11 +921,24 @@ Both loaded the same actions in Turn Explorer, advanced the native battle,
 and restored the solution with Back. The probe measures size and browser
 equivalence for one frozen complete result.
 
-Next, implement a compact result that the browser can explicitly request
-for complete ordinary move decisions. Preserve existing API responses and
-per-choice replacement counts. Compare click-to-result timing for the two
-responses using the same sampling deadline and frozen fixture.
 [Captured response and playback check](../benchmarks/decision-evaluation/sampling-window/#full-result-payload-probe)
+
+### Opt-in compact result delivery
+
+The stream now offers a display summary via a request header. For a complete
+ordinary move decision it carries the outcome distribution and worst case by
+action in place of dense arrays. The app requests the summary and still reads
+the dense response when served by the prior backend. Replacement counts and
+the payload for clients that omit the header are preserved.
+
+On the shaped 390px browser, the three matched full Gengar–snow pairs went
+from a median 14.14 MB to 95.7 KB per final event. Time outside the native
+solve fell by a paired median 868 ms (observed reductions 858–895 ms).
+The doubles control improved by 82 ms outside the native solve across four
+pairs. Strategy hashes agreed on every matched full solve, and the 16 runs
+had zero censored rollouts. One baseline returned a provisional result eight
+pairs short and is retained separately from full-result timing.
+[Paired results, timings and protocol](../benchmarks/decision-evaluation/compact-delivery/)
 
 ## Recurring Codex runs
 

@@ -1,0 +1,300 @@
+diff --git a/src/web.rs b/src/web.rs
+index 901268b..6e80f1e 100644
+--- a/src/web.rs
++++ b/src/web.rs
+@@ -12,13 +12,13 @@ use axum::{
+     Json, Router,
+     body::{Body, Bytes},
+     extract::{DefaultBodyLimit, Path, State},
+-    http::{Request, StatusCode},
++    http::{HeaderMap, Request, StatusCode},
+     middleware::{self, Next},
+     response::{IntoResponse, Response},
+     routing::{get, post},
+ };
+ use futures_util::stream;
+-use ninjask::{Battle, battle::log::Viewer, rng::Rng};
++use ninjask::{Battle, battle::log::Viewer, rng::Rng, state::RequestState};
+ use serde::{Deserialize, Serialize};
+ use serde_json::{Value, json};
+ use std::{
+@@ -496,11 +496,53 @@ impl Drop for CancelOnDrop {
+ #[serde(rename_all = "snake_case")]
+ enum SolveEvent<'a> {
+     Result(&'a SearchResult),
++    #[serde(rename = "result")]
++    DisplayResult {
++        #[serde(flatten)]
++        result: &'a SearchResult,
++        display_summary: DisplaySummary,
++    },
+     Error(&'a str),
+     Progress(Progress),
+     Checkpoint(&'a Checkpoint),
+ }
+ 
++#[derive(Serialize)]
++struct DisplaySummary {
++    covered: usize,
++    outcomes: [f64; 3],
++    worst_case: [Vec<f64>; 2],
++}
++
++fn summarize_display(result: &SearchResult) -> Option<DisplaySummary> {
++    let solution = result.solution.as_ref()?;
++    let payoff = result.matrix.payoff.as_ref()?;
++    let mut outcomes = [0.0; 3];
++    let mut worst_case = [
++        vec![1.0_f64; result.matrix.rows],
++        vec![1.0_f64; result.matrix.columns],
++    ];
++    for (i, row) in result.matrix.cells.iter().enumerate() {
++        for (j, cell) in row.iter().enumerate() {
++            let weight = solution.player1[i] * solution.player2[j] / cell.samples as f64;
++            for (outcome, count) in outcomes
++                .iter_mut()
++                .zip([cell.wins, cell.draws, cell.losses])
++            {
++                *outcome += weight * count as f64;
++            }
++            let value = payoff[i][j];
++            worst_case[0][i] = worst_case[0][i].min(value);
++            worst_case[1][j] = worst_case[1][j].min(1.0 - value);
++        }
++    }
++    Some(DisplaySummary {
++        covered: result.matrix.rows * result.matrix.columns,
++        outcomes,
++        worst_case,
++    })
++}
++
+ fn encode_solve_event(event: SolveEvent<'_>) -> Bytes {
+     let mut bytes = b"data: ".to_vec();
+     serde_json::to_writer(&mut bytes, &event).expect("serialize a solver event into memory");
+@@ -508,8 +550,28 @@ fn encode_solve_event(event: SolveEvent<'_>) -> Bytes {
+     Bytes::from(bytes)
+ }
+ 
+-async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Response, ApiError> {
++fn encode_solve_result(mut result: SearchResult, display_only: bool) -> Bytes {
++    if display_only && let Some(display_summary) = summarize_display(&result) {
++        result.matrix.cells.clear();
++        result.matrix.payoff = None;
++        return encode_solve_event(SolveEvent::DisplayResult {
++            result: &result,
++            display_summary,
++        });
++    }
++    encode_solve_event(SolveEvent::Result(&result))
++}
++
++async fn solve_stream(
++    State(app): State<App>,
++    headers: HeaderMap,
++    Json(r): Json<Solve>,
++) -> Result<Response, ApiError> {
+     let (battle, config, permit) = prepare_solve(&app, r).await?;
++    let display_only = battle.root.request == RequestState::Move
++        && headers
++            .get("vgc-result-format")
++            .is_some_and(|format| format == "display-v1");
+     let control = Arc::new(Control::default());
+     let guard = CancelOnDrop(control.clone());
+     let (sender, checkpoints) = tokio::sync::mpsc::channel(1);
+@@ -525,28 +587,31 @@ async fn solve_stream(State(app): State<App>, Json(r): Json<Solve>) -> Result<Re
+         )
+     });
+     let ticks = tokio::time::interval(Duration::from_millis(300));
+-    let events = stream::unfold(Some((guard, task, ticks, checkpoints)), |state| async {
+-        let (guard, mut task, mut ticks, mut checkpoints) = state?;
+-        let (bytes, next) = tokio::select! {
+-            result = &mut task => {
+-                let bytes = match result {
+-                    Ok(Ok(result)) => encode_solve_event(SolveEvent::Result(&result)),
+-                    Ok(Err(error)) => encode_solve_event(SolveEvent::Error(&error)),
+-                    Err(_) => encode_solve_event(SolveEvent::Error("Native solve interrupted")),
+-                };
+-                (bytes, None)
+-            }
+-            Some(checkpoint) = checkpoints.recv() => {
+-                let bytes = encode_solve_event(SolveEvent::Checkpoint(&checkpoint));
+-                (bytes, Some((guard, task, ticks, checkpoints)))
+-            }
+-            _ = ticks.tick() => {
+-                let bytes = encode_solve_event(SolveEvent::Progress(guard.0.snapshot()));
+-                (bytes, Some((guard, task, ticks, checkpoints)))
+-            }
+-        };
+-        Some((Ok::<_, std::convert::Infallible>(bytes), next))
+-    });
++    let events = stream::unfold(
++        Some((guard, task, ticks, checkpoints)),
++        move |state| async move {
++            let (guard, mut task, mut ticks, mut checkpoints) = state?;
++            let (bytes, next) = tokio::select! {
++                result = &mut task => {
++                    let bytes = match result {
++                        Ok(Ok(result)) => encode_solve_result(result, display_only),
++                        Ok(Err(error)) => encode_solve_event(SolveEvent::Error(&error)),
++                        Err(_) => encode_solve_event(SolveEvent::Error("Native solve interrupted")),
++                    };
++                    (bytes, None)
++                }
++                Some(checkpoint) = checkpoints.recv() => {
++                    let bytes = encode_solve_event(SolveEvent::Checkpoint(&checkpoint));
++                    (bytes, Some((guard, task, ticks, checkpoints)))
++                }
++                _ = ticks.tick() => {
++                    let bytes = encode_solve_event(SolveEvent::Progress(guard.0.snapshot()));
++                    (bytes, Some((guard, task, ticks, checkpoints)))
++                }
++            };
++            Some((Ok::<_, std::convert::Infallible>(bytes), next))
++        },
++    );
+     Ok((
+         [
+             ("content-type", "text/event-stream"),
+diff --git a/web/src/App.tsx b/web/src/App.tsx
+index d2f0a81..1ed276d 100644
+--- a/web/src/App.tsx
++++ b/web/src/App.tsx
+@@ -45,7 +45,7 @@ import {
+ } from './types';
+ import { ItemIcon, Modal, Num, Sprite, TypeBadge } from './ui';
+ import Editor, { startingSet } from './Editor';
+-import Results, { retainResult, type ResultView } from './Results';
++import Results, { retainResult } from './Results';
+ import TurnOutcomes, { formatTurnAction } from './turnOutcomes';
+ import UnknownReserveDialog from './UnknownReserves';
+ import { exportTeam, importTeam } from './imports';
+@@ -687,12 +687,12 @@ type TurnDraft = {
+ };
+ type UndoFrame = {
+   inspection: Inspection;
+-  result: ResultView | null;
++  result: SearchResult | null;
+   draft: TurnDraft;
+ };
+ type BoardTransition = {
+   inspection?: Inspection;
+-  result?: ResultView | null;
++  result?: SearchResult | null;
+   draft?: TurnDraft;
+   choices?: [string, string];
+ };
+@@ -718,7 +718,7 @@ function Workspace({ cat }: { cat: Catalog }) {
+     [importSide, setImportSide] = useState<number | null>(null),
+     [modal, setModal] = useState(''),
+     [config, setConfig] = useState<Config>(defaultConfig),
+-    [result, setResult] = useState<ResultView | null>(null),
++    [result, setResult] = useState<SearchResult | null>(null),
+     [busy, setBusy] = useState(false),
+     [progress, setProgress] = useState<Progress | null>(null),
+     [elapsed, setElapsed] = useState(0),
+diff --git a/web/src/Results.tsx b/web/src/Results.tsx
+index 3dc54a6..f87da65 100644
+--- a/web/src/Results.tsx
++++ b/web/src/Results.tsx
+@@ -4,23 +4,19 @@ import { describeMove, formatTurnAction, slotLabel } from './turnOutcomes';
+ import { id, pct, type Action, type Catalog, type SearchResult } from './types';
+ import { Sprite } from './ui';
+ 
+-export type ResultView = SearchResult & {
+-  undoSummary?: { covered: number; outcomes: number[]; worstCase: [number[], number[]] };
+-};
+-
+-function coveredPairs(r: ResultView) {
++function coveredPairs(r: SearchResult) {
+   return (
+     r.coverage?.sampled_pairs ??
+     r.reserves?.covered_pairs ??
+-    r.undoSummary?.covered ??
++    r.display_summary?.covered ??
+     r.matrix.cells.reduce((sum, row) => sum + row.filter((cell) => cell.samples > 0).length, 0)
+   );
+ }
+ 
+-function outcomeDistribution(r: ResultView) {
++function outcomeDistribution(r: SearchResult) {
+   if (r.provisional && !r.solution) return r.provisional.outcomes;
+   if (r.reserves?.outcomes) return r.reserves.outcomes;
+-  if (r.undoSummary) return r.undoSummary.outcomes;
++  if (r.display_summary) return r.display_summary.outcomes;
+   const out = [0, 0, 0];
+   const s = r.solution;
+   if (s)
+@@ -35,9 +31,9 @@ function outcomeDistribution(r: ResultView) {
+   return out;
+ }
+ 
+-function worstUtilities(r: ResultView, side: number) {
++function worstUtilities(r: SearchResult, side: number) {
+   if (r.reserves?.worst_case) return r.reserves.worst_case[side];
+-  if (r.undoSummary) return r.undoSummary.worstCase[side];
++  if (r.display_summary) return r.display_summary.worst_case[side];
+   const payoff = r.matrix.payoff ?? [];
+   if (side === 0) return payoff.map((row) => row.reduce((lo, v) => Math.min(lo, v), 1));
+   const bounds = Array<number>(r.matrix.columns).fill(1);
+@@ -47,14 +43,14 @@ function worstUtilities(r: ResultView, side: number) {
+ 
+ // Keep what the result panel displays without keeping every dense matrix in a
+ // long replay. Replacement matrices are small and show their rollout counts.
+-export function retainResult(r: ResultView | null, replacement: boolean): ResultView | null {
++export function retainResult(r: SearchResult | null, replacement: boolean): SearchResult | null {
+   if (!r || replacement || !r.matrix.cells.length) return r;
+   return {
+     ...r,
+-    undoSummary: {
++    display_summary: {
+       covered: coveredPairs(r),
+       outcomes: outcomeDistribution(r),
+-      worstCase: [worstUtilities(r, 0), worstUtilities(r, 1)],
++      worst_case: [worstUtilities(r, 0), worstUtilities(r, 1)],
+     },
+     matrix: { ...r.matrix, cells: [], payoff: null },
+   };
+@@ -125,7 +121,7 @@ function Strategies({
+   replacement,
+   onUse,
+ }: {
+-  r: ResultView;
++  r: SearchResult;
+   cat: Catalog;
+   names: string[][];
+   replacement: boolean;
+@@ -307,7 +303,7 @@ export default function Results({
+   replacement,
+   onUse,
+ }: {
+-  r: ResultView;
++  r: SearchResult;
+   cat: Catalog;
+   names: string[][];
+   replacement: boolean;
+diff --git a/web/src/api.ts b/web/src/api.ts
+index a6d6353..0d328e6 100644
+--- a/web/src/api.ts
++++ b/web/src/api.ts
+@@ -26,7 +26,7 @@ export async function solveStream(
+ ): Promise<SearchResult> {
+   const response = await fetch(`${import.meta.env.BASE_URL}api/solve-stream`, {
+     method: 'POST',
+-    headers: { 'Content-Type': 'application/json' },
++    headers: { 'Content-Type': 'application/json', 'VGC-Result-Format': 'display-v1' },
+     body: JSON.stringify(body),
+     signal,
+   });
+diff --git a/web/src/types.ts b/web/src/types.ts
+index 818266b..d1d50b7 100644
+--- a/web/src/types.ts
++++ b/web/src/types.ts
+@@ -184,6 +184,7 @@ export type Provisional = {
+ export type Checkpoint = { provisional: Provisional; coverage: Coverage };
+ export type SearchResult = {
+   coverage?: Coverage;
++  display_summary?: { covered: number; outcomes: number[]; worst_case: [number[], number[]] };
+   provisional?: Provisional;
+   reserves?: {
+     lineups: ReserveLineup[];

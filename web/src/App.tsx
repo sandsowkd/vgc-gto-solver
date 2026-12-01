@@ -45,7 +45,7 @@ import {
 } from './types';
 import { ItemIcon, Modal, Num, Sprite, TypeBadge } from './ui';
 import Editor, { startingSet } from './Editor';
-import Results, { retainResult, type ResultView } from './Results';
+import Results, { retainResult } from './Results';
 import TurnOutcomes, { formatTurnAction } from './turnOutcomes';
 import UnknownReserveDialog from './UnknownReserves';
 import { exportTeam, importTeam } from './imports';
@@ -687,12 +687,12 @@ type TurnDraft = {
 };
 type UndoFrame = {
   inspection: Inspection;
-  result: ResultView | null;
+  result: SearchResult | null;
   draft: TurnDraft;
 };
 type BoardTransition = {
   inspection?: Inspection;
-  result?: ResultView | null;
+  result?: SearchResult | null;
   draft?: TurnDraft;
   choices?: [string, string];
 };
@@ -718,7 +718,7 @@ function Workspace({ cat }: { cat: Catalog }) {
     [importSide, setImportSide] = useState<number | null>(null),
     [modal, setModal] = useState(''),
     [config, setConfig] = useState<Config>(defaultConfig),
-    [result, setResult] = useState<ResultView | null>(null),
+    [result, setResult] = useState<SearchResult | null>(null),
     [busy, setBusy] = useState(false),
     [progress, setProgress] = useState<Progress | null>(null),
     [elapsed, setElapsed] = useState(0),

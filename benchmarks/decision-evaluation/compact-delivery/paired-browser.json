@@ -1,0 +1,2119 @@
+{
+  "status": "complete",
+  "baseline_revision": "a5b743d6b8d03025c8f500dacede4b642ad01c70",
+  "candidate_patch_sha256": "a852aa7e73ee80b3b39d7091702cbe77113192aa2fa04ad51738526ef8d58521",
+  "plan_sha256": "1499290016c3b394a1ecc004c6fd7259a55ed44fcec976ab62b4fcf74ba31619",
+  "network": {
+    "latency": 20,
+    "downloadThroughput": 26214400,
+    "uploadThroughput": 5242880
+  },
+  "binary_sha256": {
+    "baseline": "34da31ccb4f8ff45bab2fdc47e2d3c72fc044811e53394f8eb0cbe91cea244a8",
+    "candidate": "f1de900e4667305d602abe19324bfe2a81690c4bde4607994a9059d9e26e56f4"
+  },
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "config": {
+    "budget_ms": 30000,
+    "sampling": {
+      "samples_per_cell": 1,
+      "max_turns": 256,
+      "seed": 1,
+      "threads": 1,
+      "policies": [
+        "greedy",
+        "greedy"
+      ],
+      "confidence": 0.95
+    },
+    "solver": {
+      "iterations": 50000,
+      "tolerance": 0.001,
+      "algorithm": "alternating_rm_plus"
+    }
+  },
+  "fixtures": [
+    {
+      "name": "gengar-snow",
+      "path": "../sampling-window/full-payload-request.json",
+      "sha256": "67183969f0e43407191c9f6008c7cf712f59c8c12b1e4f86908c8a7cd239934e"
+    },
+    {
+      "name": "doubles-control",
+      "path": "../solve-stream-parser/complete-request.json",
+      "sha256": "db88dd1d2a3721c5fb0684a68e656accc6fcf35583433b75a7ffcb7187082729"
+    }
+  ],
+  "pairs": 4,
+  "runs": [
+    {
+      "pair": 1,
+      "fixture": "gengar-snow",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 113.7999999821186,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 27670.899999976158,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 65484,
+            "total_pairs": 65484,
+            "samples": 65484,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 65484,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65484,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.0009680000000000001,
+            "enumeration_ms": 0.57363,
+            "payoff_estimation_ms": 26725.680946,
+            "regret_minimization_ms": 18.625664,
+            "total_ms": 26745.531446
+          },
+          "nash_gap": 0.0009158847242725643,
+          "strategy_value": 0.30899464754300876,
+          "confidence_upper_gap": 0.9999999999999988,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": false,
+          "dense_cells": 65484,
+          "strategy_sha256": "509b7ffba3ca5bd8d9cf2fe775bbca89d1197a900fde8acc7e6fbc983b91a6f3",
+          "terminal_event_bytes": 14141014
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 65376,
+          "samples": 65376,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 65376,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 14223387
+      }
+    },
+    {
+      "pair": 1,
+      "fixture": "gengar-snow",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 113.19999998807907,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 25664.69999998808,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 65484,
+            "total_pairs": 65484,
+            "samples": 65484,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 65484,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65484,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.0009530000000000001,
+            "enumeration_ms": 0.852888,
+            "payoff_estimation_ms": 25583.627532000002,
+            "regret_minimization_ms": 21.739060000000002,
+            "total_ms": 25607.298337
+          },
+          "nash_gap": 0.0009158847242725643,
+          "strategy_value": 0.30899464754300876,
+          "confidence_upper_gap": 0.9999999999999988,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "509b7ffba3ca5bd8d9cf2fe775bbca89d1197a900fde8acc7e6fbc983b91a6f3",
+          "terminal_event_bytes": 95759
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 65280,
+          "samples": 65280,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 65280,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 177352
+      }
+    },
+    {
+      "pair": 1,
+      "fixture": "doubles-control",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 94.19999998807907,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 605.5,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.001254,
+            "enumeration_ms": 0.46523000000000003,
+            "payoff_estimation_ms": 488.795641,
+            "regret_minimization_ms": 2.0889900000000003,
+            "total_ms": 491.40474
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": false,
+          "dense_cells": 5760,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 1260915
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 3360,
+          "samples": 3360,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 3360,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 1290159
+      }
+    },
+    {
+      "pair": 1,
+      "fixture": "doubles-control",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 73.90000000596046,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 589.9000000059605,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000201,
+            "enumeration_ms": 0.328495,
+            "payoff_estimation_ms": 557.689567,
+            "regret_minimization_ms": 2.195893,
+            "total_ms": 560.306098
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 28752
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 2592,
+          "samples": 2592,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 2592,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 57996
+      }
+    },
+    {
+      "pair": 2,
+      "fixture": "gengar-snow",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 86.5,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 26346.30000001192,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 65484,
+            "total_pairs": 65484,
+            "samples": 65484,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 65484,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65484,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000547,
+            "enumeration_ms": 0.767948,
+            "payoff_estimation_ms": 26286.875037,
+            "regret_minimization_ms": 22.589686,
+            "total_ms": 26311.109708
+          },
+          "nash_gap": 0.0009158847242725643,
+          "strategy_value": 0.30899464754300876,
+          "confidence_upper_gap": 0.9999999999999988,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "509b7ffba3ca5bd8d9cf2fe775bbca89d1197a900fde8acc7e6fbc983b91a6f3",
+          "terminal_event_bytes": 95731
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 64992,
+          "samples": 64992,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 64992,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 177717
+      }
+    },
+    {
+      "pair": 2,
+      "fixture": "gengar-snow",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 95.5,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 26028.69999998808,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 65484,
+            "total_pairs": 65484,
+            "samples": 65484,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 65484,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65484,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.00045200000000000004,
+            "enumeration_ms": 0.837986,
+            "payoff_estimation_ms": 25077.576059,
+            "regret_minimization_ms": 19.362724,
+            "total_ms": 25098.525223
+          },
+          "nash_gap": 0.0009158847242725643,
+          "strategy_value": 0.30899464754300876,
+          "confidence_upper_gap": 0.9999999999999988,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": false,
+          "dense_cells": 65484,
+          "strategy_sha256": "509b7ffba3ca5bd8d9cf2fe775bbca89d1197a900fde8acc7e6fbc983b91a6f3",
+          "terminal_event_bytes": 14141016
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 64896,
+          "samples": 64896,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 64896,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 14222219
+      }
+    },
+    {
+      "pair": 2,
+      "fixture": "doubles-control",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 68.40000000596046,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 550.8000000119209,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000547,
+            "enumeration_ms": 0.37803499999999995,
+            "payoff_estimation_ms": 513.398444,
+            "regret_minimization_ms": 1.768285,
+            "total_ms": 515.5902140000001
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 28770
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 2976,
+          "samples": 2976,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 2976,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 58014
+      }
+    },
+    {
+      "pair": 2,
+      "fixture": "doubles-control",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 66.5,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 602.1999999880791,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000647,
+            "enumeration_ms": 0.378949,
+            "payoff_estimation_ms": 504.277981,
+            "regret_minimization_ms": 1.702698,
+            "total_ms": 506.39425500000004
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": false,
+          "dense_cells": 5760,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 1260903
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 3360,
+          "samples": 3360,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 3360,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 1290147
+      }
+    },
+    {
+      "pair": 3,
+      "fixture": "gengar-snow",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 101.40000000596046,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 27350.79999998212,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 65484,
+            "total_pairs": 65484,
+            "samples": 65484,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 65484,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65484,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000277,
+            "enumeration_ms": 1.872863,
+            "payoff_estimation_ms": 26427.150559,
+            "regret_minimization_ms": 17.47624,
+            "total_ms": 26447.286500000002
+          },
+          "nash_gap": 0.0009158847242725643,
+          "strategy_value": 0.30899464754300876,
+          "confidence_upper_gap": 0.9999999999999988,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": false,
+          "dense_cells": 65484,
+          "strategy_sha256": "509b7ffba3ca5bd8d9cf2fe775bbca89d1197a900fde8acc7e6fbc983b91a6f3",
+          "terminal_event_bytes": 14141007
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 65376,
+          "samples": 65376,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 65376,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 14223176
+      }
+    },
+    {
+      "pair": 3,
+      "fixture": "gengar-snow",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 89.2000000178814,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 25383.600000023842,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 65484,
+            "total_pairs": 65484,
+            "samples": 65484,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 65484,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65484,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.00022,
+            "enumeration_ms": 0.831167,
+            "payoff_estimation_ms": 25310.897935,
+            "regret_minimization_ms": 25.437966,
+            "total_ms": 25337.956943
+          },
+          "nash_gap": 0.0009158847242725643,
+          "strategy_value": 0.30899464754300876,
+          "confidence_upper_gap": 0.9999999999999988,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "509b7ffba3ca5bd8d9cf2fe775bbca89d1197a900fde8acc7e6fbc983b91a6f3",
+          "terminal_event_bytes": 95730
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 65184,
+          "samples": 65184,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 65184,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 177131
+      }
+    },
+    {
+      "pair": 3,
+      "fixture": "doubles-control",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 88.09999999403954,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 648.1999999880791,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000746,
+            "enumeration_ms": 0.272645,
+            "payoff_estimation_ms": 530.836778,
+            "regret_minimization_ms": 1.853355,
+            "total_ms": 533.0052029999999
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": false,
+          "dense_cells": 5760,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 1260902
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 3072,
+          "samples": 3072,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 3072,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 1290146
+      }
+    },
+    {
+      "pair": 3,
+      "fixture": "doubles-control",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 70.2999999821186,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 555.5999999940395,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.0005600000000000001,
+            "enumeration_ms": 0.387027,
+            "payoff_estimation_ms": 517.632299,
+            "regret_minimization_ms": 1.793849,
+            "total_ms": 519.854499
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 28765
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 2976,
+          "samples": 2976,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 2976,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 58009
+      }
+    },
+    {
+      "pair": 4,
+      "fixture": "gengar-snow",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 83.69999998807907,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 24777.5,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 65484,
+            "total_pairs": 65484,
+            "samples": 65484,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 65484,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65484,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000464,
+            "enumeration_ms": 0.6913279999999999,
+            "payoff_estimation_ms": 24725.888422,
+            "regret_minimization_ms": 17.53781,
+            "total_ms": 24744.746859
+          },
+          "nash_gap": 0.0009158847242725643,
+          "strategy_value": 0.30899464754300876,
+          "confidence_upper_gap": 0.9999999999999988,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "509b7ffba3ca5bd8d9cf2fe775bbca89d1197a900fde8acc7e6fbc983b91a6f3",
+          "terminal_event_bytes": 95740
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 65184,
+          "samples": 65184,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 65184,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 176751
+      }
+    },
+    {
+      "pair": 4,
+      "fixture": "gengar-snow",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 89.19999998807907,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 27787.29999998212,
+          "heading": "Provisional solution",
+          "error": null,
+          "toast": "Showing the best completed comparisons.",
+          "pairs": "65,476 / 65,484 pairs sampled · 1 censored rollouts",
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "provisional",
+          "coverage": {
+            "sampled_pairs": 65476,
+            "total_pairs": 65484,
+            "samples": 65476,
+            "censored_rollouts": 1,
+            "groups": [
+              {
+                "sampled_pairs": 65476,
+                "total_pairs": 65484
+              }
+            ]
+          },
+          "samples": 65476,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000587,
+            "enumeration_ms": 0.64457,
+            "payoff_estimation_ms": 27683.838366,
+            "regret_minimization_ms": 52.053711,
+            "total_ms": 27736.570910000002
+          },
+          "nash_gap": 0.0009159424790429749,
+          "strategy_value": 0.3089943642457739,
+          "confidence_upper_gap": null,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium.",
+            "The provisional strategy uses completed comparisons. Unchecked actions can change the recommendation.",
+            "Sampling stopped before the requested sample count. Fixed-work results are reproducible across thread counts; wall-clock results depend on scheduling."
+          ],
+          "summary": false,
+          "dense_cells": 0,
+          "strategy_sha256": "6390ce4a1602bacf3279deb1ad8aab9dee712c2f5bad4c6c6d37f0c52b27d02c",
+          "terminal_event_bytes": 167749
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 65484,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0,
+            "strategy_value": 1
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 65484,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0006763997458377746,
+            "strategy_value": 0.6666550971605436
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 65484,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0004129625476895771,
+            "strategy_value": 0.48076743862152815
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 9216,
+              "total_pairs": 65484,
+              "samples": 9216,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 9216,
+                  "total_pairs": 65484
+                }
+              ]
+            },
+            "gap": 0.0008035613419077325,
+            "strategy_value": 0.3851667900839141
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 65484,
+          "covered": 65472,
+          "samples": 65472,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 65472,
+              "total_pairs": 65484
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 250707
+      }
+    },
+    {
+      "pair": 4,
+      "fixture": "doubles-control",
+      "arm": "candidate",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 89.60000002384186,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 679.3000000119209,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.000485,
+            "enumeration_ms": 0.272599,
+            "payoff_estimation_ms": 640.1746149999999,
+            "regret_minimization_ms": 1.7890460000000001,
+            "total_ms": 642.27284
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": true,
+          "dense_cells": 0,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 28768
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 5184,
+          "samples": 5184,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 5184,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 58202
+      }
+    },
+    {
+      "pair": 4,
+      "fixture": "doubles-control",
+      "arm": "baseline",
+      "status": 200,
+      "ui": {
+        "first_solution_ms": 81,
+        "first_solution_kind": "Provisional solution",
+        "done": {
+          "elapsed_ms": 714.0999999940395,
+          "heading": "Solution",
+          "error": null,
+          "toast": "Solve complete",
+          "pairs": null,
+          "document_width": 390
+        }
+      },
+      "stream": {
+        "result": {
+          "kind": "full",
+          "coverage": {
+            "sampled_pairs": 5760,
+            "total_pairs": 5760,
+            "samples": 5760,
+            "censored_rollouts": 0,
+            "groups": [
+              {
+                "sampled_pairs": 5760,
+                "total_pairs": 5760
+              }
+            ]
+          },
+          "samples": 5760,
+          "censored": 0,
+          "runtime": {
+            "initialization_ms": 0.00038500000000000003,
+            "enumeration_ms": 0.230778,
+            "payoff_estimation_ms": 589.8893939999999,
+            "regret_minimization_ms": 1.6963270000000001,
+            "total_ms": 591.8470460000001
+          },
+          "nash_gap": 0.0009424101011463737,
+          "strategy_value": 0.8749994907725356,
+          "confidence_upper_gap": 1,
+          "warnings": [
+            "Equilibrium applies only to the estimated root payoff matrix under the specified continuation policies; it is not a full-game Nash equilibrium."
+          ],
+          "summary": false,
+          "dense_cells": 5760,
+          "strategy_sha256": "3911edfff408b0ec337d23cb558a46ec38fd01ec151473f35f276b5765c869fc",
+          "terminal_event_bytes": 1260933
+        },
+        "checkpoints": [
+          {
+            "coverage": {
+              "sampled_pairs": 64,
+              "total_pairs": 5760,
+              "samples": 64,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 64,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0007007014254947208,
+            "strategy_value": 0.9994566044656631
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 576,
+              "total_pairs": 5760,
+              "samples": 576,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 576,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.00030401263723889294,
+            "strategy_value": 0.9997597372736592
+          },
+          {
+            "coverage": {
+              "sampled_pairs": 2304,
+              "total_pairs": 5760,
+              "samples": 2304,
+              "censored_rollouts": 0,
+              "groups": [
+                {
+                  "sampled_pairs": 2304,
+                  "total_pairs": 5760
+                }
+              ]
+            },
+            "gap": 0.0006951853068128955,
+            "strategy_value": 0.9994242603368224
+          }
+        ],
+        "progress": {
+          "phase": "sampling",
+          "pairs": 5760,
+          "covered": 2496,
+          "samples": 2496,
+          "iterations": 0,
+          "nash_gap": null,
+          "groups": [
+            {
+              "sampled_pairs": 2496,
+              "total_pairs": 5760
+            }
+          ],
+          "censored_rollouts": 0
+        },
+        "errors": [],
+        "bytes": 1290177
+      }
+    }
+  ]
+}

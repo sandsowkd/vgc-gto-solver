@@ -3,25 +3,29 @@ import { createHash } from 'node:crypto';
 import { once } from 'node:events';
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { createServer, request } from 'node:http';
-import { fileURLToPath } from 'node:url';
+import { pathToFileURL } from 'node:url';
 import { chromium, expect } from '@playwright/test';
 
-const [baselineUrl, candidateUrl, baselineBinary, candidateBinary, output, pairsArg] =
+const [baselineUrl, candidateUrl, baselineBinary, candidateBinary, output, pairsArg, planPath] =
   process.argv.slice(2);
 const pairs = Number(pairsArg ?? '4');
 if (!output || !Number.isSafeInteger(pairs) || pairs < 1)
   throw new Error(
-    'Usage: node benchmark.mjs BASELINE_URL CANDIDATE_URL BASELINE_BINARY CANDIDATE_BINARY REPORT [PAIRS]',
+    'Usage: node benchmark.mjs BASELINE_URL CANDIDATE_URL BASELINE_BINARY CANDIDATE_BINARY REPORT [PAIRS] [PLAN.json]',
   );
 if (existsSync(output)) throw new Error('Output must be a new path.');
 
-const here = (name) => fileURLToPath(new URL(name, import.meta.url));
+const planBytes = planPath ? readFileSync(planPath) : null;
+const plan = planBytes ? JSON.parse(planBytes) : {};
+const here = (name) => new URL(name, planPath ? pathToFileURL(planPath) : import.meta.url);
 const digest = (value) => createHash('sha256').update(value).digest('hex');
-const fixtures = [
-  ['gengar-snow', '../solve-stream-parser/gengar-snow-request.json'],
-  ['weighted-rain-sand', 'weighted-rain-sand-request.json'],
-  ['doubles-control', '../solve-stream-parser/complete-request.json'],
-].map(([name, path]) => {
+const fixtures = (
+  plan.fixtures ?? [
+    ['gengar-snow', '../solve-stream-parser/gengar-snow-request.json'],
+    ['weighted-rain-sand', 'weighted-rain-sand-request.json'],
+    ['doubles-control', '../solve-stream-parser/complete-request.json'],
+  ]
+).map(([name, path]) => {
   const bytes = readFileSync(here(path));
   return { name, path, sha256: digest(bytes), board: JSON.parse(bytes).board };
 });
@@ -44,6 +48,7 @@ const report = {
   status: 'in_progress',
   baseline_revision: readFileSync(here('baseline-revision.txt'), 'utf8').trim(),
   candidate_patch_sha256: digest(readFileSync(here('candidate.patch'))),
+  ...(planBytes && { plan_sha256: digest(planBytes), network: plan.network }),
   binary_sha256: {
     baseline: digest(readFileSync(baselineBinary)),
     candidate: digest(readFileSync(candidateBinary)),
@@ -78,7 +83,16 @@ function summarizeStream(body) {
       });
     }
     if (event.result) {
-      const { coverage, matrix, provisional, runtime, solution, warnings } = event.result;
+      const {
+        actions,
+        coverage,
+        display_summary,
+        matrix,
+        provisional,
+        runtime,
+        solution,
+        warnings,
+      } = event.result;
       const displayed = solution ?? provisional?.solution;
       summary.result = {
         kind: solution ? 'full' : provisional ? 'provisional' : 'diagnostics',
@@ -90,6 +104,12 @@ function summarizeStream(body) {
         strategy_value: displayed?.value ?? null,
         confidence_upper_gap: event.result.nash_gap_upper_confidence_bound,
         warnings,
+        ...(planBytes && {
+          summary: Boolean(display_summary),
+          dense_cells: matrix.cells.reduce((total, row) => total + row.length, 0),
+          strategy_sha256: digest(JSON.stringify({ actions, coverage, solution, warnings })),
+          terminal_event_bytes: Buffer.byteLength(line),
+        }),
       };
     }
   }
@@ -140,6 +160,10 @@ async function sample(browser, server, board) {
   const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
   try {
     const page = await context.newPage();
+    if (plan.network) {
+      const client = await context.newCDPSession(page);
+      await client.send('Network.emulateNetworkConditions', { offline: false, ...plan.network });
+    }
     await page.route('**/*', (route) =>
       route
         .request()
@@ -205,6 +229,8 @@ async function sample(browser, server, board) {
     await solve.click();
     const reply = await response;
     assert.deepEqual(reply.request().postDataJSON(), { board, config, anytime: true });
+    if (plan.request_result_format)
+      assert.equal(reply.request().headers()['vgc-result-format'], plan.request_result_format);
     await page.waitForFunction(() => window.evalResult.done, null, { timeout: 38_000 });
     const ui = await page.evaluate(() => window.evalResult);
     const body = Buffer.concat(await capture).toString('utf8');
