@@ -17,14 +17,14 @@ MANIFEST = ARCHIVE / "gengar-snow-staged-fixtures.sha256"
 REFERENCE_SEED = 17199735145617740437
 
 
-def materialize(directory):
+def materialize(directory, *, collection=COLLECTION, manifest_path=MANIFEST, opening="gengar-snow"):
     manifest = {name: digest for digest, name in (
-        line.split() for line in MANIFEST.read_text().splitlines()
+        line.split() for line in manifest_path.read_text().splitlines()
     )}
     fixtures = {}
-    with gzip.open(COLLECTION, "rt", encoding="utf-8") as source:
+    with gzip.open(collection, "rt", encoding="utf-8") as source:
         for game in json.load(source):
-            name = f"gengar-snow-{game['seed']}-{'-'.join(game['policies'])}.json"
+            name = f"{opening}-{game['seed']}-{'-'.join(game['policies'])}.json"
             if name not in manifest:
                 continue
             replay = game["replacement"]
@@ -33,7 +33,7 @@ def materialize(directory):
             fixture = directory / name
             fixture.write_bytes(raw)
             fixtures[name] = (fixture, replay)
-    assert set(fixtures) == manifest.keys() and len(fixtures) == 28
+    assert set(fixtures) == manifest.keys()
     return manifest, fixtures
 
 
@@ -42,6 +42,7 @@ def run(binary, output):
     assert digest == (ARCHIVE / "binaries.sha256").read_text().split()[0]
     with TemporaryDirectory() as temp:
         manifest, fixtures = materialize(Path(temp))
+        assert len(fixtures) == 28
         tail_count = 4 * len(fixtures) * len(SEEDS)
         report = {"status": "in_progress", "binary_sha256": digest,
                   "collection_sha256": hashlib.sha256(COLLECTION.read_bytes()).hexdigest(),

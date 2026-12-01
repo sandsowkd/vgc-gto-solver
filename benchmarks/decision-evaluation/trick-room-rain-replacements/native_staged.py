@@ -51,7 +51,7 @@ def timing_summary(suite):
     }
 
 
-def verify_arm(arm, expected):
+def verify_arm(arm, expected, requested_samples=512):
     estimate = arm["estimate"]
     root = expected["unilateral"]
     cells = [c for row in estimate["cells"] for c in row]
@@ -59,7 +59,7 @@ def verify_arm(arm, expected):
     assert estimate["samples"] == expected["samples"]
     assert estimate["truncations"] == expected["truncations"]
     assert estimate["coverage_complete"] and estimate["cancelled_for_budget"] == 0
-    assert estimate["requested_samples_complete"] == (expected["samples"] == 512)
+    assert estimate["requested_samples_complete"] == (expected["samples"] == requested_samples)
     solution = arm["solution"]
     strategy = solution[f"player{root['player']}"] if solution else None
     assert strategy == root["strategy"]

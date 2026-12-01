@@ -1036,3 +1036,24 @@ action. All 95,424 executed rollouts resolved. The next run has frozen
 inputs for an in-process 96/128 timing trial and deadline, cancellation
 and censoring checks.
 [Default-budget results and exact continuation](benchmarks/decision-evaluation/trick-room-rain-replacements/default-budget-staged.md)
+
+## Native 96/128 and shared threshold — December 1, 2026
+
+The interactive prototype at `45d7d65` reproduced the 96/128 archives
+and progress counters in 426 paired timings. The suite-specific tables
+saved 10.54% native time on Gengar–snow (descriptive interval +5.31% to
++15.57%) and 0.37% on Trick Room–rain (−2.29% to +3.07%). Unfinished
+rollouts, deadline expiry and cancellation reproduced the fixed arm
+on both control fixtures. The timed 214,400 rollouts all resolved.
+Formatting, strict Clippy and all 42 Rust release tests passed on the
+prototype, including the new incomplete-checkpoint test.
+[Prototype, timing pairs and control checks](benchmarks/decision-evaluation/trick-room-rain-replacements/native-default-budget.md)
+
+The common 768-tail table stopped one Trick Room–rain case, 27
+Gengar–snow cases and zero of 78 fresh Rain–sand cases. It preserved
+every alternating-solver mixture. The 582 paired timings resolved
+294,400 rollouts and produced descriptive intervals spanning zero on
+all three matchups. Keep the gate experimental. The next independent
+latency test will avoid republishing unchanged group coverage, with
+the 97 frozen replays and weighted six-lineup control.
+[Shared table, held-out references and exact continuation](benchmarks/decision-evaluation/trick-room-rain-replacements/shared-default-gate.md)

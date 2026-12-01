@@ -46,3 +46,7 @@ cancellation before the checkpoint. Verify that the 96 check requires
 both cells' samples, falls through on censoring, and leaves the
 existing partial-result and cancellation semantics intact. This
 will test the change at the app's current budget and control path.
+
+That experiment completed through the interactive sampler. Its
+deadline and cancellation controls agreed between arms. See the
+[native timings and patch](native-default-budget.md).

@@ -1063,6 +1063,16 @@ measure the in-process 96/128 change with the app's deadline and
 cancellation behavior before considering adoption.
 [Default-budget comparisons and next test](../benchmarks/decision-evaluation/trick-room-rain-replacements/default-budget-staged.md)
 
+The 96/128 prototype exercised the interactive breadth sampler, with
+the same initial checkpoint and progress counters. It saved 10.54%
+native time under the Gengar–snow table and 0.37% under the Trick
+Room–rain table. Forced censoring, deadline and cancellation controls
+agreed between arms. A single conservative table preserved all the
+app solver's strategies, but native timing intervals spanned zero
+on all three matchups and none of 78 Rain–sand decisions stopped early.
+Keep the gate experimental.
+[Native control evidence](../benchmarks/decision-evaluation/trick-room-rain-replacements/native-default-budget.md) · [Shared table and held-out results](../benchmarks/decision-evaluation/trick-room-rain-replacements/shared-default-gate.md)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes
