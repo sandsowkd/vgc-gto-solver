@@ -946,6 +946,13 @@ four seeds each. Thirteen traces found a disagreement. Three ended first
 and none reached a cap. On 602360060 after Scizor entered, the Tactical
 turn-two move pair lost 40.28–41.53 utility points under both follow-up
 policies. Two trace seeds repeated the same joint choices. All 212,992
-rollouts resolved in 10.53 seconds on two threads. Next, cross the two
-slot actions at that decision before changing policy scoring.
+rollouts resolved in 10.53 seconds on two threads.
 [Follow-up protocol, intervals and replay choices](benchmarks/decision-evaluation/trick-room-rain-replacements/followup.md)
+
+On a new reference seed, substituting Scizor's Tactical Bullet Punch
+alone lost 18.99–19.26 points. Psychic Terrain blocked it on Hatterene.
+Substituting only Archaludon's Electro Shot had zero measured loss and
+active rain let it hit immediately. All 98,304 rollouts resolved in
+8.93 seconds. Next, run a Psychic Terrain-aware Tactical candidate on
+frozen side-swapped Trick Room–rain and rain–sand games before adopting it.
+[Crossed actions, intervals and next seeds](benchmarks/decision-evaluation/trick-room-rain-replacements/crossed-actions.md)

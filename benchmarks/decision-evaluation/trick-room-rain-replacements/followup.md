@@ -73,9 +73,7 @@ comparison had zero measured change. The adverse immediate action can
 coexist with a favorable effect of later Tactical follow-up seen in the
 parent audit. The outcome is conditional on the fixed opponent response.
 
-Next, use the recorded turn-two decision on 602360060 and trace seed
-713183902 to compare the two crossed move pairs. Keep the opposing
-Terrain Pulse and Dazzling Gleam fixed, then evaluate Mega Bug Bite plus
-Electro Shot and Mega Bullet Punch plus Flash Cannon on 4,096 matched
-draws each. Inspect whether Psychic Terrain or Electro Shot's charge
-explains the loss before testing a scoring change on held-out games.
+The [one-slot substitution audit](crossed-actions.md) followed up on
+this turn-two decision. Psychic Terrain blocked Bullet Punch on
+Hatterene. Electro Shot hit immediately in rain and was harmless on
+its own under both tested continuations.

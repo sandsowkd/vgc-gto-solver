@@ -1,6 +1,6 @@
 //! Compare the first Greedy and Tactical disagreement after a forced replacement.
 use clap::Parser;
-use ninjask::{Battle, rng::Rng, state::RequestState};
+use ninjask::{Battle, battle::log::Viewer, rng::Rng, state::RequestState};
 use rayon::prelude::*;
 use serde::Serialize;
 use std::{fs, path::PathBuf, time::Instant};
@@ -26,6 +26,9 @@ struct Args {
     samples: u32,
     #[arg(long, default_value = "2", value_parser = clap::value_parser!(u32).range(1..))]
     threads: u32,
+    /// Also test legal pairs with just one slot's Tactical action substituted.
+    #[arg(long)]
+    cross_slots: bool,
 }
 
 #[derive(Serialize)]
@@ -46,6 +49,18 @@ struct Disagreement {
     tactical: actions::ActionDescription,
     opponent: actions::ActionDescription,
     audits: [Audit; 2],
+    #[serde(skip_serializing_if = "Option::is_none")]
+    sample_events: Option<[Vec<String>; 2]>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    crossed: Vec<CrossedActions>,
+}
+
+#[derive(Serialize)]
+struct CrossedActions {
+    tactical_slot: usize,
+    candidate: actions::ActionDescription,
+    audits: [Audit; 2],
+    sample_events: Vec<String>,
 }
 
 #[derive(Default, Serialize)]
@@ -81,13 +96,14 @@ struct Budget {
     samples: u32,
     reference_seed: u64,
     radius: f64,
+    cross_slots: bool,
 }
 
 fn audit(
     battle: &Battle,
     chooser: usize,
     chooser_policy: PolicyKind,
-    first: [[JointAction; 2]; 2],
+    first: &[&[JointAction; 2]; 2],
     budget: &Budget,
 ) -> vgc_gto_solver::Result<Audit> {
     let mut policies = [PolicyKind::Greedy; 2];
@@ -133,6 +149,56 @@ fn audit(
             (bounds[1] + budget.radius).min(1.0),
         ],
     })
+}
+
+fn audit_pair(
+    battle: &Battle,
+    chooser: usize,
+    arms: [&[JointAction; 2]; 2],
+    budget: &Budget,
+) -> vgc_gto_solver::Result<[Audit; 2]> {
+    let [greedy, tactical] = POLICIES.map(|policy| audit(battle, chooser, policy, &arms, budget));
+    Ok([greedy?, tactical?])
+}
+
+fn sample_events(battle: &Battle, first: &[JointAction; 2], budget: &Budget) -> Vec<String> {
+    let mut b = battle.clone();
+    b.rng = Rng::new(mix(rollout::sample_seed(budget.reference_seed, 0, 0)));
+    b.log.clear();
+    b.log_enabled = true;
+    actions::apply(&mut b, first.clone());
+    b.log
+        .iter()
+        .map(|line| line.render(Viewer::Omniscient).to_owned())
+        .collect()
+}
+
+fn cross_slots(
+    battle: &Battle,
+    chooser: usize,
+    greedy: &[JointAction; 2],
+    tactical: &[JointAction; 2],
+    budget: &Budget,
+) -> vgc_gto_solver::Result<Vec<CrossedActions>> {
+    let legal = actions::legal(battle, chooser);
+    let mut crossed = Vec::new();
+    if !matches!((&greedy[chooser][..], &tactical[chooser][..]), ([a, b], [c, d]) if a != c && b != d)
+    {
+        return Ok(crossed);
+    }
+    for slot in 0..2 {
+        let mut candidate = greedy.clone();
+        candidate[chooser][slot] = tactical[chooser][slot];
+        if legal.contains(&candidate[chooser]) {
+            crossed.push(CrossedActions {
+                tactical_slot: slot + 1,
+                candidate: describe(battle, chooser, &candidate[chooser]),
+                audits: audit_pair(battle, chooser, [greedy, &candidate], budget)?,
+                sample_events: sample_events(battle, &candidate, budget),
+            });
+        }
+    }
+    Ok(crossed)
 }
 
 fn describe(battle: &Battle, side: usize, action: &JointAction) -> actions::ActionDescription {
@@ -182,16 +248,23 @@ fn trace(
         if tactical != first[chooser] {
             let mut tactical_first = first.clone();
             tactical_first[chooser] = tactical;
-            let arms = [first, tactical_first];
-            let [greedy, tactical] =
-                POLICIES.map(|policy| audit(&battle, chooser, policy, arms.clone(), budget));
+            let arms = [&first, &tactical_first];
+            let crossed = if budget.cross_slots {
+                cross_slots(&battle, chooser, &first, &tactical_first, budget)?
+            } else {
+                Vec::new()
+            };
             result.status = "disagreement";
             result.disagreement = Some(Disagreement {
                 turn: battle.turn,
                 greedy: describe(&battle, chooser, &arms[0][chooser]),
                 tactical: describe(&battle, chooser, &arms[1][chooser]),
                 opponent: describe(&battle, opponent, &arms[0][opponent]),
-                audits: [greedy?, tactical?],
+                audits: audit_pair(&battle, chooser, arms, budget)?,
+                sample_events: budget
+                    .cross_slots
+                    .then(|| arms.map(|arm| sample_events(&battle, arm, budget))),
+                crossed,
             });
             return Ok(result);
         }
@@ -235,11 +308,12 @@ fn traces(args: &Args) -> Result<Vec<Trace>, Box<dyn std::error::Error>> {
         }
     }
     // Paired differences are in [-1, 1]. Cover both policies and all planned paths.
-    let comparisons = 2 * paths.len();
+    let comparisons = comparisons_per_trace(args.cross_slots) * paths.len();
     let budget = Budget {
         samples: args.samples,
         reference_seed: args.reference_seed,
         radius: (2.0 * (2.0 * comparisons as f64 / 0.05).ln() / f64::from(args.samples)).sqrt(),
+        cross_slots: args.cross_slots,
     };
     let work = || {
         paths
@@ -255,6 +329,10 @@ fn traces(args: &Args) -> Result<Vec<Trace>, Box<dyn std::error::Error>> {
         .install(work)?)
 }
 
+fn comparisons_per_trace(cross_slots: bool) -> usize {
+    POLICIES.len() * if cross_slots { 3 } else { 1 }
+}
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
     let started = Instant::now();
@@ -267,7 +345,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "elapsed_seconds": started.elapsed().as_secs_f64(),
             "threads": args.threads,
             "turn_cap": TURN_CAP,
-            "planned_comparisons": traces.len() * 2,
+            "planned_comparisons": traces.len() * comparisons_per_trace(args.cross_slots),
             "traces": traces,
         }),
     )?;

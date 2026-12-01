@@ -987,9 +987,16 @@ disagreement in 13 of 16 traces on 602360043 and 602360060. On 602360060
 after Scizor entered, the largest Tactical action loss was 40.28 points
 with Greedy follow-up and 41.53 points with Tactical follow-up. Both
 comparisons kept the opposing action fixed. All 212,992 rollouts
-resolved. Next, cross the two slot actions to isolate the loss before
-testing a scorer change on held-out games.
+resolved.
 [First follow-up decision audit](../benchmarks/decision-evaluation/trick-room-rain-replacements/followup.md)
+
+Substituting only Tactical's Scizor action lost 18.99–19.26 points on
+new paired samples. Psychic Terrain blocked Bullet Punch on Hatterene.
+Substituting only Archaludon's Electro Shot gave zero measured change.
+Next, test a Tactical scorer that accounts for the priority block on
+fresh side-swapped games. A single replay does not measure its effect
+on game wins.
+[Crossed action audit and held-out protocol](../benchmarks/decision-evaluation/trick-room-rain-replacements/crossed-actions.md)
 
 ## Recurring Codex runs
 
