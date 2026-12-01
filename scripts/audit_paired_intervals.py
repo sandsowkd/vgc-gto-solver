@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recheck fixed-size paired match reports with empirical Bernstein intervals."""
+"""Audit fixed-size paired match reports and rare outcome changes."""
 
 import argparse
 import math
@@ -42,7 +42,53 @@ def bernstein_interval(lower, upper, comparisons):
     return [max(-1, fmean(lower) - radius(lower)), min(1, fmean(upper) + radius(upper))]
 
 
-def analyze(report, digest):
+def binomial_rate_upper(events, pairs, alpha):
+    """One-sided Clopper–Pearson upper bound with fixed pair count."""
+    if events == 0:
+        return -math.expm1(math.log(alpha) / pairs)
+    if events == pairs:
+        return 1.0
+
+    log_choose = math.lgamma(pairs + 1) - math.lgamma(events + 1) - math.lgamma(pairs - events + 1)
+    log_alpha = math.log(alpha)
+    low, high = events / pairs, 1.0
+    for _ in range(52):
+        rate = (low + high) / 2
+        if rate == high or rate == low:
+            break
+        # Sum P(X <= events) relative to its largest term at X = events.
+        # Here rate is above the observed fraction, so the terms shrink downward.
+        term = total = 1.0
+        odds = (1 - rate) / rate
+        for index in range(events, 0, -1):
+            term *= index * odds / (pairs - index + 1)
+            total += term
+        log_cdf = (log_choose + events * math.log(rate) + (pairs - events) * math.log1p(-rate)
+                   + math.log(total))
+        if log_cdf > log_alpha:
+            low = rate
+        else:
+            high = rate
+    return high
+
+
+def outcome_change_bound(candidate, baseline, comparisons):
+    affected = sum(
+        any(c is None or b is None or c != b for c, b in zip(cp, bp, strict=True))
+        for cp, bp in zip(candidate, baseline, strict=True)
+    )
+    # The paired utility difference is in [-1, 1] and is exactly zero when
+    # neither assignment changed or was censored. Its mean is bounded in
+    # absolute value by the probability of an affected pair.
+    upper = binomial_rate_upper(affected, len(candidate), 0.05 / comparisons)
+    return {
+        "changed_or_censored_pairs": affected,
+        "simultaneous_95_upper_rate": upper,
+        "implied_utility_change_interval_95": [-upper, upper],
+    }
+
+
+def analyze(report, digest, include_outcome_change=False):
     cases = report["matches"]
     require(cases, "No paired comparisons to audit")
     result = {
@@ -53,6 +99,11 @@ def analyze(report, digest):
         "method_reference": "https://arxiv.org/abs/0907.3740",
         "matches": [],
     }
+    if include_outcome_change:
+        result["outcome_change_method"] = (
+            "One-sided Clopper–Pearson on changed or censored side-swapped seed pairs, "
+            "Bonferroni simultaneous across this report"
+        )
     for case in cases:
         candidate = case["candidate"]["pair_utilities"]
         baseline = case["baseline"]["pair_utilities"]
@@ -68,12 +119,15 @@ def analyze(report, digest):
         hoeffding = paired_interval(candidate, baseline, len(cases))
         require(all(math.isclose(value, archived, abs_tol=1e-12) for value, archived in zip(
             hoeffding, case["paired_change_interval_95"], strict=True)), "Archive interval differs")
-        result["matches"].append({
+        entry = {
             "fixture": case["fixture"], "fixture_sha256": case["fixture_sha256"],
             "opponent": case["opponent"], "pairs": len(lower), "utility_change": estimate,
             "censoring_endpoints": observed, "hoeffding_interval_95": hoeffding,
             "empirical_bernstein_interval_95": bernstein_interval(lower, upper, len(cases)),
-        })
+        }
+        if include_outcome_change:
+            entry["outcome_change_bound"] = outcome_change_bound(candidate, baseline, len(cases))
+        result["matches"].append(entry)
     return result
 
 
@@ -81,11 +135,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--matches", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--outcome-change-bound", action="store_true",
+                        help="Also bound the rate of seed pairs with an outcome change or censoring")
     args = parser.parse_args()
     if args.output.exists():
         parser.error("--output must not already exist")
     report, digest = read_report(args.matches)
-    save_report(args.output, analyze(report, digest))
+    save_report(args.output, analyze(report, digest, args.outcome_change_bound))
 
 
 if __name__ == "__main__":

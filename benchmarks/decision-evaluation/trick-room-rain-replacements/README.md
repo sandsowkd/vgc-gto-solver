@@ -97,6 +97,9 @@ observed margin was 35.94. None of the 129 comparisons qualified for
 early stopping, so the conservative gate provided zero work savings on
 these replays.
 
+The [exact win/loss bounds](exact-staged.md) also stopped zero prefixes.
+The closest two intervals still overlapped by 2.85 points.
+
 ## Which side's continuation matters
 
 A separate diagnostic chose three model-sensitive cases from the results

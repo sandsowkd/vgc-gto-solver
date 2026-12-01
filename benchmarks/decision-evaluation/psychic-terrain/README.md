@@ -81,6 +81,9 @@ The [full-game follow-up](full-game-followup.md) reproduces the sole
 pilot loss and two favorable games, then independently samples the first
 changed decisions. It records the exact next tie-break experiment.
 
+The [tie-break experiment](tiebreak.md) avoided all three blocked moves
+on replay, with identical outcomes in every fresh matched game.
+
 ## Reproduction
 
 Build the pinned stock CLI with `cargo build --locked --release --bin

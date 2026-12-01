@@ -980,3 +980,26 @@ zero. The other decisions improved one or both continuations. All
 remaining priority selections against Greedy and test a tie-break on
 fresh seeds 602363392–602363903.
 [Traces, audits and exact continuation](benchmarks/decision-evaluation/psychic-terrain/full-game-followup.md)
+
+## Tactical tie-break and replacement coverage — December 1, 2026
+
+At `e5d515c`, the guarded baseline's remaining three priority moves
+were all blocked Bullet Punch selections on turn five. The tie-break
+replaced them. Both actions won in all 49,152 terminal rollouts
+under the two audited continuations. Across 8,192 fresh game executions,
+every matched result agreed and none was capped. The exact rare-outcome
+audit bounded the mean utility change to ±0.85 points simultaneously
+across the four tested opening and opponent combinations. Keep the
+tie-break experimental. Formatting, strict Clippy and all 41 Rust
+release tests passed on the experimental build.
+[Paired games, event logs and exact interval](benchmarks/decision-evaluation/psychic-terrain/tiebreak.md)
+
+The exact win/loss gate also stopped zero of 129 archived 64-sample
+prefixes. Its closest two intervals overlapped by 2.85 points and it
+saved zero rollouts. At 128/256, six of 129 prefixes qualified. Their
+strategies matched the full 256-sample strategy exactly. The replay
+saved 2.33% of samples and 1.32% of measured fixed-work native time.
+It executed 99,072 uncensored rollouts. A fresh 64-game Gengar–snow
+collection froze 28 unique replacement positions. Next, run the
+128/256 comparison on that manifest against both frozen references.
+[Exact prefix results and Gengar–snow continuation](benchmarks/decision-evaluation/trick-room-rain-replacements/exact-staged.md)

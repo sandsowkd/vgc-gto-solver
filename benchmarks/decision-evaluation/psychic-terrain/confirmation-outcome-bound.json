@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "source_sha256": "f195af8b4cd9e1ac1aee73a974082830ed0a7520978ad48db238f1779c139738",
+  "baseline": "tactical",
+  "candidate": "tactical-psychic-terrain",
+  "seed": 602362368,
+  "confidence": 0.95,
+  "method": "Two one-sided empirical Bernstein bounds on paired censoring endpoints, simultaneous across this report",
+  "method_reference": "https://arxiv.org/abs/0907.3740",
+  "matches": [
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/trick-room-rain.json",
+      "fixture_sha256": "6b7f7719631eaf2379e220f0bb0c9fb6a1624ea96652b090343dae7a41ca20d2",
+      "opponent": "tactical",
+      "pairs": 512,
+      "utility_change": 0.0146484375,
+      "censoring_endpoints": [
+        0.0146484375,
+        0.0146484375
+      ],
+      "hoeffding_interval_95": [
+        -0.12615247768082236,
+        0.15544935268082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.05069960778656943,
+        0.07999648278656943
+      ],
+      "outcome_change_bound": {
+        "changed_or_censored_pairs": 15,
+        "simultaneous_95_upper_rate": 0.05074349977348145,
+        "implied_utility_change_interval_95": [
+          -0.05074349977348145,
+          0.05074349977348145
+        ]
+      }
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/trick-room-rain.json",
+      "fixture_sha256": "6b7f7719631eaf2379e220f0bb0c9fb6a1624ea96652b090343dae7a41ca20d2",
+      "opponent": "greedy",
+      "pairs": 512,
+      "utility_change": 0.0029296875,
+      "censoring_endpoints": [
+        0.0029296875,
+        0.0029296875
+      ],
+      "hoeffding_interval_95": [
+        -0.13787122768082236,
+        0.14373060268082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.05548292595949523,
+        0.06134230095949523
+      ],
+      "outcome_change_bound": {
+        "changed_or_censored_pairs": 3,
+        "simultaneous_95_upper_rate": 0.01889712658386456,
+        "implied_utility_change_interval_95": [
+          -0.01889712658386456,
+          0.01889712658386456
+        ]
+      }
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "tactical",
+      "pairs": 512,
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "hoeffding_interval_95": [
+        -0.14080091518082236,
+        0.14080091518082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.052678730555194266,
+        0.052678730555194266
+      ],
+      "outcome_change_bound": {
+        "changed_or_censored_pairs": 0,
+        "simultaneous_95_upper_rate": 0.008522124826342384,
+        "implied_utility_change_interval_95": [
+          -0.008522124826342384,
+          0.008522124826342384
+        ]
+      }
+    },
+    {
+      "fixture": "benchmarks/decision-evaluation/fixtures/rain-sand.json",
+      "fixture_sha256": "d09810b29d43f41828afdf17c2e365d3e0ebfb9901f895f8104e1a5054b684dc",
+      "opponent": "greedy",
+      "pairs": 512,
+      "utility_change": 0.0,
+      "censoring_endpoints": [
+        0.0,
+        0.0
+      ],
+      "hoeffding_interval_95": [
+        -0.14080091518082236,
+        0.14080091518082236
+      ],
+      "empirical_bernstein_interval_95": [
+        -0.052678730555194266,
+        0.052678730555194266
+      ],
+      "outcome_change_bound": {
+        "changed_or_censored_pairs": 0,
+        "simultaneous_95_upper_rate": 0.008522124826342384,
+        "implied_utility_change_interval_95": [
+          -0.008522124826342384,
+          0.008522124826342384
+        ]
+      }
+    }
+  ],
+  "outcome_change_method": "One-sided Clopper\u2013Pearson on changed or censored side-swapped seed pairs, Bonferroni simultaneous across this report"
+}

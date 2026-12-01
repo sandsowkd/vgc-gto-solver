@@ -262,6 +262,16 @@ leaves the point change unresolved. Both tails use a Bonferroni adjustment acros
 fixed comparisons in the report. The `[−1, 1]` range doubles the range term from the
 published `[0, 1]` bound. [Maurer and Pontil, theorem 4](https://arxiv.org/abs/0907.3740)
 
+Use `--outcome-change-bound` for a complementary exact bound when game
+outcomes rarely differ. Mark a seed pair if either assignment differs
+between arms or contains a censored game. A paired utility change has
+absolute magnitude at most one, and it is zero on all unmarked pairs.
+The one-sided Clopper–Pearson upper rate therefore also bounds absolute
+mean utility change, with Bonferroni coverage across the archived cases.
+Treat each side-swapped seed as one observation. This bound describes the
+fixed opening and opponent per case, assuming independent seed pairs.
+[Worked example](../benchmarks/decision-evaluation/psychic-terrain/tiebreak.md#outcome-change-bound)
+
 The eight archived direct comparisons had intervals 71–86% narrower under the
 variance-sensitive method. A retrospective reading gave +0.53 points on rain–sand
 against Tactical (+0.07 to +0.99) and +0.75 points on Trick Room–rain against Tactical
@@ -1014,6 +1024,22 @@ expected utility loss, while one of the favorable seeds improved by
 selected replays diagnose actions within the published matchup. The next
 test isolates blocked priority selections among tied Tactical actions.
 [Trace results and held-out tie-break protocol](../benchmarks/decision-evaluation/psychic-terrain/full-game-followup.md)
+
+The tie-break removed the three archived blocked Bullet Punch selections.
+Both choices always won across 49,152 fresh terminal rollouts because
+Rillaboom had the final knockout. Fresh paired matches agreed outcome by
+outcome across 8,192 uncensored game executions. The exact simultaneous
+outcome-change bound was 0.85% per tested condition. Keep the tie-break
+experimental.
+[Trace, paired results and outcome bound](../benchmarks/decision-evaluation/psychic-terrain/tiebreak.md)
+
+The same exact binomial method tested an uncensored 64-sample early-stop
+gate for the 43 archived replacement positions. Zero of 129 prefixes
+qualified. At 128/256, six prefixes qualified, all preserving the full
+strategy. The retrospective gate saved 2.33% of the 256-sample rollout
+budget. The fresh Gengar–snow collection froze 28 unique replays for
+the next test.
+[Prefix bounds, runtime and frozen follow-up](../benchmarks/decision-evaluation/trick-room-rain-replacements/exact-staged.md)
 
 ## Recurring Codex runs
 
