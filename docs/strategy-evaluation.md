@@ -1073,6 +1073,22 @@ on all three matchups and none of 78 Rain–sand decisions stopped early.
 Keep the gate experimental.
 [Native control evidence](../benchmarks/decision-evaluation/trick-room-rain-replacements/native-default-budget.md) · [Shared table and held-out results](../benchmarks/decision-evaluation/trick-room-rain-replacements/shared-default-gate.md)
 
+Publishing only changed group coverage avoided 73,914 writes across
+582 native timing pairs. Every replacement result and control snapshot
+matched. Native timing intervals included zero in all three matchups.
+The weighted six-lineup Rain–sand control reproduced all checkpoint
+strategies and returned provisional results. Final coverage varied in
+both directions across four timing pairs. Keep the patch experimental.
+[Timed outcomes and control records](../benchmarks/decision-evaluation/trick-room-rain-replacements/coverage-publication.md)
+
+On the same weighted request and a two-core cloud quota, two workers
+covered a paired median of 39,899 more action pairs within 30 seconds.
+They returned two full matrices in four runs. One worker returned four
+provisional strategies. The four shared checkpoints matched exactly,
+and automatic mode selected two workers and completed one fresh solve
+in 27.250 seconds. Timing and completion varied at the same budget.
+[Paired worker timings and next batch-size experiment](../benchmarks/decision-evaluation/trick-room-rain-replacements/weighted-thread-count.md)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes

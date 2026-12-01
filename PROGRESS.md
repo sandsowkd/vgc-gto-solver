@@ -1057,3 +1057,36 @@ all three matchups. Keep the gate experimental. The next independent
 latency test will avoid republishing unchanged group coverage, with
 the 97 frozen replays and weighted six-lineup control.
 [Shared table, held-out references and exact continuation](benchmarks/decision-evaluation/trick-room-rain-replacements/shared-default-gate.md)
+
+## Group coverage publication — December 1, 2026
+
+At `8b6aa0a`, publishing only changed coverage avoided 73,914 writes
+on the 97 replacement fixtures across three seeds and both timing
+orders. Cells, strategies and progress matched in all 582 pairs, and
+all 297,984 timed rollouts resolved. The native time saved was 1.26%
+on Trick Room–rain, 1.00% on Gengar–snow and 0.98% on Rain–sand. All
+descriptive timing intervals included zero. Deadline, cancel and cap
+controls agreed. Formatting, strict Clippy and all 42 release tests
+passed on the prototype.
+
+On the six-lineup Rain–sand request, all eight loopback streams returned
+a provisional strategy with all four checkpoint hashes matching. Each
+recorded one deadline cancellation in coverage and zero capped matrix
+rollouts. Final candidate coverage changed by −5,608 to +6,953 pairs
+across four timing pairs, with a paired median of +2,619. The
+candidate stays experimental. The independent worker-count test uses
+the same request and baseline binary.
+[Native, control and weighted evidence](benchmarks/decision-evaluation/trick-room-rain-replacements/coverage-publication.md)
+
+## Worker count for unknown reserves — December 1, 2026
+
+With two CPU cores available, two workers covered a paired median of
+39,899 additional action pairs on the frozen six-lineup Rain–sand
+opening within 30 seconds. Two of four runs covered all 126,024 pairs.
+All four one-worker runs returned provisional results with 75,085–81,041
+pairs. Checkpoint strategies matched, and two workers delivered the
+first checkpoint a paired median of 69 ms sooner. A fresh automatic
+request selected two workers and finished in 27.250 seconds. Keep the
+automatic default. The next latency test varies breadth batch size and
+records CPU throttling on every run.
+[Paired timings, automatic confirmation and next protocol](benchmarks/decision-evaluation/trick-room-rain-replacements/weighted-thread-count.md)
