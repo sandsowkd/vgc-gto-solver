@@ -74,3 +74,5 @@ requests. Their SHA-256 digests are
 `a4d796aef41f5bd5f484e931ae773abdfebf1fc82fd07ad1c216e117b6d5a74c` and
 `db88dd1d2a3721c5fb0684a68e656accc6fcf35583433b75a7ffcb7187082729`.
 [Gengar–snow fixture](../solve-stream-parser/gengar-snow-request.json) · [Small doubles control](../solve-stream-parser/complete-request.json)
+
+[Completed batch-size comparison](breadth-batch.md)

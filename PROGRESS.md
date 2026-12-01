@@ -1090,3 +1090,47 @@ request selected two workers and finished in 27.250 seconds. Keep the
 automatic default. The next latency test varies breadth batch size and
 records CPU throttling on every run.
 [Paired timings, automatic confirmation and next protocol](benchmarks/decision-evaluation/trick-room-rain-replacements/weighted-thread-count.md)
+
+## Breadth batch size — December 1, 2026
+
+At `f804d5f`, 192-pair batches gained a paired median of 2,739 sampled
+pairs at one worker (−716 to +11,124) and 1,793 at two (−9,036 to
++18,794). Each build completed one of four two-worker solves. All 32
+shared checkpoints and both fixed-work controls matched exactly, with
+142,488 resolved control rollouts. Strict Clippy and all 41 release
+tests passed. Keep the 96-pair default. The next test uses independent
+terminal samples to check the value of the first displayed strategy.
+[Paired timings and cgroup counters](benchmarks/decision-evaluation/trick-room-rain-replacements/breadth-batch.md)
+
+## First checkpoint terminal audit — December 1, 2026
+
+On weighted Rain–sand, depth 96 gained 7.91–13.53 utility points over
+depth 8 across two fit seeds and the Greedy and Tactical references.
+On Gengar–snow, depth 96 lost 6.93–39.65 points to depth 8 against those
+same reference policies. All eight simultaneous intervals excluded
+zero. Full matrices also moved in those directions versus depth 8.
+The audit resolved all 98,304 terminal rollouts. A wider root matrix
+changes the mixture and can give up utility against a fixed opponent.
+[Paired terminal counts, fitted strategies and intervals](benchmarks/decision-evaluation/provisional-quality/)
+
+## Equal-work early check — December 1, 2026
+
+At 256 rollouts per lineup, four samples on an 8×8 prefix beat one
+sample on a 16×16 prefix in seven of eight Rain–sand and Gengar–snow
+comparisons with simultaneous intervals excluding zero. On the Trick
+Room–rain control, one interval favored the wider prefix and three
+included zero. The cheaper 8×8 single-sample fit also beat four samples
+in three of four Trick Room–rain comparisons. All 147,456 terminal
+checks resolved. Keep the current first checkpoint.
+[Equal-work protocol, outcomes and timings](benchmarks/decision-evaluation/provisional-quality/early-budget.md)
+
+## Targeted Gengar–snow reply audit — December 1, 2026
+
+On the archived Gengar–snow seed 1 fits, an opponent searched all 306
+legal replies separately for each Player 1 strategy. The full strategy
+scored 8.23 points above depth 8 under Greedy continuation and 4.61
+above under Tactical, reversing the fixed-opponent ranking. Both
+simultaneous intervals excluded zero. All 117,504 selection and 24,576
+independent validation rollouts resolved. The next experiment applies
+this reply search to the equal-work fits with a reply per hidden lineup.
+[Selected replies, holdout results and exact continuation](benchmarks/decision-evaluation/provisional-quality/adversarial-replies.md)

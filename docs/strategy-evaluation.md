@@ -1089,6 +1089,40 @@ and automatic mode selected two workers and completed one fresh solve
 in 27.250 seconds. Timing and completion varied at the same budget.
 [Paired worker timings and next batch-size experiment](../benchmarks/decision-evaluation/trick-room-rain-replacements/weighted-thread-count.md)
 
+Widening Rayon breadth batches from 96 to 192 produced mixed coverage
+and latency across eight paired weighted solves. The paired median
+coverage gains were 2,739 pairs at one worker and 1,793 at two, with
+both observed ranges spanning zero. The 32 matched checkpoints and
+both fixed-work controls agreed. Keep the 96-pair default.
+[Paired batch timings, throttling and checks](../benchmarks/decision-evaluation/trick-room-rain-replacements/breadth-batch.md)
+
+An independent audit compared the first displayed strategy, depth 96
+and full coverage at two fit seeds on weighted Rain–sand and known
+Gengar–snow. Depth 96 gained 7.91–13.53 utility points across the four
+weighted Greedy and Tactical comparisons and lost 6.93–39.65 points in
+the Gengar–snow comparisons. Every simultaneous interval for depth 96
+versus depth 8 excluded zero. All 98,304 audit rollouts resolved. These
+strategies respond differently to the two matchups and fixed opponents.
+[First checkpoint terminal audit](../benchmarks/decision-evaluation/provisional-quality/)
+
+At 256 fitted rollouts per lineup, an 8×8 prefix with four samples per
+pair outscored a 16×16 prefix with one sample in seven of eight Rain–sand
+and Gengar–snow comparisons with simultaneous intervals excluding zero.
+The Trick Room–rain control had one interval favoring breadth and
+three spanning zero. The existing cheaper first checkpoint outscored
+the four-sample fit in three Trick Room–rain comparisons. All 147,456
+independent terminal rollouts resolved. Keep the current checkpoint.
+[Equal-work results and reference policy details](../benchmarks/decision-evaluation/provisional-quality/early-budget.md)
+
+The Gengar–snow seed 1 ranking reversed once Player 2 picked a reply
+for each fitted mixture from all 306 legal joint actions. On fresh
+held-out rollouts, full coverage gained 8.23 utility points over depth
+8 with Greedy continuation (simultaneous interval 5.26–11.19) and 4.61
+with Tactical (1.72–7.51). All 117,504 selection and 24,576 validation
+rollouts resolved. The estimates describe the selected replies under
+the two fixed continuations.
+[Targeted replies and frozen multi-lineup follow-up](../benchmarks/decision-evaluation/provisional-quality/adversarial-replies.md)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes

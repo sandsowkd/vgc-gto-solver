@@ -169,7 +169,7 @@ def server(binary, threads=1):
                 process.wait()
 
 
-def stream(port, body, expected_threads=None):
+def stream(port, body, expected_threads=None, *, expected_groups=6, record_result_hash=False):
     client = http.client.HTTPConnection("127.0.0.1", port, timeout=40)
     started = time.perf_counter()
     events = []
@@ -202,9 +202,11 @@ def stream(port, body, expected_threads=None):
                          "censored_matrix_rollouts": r["matrix"]["truncations"], "warnings": r["warnings"],
                          "kind": "full" if r["solution"] else "provisional" if r.get("provisional") else "diagnostics",
                          "strategy_sha256": digest({"solution": r["solution"], "provisional": r.get("provisional")})}
+                if record_result_hash:
+                    final["result_sha256"] = digest(canonical(r))
     finally:
         client.close()
-    assert final is not None and len(final["coverage"]["groups"]) == 6
+    assert final is not None and len(final["coverage"]["groups"]) == expected_groups
     return {"events": events, "final": final}
 
 
