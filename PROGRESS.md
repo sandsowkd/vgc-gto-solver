@@ -918,3 +918,29 @@ Trick Room–rain opening with fixed seeds 602360041–602360072. Freeze the fir
 eligible position per seed and policy assignment, then replay the same
 pure and pooled comparisons.
 [Inputs, results and reproduction](benchmarks/decision-evaluation/replacement-continuation-audit/)
+
+## Fresh Trick Room–rain replacements — December 1, 2026
+
+At `b3905f3`, the two policy assignments over seeds 602360041–602360072
+collected 43 distinct single-slot replays. The other 21 games ended
+before an eligible replacement. None was capped.
+
+The pure Tactical fit ranged from −27.67 to +0.17 chooser utility points
+against Greedy and −0.16 to +25.18 against Tactical. The equal-sample pooled
+fit reduced the largest Greedy loss to 3.58 points. A worst-model fit
+still lost 7.12 points in one Greedy audit. A conservative 64-sample gate
+would have stopped none of the 129 position–seed comparisons. Keep the
+128-Greedy replacement default.
+
+The cross-policy diagnostic isolated a large own-continuation effect
+on rain replays 602360043 and 602360060, plus an opposing-policy effect
+on the third selected replay. All 1,541,120 pure audit rollouts,
+33,024 pooled rollouts and 98,304 diagnostic rollouts resolved.
+Formatting, strict Clippy, all 41 Rust release tests, and archive
+reproduction checks passed.
+
+Next: replay both legal replacements on rain replays 602360043 and
+602360060, hold the opponent fixed at Greedy, and record the chooser's
+first different Greedy and Tactical joint move. Compare those moves
+under the same downstream terminal policies before changing the scorer.
+[Raw data, fixture hashes and diagnostics](benchmarks/decision-evaluation/trick-room-rain-replacements/)

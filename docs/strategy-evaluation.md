@@ -958,6 +958,32 @@ every interval included zero. All 5,376 new rollouts resolved. Keep the
 128-Greedy default and test fresh single-slot Trick Room–rain positions next.
 [Raw runs, frozen settings and next fixture plan](../benchmarks/decision-evaluation/replacement-continuation-audit/)
 
+### Fresh single-slot Trick Room–rain replacements
+
+The side-swapped collector used seeds 602360041–602360072. It observed 43
+distinct eligible replays in 64 games. Twenty-one games ended first and
+none were capped. The 128-Tactical candidate lost as much as 27.67 utility
+points under the Greedy terminal reference and gained up to 25.18 under
+Tactical. Pooling 64+64 reduced the largest observed Greedy loss to 3.58
+points. Fitting against the worse of the same two sampled continuation
+models still lost 7.12 points on the Greedy reference. Keep these candidates
+experimental and retain the 128-Greedy default.
+
+A conservative staged budget replay stopped zero of 129 position–seed
+pairs at 64 samples. Its largest observed gap was 35.94 points, below
+the 36.55-point simultaneous cutoff. The gate had no measured work savings.
+
+An exploratory independent reference crossed both players' follow-up
+policies in three selected replays. In 602360043 the Tactical-fit replacement
+lost 28.04 points with a Greedy chooser under either opposing policy, versus
++2.21 points with a Tactical chooser. In 602360060 the Tactical chooser
+improved the replacement by 19.60–24.62 points and the Greedy chooser
+changed it by −0.24. In the third position the opposing policy mattered.
+All 98,304 diagnostic rollouts resolved. Next, trace the chooser's first
+divergent joint move after the two rain replacements and replay those
+moves under common terminal continuations.
+[Replays, timings, intervals and protocol](../benchmarks/decision-evaluation/trick-room-rain-replacements/)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes
