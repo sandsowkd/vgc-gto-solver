@@ -1,0 +1,1056 @@
+{
+  "comparison_count": 42,
+  "method": "Weighted Hoeffding for the utility difference on each shared reference, Bonferroni across fixtures, candidate seeds and references",
+  "comparisons": [
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "reference": "greedy",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 94.843156,
+      "tactical_ms": 89.090976,
+      "greedy_gap": 0.0008715820312499845,
+      "tactical_gap": 0.0008715820312499845,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      }
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "reference": "greedy",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 85.708982,
+      "tactical_ms": 93.303057,
+      "greedy_gap": 0.0008715820312499845,
+      "tactical_gap": 0.0008715820312499845,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      }
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "reference": "greedy",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 86.732275,
+      "tactical_ms": 84.92553099999999,
+      "greedy_gap": 0.0008715820312499845,
+      "tactical_gap": 0.0008715820312499845,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "reference": "greedy",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 75.423766,
+      "tactical_ms": 82.489785,
+      "greedy_gap": 0.00042236328125000444,
+      "tactical_gap": 0.00042236328125000444,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "reference": "greedy",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 92.67117,
+      "tactical_ms": 96.87507099999999,
+      "greedy_gap": 0.00042236328125000444,
+      "tactical_gap": 0.00042236328125000444,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "reference": "greedy",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 94.813023,
+      "tactical_ms": 94.917266,
+      "greedy_gap": 0.00042236328125000444,
+      "tactical_gap": 0.00042236328125000444,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "reference": "greedy",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 93.141978,
+      "tactical_ms": 99.01064199999999,
+      "greedy_gap": 0.00043579101562496447,
+      "tactical_gap": 0.00043579101562496447,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "reference": "greedy",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 111.55281000000001,
+      "tactical_ms": 94.071651,
+      "greedy_gap": 0.00043579101562496447,
+      "tactical_gap": 0.00043579101562496447,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "reference": "greedy",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 88.115863,
+      "tactical_ms": 78.59171500000001,
+      "greedy_gap": 0.00043579101562496447,
+      "tactical_gap": 0.00043579101562496447,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "reference": "greedy",
+      "seed": 11,
+      "side": 1,
+      "greedy_ms": 89.7613,
+      "tactical_ms": 74.19181900000001,
+      "greedy_gap": 0.0024291992187499972,
+      "tactical_gap": 0.0024291992187499972,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "reference": "greedy",
+      "seed": 29,
+      "side": 1,
+      "greedy_ms": 87.639395,
+      "tactical_ms": 72.674042,
+      "greedy_gap": 0.001220703125,
+      "tactical_gap": 1.2207031250002776e-05,
+      "status": "scored",
+      "chooser_utility_change": 0.0012084960937500007,
+      "simultaneous_95_interval": [
+        -0.019868987139068,
+        0.022285979326568003
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "reference": "greedy",
+      "seed": 47,
+      "side": 1,
+      "greedy_ms": 66.265575,
+      "tactical_ms": 80.399976,
+      "greedy_gap": 1.2207031250002776e-05,
+      "tactical_gap": 1.2207031250002776e-05,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "reference": "greedy",
+      "seed": 11,
+      "side": 1,
+      "greedy_ms": 150.56223699999998,
+      "tactical_ms": 68.81837300000001,
+      "greedy_gap": 6.103515624997918e-06,
+      "tactical_gap": 6.103515624997918e-06,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "reference": "greedy",
+      "seed": 29,
+      "side": 1,
+      "greedy_ms": 80.159746,
+      "tactical_ms": 74.933947,
+      "greedy_gap": 6.103515624997918e-06,
+      "tactical_gap": 0.0006103515625,
+      "status": "scored",
+      "chooser_utility_change": -0.0006042480468750003,
+      "simultaneous_95_interval": [
+        -0.021681731279693,
+        0.020473235185943003
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "reference": "greedy",
+      "seed": 47,
+      "side": 1,
+      "greedy_ms": 74.767413,
+      "tactical_ms": 72.09003299999999,
+      "greedy_gap": 0.001214599609375002,
+      "tactical_gap": 0.0006103515625,
+      "status": "scored",
+      "chooser_utility_change": 0.0006042480468750003,
+      "simultaneous_95_interval": [
+        -0.020473235185943003,
+        0.021681731279693
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "reference": "greedy",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 84.948236,
+      "tactical_ms": 66.49679499999999,
+      "greedy_gap": 0.0003662109375,
+      "tactical_gap": 0.0728759765625,
+      "status": "scored",
+      "chooser_utility_change": -0.072509765625,
+      "simultaneous_95_interval": [
+        -0.114664732090636,
+        -0.030354799159363996
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.005,
+        "switch 4, pass": 0.995
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "reference": "greedy",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 70.622241,
+      "tactical_ms": 56.833471,
+      "greedy_gap": 0.0003662109375,
+      "tactical_gap": 0.0003662109375,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "reference": "greedy",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 85.64953,
+      "tactical_ms": 74.558051,
+      "greedy_gap": 0.0003662109375,
+      "tactical_gap": 0.0003662109375,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "reference": "greedy",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 58.422685,
+      "tactical_ms": 54.536702,
+      "greedy_gap": 0.0,
+      "tactical_gap": 0.0,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "reference": "greedy",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 62.745085,
+      "tactical_ms": 60.222799,
+      "greedy_gap": 0.0,
+      "tactical_gap": 0.0,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "reference": "greedy",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 58.108546,
+      "tactical_ms": 69.888885,
+      "greedy_gap": 0.0,
+      "tactical_gap": 0.0,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      }
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "reference": "tactical",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 77.132777,
+      "tactical_ms": 74.10944599999999,
+      "greedy_gap": 0.0008699544270833193,
+      "tactical_gap": 0.0008699544270833193,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      }
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "reference": "tactical",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 93.47218000000001,
+      "tactical_ms": 86.380264,
+      "greedy_gap": 0.0008699544270833193,
+      "tactical_gap": 0.0008699544270833193,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      }
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "reference": "tactical",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 91.389759,
+      "tactical_ms": 91.870361,
+      "greedy_gap": 0.0008699544270833193,
+      "tactical_gap": 0.0008699544270833193,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "reference": "tactical",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 74.384872,
+      "tactical_ms": 105.03669000000001,
+      "greedy_gap": 0.00033935546875007994,
+      "tactical_gap": 0.00033935546875007994,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "reference": "tactical",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 86.16508400000001,
+      "tactical_ms": 91.265849,
+      "greedy_gap": 0.00033935546875007994,
+      "tactical_gap": 0.00033935546875007994,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "reference": "tactical",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 89.234026,
+      "tactical_ms": 108.060352,
+      "greedy_gap": 0.00033935546875007994,
+      "tactical_gap": 0.00033935546875007994,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "reference": "tactical",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 95.898023,
+      "tactical_ms": 74.171627,
+      "greedy_gap": 0.00033935546875007994,
+      "tactical_gap": 0.00033935546875007994,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "reference": "tactical",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 86.587096,
+      "tactical_ms": 108.20677400000001,
+      "greedy_gap": 0.00033935546875007994,
+      "tactical_gap": 0.00033935546875007994,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "reference": "tactical",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 94.005996,
+      "tactical_ms": 74.36774799999999,
+      "greedy_gap": 0.00033935546875007994,
+      "tactical_gap": 0.00033935546875007994,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "reference": "tactical",
+      "seed": 11,
+      "side": 1,
+      "greedy_ms": 74.473571,
+      "tactical_ms": 105.700608,
+      "greedy_gap": 0.0070446777343750044,
+      "tactical_gap": 0.0070446777343750044,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "reference": "tactical",
+      "seed": 29,
+      "side": 1,
+      "greedy_ms": 73.094744,
+      "tactical_ms": 75.39332,
+      "greedy_gap": 0.0035400390625,
+      "tactical_gap": 3.540039062500944e-05,
+      "status": "scored",
+      "chooser_utility_change": 0.0035046386718749975,
+      "simultaneous_95_interval": [
+        -0.017572844560943005,
+        0.024582121904693
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "reference": "tactical",
+      "seed": 47,
+      "side": 1,
+      "greedy_ms": 61.722487,
+      "tactical_ms": 119.780832,
+      "greedy_gap": 3.540039062500944e-05,
+      "tactical_gap": 3.540039062500944e-05,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "reference": "tactical",
+      "seed": 11,
+      "side": 1,
+      "greedy_ms": 83.242754,
+      "tactical_ms": 97.263998,
+      "greedy_gap": 1.4648437500000555e-05,
+      "tactical_gap": 1.4648437500000555e-05,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "reference": "tactical",
+      "seed": 29,
+      "side": 1,
+      "greedy_ms": 93.89307299999999,
+      "tactical_ms": 108.616026,
+      "greedy_gap": 1.4648437500000555e-05,
+      "tactical_gap": 0.00146484375,
+      "status": "scored",
+      "chooser_utility_change": -0.0014501953124999994,
+      "simultaneous_95_interval": [
+        -0.022527678545318,
+        0.019627287920318003
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "reference": "tactical",
+      "seed": 47,
+      "side": 1,
+      "greedy_ms": 69.710442,
+      "tactical_ms": 78.393365,
+      "greedy_gap": 0.0029150390624999994,
+      "tactical_gap": 0.00146484375,
+      "status": "scored",
+      "chooser_utility_change": 0.0014501953124999994,
+      "simultaneous_95_interval": [
+        -0.019627287920318003,
+        0.022527678545318
+      ],
+      "greedy_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      },
+      "tactical_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "reference": "tactical",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 63.16353099999999,
+      "tactical_ms": 83.168248,
+      "greedy_gap": 6.103515624994449e-06,
+      "tactical_gap": 0.0012145996093750056,
+      "status": "scored",
+      "chooser_utility_change": -0.0012084960937499972,
+      "simultaneous_95_interval": [
+        -0.043363462559386,
+        0.04094647037188601
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.005,
+        "switch 4, pass": 0.995
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "reference": "tactical",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 58.053847,
+      "tactical_ms": 58.435294999999996,
+      "greedy_gap": 6.103515624994449e-06,
+      "tactical_gap": 6.103515624994449e-06,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "reference": "tactical",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 75.581729,
+      "tactical_ms": 72.371392,
+      "greedy_gap": 6.103515624994449e-06,
+      "tactical_gap": 6.103515624994449e-06,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "reference": "tactical",
+      "seed": 11,
+      "side": 2,
+      "greedy_ms": 58.585032000000005,
+      "tactical_ms": 76.214627,
+      "greedy_gap": 0.0,
+      "tactical_gap": 0.0,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "reference": "tactical",
+      "seed": 29,
+      "side": 2,
+      "greedy_ms": 80.883893,
+      "tactical_ms": 68.329244,
+      "greedy_gap": 0.0,
+      "tactical_gap": 0.0,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "reference": "tactical",
+      "seed": 47,
+      "side": 2,
+      "greedy_ms": 57.295372,
+      "tactical_ms": 79.12941099999999,
+      "greedy_gap": 0.0,
+      "tactical_gap": 0.0,
+      "status": "scored",
+      "chooser_utility_change": 0.0,
+      "simultaneous_95_interval": [
+        0.0,
+        0.0
+      ],
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "tactical_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      }
+    }
+  ]
+}

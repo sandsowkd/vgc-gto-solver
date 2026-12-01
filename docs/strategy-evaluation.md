@@ -940,6 +940,24 @@ had zero censored rollouts. One baseline returned a provisional result eight
 pairs short and is retained separately from full-result timing.
 [Paired results, timings and protocol](../benchmarks/decision-evaluation/compact-delivery/)
 
+## Replacement continuation on frozen decisions
+
+The audit compared 128 Greedy and 128 Tactical rollouts per action on seven
+archived published-roster replacements, two independent continuation
+references and three candidate seeds. The mix changed on four of 21
+position–seed pairs. Only one simultaneous interval excluded zero.
+On Gengar–sand replay 1389371874 at seed 11, switching to Tactical lost
+7.25 utility points on the Greedy reference (−11.47 to −3.04). The same
+change was −0.12 on the Tactical reference (−4.34 to +4.10).
+All 250,880 executed rollouts resolved, including repeat runs.
+
+A follow-up pooled 64 Greedy and 64 Tactical rollouts per action. It kept
+the Greedy mixture on the Gengar–sand disagreement and changed four
+Rain–sand decisions. None improved on the reference point estimates and
+every interval included zero. All 5,376 new rollouts resolved. Keep the
+128-Greedy default and test fresh single-slot Trick Room–rain positions next.
+[Raw runs, frozen settings and next fixture plan](../benchmarks/decision-evaluation/replacement-continuation-audit/)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes

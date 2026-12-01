@@ -1,0 +1,12 @@
+{
+  "solver_revision": "c7af80a6c3161e6889a1698216a30296c5eb15ed",
+  "site_revision": "293bf79089856799607fecb3fb823d3b44952af4",
+  "site_baseline": "b0672a84359331cf0b5a8bd60079e533933afad8",
+  "deployment_id": "dpl_AWRoQ7tTARtXqZTfKjcWNtSoNRtT",
+  "vercel_ready": true,
+  "canonical_url": "https://huangjeremy.com/vgc",
+  "unrelated_packaged_files_matched": 42,
+  "unrelated_manifest_sha256": "29c56a198f28f539b696b3df16d4c07e18d4b1a71362f8dc02e9eed849cfdfa8",
+  "canonical_ui_http": "blocked by environment proxy (403)",
+  "canonical_api_health_http": "blocked by environment proxy (403)"
+}

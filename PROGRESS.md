@@ -892,3 +892,29 @@ download returned a proxy 403.
 The cloud proxy returned HTTP 403 for the canonical domain
 `huangjeremy.com` and the request to add that domain was declined. This
 blocks direct production UI and health checks from the current environment.
+
+
+Solver `c7af80a` deployed through site revision `293bf79`. Vercel reports
+production READY and assigned the canonical domain. Both local site builds
+passed, and 42 packaged files outside the VGC apps matched byte-for-byte.
+Post-deployment requests to the canonical page and health endpoint still
+received the cloud proxy's HTTP 403. Direct live UI and API verification
+remain outstanding.
+[Deployment record](benchmarks/decision-evaluation/compact-delivery/production.json)
+
+## Replacement continuation audit — December 1, 2026
+
+At revision `c7af80a`, Greedy and Tactical each used 128 rollouts per
+replacement on seven frozen positions. Four of 21 position–seed strategies
+changed. Only one simultaneous interval excluded zero, favoring Greedy by
+7.25 utility points on the Greedy Gengar–sand reference. Its Tactical
+reference interval included zero. The equal-sample 64+64 follow-up kept
+the Greedy mixture on that replay and showed no reliable improvement across
+the two references. All 250,880 executed audit rollouts and 5,376 follow-up
+rollouts resolved. The 128-Greedy default remains in use.
+
+Next: collect fresh single-slot unilateral replacements on the published
+Trick Room–rain opening with fixed seeds 602360041–602360072. Freeze the first
+eligible position per seed and policy assignment, then replay the same
+pure and pooled comparisons.
+[Inputs, results and reproduction](benchmarks/decision-evaluation/replacement-continuation-audit/)

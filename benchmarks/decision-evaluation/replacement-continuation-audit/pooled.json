@@ -1,0 +1,4480 @@
+{
+  "binary_sha256": "b30f33011a868deba48675784e04e9a3411e5631e68cfa2155e2bf63a1952715",
+  "samples_per_policy": 64,
+  "tactical_seed_xor": 22984048566534325,
+  "comparisons": [
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "seed": 11,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 11,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 72.40243698470294,
+          "runtime": {
+            "initialization_ms": 45.015393,
+            "enumeration_ms": 0.004556999999999999,
+            "payoff_estimation_ms": 24.554015,
+            "regret_minimization_ms": 0.021361,
+            "total_ms": 69.597616
+          },
+          "matrix_gap": 0.0007617187499999734,
+          "result_sha256": "6b415e3f4e4a52caa7ae711683320c0922fd5241bec66da044ca32bcd8d44ee6",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 25,
+                "losses": 39,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 270,
+                "simulated_decisions": 468,
+                "completed_mean": 0.390625,
+                "mean": 0.390625,
+                "standard_error": 0.06146842128667525,
+                "utility_interval": [
+                  0.06696859257644633,
+                  0.7142814074235537
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 378,
+                "simulated_decisions": 563,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.99875,
+              0.00125
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534334,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 81.6783049958758,
+          "runtime": {
+            "initialization_ms": 45.446748,
+            "enumeration_ms": 0.004346,
+            "payoff_estimation_ms": 33.233797,
+            "regret_minimization_ms": 0.014376,
+            "total_ms": 78.700908
+          },
+          "matrix_gap": 0.000911458333333337,
+          "result_sha256": "85da4e8b0e50b467787a87c99a4d3435a1eeff2f9c63860574b7acb67c1abdd3",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 28,
+                "losses": 36,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 292,
+                "simulated_decisions": 487,
+                "completed_mean": 0.4375,
+                "mean": 0.4375,
+                "standard_error": 0.0625,
+                "utility_interval": [
+                  0.11384359257644633,
+                  0.7611564074235537
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 63,
+                "losses": 1,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 381,
+                "simulated_decisions": 569,
+                "completed_mean": 0.984375,
+                "mean": 0.984375,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.6607185925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.9983333333333333,
+              0.0016666666666666668
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "seed": 29,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 29,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 85.98138799425215,
+          "runtime": {
+            "initialization_ms": 51.28791,
+            "enumeration_ms": 0.004386,
+            "payoff_estimation_ms": 31.984833,
+            "regret_minimization_ms": 0.014957999999999999,
+            "total_ms": 83.294297
+          },
+          "matrix_gap": 0.0008072916666665986,
+          "result_sha256": "7b7f252ace60f48db1e5dbf900419908438bb84e0b593d463fd2520051d7669e",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 32,
+                "losses": 32,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 265,
+                "simulated_decisions": 464,
+                "completed_mean": 0.5,
+                "mean": 0.5,
+                "standard_error": 0.06299407883487121,
+                "utility_interval": [
+                  0.17634359257644633,
+                  0.8236564074235537
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 63,
+                "losses": 1,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 383,
+                "simulated_decisions": 574,
+                "completed_mean": 0.984375,
+                "mean": 0.984375,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.6607185925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.9983333333333333,
+              0.0016666666666666668
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534312,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 56.3245149969589,
+          "runtime": {
+            "initialization_ms": 23.713597,
+            "enumeration_ms": 0.004391,
+            "payoff_estimation_ms": 29.983011,
+            "regret_minimization_ms": 0.013441999999999999,
+            "total_ms": 53.716324
+          },
+          "matrix_gap": 0.0009895833333333215,
+          "result_sha256": "d82ae9423ce98bc66d14da430aa7ec90f6b915d1de01f0f6f1a03be259fad3fb",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 26,
+                "losses": 38,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 277,
+                "simulated_decisions": 472,
+                "completed_mean": 0.40625,
+                "mean": 0.40625,
+                "standard_error": 0.061876853828249374,
+                "utility_interval": [
+                  0.08259359257644633,
+                  0.7299064074235537
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 384,
+                "simulated_decisions": 576,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.9983333333333333,
+              0.0016666666666666668
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-275451887-greedy.json",
+      "fixture_sha256": "63dabc76fc3f7a39cbf34a8884325d2ae0affea4064a11b9b21caf0056de4642",
+      "seed": 47,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 47,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 58.24381997808814,
+          "runtime": {
+            "initialization_ms": 21.853197,
+            "enumeration_ms": 0.0034879999999999998,
+            "payoff_estimation_ms": 33.336223,
+            "regret_minimization_ms": 0.013953,
+            "total_ms": 55.208355
+          },
+          "matrix_gap": 0.00093749999999998,
+          "result_sha256": "b6774343082234daf1eb97e42c9f1d4e9375e8c83e16322028fd3a4355220b77",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 28,
+                "losses": 36,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 274,
+                "simulated_decisions": 473,
+                "completed_mean": 0.4375,
+                "mean": 0.4375,
+                "standard_error": 0.0625,
+                "utility_interval": [
+                  0.11384359257644633,
+                  0.7611564074235537
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 380,
+                "simulated_decisions": 572,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.9983333333333333,
+              0.0016666666666666668
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534298,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 58.42727600247599,
+          "runtime": {
+            "initialization_ms": 30.36034,
+            "enumeration_ms": 0.004509,
+            "payoff_estimation_ms": 25.312282,
+            "regret_minimization_ms": 0.016834,
+            "total_ms": 55.696332
+          },
+          "matrix_gap": 0.00093749999999998,
+          "result_sha256": "e4b704554618d1911f40a89374653686036aa3a922d2354ea6c029eacd5b27f6",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 26,
+                "losses": 38,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 282,
+                "simulated_decisions": 472,
+                "completed_mean": 0.40625,
+                "mean": 0.40625,
+                "standard_error": 0.061876853828249374,
+                "utility_interval": [
+                  0.08259359257644633,
+                  0.7299064074235537
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 62,
+                "losses": 2,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 380,
+                "simulated_decisions": 569,
+                "completed_mean": 0.96875,
+                "mean": 0.96875,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.6450935925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.9983333333333333,
+              0.0016666666666666668
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.9983333333333333,
+        "switch 4, pass": 0.0016666666666666668
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "seed": 11,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 11,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 65.57555301696993,
+          "runtime": {
+            "initialization_ms": 31.236453,
+            "enumeration_ms": 0.003853,
+            "payoff_estimation_ms": 31.84422,
+            "regret_minimization_ms": 0.030597,
+            "total_ms": 63.117038
+          },
+          "matrix_gap": 0.0003906249999999778,
+          "result_sha256": "6fcb78d4ea9440992f4e79bdfd85e78ed6f58ac4efd530799bd995dce5d9c0b9",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 59,
+                "losses": 5,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 298,
+                "simulated_decisions": 490,
+                "completed_mean": 0.921875,
+                "mean": 0.921875,
+                "standard_error": 0.033811213593755246,
+                "utility_interval": [
+                  0.5982185925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 353,
+                "simulated_decisions": 517,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534334,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 63.257218018407,
+          "runtime": {
+            "initialization_ms": 25.522436,
+            "enumeration_ms": 0.004345,
+            "payoff_estimation_ms": 33.906973,
+            "regret_minimization_ms": 0.006751,
+            "total_ms": 59.453522
+          },
+          "matrix_gap": 0.0007031250000000266,
+          "result_sha256": "fc1b9f31272ab3b8ca8aa4c72651f4e7af638c1765cbea9bd082abd9ec5b3ea2",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 55,
+                "losses": 9,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 301,
+                "simulated_decisions": 493,
+                "completed_mean": 0.859375,
+                "mean": 0.859375,
+                "standard_error": 0.043797805514170944,
+                "utility_interval": [
+                  0.5357185925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 383,
+                "simulated_decisions": 575,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "seed": 29,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 29,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 104.21962902182713,
+          "runtime": {
+            "initialization_ms": 48.164602,
+            "enumeration_ms": 0.004237,
+            "payoff_estimation_ms": 52.000493,
+            "regret_minimization_ms": 0.007619,
+            "total_ms": 100.17890899999999
+          },
+          "matrix_gap": 0.00031250000000004885,
+          "result_sha256": "4c5f9e98311a148bba2ca3a1861bd7ca0e23830b9390a53798c774f9cfa3a805",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 60,
+                "losses": 4,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 292,
+                "simulated_decisions": 484,
+                "completed_mean": 0.9375,
+                "mean": 0.9375,
+                "standard_error": 0.030496877279641663,
+                "utility_interval": [
+                  0.6138435925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 339,
+                "simulated_decisions": 490,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534312,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 60.60417398111895,
+          "runtime": {
+            "initialization_ms": 23.361954,
+            "enumeration_ms": 0.0039759999999999995,
+            "payoff_estimation_ms": 34.500437000000005,
+            "regret_minimization_ms": 0.007942,
+            "total_ms": 57.876746
+          },
+          "matrix_gap": 0.00023437500000000888,
+          "result_sha256": "fe61248b5704868108f3bf6b00b57fc6560f7e38bd66e8d129b8eada1790de6e",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 59,
+                "losses": 5,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 305,
+                "simulated_decisions": 497,
+                "completed_mean": 0.921875,
+                "mean": 0.921875,
+                "standard_error": 0.033811213593755246,
+                "utility_interval": [
+                  0.5982185925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 62,
+                "losses": 2,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 385,
+                "simulated_decisions": 577,
+                "completed_mean": 0.96875,
+                "mean": 0.96875,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.6450935925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-greedy.json",
+      "fixture_sha256": "e54c900983e16488ae19eb99305d3058c3541950a2436c943533d6ac7bca12df",
+      "seed": 47,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 47,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 67.87362898467109,
+          "runtime": {
+            "initialization_ms": 39.101129,
+            "enumeration_ms": 0.004313,
+            "payoff_estimation_ms": 24.765752,
+            "regret_minimization_ms": 0.006305,
+            "total_ms": 63.87898
+          },
+          "matrix_gap": 0.0003906249999999778,
+          "result_sha256": "51a060832f6e4569b122f476c8068d42405a51e4a7cebe6c1abb405ede3072cd",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 58,
+                "losses": 6,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 299,
+                "simulated_decisions": 491,
+                "completed_mean": 0.90625,
+                "mean": 0.90625,
+                "standard_error": 0.036723103212062694,
+                "utility_interval": [
+                  0.5825935925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 63,
+                "losses": 1,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 358,
+                "simulated_decisions": 522,
+                "completed_mean": 0.984375,
+                "mean": 0.984375,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.6607185925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534298,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 65.53008701303042,
+          "runtime": {
+            "initialization_ms": 36.531682,
+            "enumeration_ms": 0.004,
+            "payoff_estimation_ms": 25.76741,
+            "regret_minimization_ms": 0.009177000000000001,
+            "total_ms": 62.31425
+          },
+          "matrix_gap": 0.00046874999999990674,
+          "result_sha256": "282851e6eecbe1ff8074bedb7f67f7ae8d040e90d6e0cd42afb586cd8330c19e",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 57,
+                "losses": 7,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 306,
+                "simulated_decisions": 498,
+                "completed_mean": 0.890625,
+                "mean": 0.890625,
+                "standard_error": 0.039322054350368486,
+                "utility_interval": [
+                  0.5669685925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 63,
+                "losses": 1,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 384,
+                "simulated_decisions": 576,
+                "completed_mean": 0.984375,
+                "mean": 0.984375,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.6607185925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "seed": 11,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 11,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 54.01569200330414,
+          "runtime": {
+            "initialization_ms": 21.252684000000002,
+            "enumeration_ms": 0.003693,
+            "payoff_estimation_ms": 30.02593,
+            "regret_minimization_ms": 0.008049,
+            "total_ms": 51.29247599999999
+          },
+          "matrix_gap": 0.0003906249999999778,
+          "result_sha256": "9fa36effa2a988088d7500b8d74d26427c8b27773817fda25f9126c577bcae3a",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 59,
+                "losses": 5,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 297,
+                "simulated_decisions": 489,
+                "completed_mean": 0.921875,
+                "mean": 0.921875,
+                "standard_error": 0.033811213593755246,
+                "utility_interval": [
+                  0.5982185925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 352,
+                "simulated_decisions": 515,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534334,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 60.60703401453793,
+          "runtime": {
+            "initialization_ms": 24.900985000000002,
+            "enumeration_ms": 0.003641,
+            "payoff_estimation_ms": 33.146415,
+            "regret_minimization_ms": 0.007135000000000001,
+            "total_ms": 58.059658
+          },
+          "matrix_gap": 0.0007031250000000266,
+          "result_sha256": "fc1b9f31272ab3b8ca8aa4c72651f4e7af638c1765cbea9bd082abd9ec5b3ea2",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 55,
+                "losses": 9,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 301,
+                "simulated_decisions": 493,
+                "completed_mean": 0.859375,
+                "mean": 0.859375,
+                "standard_error": 0.043797805514170944,
+                "utility_interval": [
+                  0.5357185925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 383,
+                "simulated_decisions": 575,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "seed": 29,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 29,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 53.888285998255014,
+          "runtime": {
+            "initialization_ms": 20.111562,
+            "enumeration_ms": 0.003513,
+            "payoff_estimation_ms": 30.987339,
+            "regret_minimization_ms": 0.007318,
+            "total_ms": 51.111287999999995
+          },
+          "matrix_gap": 0.00031250000000004885,
+          "result_sha256": "4ebe2000e25b384d8864b984e9b95dc80a6ab7ccf1efd3c4f43861209049b1d5",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 60,
+                "losses": 4,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 292,
+                "simulated_decisions": 484,
+                "completed_mean": 0.9375,
+                "mean": 0.9375,
+                "standard_error": 0.030496877279641663,
+                "utility_interval": [
+                  0.6138435925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 64,
+                "losses": 0,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 346,
+                "simulated_decisions": 503,
+                "completed_mean": 1.0,
+                "mean": 1.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.6763435925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534312,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 63.25193599332124,
+          "runtime": {
+            "initialization_ms": 35.621959000000004,
+            "enumeration_ms": 0.003923,
+            "payoff_estimation_ms": 24.65594,
+            "regret_minimization_ms": 0.008077,
+            "total_ms": 60.29221
+          },
+          "matrix_gap": 0.00023437500000000888,
+          "result_sha256": "fe61248b5704868108f3bf6b00b57fc6560f7e38bd66e8d129b8eada1790de6e",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 59,
+                "losses": 5,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 305,
+                "simulated_decisions": 497,
+                "completed_mean": 0.921875,
+                "mean": 0.921875,
+                "standard_error": 0.033811213593755246,
+                "utility_interval": [
+                  0.5982185925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 62,
+                "losses": 2,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 385,
+                "simulated_decisions": 577,
+                "completed_mean": 0.96875,
+                "mean": 0.96875,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.6450935925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "gengar-snow-849561204-tactical.json",
+      "fixture_sha256": "6670cd469db63f4baa0f003510c284e8d91556ff6ea1039f45c15207eabf15cf",
+      "seed": 47,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 47,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 50.50565302371979,
+          "runtime": {
+            "initialization_ms": 21.36142,
+            "enumeration_ms": 0.003881,
+            "payoff_estimation_ms": 26.691678,
+            "regret_minimization_ms": 0.0073939999999999995,
+            "total_ms": 48.066078999999995
+          },
+          "matrix_gap": 0.0003906249999999778,
+          "result_sha256": "c82d37c12589522062287c41d343fab11d26e3dea0f838c100be136762f175a0",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 58,
+                "losses": 6,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 300,
+                "simulated_decisions": 492,
+                "completed_mean": 0.90625,
+                "mean": 0.90625,
+                "standard_error": 0.036723103212062694,
+                "utility_interval": [
+                  0.5825935925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 63,
+                "losses": 1,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 355,
+                "simulated_decisions": 519,
+                "completed_mean": 0.984375,
+                "mean": 0.984375,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.6607185925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534298,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 52.17360699316487,
+          "runtime": {
+            "initialization_ms": 20.474487,
+            "enumeration_ms": 0.003458,
+            "payoff_estimation_ms": 29.103744000000003,
+            "regret_minimization_ms": 0.007416,
+            "total_ms": 49.608682
+          },
+          "matrix_gap": 0.00046874999999990674,
+          "result_sha256": "282851e6eecbe1ff8074bedb7f67f7ae8d040e90d6e0cd42afb586cd8330c19e",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 57,
+                "losses": 7,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 306,
+                "simulated_decisions": 498,
+                "completed_mean": 0.890625,
+                "mean": 0.890625,
+                "standard_error": 0.039322054350368486,
+                "utility_interval": [
+                  0.5669685925764463,
+                  1.0
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 63,
+                "losses": 1,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 384,
+                "simulated_decisions": 576,
+                "completed_mean": 0.984375,
+                "mean": 0.984375,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.6607185925764463,
+                  1.0
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "seed": 11,
+      "side": 1,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 11,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 43.455673003336415,
+          "runtime": {
+            "initialization_ms": 19.695015,
+            "enumeration_ms": 0.004482,
+            "payoff_estimation_ms": 21.596085000000002,
+            "regret_minimization_ms": 0.007397,
+            "total_ms": 41.304621
+          },
+          "matrix_gap": 0.0001562500000000036,
+          "result_sha256": "4591bfbcc2aae08639f699b7d09049b322a376abcf73bc2539a79c9726364831",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 3,
+                "losses": 61,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 177,
+                "simulated_decisions": 319,
+                "completed_mean": 0.046875,
+                "mean": 0.046875,
+                "standard_error": 0.026630253226448332,
+                "utility_interval": [
+                  0.0,
+                  0.37053140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 1,
+                "losses": 63,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 173,
+                "simulated_decisions": 320,
+                "completed_mean": 0.015625,
+                "mean": 0.015625,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.0,
+                  0.33928140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534334,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 51.785718998871744,
+          "runtime": {
+            "initialization_ms": 22.105577,
+            "enumeration_ms": 0.006595,
+            "payoff_estimation_ms": 27.192368000000002,
+            "regret_minimization_ms": 0.007725,
+            "total_ms": 49.314611
+          },
+          "matrix_gap": 0.00015625000000001055,
+          "result_sha256": "34579870303917ca2587b9cbd24f9087167740e982e34010187341feea793e57",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 6,
+                "losses": 58,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 197,
+                "simulated_decisions": 353,
+                "completed_mean": 0.09375,
+                "mean": 0.09375,
+                "standard_error": 0.036723103212062694,
+                "utility_interval": [
+                  0.0,
+                  0.41740640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 4,
+                "losses": 60,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 196,
+                "simulated_decisions": 348,
+                "completed_mean": 0.0625,
+                "mean": 0.0625,
+                "standard_error": 0.030496877279641663,
+                "utility_interval": [
+                  0.0,
+                  0.38615640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "seed": 29,
+      "side": 1,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 29,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 48.450182017404586,
+          "runtime": {
+            "initialization_ms": 24.481751,
+            "enumeration_ms": 0.00462,
+            "payoff_estimation_ms": 21.47701,
+            "regret_minimization_ms": 0.007417,
+            "total_ms": 45.972763
+          },
+          "matrix_gap": 7.812500000000007e-05,
+          "result_sha256": "2f42baf8297ce6d1186b6c8a9e7eed7ab351b1adb3c1223e7edd595fc2da1e35",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 160,
+                "simulated_decisions": 302,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 1,
+                "losses": 63,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 178,
+                "simulated_decisions": 322,
+                "completed_mean": 0.015625,
+                "mean": 0.015625,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.0,
+                  0.33928140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.005,
+              0.995
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534312,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 49.60434001986869,
+          "runtime": {
+            "initialization_ms": 21.305021,
+            "enumeration_ms": 0.004537,
+            "payoff_estimation_ms": 25.634252999999998,
+            "regret_minimization_ms": 0.0077540000000000005,
+            "total_ms": 46.954254
+          },
+          "matrix_gap": 0.00015625000000001055,
+          "result_sha256": "4ac72eccde7c20ac5b79672930688227dae34c9ab4a8ddfc2623e53f12cd0f0b",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 5,
+                "losses": 59,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 202,
+                "simulated_decisions": 357,
+                "completed_mean": 0.078125,
+                "mean": 0.078125,
+                "standard_error": 0.033811213593755246,
+                "utility_interval": [
+                  0.0,
+                  0.40178140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 3,
+                "losses": 61,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 195,
+                "simulated_decisions": 353,
+                "completed_mean": 0.046875,
+                "mean": 0.046875,
+                "standard_error": 0.026630253226448332,
+                "utility_interval": [
+                  0.0,
+                  0.37053140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": -0.0012084960937500007,
+          "simultaneous_95_interval": [
+            -0.022285979326568003,
+            0.019868987139068
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": -0.0035046386718749975,
+          "simultaneous_95_interval": [
+            -0.024582121904693,
+            0.017572844560943005
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "rain-sand-275451887-greedy.json",
+      "fixture_sha256": "7b9fe5b7070d27b2c5b6ba6c06d89bea285fc10c0f8025bd9d72afd18b6706e2",
+      "seed": 47,
+      "side": 1,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 47,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 113.62527598976158,
+          "runtime": {
+            "initialization_ms": 21.560962999999997,
+            "enumeration_ms": 0.004152,
+            "payoff_estimation_ms": 89.20869300000001,
+            "regret_minimization_ms": 0.007686000000000001,
+            "total_ms": 110.783928
+          },
+          "matrix_gap": 7.81250000000018e-05,
+          "result_sha256": "2bbae0dddd0bf45c9a7801028968738c142adcf30793bfe5e021570ead49cb9d",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 1,
+                "losses": 63,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 168,
+                "simulated_decisions": 299,
+                "completed_mean": 0.015625,
+                "mean": 0.015625,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.0,
+                  0.33928140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 2,
+                "losses": 62,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 165,
+                "simulated_decisions": 303,
+                "completed_mean": 0.03125,
+                "mean": 0.03125,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.0,
+                  0.35490640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.005,
+              0.995
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534298,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 49.72615902079269,
+          "runtime": {
+            "initialization_ms": 26.567318999999998,
+            "enumeration_ms": 0.004485,
+            "payoff_estimation_ms": 20.476539,
+            "regret_minimization_ms": 0.008185,
+            "total_ms": 47.058220999999996
+          },
+          "matrix_gap": 0.0004687500000000039,
+          "result_sha256": "09d927e35f88f0ff584b41ecadc2d03add4e44ec936d7a679268c22b0dbaeb0c",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 8,
+                "losses": 56,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 207,
+                "simulated_decisions": 359,
+                "completed_mean": 0.125,
+                "mean": 0.125,
+                "standard_error": 0.041666666666666664,
+                "utility_interval": [
+                  0.0,
+                  0.44865640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 2,
+                "losses": 62,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 189,
+                "simulated_decisions": 342,
+                "completed_mean": 0.03125,
+                "mean": 0.03125,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.0,
+                  0.35490640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": -0.0024169921875000014,
+          "simultaneous_95_interval": [
+            -0.044571958653136005,
+            0.039737974278136
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": -0.007009277343749995,
+          "simultaneous_95_interval": [
+            -0.049164243809386,
+            0.03514568912188601
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "seed": 11,
+      "side": 1,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 11,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 48.14452299615368,
+          "runtime": {
+            "initialization_ms": 22.026482,
+            "enumeration_ms": 0.0042899999999999995,
+            "payoff_estimation_ms": 23.685024,
+            "regret_minimization_ms": 0.008043999999999999,
+            "total_ms": 45.725995999999995
+          },
+          "matrix_gap": 7.81250000000018e-05,
+          "result_sha256": "fd2a60b91a934e6665254a48221a45c3d96f8b2653f4137242e62887f7a9e42a",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 2,
+                "losses": 62,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 180,
+                "simulated_decisions": 330,
+                "completed_mean": 0.03125,
+                "mean": 0.03125,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.0,
+                  0.35490640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 1,
+                "losses": 63,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 166,
+                "simulated_decisions": 309,
+                "completed_mean": 0.015625,
+                "mean": 0.015625,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.0,
+                  0.33928140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534334,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 58.76190299750306,
+          "runtime": {
+            "initialization_ms": 34.354549999999996,
+            "enumeration_ms": 0.0046949999999999995,
+            "payoff_estimation_ms": 20.883905000000002,
+            "regret_minimization_ms": 0.009198000000000001,
+            "total_ms": 55.254867
+          },
+          "matrix_gap": 7.812499999999833e-05,
+          "result_sha256": "73c8a48be19e66bb5be735138536841337968b11d6308e2d28afa3ac9ee55d86",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 5,
+                "losses": 59,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 191,
+                "simulated_decisions": 343,
+                "completed_mean": 0.078125,
+                "mean": 0.078125,
+                "standard_error": 0.033811213593755246,
+                "utility_interval": [
+                  0.0,
+                  0.40178140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 6,
+                "losses": 58,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 189,
+                "simulated_decisions": 336,
+                "completed_mean": 0.09375,
+                "mean": 0.09375,
+                "standard_error": 0.036723103212062694,
+                "utility_interval": [
+                  0.0,
+                  0.41740640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.005,
+              0.995
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": -0.0006042480468750003,
+          "simultaneous_95_interval": [
+            -0.021681731279693,
+            0.020473235185943003
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": -0.0014501953124999994,
+          "simultaneous_95_interval": [
+            -0.022527678545318,
+            0.019627287920318003
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "seed": 29,
+      "side": 1,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 29,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 46.44809299497865,
+          "runtime": {
+            "initialization_ms": 22.858182000000003,
+            "enumeration_ms": 0.004592000000000001,
+            "payoff_estimation_ms": 21.061599,
+            "regret_minimization_ms": 0.007771000000000001,
+            "total_ms": 43.934242
+          },
+          "matrix_gap": 7.812500000000007e-05,
+          "result_sha256": "7ee00851b3fc6a035af1baf041499ca8e6da2e822016da01db496697a1f64e53",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 1,
+                "losses": 63,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 160,
+                "simulated_decisions": 300,
+                "completed_mean": 0.015625,
+                "mean": 0.015625,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.0,
+                  0.33928140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 149,
+                "simulated_decisions": 280,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534312,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 50.975385995116085,
+          "runtime": {
+            "initialization_ms": 20.422417,
+            "enumeration_ms": 0.00424,
+            "payoff_estimation_ms": 24.185833,
+            "regret_minimization_ms": 0.006958,
+            "total_ms": 44.621104
+          },
+          "matrix_gap": 7.812499999999833e-05,
+          "result_sha256": "e9aaf903b610b775e8561a1a2edf2fb1d63122cc7916cc2d1342fafe1c75ad20",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 3,
+                "losses": 61,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 196,
+                "simulated_decisions": 342,
+                "completed_mean": 0.046875,
+                "mean": 0.046875,
+                "standard_error": 0.026630253226448332,
+                "utility_interval": [
+                  0.0,
+                  0.37053140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 4,
+                "losses": 60,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 179,
+                "simulated_decisions": 319,
+                "completed_mean": 0.0625,
+                "mean": 0.0625,
+                "standard_error": 0.030496877279641663,
+                "utility_interval": [
+                  0.0,
+                  0.38615640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.005,
+              0.995
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, switch 4": 0.995,
+        "switch 4, switch 3": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, switch 4": 0.5,
+        "switch 4, switch 3": 0.5
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": -0.0006042480468750003,
+          "simultaneous_95_interval": [
+            -0.021681731279693,
+            0.020473235185943003
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": -0.0014501953124999994,
+          "simultaneous_95_interval": [
+            -0.022527678545318,
+            0.019627287920318003
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "rain-sand-849561204-greedy.json",
+      "fixture_sha256": "9714412ed3dd65e708f3e7f3c2d811769ae78e2c1011f5385a206a893b8ac057",
+      "seed": 47,
+      "side": 1,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 47,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 63.88446901110001,
+          "runtime": {
+            "initialization_ms": 42.882832,
+            "enumeration_ms": 0.004679,
+            "payoff_estimation_ms": 18.460245,
+            "regret_minimization_ms": 0.007890999999999999,
+            "total_ms": 61.357422
+          },
+          "matrix_gap": 0.00023437500000000194,
+          "result_sha256": "851f860eabed14a39a80825b3344ebeb14f88241ca33960854f7a6183494bc28",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 154,
+                "simulated_decisions": 276,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 3,
+                "losses": 61,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 162,
+                "simulated_decisions": 296,
+                "completed_mean": 0.046875,
+                "mean": 0.046875,
+                "standard_error": 0.026630253226448332,
+                "utility_interval": [
+                  0.0,
+                  0.37053140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.005,
+              0.995
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534298,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            2,
+            1
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 53.617085999576375,
+          "runtime": {
+            "initialization_ms": 26.922765000000002,
+            "enumeration_ms": 0.004792,
+            "payoff_estimation_ms": 23.809118,
+            "regret_minimization_ms": 0.009167999999999999,
+            "total_ms": 50.748159
+          },
+          "matrix_gap": 0.00015625000000001055,
+          "result_sha256": "4e96efd548102eaed443bf90da2d047573ce4130b1c1c189e095f20a84b8ad9a",
+          "unilateral": {
+            "player": 1,
+            "choices": [
+              "switch 3, switch 4",
+              "switch 4, switch 3"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 6,
+                "losses": 58,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 192,
+                "simulated_decisions": 341,
+                "completed_mean": 0.09375,
+                "mean": 0.09375,
+                "standard_error": 0.036723103212062694,
+                "utility_interval": [
+                  0.0,
+                  0.41740640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 4,
+                "losses": 60,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 180,
+                "simulated_decisions": 319,
+                "completed_mean": 0.0625,
+                "mean": 0.0625,
+                "standard_error": 0.030496877279641663,
+                "utility_interval": [
+                  0.0,
+                  0.38615640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, switch 4": 0.005,
+        "switch 4, switch 3": 0.995
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "seed": 11,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 11,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 41.61248099990189,
+          "runtime": {
+            "initialization_ms": 20.400239,
+            "enumeration_ms": 0.003974,
+            "payoff_estimation_ms": 18.793768,
+            "regret_minimization_ms": 0.008192000000000001,
+            "total_ms": 39.20937
+          },
+          "matrix_gap": 0.0004687500000000004,
+          "result_sha256": "e321c0c69fa138ecc9473d7eb778347ee5b2d860873a04c9cfe8fa2bc4748180",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 1,
+                "losses": 63,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 148,
+                "simulated_decisions": 340,
+                "completed_mean": 0.015625,
+                "mean": 0.015625,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.0,
+                  0.33928140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 7,
+                "losses": 57,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 230,
+                "simulated_decisions": 398,
+                "completed_mean": 0.109375,
+                "mean": 0.109375,
+                "standard_error": 0.039322054350368486,
+                "utility_interval": [
+                  0.0,
+                  0.43303140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534334,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 37.6189999806229,
+          "runtime": {
+            "initialization_ms": 19.430204,
+            "enumeration_ms": 0.003701,
+            "payoff_estimation_ms": 15.823998,
+            "regret_minimization_ms": 0.0074259999999999994,
+            "total_ms": 35.266922
+          },
+          "matrix_gap": 0.000234374999999995,
+          "result_sha256": "3e81ed98725a6d8eabb8f21cedad53b345d2a1863952c2e3b4b79b2c329bf5ca",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 3,
+                "losses": 61,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 134,
+                "simulated_decisions": 326,
+                "completed_mean": 0.046875,
+                "mean": 0.046875,
+                "standard_error": 0.026630253226448332,
+                "utility_interval": [
+                  0.0,
+                  0.37053140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 6,
+                "losses": 58,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 218,
+                "simulated_decisions": 374,
+                "completed_mean": 0.09375,
+                "mean": 0.09375,
+                "standard_error": 0.036723103212062694,
+                "utility_interval": [
+                  0.0,
+                  0.41740640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "seed": 29,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 29,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 41.06445598881692,
+          "runtime": {
+            "initialization_ms": 20.119059,
+            "enumeration_ms": 0.003776,
+            "payoff_estimation_ms": 18.321773,
+            "regret_minimization_ms": 0.007599,
+            "total_ms": 38.454156000000005
+          },
+          "matrix_gap": 0.0006250000000000006,
+          "result_sha256": "5a915f33da4bd8c25674fe48b54584f70d11d439fef4eda03f35c93aef7e194b",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 1,
+                "losses": 63,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 140,
+                "simulated_decisions": 332,
+                "completed_mean": 0.015625,
+                "mean": 0.015625,
+                "standard_error": 0.015625,
+                "utility_interval": [
+                  0.0,
+                  0.33928140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 9,
+                "losses": 55,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 211,
+                "simulated_decisions": 362,
+                "completed_mean": 0.140625,
+                "mean": 0.140625,
+                "standard_error": 0.043797805514170944,
+                "utility_interval": [
+                  0.0,
+                  0.46428140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534312,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 39.738922991091385,
+          "runtime": {
+            "initialization_ms": 20.483662,
+            "enumeration_ms": 0.004726999999999999,
+            "payoff_estimation_ms": 16.084658,
+            "regret_minimization_ms": 0.007536,
+            "total_ms": 36.582246
+          },
+          "matrix_gap": 7.812499999999833e-05,
+          "result_sha256": "58d3c45ef2585cb9818e324910481ec78d93d0003ced523aad2ec9c913d4f2d6",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 2,
+                "losses": 62,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 132,
+                "simulated_decisions": 324,
+                "completed_mean": 0.03125,
+                "mean": 0.03125,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.0,
+                  0.35490640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 3,
+                "losses": 61,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 213,
+                "simulated_decisions": 360,
+                "completed_mean": 0.046875,
+                "mean": 0.046875,
+                "standard_error": 0.026630253226448332,
+                "utility_interval": [
+                  0.0,
+                  0.37053140742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "sand-1389371874-greedy.json",
+      "fixture_sha256": "9283ff6cd7428124f349032bc90e7b1ab34e1e33f65aea479b51e1c524fc4028",
+      "seed": 47,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 47,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 46.89020800287835,
+          "runtime": {
+            "initialization_ms": 28.129381,
+            "enumeration_ms": 0.042393,
+            "payoff_estimation_ms": 16.307923,
+            "regret_minimization_ms": 0.008317,
+            "total_ms": 44.490361
+          },
+          "matrix_gap": 0.00046874999999999695,
+          "result_sha256": "318c49a43d696b3c687c3f990df8672dd4f0ffbcce146e90ad97d7a09cdb46fe",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 2,
+                "losses": 62,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 138,
+                "simulated_decisions": 330,
+                "completed_mean": 0.03125,
+                "mean": 0.03125,
+                "standard_error": 0.021921011700381302,
+                "utility_interval": [
+                  0.0,
+                  0.35490640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 8,
+                "losses": 56,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 218,
+                "simulated_decisions": 374,
+                "completed_mean": 0.125,
+                "mean": 0.125,
+                "standard_error": 0.041666666666666664,
+                "utility_interval": [
+                  0.0,
+                  0.44865640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.995,
+              0.005
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534298,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 43.657142989104614,
+          "runtime": {
+            "initialization_ms": 23.289832999999998,
+            "enumeration_ms": 0.0044610000000000006,
+            "payoff_estimation_ms": 17.752565,
+            "regret_minimization_ms": 0.008468999999999999,
+            "total_ms": 41.057586
+          },
+          "matrix_gap": 7.812499999999833e-05,
+          "result_sha256": "1b43e2f94e9ffd2f81e84689580f7a932e76dcac9d76126c4ed1c69356619187",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 5,
+                "losses": 59,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 138,
+                "simulated_decisions": 330,
+                "completed_mean": 0.078125,
+                "mean": 0.078125,
+                "standard_error": 0.033811213593755246,
+                "utility_interval": [
+                  0.0,
+                  0.40178140742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 4,
+                "losses": 60,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 212,
+                "simulated_decisions": 356,
+                "completed_mean": 0.0625,
+                "mean": 0.0625,
+                "standard_error": 0.030496877279641663,
+                "utility_interval": [
+                  0.0,
+                  0.38615640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.005,
+              0.995
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.995,
+        "switch 4, pass": 0.005
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "seed": 11,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 11,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 40.4725469998084,
+          "runtime": {
+            "initialization_ms": 20.407867,
+            "enumeration_ms": 0.003683,
+            "payoff_estimation_ms": 17.766673,
+            "regret_minimization_ms": 0.007815,
+            "total_ms": 38.187622999999995
+          },
+          "matrix_gap": 0.0,
+          "result_sha256": "852af85b148f47f797f5cd2b96b2426746a0d6acba0c38a131fd7b0f0f7e27fc",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 230,
+                "simulated_decisions": 411,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 128,
+                "simulated_decisions": 256,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534334,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 42.15227300301194,
+          "runtime": {
+            "initialization_ms": 24.790422,
+            "enumeration_ms": 0.003933,
+            "payoff_estimation_ms": 14.959724000000001,
+            "regret_minimization_ms": 0.007423,
+            "total_ms": 39.763498
+          },
+          "matrix_gap": 0.0,
+          "result_sha256": "fddd1af1fc6632424b7aa9075580b7d690c7e2df60abf4f12837cae573180620",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 237,
+                "simulated_decisions": 420,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 130,
+                "simulated_decisions": 259,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "seed": 29,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 29,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 41.5104879939463,
+          "runtime": {
+            "initialization_ms": 20.958498,
+            "enumeration_ms": 0.003817,
+            "payoff_estimation_ms": 18.233818,
+            "regret_minimization_ms": 0.0074259999999999994,
+            "total_ms": 39.205135
+          },
+          "matrix_gap": 0.0,
+          "result_sha256": "68925929182f29aec82c535f3dd22c2759a5c157a05944c569b33a6b6e6d0100",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 243,
+                "simulated_decisions": 427,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 132,
+                "simulated_decisions": 262,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534312,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 38.34492599708028,
+          "runtime": {
+            "initialization_ms": 20.703098999999998,
+            "enumeration_ms": 0.005626,
+            "payoff_estimation_ms": 15.199676,
+            "regret_minimization_ms": 0.006941,
+            "total_ms": 35.91701
+          },
+          "matrix_gap": 0.0,
+          "result_sha256": "cfaed9eafff38cb1b77a4809709bfa526454a5578d2aa950115e5197ab1a746c",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 243,
+                "simulated_decisions": 430,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 129,
+                "simulated_decisions": 258,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "fixture": "sand-1389371882-greedy.json",
+      "fixture_sha256": "da5b82ad9b9db4a1103f2892dca1c0b74eda48b0036b5c48ad7531364054a62e",
+      "seed": 47,
+      "side": 2,
+      "strata": {
+        "greedy": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 47,
+              "threads": 2,
+              "policies": [
+                "greedy",
+                "greedy"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 44.8785990010947,
+          "runtime": {
+            "initialization_ms": 22.880523999999998,
+            "enumeration_ms": 0.003702,
+            "payoff_estimation_ms": 19.501300999999998,
+            "regret_minimization_ms": 0.007448,
+            "total_ms": 42.394652
+          },
+          "matrix_gap": 0.0,
+          "result_sha256": "e4d08d19fb1d10f6249d4cf6517517f7d44db753e449d9e4648899bfed785506",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 230,
+                "simulated_decisions": 407,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 128,
+                "simulated_decisions": 256,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.5,
+              0.5
+            ]
+          }
+        },
+        "tactical": {
+          "config": {
+            "sampling": {
+              "samples_per_cell": 64,
+              "max_turns": 256,
+              "seed": 22984048566534298,
+              "threads": 2,
+              "policies": [
+                "tactical",
+                "tactical"
+              ],
+              "confidence": 0.95
+            },
+            "solver": {
+              "iterations": 50000,
+              "tolerance": 0.001,
+              "algorithm": "regret_matching_plus"
+            },
+            "budget_ms": null
+          },
+          "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+          "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+          "format": "gen9championsvgc2026regmc",
+          "shape": [
+            1,
+            2
+          ],
+          "samples": 128,
+          "coverage_complete": true,
+          "truncations": 0,
+          "requested_samples_complete": true,
+          "cancelled_for_budget": 0,
+          "elapsed_ms": 38.83031298755668,
+          "runtime": {
+            "initialization_ms": 21.183343999999998,
+            "enumeration_ms": 0.004202,
+            "payoff_estimation_ms": 15.376611,
+            "regret_minimization_ms": 0.007683000000000001,
+            "total_ms": 36.573535
+          },
+          "matrix_gap": 0.0,
+          "result_sha256": "77b56a1abef151f91b382624375eca2f508c2b9b8f70d3acc97b0ea0a519a8f0",
+          "unilateral": {
+            "player": 2,
+            "choices": [
+              "switch 3, pass",
+              "switch 4, pass"
+            ],
+            "player_one_cells": [
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 231,
+                "simulated_decisions": 412,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              },
+              {
+                "samples": 64,
+                "wins": 0,
+                "losses": 64,
+                "draws": 0,
+                "truncated": 0,
+                "cancelled_for_budget": 0,
+                "simulated_turns": 130,
+                "simulated_decisions": 260,
+                "completed_mean": 0.0,
+                "mean": 0.0,
+                "standard_error": 0.0,
+                "utility_interval": [
+                  0.0,
+                  0.32365640742355367
+                ]
+              }
+            ],
+            "strategy": [
+              0.5,
+              0.5
+            ]
+          }
+        }
+      },
+      "greedy_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "status": "scored",
+      "pooled_mix": {
+        "switch 3, pass": 0.5,
+        "switch 4, pass": 0.5
+      },
+      "audited": {
+        "greedy": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "tactical": {
+          "chooser_utility_change": 0.0,
+          "simultaneous_95_interval": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ]
+}
