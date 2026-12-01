@@ -1,0 +1,238 @@
+{
+  "anytime": true,
+  "board": {
+    "position": {
+      "teams": [
+        [
+          {
+            "species": "Pelipper",
+            "ability": "Drizzle",
+            "item": "Focus Sash",
+            "moves": [
+              "Hurricane",
+              "Weather Ball",
+              "Tailwind",
+              "Protect"
+            ],
+            "nature": "Timid",
+            "points": [
+              2,
+              0,
+              0,
+              32,
+              0,
+              32
+            ]
+          },
+          {
+            "species": "Archaludon",
+            "ability": "Stamina",
+            "item": "Leftovers",
+            "moves": [
+              "Electro Shot",
+              "Dragon Pulse",
+              "Flash Cannon",
+              "Protect"
+            ],
+            "nature": "Modest",
+            "points": [
+              32,
+              0,
+              0,
+              5,
+              26,
+              3
+            ]
+          },
+          {
+            "species": "Rillaboom",
+            "ability": "Grassy Surge",
+            "item": "Sitrus Berry",
+            "moves": [
+              "Wood Hammer",
+              "U-turn",
+              "Grassy Glide",
+              "Fake Out"
+            ],
+            "nature": "Adamant",
+            "points": [
+              26,
+              25,
+              5,
+              0,
+              5,
+              5
+            ]
+          },
+          {
+            "species": "Scizor",
+            "ability": "Technician",
+            "item": "Scizorite",
+            "moves": [
+              "Bug Bite",
+              "Bullet Punch",
+              "Swords Dance",
+              "Protect"
+            ],
+            "nature": "Adamant",
+            "points": [
+              32,
+              32,
+              0,
+              0,
+              2,
+              0
+            ]
+          }
+        ],
+        [
+          {
+            "species": "Tyranitar",
+            "ability": "Sand Stream",
+            "item": "Tyranitarite",
+            "moves": [
+              "Rock Slide",
+              "Knock Off",
+              "Low Kick",
+              "Protect"
+            ],
+            "nature": "Adamant",
+            "points": [
+              22,
+              16,
+              0,
+              0,
+              0,
+              28
+            ]
+          },
+          {
+            "species": "Excadrill",
+            "ability": "Sand Rush",
+            "item": "Life Orb",
+            "moves": [
+              "High Horsepower",
+              "Earthquake",
+              "Iron Head",
+              "Protect"
+            ],
+            "nature": "Adamant",
+            "points": [
+              2,
+              32,
+              0,
+              0,
+              0,
+              32
+            ]
+          }
+        ]
+      ],
+      "seed": 1
+    },
+    "history": [],
+    "unknown_reserves": {
+      "candidates": [
+        {
+          "species": "Salamence",
+          "ability": "Intimidate",
+          "item": "Salamencite",
+          "moves": [
+            "Hyper Voice",
+            "Draco Meteor",
+            "Tailwind",
+            "Protect"
+          ],
+          "nature": "Timid",
+          "points": [
+            2,
+            0,
+            0,
+            32,
+            0,
+            32
+          ]
+        },
+        {
+          "species": "Armarouge",
+          "ability": "Weak Armor",
+          "item": "Focus Sash",
+          "moves": [
+            "Expanding Force",
+            "Armor Cannon",
+            "Aura Sphere",
+            "Protect"
+          ],
+          "nature": "Modest",
+          "points": [
+            2,
+            0,
+            0,
+            32,
+            0,
+            32
+          ]
+        },
+        {
+          "species": "Abomasnow",
+          "ability": "Snow Warning",
+          "item": "Abomasite",
+          "moves": [
+            "Blizzard",
+            "Energy Ball",
+            "Earth Power",
+            "Ice Shard"
+          ],
+          "nature": "Quiet",
+          "points": [
+            32,
+            0,
+            1,
+            32,
+            1,
+            0
+          ]
+        },
+        {
+          "species": "Mimikyu",
+          "ability": "Disguise",
+          "item": "Mental Herb",
+          "moves": [
+            "Shadow Claw",
+            "Play Rough",
+            "Trick Room",
+            "Protect"
+          ],
+          "nature": "Brave",
+          "points": [
+            32,
+            32,
+            0,
+            0,
+            2,
+            0
+          ]
+        }
+      ],
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  },
+  "config": {
+    "budget_ms": 30000,
+    "sampling": {
+      "samples_per_cell": 1,
+      "seed": 1,
+      "threads": 0
+    },
+    "solver": {
+      "algorithm": "alternating_rm_plus"
+    }
+  }
+}

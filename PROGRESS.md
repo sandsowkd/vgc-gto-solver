@@ -686,7 +686,7 @@ covered 49,862 of 65,484 pairs. The smaller result included a strategy and all
 build and seven Playwright tests passed.
 [Captured streams, frozen inputs and replay timings](benchmarks/decision-evaluation/solve-stream-parser/)
 
-The recurring improvement task is paused.
+The recurring improvement task was paused during this release.
 
 Solver `db9db5d` is live through site revision `14df773`. Health and
 assets loaded and the complete 60×96 streamed solve returned all 5,760 samples.
@@ -695,10 +695,9 @@ opening displayed its result in 28.45 seconds (51,149 / 65,484 pairs sampled · 
 Seven unrelated routes matched status, redirect location and body hash.
 [Production checks](benchmarks/decision-evaluation/solve-stream-parser/live-verification.json)
 
-If evaluation resumes, compare the current 27.0-second sampling window with a
-27.5-second window inside the same 30-second UI deadline. Freeze the Gengar–snow
-request at seed 1 and use the smaller doubles solve as a control. Measure paired
-coverage and 390px browser completion times before changing the production budget.
+This release proposed comparing 27.0 and 27.5 seconds of dense sampling within
+the 30-second UI deadline. The December 1 comparison below uses the later
+breadth-first sampler and keeps the seed-1 Gengar–snow and doubles fixtures.
 
 ## Weighted opponent reserves and manually selected outcomes
 
@@ -833,3 +832,36 @@ This is a documentation update; solver code, data and application UI are unchang
 Validation: Rust formatting, strict all-target Clippy and all 41 release tests
 passed. No new simulator behavior or frontend integration was introduced.
 Next: keep this regulation note accurate if the pinned format is updated.
+
+
+## Evaluation resumed and browser sampling window tested — December 1, 2026
+
+The existing Improve VGC Solver task is active again every 40 minutes in the
+inherited cloud environment. It fetches current main and follows the canonical
+domain in AGENTS.md.
+
+At baseline `735899e`, the 30-second browser solve samples for up to 27.6 s.
+A 28.1 s trial did not provide a consistent coverage gain. Across four
+alternating pairs for weighted Rain–sand, coverage changed by a median −829
+pairs and final results arrived a median 0.49 s later. Gengar–snow and the
+doubles control fully solved in both arms. All 24 runs returned before the
+browser deadline, with zero censored rollouts. The candidate stays experimental.
+[Paired browser runs and protocol](benchmarks/decision-evaluation/sampling-window/)
+
+
+A subsequent playback probe reduced the complete Gengar–snow stream from
+14,220,859 to 174,457 bytes while keeping its outcome summary, all 520
+action rows and Turn Explorer choices identical. Both replays advanced
+and returned to the saved solution with Back. This is a payload prototype
+with no production code change.
+
+The frontend build, Rust formatting and strict Clippy, all 41 Rust release
+tests, and the new browser benchmark and playback checks passed.
+
+Next scheduled experiment: add opt-in compact responses for complete
+ordinary move decisions and compare transport and render time at an
+unchanged 30-second budget. Use the recorded Gengar–snow result and
+doubles control, and verify that replacement counts are preserved.
+The local environment's request to `huangjeremy.com` returned a proxy
+403 on December 1, so canonical production verification needs access to
+that domain before an app change can be verified from this environment.

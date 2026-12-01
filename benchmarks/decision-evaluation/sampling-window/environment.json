@@ -1,0 +1,9 @@
+{
+  "date_utc": "2026-12-01",
+  "host_os": "Linux",
+  "architecture": "x86_64",
+  "available_cpus": 3,
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "node": "v24.22.3",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)"
+}

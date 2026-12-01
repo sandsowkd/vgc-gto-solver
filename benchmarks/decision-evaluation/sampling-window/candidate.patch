@@ -1,0 +1,13 @@
+diff --git a/src/search.rs b/src/search.rs
+index f3dae96..2bd4110 100644
+--- a/src/search.rs
++++ b/src/search.rs
+@@ -200,7 +200,7 @@ pub(crate) fn solve_roots(
+         start.checked_add(Duration::from_millis(b - delivery))
+     });
+     let sampling_deadline = config.budget_ms.and_then(|b| {
+-        let reserve = (b / 12).clamp(150, 2_400).min(b / 2);
++        let reserve = (b / 12).clamp(150, 1_900).min(b / 2);
+         start.checked_add(if plan.is_some() {
+             Duration::from_millis(b - reserve)
+         } else {

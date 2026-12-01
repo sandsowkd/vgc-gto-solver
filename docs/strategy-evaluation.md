@@ -894,10 +894,43 @@ Timing ranges overlapped on every fixture. The two published openings changed by
 than 0.4% at the median. The knockout result is based on a two-cell matrix. Keep batching
 experimental. [Raw timings and candidate patch](../benchmarks/decision-evaluation/spread-batching.json)
 
+## Browser deadline on the streamed solver
+
+The December 1 comparison held the 30-second browser limit fixed and gave
+the interactive sampler 28.1 s instead of 27.6 s. Four alternating pairs per
+fixture ran at seed 1 and one thread on a 390px Chromium viewport. All 24
+runs returned within 30 seconds and all 1,209,754 sampled rollouts resolved.
+Gengar–snow and the small doubles control completed their matrices in both arms.
+
+On the six-lineup Rain–sand opening, the longer window changed coverage by
++286, +3,773, −1,944, and −3,279 out of 126,024 action pairs. The median paired
+change was −829 pairs, and the browser's final result arrived 0.49 s later at
+the median. Both arms displayed an early provisional strategy and delivered a
+provisional final result in all four pairs. The added time did not reliably
+improve coverage on this host. Keep the current window.
+[Protocol, paired runs and candidate patch](../benchmarks/decision-evaluation/sampling-window/)
+
+### Complete-result payload prototype
+
+The complete Gengar–snow result sent about 14.2 MB, while the weighted
+provisional result was already compact. Replacing the complete result's
+dense arrays with the browser's display summary reduced the recorded stream
+to 174,457 bytes. With gzip, it fell from 174,491 to 23,216 bytes. In replay,
+both variants displayed the same outcome bars and all 520 action rows.
+Both loaded the same actions in Turn Explorer, advanced the native battle,
+and restored the solution with Back. The probe measures size and browser
+equivalence for one frozen complete result.
+
+Next, implement a compact result that the browser can explicitly request
+for complete ordinary move decisions. Preserve existing API responses and
+per-choice replacement counts. Compare click-to-result timing for the two
+responses using the same sampling deadline and frozen fixture.
+[Captured response and playback check](../benchmarks/decision-evaluation/sampling-window/#full-result-payload-probe)
+
 ## Recurring Codex runs
 
-The **Improve VGC Solver** task is paused. Its configured cadence is every 40 minutes in the
-inherited VGC cloud environment. When enabled, each run starts from the current repository,
+The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes
+in the inherited VGC cloud environment. When enabled, each run starts from the current repository,
 checks for overlapping work, and works through measurable improvements in sequence. After validating and recording one result, it starts the
 next useful step while time remains. It checkpoints longer work so the next run can resume.
 Reports include the frozen comparison settings, uncertainty and the continuation point.

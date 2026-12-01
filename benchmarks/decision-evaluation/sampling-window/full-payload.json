@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "request_sha256": "67183969f0e43407191c9f6008c7cf712f59c8c12b1e4f86908c8a7cd239934e",
+  "baseline": {
+    "bytes": 14220859,
+    "gzip_bytes": 174491,
+    "sha256": "55bd87e487a27a0750c966303b0e3525bd569aca22bcb74e4f363b2e448a2fd4"
+  },
+  "candidate": {
+    "bytes": 174457,
+    "gzip_bytes": 23216,
+    "sha256": "8ed0d6e74af35b6c82c5f1a790c03ab2aad81d37ef8345648008cfc86b6d2499"
+  },
+  "rows": 214,
+  "columns": 306,
+  "sampled_pairs": 65484,
+  "censored_rollouts": 0,
+  "compared_action_rows": [
+    214,
+    306
+  ],
+  "displayed_outcomes": "PLAYER 1 UTILITY\n30.9%\nP1 wins 30.9%\nDraws 0.0%\nP2 wins 69.1%\nPLAYER 2 UTILITY\n69.1%",
+  "selected_actions": [
+    "Gengar: Shadow Ball + Mega Evolution (Player 2 slot A)",
+    "Scrafty: Fake Out (Player 2 slot A)",
+    "Switch Abomasnow → Mudsdale",
+    "Incineroar: Fake Out (Player 1 slot B)"
+  ]
+}
