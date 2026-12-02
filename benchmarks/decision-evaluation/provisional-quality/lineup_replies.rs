@@ -17,7 +17,10 @@ use std::{
 
 #[path = "reply_rollouts.rs"]
 mod reply_rollouts;
-use reply_rollouts::{Counts, Mixture, play_triple, uniform};
+use reply_rollouts::{Counts, Mixture, play_choices, uniform};
+
+#[path = "prior_allocation.rs"]
+mod prior_allocation;
 
 const FIT_SEED: u64 = 3_318_129_907_823_630_969;
 const VALIDATION_SEED: u64 = 10_587_028_792_631_191_571;
@@ -33,12 +36,13 @@ struct Sampling {
     validation_seed: u64,
 }
 
-fn shortlist(sweep: &Value, legal_count: usize) -> Vec<usize> {
-    let counts: Vec<[Counts; 3]> =
+fn shortlist(sweep: &Value, legal_count: usize, arms: usize) -> Vec<usize> {
+    let counts: Vec<Vec<Counts>> =
         serde_json::from_value(sweep["response_counts"].clone()).unwrap();
     assert_eq!(counts.len(), legal_count);
+    assert!(counts.iter().all(|row| row.len() == arms));
     let mut pool = BTreeSet::new();
-    for (arm, _) in STAGES.iter().enumerate() {
+    for (arm, _) in counts[0].iter().enumerate() {
         let mut indices: Vec<_> = (0..legal_count).collect();
         indices.sort_unstable_by_key(|&index| (counts[index][arm].twice_upper_sum(), index));
         pool.extend(indices.into_iter().take(3));
@@ -71,25 +75,28 @@ impl Lineup {
 }
 
 #[derive(Serialize)]
-struct Selection {
+#[serde(bound(
+    serialize = "[Counts; N]: Serialize, [usize; N]: Serialize, [String; N]: Serialize"
+))]
+struct Selection<const N: usize> {
     pair: usize,
     names: Option<[String; 2]>,
     #[serde(skip_serializing_if = "Option::is_none")]
     candidate_indices: Option<Vec<usize>>,
-    response_counts: Vec<[Counts; 3]>,
-    selected: [usize; 3],
-    selected_choices: [String; 3],
+    response_counts: Vec<[Counts; N]>,
+    selected: [usize; N],
+    selected_choices: [String; N],
 }
 
-fn score_lineup(
+fn score_lineup<const N: usize>(
     pool: &ThreadPool,
     lineup: &Lineup,
-    mixtures: &[Mixture<'_>; 3],
+    mixtures: &[Mixture<'_>; N],
     policy: PolicyKind,
     scope: usize,
     sampling: Sampling,
     candidate_indices: Option<Vec<usize>>,
-) -> Selection {
+) -> Selection<N> {
     let all_indices: Vec<_> = (0..lineup.replies.len()).collect();
     let indices = candidate_indices.as_ref().unwrap_or(&all_indices);
     let response_counts = pool.install(|| {
@@ -97,14 +104,14 @@ fn score_lineup(
             .par_iter()
             .map(|&index| {
                 let reply = &lineup.replies[index];
-                let mut counts = [Counts::default(); 3];
+                let mut counts = [Counts::default(); N];
                 for draw in 0..sampling.selection_draws {
                     let seed = sample_seed(
                         sampling.selection_seed,
                         scope * 6 + lineup.pair,
                         draw as u64,
                     );
-                    let outcomes = play_triple(&lineup.root, mixtures, [reply; 3], policy, seed);
+                    let outcomes = play_choices(&lineup.root, mixtures, [reply; N], policy, seed);
                     for (count, utility) in counts.iter_mut().zip(outcomes) {
                         count.add(utility);
                     }
@@ -133,15 +140,15 @@ fn score_lineup(
     }
 }
 
-fn validate_choices(
+fn validate_choices<const N: usize>(
     pool: &ThreadPool,
     lineups: &[Lineup],
-    selected: &[[usize; 3]],
-    mixtures: &[Mixture<'_>; 3],
+    selected: &[[usize; N]],
+    mixtures: &[Mixture<'_>; N],
     policy: PolicyKind,
     scope: usize,
     validation_seed: u64,
-) -> (Vec<[Option<f64>; 3]>, Vec<usize>) {
+) -> (Vec<[Option<f64>; N]>, Vec<usize>) {
     let total: f64 = lineups.iter().map(|lineup| lineup.prior).sum();
     let choices = pool.install(|| {
         (0..VALIDATION_DRAWS)
@@ -160,7 +167,7 @@ fn validate_choices(
                 let lineup = &lineups[index];
                 let replies = selected[index].map(|column| &lineup.replies[column]);
                 (
-                    play_triple(&lineup.root, mixtures, replies, policy, seed),
+                    play_choices(&lineup.root, mixtures, replies, policy, seed),
                     index,
                 )
             })
@@ -349,7 +356,7 @@ fn audit() {
                             let result =
                                 &record["references"][policy_index]["selections"][lineup_index];
                             assert_eq!(result["pair"], lineup.pair);
-                            shortlist(result, lineup.replies.len())
+                            shortlist(result, lineup.replies.len(), mixtures.len())
                         });
                         score_lineup(
                             &pool, lineup, &mixtures, policy, scope, sampling, candidates,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare 96- and 192-pair batches on the anytime solver."""
+"""Compare two builds on frozen anytime solver requests."""
 
 import argparse
 from contextlib import ExitStack
@@ -66,13 +66,13 @@ def compare(pair):
     pair["mismatched_checkpoints"] = [n for n in shared if baseline[n] != candidate[n]]
 
 
-def run(binaries, output):
+def run(binaries, output, *, baseline_revision=BASELINE):
     weighted = read_fixture(REQUEST, REQUEST_SHA)
     bodies = {workers: request_body(weighted, workers, 30_000) for workers in (1, 2)}
     control_bodies = {name: request_body(read_fixture(CONTROL_PATH / f"{name}-request.json", digest),
                                         2, 60_000) for name, digest in CONTROLS.items()}
     report = {
-        "status": "in_progress", "baseline_revision": BASELINE,
+        "status": "in_progress", "baseline_revision": baseline_revision,
         "source_request_sha256": REQUEST_SHA, "control_source_sha256": CONTROLS,
         "request_sha256": {workers: sha256(body) for workers, body in bodies.items()},
         "control_request_sha256": {name: sha256(body) for name, body in control_bodies.items()},
@@ -123,6 +123,8 @@ if __name__ == "__main__":
     parser.add_argument("baseline", type=Path)
     parser.add_argument("candidate", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--baseline-revision", default=BASELINE)
     args = parser.parse_args()
     args.output.touch(exist_ok=False)
-    run({"baseline": args.baseline.resolve(), "candidate": args.candidate.resolve()}, args.output)
+    run({"baseline": args.baseline.resolve(), "candidate": args.candidate.resolve()}, args.output,
+        baseline_revision=args.baseline_revision)

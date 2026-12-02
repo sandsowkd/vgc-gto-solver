@@ -1168,3 +1168,27 @@ and 294,912 independent validation rollouts all resolved. Keep the
 candidate experimental. The next run has a pinned skewed-prior fixture
 and equal-work coverage allocation for the six reserve lineups.
 [Fixed and targeted outcomes, exact next protocol](benchmarks/decision-evaluation/provisional-quality/asymmetric-prefix.md)
+
+## Coverage under unequal reserve priors — December 1, 2026
+
+At `190dbe8`, the uniform and prior-weighted allocations of 96 reply
+slots across six Rain–sand lineups each used 1,536 rollouts per fit.
+The four targeting contrasts were between −0.61
+and +0.98 utility points. All intervals included zero. Re-scoring
+a common shortlist changed 23 of 48 replies and retained four
+inconclusive contrasts. Reversing the prior with fresh seeds gave
+four inconclusive contrasts within 0.17 points of zero. All
+1,143,808 reply-selection and 98,304 validation rollouts resolved.
+Keep the uniform allocation. The next isolated change reuses coverage
+counters at checkpoints.
+[Both priors, fitted strategies and paired outcomes](benchmarks/decision-evaluation/provisional-quality/prior-allocation.md)
+
+## Coverage snapshot tally — December 1, 2026
+
+Reusing coverage counters reduced an isolated 126,024-cell snapshot
+from 717 microseconds to 0.016 microseconds at the median. Under the
+same 30-second weighted API budget, paired coverage and latency still
+varied in both directions, and the two-worker candidate completed one
+of four requests versus three for baseline. All 32 shared checkpoints
+and two fixed-work controls matched. Keep the patch experimental.
+[Timing, censoring and fixed-work results](benchmarks/decision-evaluation/trick-room-rain-replacements/coverage-snapshot.md)

@@ -50,13 +50,13 @@ fn row_from_uniform<'a>(mixture: &Mixture<'a>, unit: f64) -> &'a JointAction {
         .expect("positive normalized weights")
 }
 
-pub(super) fn play_triple(
+pub(super) fn play_choices<const N: usize>(
     root: &Battle,
-    mixtures: &[Mixture<'_>; 3],
-    replies: [&JointAction; 3],
+    mixtures: &[Mixture<'_>; N],
+    replies: [&JointAction; N],
     policy: PolicyKind,
     seed: u64,
-) -> [Option<f64>; 3] {
+) -> [Option<f64>; N] {
     let unit = uniform(mix(seed ^ 0x22));
     let rollout_seed = mix(seed ^ 0x44);
     std::array::from_fn(|i| {

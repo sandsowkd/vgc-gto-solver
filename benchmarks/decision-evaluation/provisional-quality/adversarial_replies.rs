@@ -10,7 +10,7 @@ mod reply_rollouts {
         "/benchmarks/decision-evaluation/provisional-quality/reply_rollouts.rs"
     ));
 }
-use reply_rollouts::{Counts, Mixture, play_triple};
+use reply_rollouts::{Counts, Mixture, play_choices as play_triple};
 
 const SELECTION_SEED: u64 = 12_476_982_897_784_155_211;
 const AUDIT_SEED: u64 = 17_204_746_616_972_002_019;

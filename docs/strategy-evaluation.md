@@ -1147,10 +1147,26 @@ Room–rain seed 103 with Greedy. Twenty of 24 targeted intervals for
 the asymmetric fit overlapped zero. Keep the candidate experimental.
 [Both reference audits and next weighted-coverage test](../benchmarks/decision-evaluation/provisional-quality/asymmetric-prefix.md)
 
+At equal work, putting extra reply coverage into high-prior reserve
+lineups on Rain–sand gave effects between −0.61 and +0.98 points in
+the original exhaustive audit. A shared shortlist and a reversed
+prior both gave intervals spanning zero. The reversed-prior point
+estimates were all within 0.17 points of zero. All 98,304 validation
+rollouts resolved. Keep the uniform allocation.
+[Prior-weighted coverage, targeted replies and holdout](../benchmarks/decision-evaluation/provisional-quality/prior-allocation.md)
+
+Reusing coverage counts removed a 717-microsecond median full scan
+on a synthetic 126,024-cell snapshot. Across eight paired loopback
+solves, the first checkpoint latency and final coverage changed in
+both directions. All 32 shared checkpoints and the Gengar–snow and
+doubles fixed-work controls agreed. Keep the patch experimental.
+[Snapshot and paired stream results](../benchmarks/decision-evaluation/trick-room-rain-replacements/coverage-snapshot.md)
+
 ## Recurring Codex runs
 
-The **Improve VGC Solver** task resumed on December 1. It runs every 40 minutes
-in the inherited VGC cloud environment. When enabled, each run starts from the current repository,
+The **Improve VGC Solver** task was paused on December 1 at the user's request.
+Its configured interval is 40 minutes in the inherited VGC cloud environment.
+When enabled, each run starts from the current repository,
 checks for overlapping work, and works through measurable improvements in sequence. After validating and recording one result, it starts the
 next useful step while time remains. It checkpoints longer work so the next run can resume.
 Reports include the frozen comparison settings, uncertainty and the continuation point.

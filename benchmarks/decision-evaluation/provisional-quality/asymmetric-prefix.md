@@ -141,3 +141,5 @@ each fit, search all legal replies independently per lineup with
 modified prior, Greedy and Tactical, the 256-turn cap and two
 workers. Report four simultaneous intervals, fit and validation
 runtime, and all censor counts.
+
+[Completed reserve prior experiment](prior-allocation.md)

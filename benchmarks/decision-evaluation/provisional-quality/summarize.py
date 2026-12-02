@@ -20,6 +20,8 @@ OPENINGS = ("weighted-rain-sand", "gengar-snow")
 DEPTH_STAGES = ("depth_8", "depth_96", "full")
 BUDGET_STAGES = ("depth_8_single", "depth_8_four", "depth_16_single")
 BUDGET_FIXTURES = (*OPENINGS, "trick-room-rain")
+PRIOR_STAGES = ("uniform", "prior_weighted")
+PRIOR_FIXTURES = ("unequal-rain-sand",)
 PROTOCOLS = {
     "terminal": (DEPTH_STAGES, OPENINGS, (1, 29), {"audit_seed": 6512082103729376555}),
     "equal-work": (BUDGET_STAGES, BUDGET_FIXTURES, (23, 73), {"audit_seed": 15677661961700238113}),
@@ -38,16 +40,25 @@ PROTOCOLS = {
                            BUDGET_FIXTURES, (103, 149),
                            {"audit_seed": 4545166403582908583, "selection_seed": 9619193552030454139,
                             "selection_trials": 64}),
+    "prior-allocation": (PRIOR_STAGES, PRIOR_FIXTURES, (211, 431),
+                         {"audit_seed": 11772682419935737683, "selection_seed": 6432393186145031109,
+                          "selection_trials": 64}),
+    "prior-shortlist": (PRIOR_STAGES, PRIOR_FIXTURES, (211, 431),
+                        {"audit_seed": 8076286676440147527, "selection_seed": 15095086209649613461,
+                         "selection_trials": 256}),
+    "reversed-prior": (PRIOR_STAGES, ("reversed-rain-sand",), (619, 773),
+                       {"audit_seed": 13726743892967177237, "selection_seed": 2940842062684514287,
+                        "selection_trials": 64}),
 }
 
 
-def validate_selection(selection, draws):
+def validate_selection(selection, draws, arms):
     counts = selection["response_counts"]
     indices = selection.get("candidate_indices", list(range(len(counts))))
     assert counts and len(counts) == len(indices) and indices == sorted(set(indices))
-    assert all(len(row) == 3 for row in counts)
+    assert all(len(row) == arms for row in counts)
     assert all(sum(cell.values()) == draws for row in counts for cell in row)
-    assert len(selection["selected"]) == len(selection["selected_choices"]) == 3
+    assert len(selection["selected"]) == len(selection["selected_choices"]) == arms
     for arm, selected in enumerate(selection["selected"]):
         upper = [2 * (row[arm]["wins"] + row[arm]["censored"]) + row[arm]["draws"] for row in counts]
         assert selected == indices[upper.index(min(upper))]
@@ -57,7 +68,9 @@ def summarize(report, protocol="terminal"):
     metadata, *audits = (json.loads(line) for line in report.splitlines())
     stages, fixtures, seeds, settings = PROTOCOLS[protocol]
     assert metadata == {"trials": 4096, "max_turns": 256, **settings}
-    comparisons = len(fixtures) * len(seeds) * len(REFERENCES) * 3
+    arms = len(stages)
+    contrasts = list(itertools.combinations(range(arms), 2))
+    comparisons = len(fixtures) * len(seeds) * len(REFERENCES) * len(contrasts)
     trials = metadata["trials"]
     assert [(a["fixture"], a["fit_seed"]) for a in audits] == list(itertools.product(fixtures, seeds))
     for audit in audits:
@@ -66,22 +79,22 @@ def summarize(report, protocol="terminal"):
         for ref in audit["references"]:
             if protocol == "replies":
                 assert len(ref["response_counts"]) == 306
-                validate_selection(ref, metadata["selection_trials"])
-            if protocol in ("lineup-replies", "shared-replies", "asymmetric-replies"):
+                validate_selection(ref, metadata["selection_trials"], arms)
+            if "selections" in ref:
                 selections = ref["selections"]
                 assert len(selections) == len(audit["prior"]) == len(ref["lineup_counts"])
                 assert [s["pair"] for s in selections] == list(range(len(selections)))
                 for selected in selections:
-                    validate_selection(selected, metadata["selection_trials"])
+                    validate_selection(selected, metadata["selection_trials"], arms)
             outcomes = ref.pop("outcomes")
             assert len(outcomes) == sum(ref["lineup_counts"]) == trials
-            assert all(len(pair) == 3 and set(pair) <= {0.0, 0.5, 1.0, None} for pair in outcomes)
-            counts = [Counter(pair[i] for pair in outcomes) for i in range(3)]
+            assert all(len(pair) == arms and set(pair) <= {0.0, 0.5, 1.0, None} for pair in outcomes)
+            counts = [Counter(pair[i] for pair in outcomes) for i in range(arms)]
             ref["counts"] = {stage: {"wins": c[1.0], "draws": c[0.5], "losses": c[0.0], "censored": c[None],
                                      "utility": (c[1.0] + c[0.5] / 2) / trials if c[None] == 0 else None}
                              for stage, c in zip(stages, counts, strict=True)}
             ref["contrasts"] = {}
-            for i, j in itertools.combinations(range(3), 2):
+            for i, j in contrasts:
                 lower, upper = [], []
                 changed = 0
                 for pair in outcomes:
