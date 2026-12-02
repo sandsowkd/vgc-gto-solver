@@ -1192,3 +1192,14 @@ varied in both directions, and the two-worker candidate completed one
 of four requests versus three for baseline. All 32 shared checkpoints
 and two fixed-work controls matched. Keep the patch experimental.
 [Timing, censoring and fixed-work results](benchmarks/decision-evaluation/trick-room-rain-replacements/coverage-snapshot.md)
+
+## Confidence radius reuse — December 2, 2026
+
+A manual run at `51b5ec0` reused the confidence radius across cells
+with the same sample count. The isolated median saving was 0.899 ms
+on a 126,024-cell one-sample matrix and 0.568 ms with mixed counts.
+All 32 weighted checkpoints and both complete fixed-work controls
+matched. Final API timing varied and both arms completed two of four
+two-worker solves. All 42 regular Rust release tests passed. Keep the
+prototype experimental. The recurring evaluation task is paused.
+[Paired latency, censor counts and exact prototype](benchmarks/decision-evaluation/trick-room-rain-replacements/confidence-radius.md)

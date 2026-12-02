@@ -1162,6 +1162,14 @@ both directions. All 32 shared checkpoints and the Gengar–snow and
 doubles fixed-work controls agreed. Keep the patch experimental.
 [Snapshot and paired stream results](../benchmarks/decision-evaluation/trick-room-rain-replacements/coverage-snapshot.md)
 
+In a manual follow-up, reusing the confidence radius saved a paired
+median of 0.899 ms on a synthetic 126,024-cell one-sample matrix and
+0.568 ms with mixed counts. All 32 weighted checkpoints and both
+fixed-work controls agreed. The API timings were mixed and both arms
+completed two of four two-worker solves. Keep the prototype
+experimental.
+[Matrix finalization and full API comparison](../benchmarks/decision-evaluation/trick-room-rain-replacements/confidence-radius.md)
+
 ## Recurring Codex runs
 
 The **Improve VGC Solver** task was paused on December 1 at the user's request.
