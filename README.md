@@ -13,6 +13,29 @@ regulation sets; I’ll get around to that if I find the time.
 
 [![The solver opens a sand endgame, compares joint actions, then plays a turn in Turn Explorer](docs/media/sand-endgame.gif)][endgame]
 
+## Try a forced win
+
+[Open this position][forced-win]: Excadrill has 50 HP, Tyranitar has 100 HP,
+sand has three turns left, and Trick Room has one turn left. Tyranitar has
+one Protect PP remaining. There are no reserves in this authored endgame.
+
+Earthquake and Iron Head can both KO Tyranitar, but attacking now loses to
+Low Kick: Trick Room lets Tyranitar move first. **Protect first, then
+Earthquake** waits out Trick Room and puts Excadrill first. If Tyranitar
+uses its last Protect, Earthquake again on the following turn.
+
+With the exact sets, HP, PP and field in [the fixture](examples/trick-room-wait.json),
+that prescribed line wins against every legal opposing reply and every chance
+outcome in the pinned simulator, within three decisions. Both immediate attacking
+choices lose against Low Kick. This is a complete enumeration for this small
+position, rather than a 100% estimate from sampled rollouts. The app's general
+solver continues to use its existing sampled payoff estimates.
+
+Reproduce the check with
+`cargo run --locked --release --example verify_trick_room_line`.
+The [recorded proof](benchmarks/project-notes/trick-room-wait.json) includes the
+winning line, losing replies, engine revision and work counts.
+
 ## Try a sand endgame
 
 Tyranitar and Excadrill are facing Mega Gardevoir and Incineroar. Sand has two
@@ -104,3 +127,5 @@ Sets, usage data, artwork, and dependencies are credited in the
 [third-party notices](THIRD_PARTY_NOTICES.md).
 
 [endgame]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22moves%22%3A%5B%22Crunch%22%2C%22Protect%22%5D%2C%22item%22%3A%22Chople%20Berry%22%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A54%7D%2C%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22moves%22%3A%5B%22Iron%20Head%22%2C%22High%20Horsepower%22%2C%22Protect%22%5D%2C%22item%22%3A%22Focus%20Sash%22%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A75%7D%5D%2C%5B%7B%22species%22%3A%22Gardevoir%22%2C%22ability%22%3A%22Trace%22%2C%22moves%22%3A%5B%22Hyper%20Voice%22%2C%22Protect%22%5D%2C%22item%22%3A%22Gardevoirite%22%2C%22nature%22%3A%22Modest%22%2C%22points%22%3A%5B32%2C0%2C0%2C32%2C2%2C0%5D%2C%22hp%22%3A57%2C%22mega_evolved%22%3Atrue%7D%2C%7B%22species%22%3A%22Incineroar%22%2C%22ability%22%3A%22Intimidate%22%2C%22moves%22%3A%5B%22Flare%20Blitz%22%2C%22Protect%22%5D%2C%22item%22%3A%22Sitrus%20Berry%22%2C%22nature%22%3A%22Careful%22%2C%22points%22%3A%5B32%2C2%2C0%2C0%2C32%2C0%5D%2C%22hp%22%3A46%7D%5D%5D%2C%22seed%22%3A41%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A2%2C%22terrain%22%3Anull%2C%22terrain_turns%22%3A0%2C%22trick_room%22%3A0%7D%7D%2C%22history%22%3A%5B%5D%7D
+
+[forced-win]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22moves%22%3A%5B%22Earthquake%22%2C%22Iron%20Head%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A50%7D%5D%2C%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22moves%22%3A%5B%22Low%20Kick%22%2C%22Crunch%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A100%2C%22pp%22%3A%5B20%2C15%2C10%2C1%5D%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A3%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%5D%7D

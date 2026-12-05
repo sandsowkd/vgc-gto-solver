@@ -1203,3 +1203,24 @@ matched. Final API timing varied and both arms completed two of four
 two-worker solves. All 42 regular Rust release tests passed. Keep the
 prototype experimental. The recurring evaluation task is paused.
 [Paired latency, censor counts and exact prototype](benchmarks/decision-evaluation/trick-room-rain-replacements/confidence-radius.md)
+
+## Forced-win project-note example — December 5, 2026
+
+The owner requested a readable endgame where the safe line is a forced win
+but immediate attacks can lose. `examples/trick-room-wait.json` is an authored
+one-Pokémon-per-side position with one Trick Room turn left, sand, and one
+remaining Tyranitar Protect PP. Excadrill uses Protect, then Earthquake,
+repeating Earthquake if the opponent spends its last Protect.
+
+`cargo run --locked --release --example verify_trick_room_line` precisely
+enumerated all opposing replies and chance outcomes through three decisions:
+120 action pairs and 210 terminal leaves, with worst-case win probability 1.
+Immediate Earthquake and Iron Head each lose to Low Kick in every enumerated
+outcome. The fixture, reproducible verifier and output are checked in, and the
+README has a share link for the deployed workspace. This proves the prescribed
+line in this fixed pinned-simulator position; the general sampled solver and
+application behavior are unchanged.
+
+Validation: formatting, strict all-target Clippy, the full Rust release test
+suite and the exhaustive example passed. Next: keep the example and proof in
+sync if the pinned mechanics or fixture changes.

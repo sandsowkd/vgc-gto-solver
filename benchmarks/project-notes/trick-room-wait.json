@@ -1,0 +1,31 @@
+{
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "format": "gen9championsvgc2026regmc",
+  "method": "Precise enumeration of every chance outcome and every legal opposing reply at all three decisions; prescribed player-one line, no rollout policy or matrix approximation",
+  "line": "Protect, then Earthquake; repeat Earthquake if Tyranitar uses its final Protect",
+  "worst_case_win_probability": 1.0,
+  "work": {
+    "action_pairs": 120,
+    "terminal_leaves": 210
+  },
+  "alternatives": [
+    {
+      "line": "Earthquake now",
+      "reply": "Low Kick",
+      "win_probability": 0.0,
+      "work": {
+        "action_pairs": 1,
+        "terminal_leaves": 2
+      }
+    },
+    {
+      "line": "Iron Head now",
+      "reply": "Low Kick",
+      "win_probability": 0.0,
+      "work": {
+        "action_pairs": 1,
+        "terminal_leaves": 2
+      }
+    }
+  ]
+}

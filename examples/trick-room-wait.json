@@ -1,0 +1,59 @@
+{
+  "teams": [
+    [
+      {
+        "species": "Excadrill",
+        "ability": "Sand Rush",
+        "moves": [
+          "Earthquake",
+          "Iron Head",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "points": [
+          2,
+          32,
+          0,
+          0,
+          0,
+          32
+        ],
+        "hp": 50
+      }
+    ],
+    [
+      {
+        "species": "Tyranitar",
+        "ability": "Sand Stream",
+        "moves": [
+          "Low Kick",
+          "Crunch",
+          "Rock Slide",
+          "Protect"
+        ],
+        "nature": "Adamant",
+        "points": [
+          32,
+          32,
+          0,
+          0,
+          2,
+          0
+        ],
+        "hp": 100,
+        "pp": [
+          20,
+          15,
+          10,
+          1
+        ]
+      }
+    ]
+  ],
+  "field": {
+    "weather": "sandstorm",
+    "weather_turns": 3,
+    "trick_room": 1
+  },
+  "seed": 41
+}
