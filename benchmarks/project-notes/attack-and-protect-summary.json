@@ -1,0 +1,825 @@
+{
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "format": "gen9championsvgc2026regmc",
+  "fixture": "examples/attack-and-protect.json",
+  "unique_sure_winning_opening": "move 1 1, move 4",
+  "required_opening_frequency": 1.0,
+  "guaranteed_continuation": "Excadrill High Horsepower into Machamp; surviving Tyranitar may Protect",
+  "method": "Analytical complete-damage-roll certificate for the winning line; finite positive-probability loss countertrees covering every other legal opening and ALL player-one continuations to terminal loss within three decisions. Seeded winning-line reply coverage is separate.",
+  "counter_strategy": "At the root, mix the two recorded opponent choices 50/50, independently of P1. Every alternative has a losing branch under one mixture component. Later opponent actions are fixed functions of public state and never read a pending choice.",
+  "counter_witness_semantics": "A seeded turn supplies a possible finite chance outcome, not an exhaustive probability estimate. All recorded future P1 choices are covered. A positive-probability terminal-loss branch refutes a guarantee even under optimal continuation; alternatives may still win on other replies or rolls.",
+  "damage_bounds": [
+    {
+      "move_name": "Crunch",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        129,
+        127,
+        126,
+        124,
+        123,
+        121,
+        120,
+        118,
+        118,
+        117,
+        115,
+        114,
+        112,
+        111,
+        109,
+        109
+      ],
+      "critical": [
+        193,
+        190,
+        189,
+        187,
+        184,
+        183,
+        181,
+        178,
+        177,
+        175,
+        174,
+        171,
+        169,
+        168,
+        165,
+        163
+      ]
+    },
+    {
+      "move_name": "High Horsepower",
+      "source": [
+        0,
+        1
+      ],
+      "target": [
+        1,
+        1
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        169,
+        168,
+        165,
+        164,
+        161,
+        160,
+        157,
+        156,
+        156,
+        153,
+        152,
+        149,
+        148,
+        146,
+        144,
+        142
+      ],
+      "critical": [
+        253,
+        250,
+        247,
+        246,
+        242,
+        239,
+        238,
+        234,
+        231,
+        230,
+        227,
+        224,
+        222,
+        220,
+        216,
+        214
+      ]
+    },
+    {
+      "move_name": "Iron Head",
+      "source": [
+        0,
+        1
+      ],
+      "target": [
+        1,
+        1
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        144,
+        142,
+        140,
+        138,
+        138,
+        136,
+        134,
+        133,
+        133,
+        130,
+        129,
+        126,
+        126,
+        125,
+        122,
+        121
+      ],
+      "critical": [
+        216,
+        212,
+        211,
+        208,
+        207,
+        204,
+        203,
+        200,
+        199,
+        196,
+        192,
+        191,
+        188,
+        187,
+        185,
+        183
+      ]
+    },
+    {
+      "move_name": "Bullet Punch",
+      "source": [
+        1,
+        1
+      ],
+      "target": [
+        0,
+        0
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        58,
+        56,
+        56,
+        56,
+        54,
+        54,
+        54,
+        52,
+        52,
+        52,
+        52,
+        50,
+        50,
+        50,
+        48,
+        48
+      ],
+      "critical": [
+        86,
+        84,
+        84,
+        82,
+        82,
+        80,
+        80,
+        78,
+        78,
+        78,
+        76,
+        76,
+        74,
+        74,
+        72,
+        72
+      ]
+    },
+    {
+      "move_name": "Bullet Punch",
+      "source": [
+        1,
+        1
+      ],
+      "target": [
+        0,
+        1
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        23,
+        22,
+        22,
+        22,
+        22,
+        21,
+        21,
+        21,
+        21,
+        20,
+        20,
+        20,
+        20,
+        20,
+        19,
+        19
+      ],
+      "critical": [
+        34,
+        34,
+        33,
+        33,
+        33,
+        32,
+        32,
+        32,
+        31,
+        31,
+        31,
+        30,
+        30,
+        30,
+        29,
+        29
+      ]
+    },
+    {
+      "move_name": "Dynamic Punch",
+      "source": [
+        1,
+        1
+      ],
+      "target": [
+        0,
+        0
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        248,
+        246,
+        242,
+        240,
+        236,
+        234,
+        234,
+        230,
+        228,
+        224,
+        222,
+        218,
+        218,
+        216,
+        212,
+        210
+      ],
+      "critical": [
+        372,
+        366,
+        362,
+        360,
+        356,
+        350,
+        348,
+        344,
+        342,
+        336,
+        332,
+        330,
+        326,
+        320,
+        318,
+        314
+      ]
+    },
+    {
+      "move_name": "Dynamic Punch",
+      "source": [
+        1,
+        1
+      ],
+      "target": [
+        0,
+        1
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        402,
+        396,
+        392,
+        386,
+        384,
+        380,
+        374,
+        372,
+        368,
+        362,
+        360,
+        356,
+        350,
+        348,
+        344,
+        338
+      ],
+      "critical": [
+        602,
+        594,
+        588,
+        582,
+        576,
+        570,
+        564,
+        558,
+        552,
+        546,
+        540,
+        534,
+        528,
+        522,
+        516,
+        510
+      ]
+    },
+    {
+      "move_name": "Aura Sphere",
+      "source": [
+        1,
+        0
+      ],
+      "target": [
+        0,
+        1
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        164,
+        162,
+        160,
+        158,
+        156,
+        154,
+        154,
+        152,
+        150,
+        148,
+        146,
+        144,
+        144,
+        142,
+        140,
+        138
+      ],
+      "critical": [
+        246,
+        242,
+        240,
+        238,
+        236,
+        232,
+        230,
+        228,
+        226,
+        222,
+        220,
+        218,
+        216,
+        214,
+        210,
+        208
+      ]
+    },
+    {
+      "move_name": "Rock Slide",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        1,
+        0
+      ],
+      "accuracy": 0.9,
+      "normal": [
+        91,
+        90,
+        88,
+        88,
+        87,
+        85,
+        85,
+        84,
+        84,
+        82,
+        81,
+        81,
+        79,
+        79,
+        78,
+        76
+      ],
+      "critical": [
+        136,
+        135,
+        133,
+        132,
+        130,
+        129,
+        127,
+        126,
+        124,
+        123,
+        121,
+        120,
+        120,
+        118,
+        117,
+        115
+      ]
+    },
+    {
+      "move_name": "Low Kick",
+      "source": [
+        0,
+        0
+      ],
+      "target": [
+        1,
+        1
+      ],
+      "accuracy": 1.0,
+      "normal": [
+        91,
+        90,
+        89,
+        88,
+        87,
+        86,
+        85,
+        84,
+        83,
+        82,
+        81,
+        80,
+        80,
+        79,
+        78,
+        77
+      ],
+      "critical": [
+        136,
+        134,
+        133,
+        131,
+        130,
+        129,
+        127,
+        126,
+        125,
+        123,
+        122,
+        121,
+        119,
+        118,
+        116,
+        115
+      ]
+    }
+  ],
+  "work": {
+    "root_alternatives": 63,
+    "continuation_nodes": 78,
+    "continuation_actions": 792,
+    "terminal_loss_leaves": 777
+  },
+  "sampled_winning_line_check": {
+    "streams": 64,
+    "opposing_root_actions": 120,
+    "opening_pairs": 7680,
+    "finish_pairs": 76800,
+    "failures": 0
+  },
+  "alternatives": [
+    {
+      "own_choice": "move 1 1, move 1 1",
+      "opponent_choice": "move 2 2, move 1 2",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 1, move 1 2",
+      "opponent_choice": "move 2 2, move 1 2",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 1, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 2",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 1, move 2 1",
+      "opponent_choice": "move 2 2, move 1 2",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 1, move 2 2",
+      "opponent_choice": "move 2 2, move 1 2",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 1, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 2",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 1, move 3",
+      "opponent_choice": "move 2 2, move 1 2",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 1 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 1 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 2 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 2 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 3",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 2, move 4",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 1 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 1 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 2 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 2 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 3",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 1 -2, move 4",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 2, move 1 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 2
+    },
+    {
+      "own_choice": "move 2, move 1 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 1
+    },
+    {
+      "own_choice": "move 2, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 1
+    },
+    {
+      "own_choice": "move 2, move 2 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 2
+    },
+    {
+      "own_choice": "move 2, move 2 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 1
+    },
+    {
+      "own_choice": "move 2, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 1
+    },
+    {
+      "own_choice": "move 2, move 3",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 2
+    },
+    {
+      "own_choice": "move 2, move 4",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 1 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 1 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 2 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 2 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 3",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 1, move 4",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 1 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 1 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 2 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 2 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 3",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 2, move 4",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 1 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 1 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 2 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 2 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 3",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 3 -2, move 4",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 1 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 1 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 1 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 2 1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 2 2",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 2 -1",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 3",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    },
+    {
+      "own_choice": "move 4, move 4",
+      "opponent_choice": "move 2 2, move 1 1",
+      "chance_seed": 0
+    }
+  ],
+  "iron_head_counterexample": "A separate two-turn counterexample is included in the full certificate and replayed in Showdown.",
+  "full_certificate": "attack-and-protect-certificate.json.gz"
+}

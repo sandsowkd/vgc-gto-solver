@@ -11,62 +11,107 @@ regulation sets; I’ll get around to that if I find the time.
 
 **[Open the solver](https://huangjeremy.com/vgc)** · **[Try this doubles endgame][forced-win]** · **[Compare leads and reserves](https://huangjeremy.com/vgc-draft)**
 
-[![Excadrill and Hawlucha facing Tyranitar and Mega Gallade, with double Protect leading the solved joint strategies](docs/media/doubles-endgame.jpg)][forced-win]
+[![Tyranitar and Excadrill facing Gardevoir and Machamp, with Crunch into Gardevoir plus Protect at 100.0% frequency](docs/media/attack-and-protect.jpg)][forced-win]
 
 ## Try a forced win
 
-[Open the doubles position][forced-win]: **Excadrill + Hawlucha vs. Tyranitar +
-Mega Gallade**, with no reserves. Trick Room has **one turn left** and sand has
-**two**. This is an authored puzzle with known sets, not a recreated tournament game.
+[Open this 2v2 position][forced-win]: **Tyranitar + Excadrill vs. Gardevoir +
+Machamp**. There are no reserves and no switches. Both Trick Room and sand have
+**one turn left**. This is an authored endgame with fully specified sets.
 
 | Your side | Opponent |
 | --- | --- |
-| Excadrill · 150/187 HP · Sand Rush · Life Orb | Tyranitar · 140/207 HP · Sand Stream · Life Orb |
-| Hawlucha · 90/155 HP · Unburden · Sitrus Berry | Mega Gallade · 105/145 HP · Inner Focus · Galladite |
+| Tyranitar · 100/207 HP · Sand Stream · Chople Berry | Gardevoir · 100/145 HP · Synchronize · Choice Scarf |
+| Excadrill · 130/187 HP · Sand Rush · Life Orb | Machamp · 135/191 HP · No Guard · Black Belt |
 
-Attacking looks good: Earthquake threatens both foes, Hawlucha avoids the friendly
-hit, and Close Combat threatens Tyranitar. But **Low Kick into Excadrill + Psycho
-Cut into Hawlucha** moves first under Trick Room and KOs both before their ordinary
-attacks land. Feint alone does too little damage to save that immediate attack.
+**The only opening that guarantees a win is Tyranitar's Crunch into Gardevoir +
+Excadrill's Protect.** For this exact position, that means 100% frequency on this
+joint action. Other openings can win on favorable replies or rolls, but each
+leaves a possible losing branch, even with optimal play afterward.
 
-The clean winning line is:
+### Why that opening works
 
-1. **Protect both Pokémon.** Trick Room expires, one sand turn remains, and
-   Gallade drops from 105 to 96 HP. These are first Protects, so there is no
-   consecutive-Protect gamble.
-2. **Hawlucha uses Feint into Tyranitar; Excadrill uses Earthquake.** If Tyranitar
-   Protects and Gallade uses Wide Guard, Feint into Tyranitar removes **both**
-   its Protect and its side's Wide Guard. You don't have to Feint the guard user.
-   Feint into Gallade would leave Tyranitar's Protect intact.
-3. **Sand Rush supplies the finish.** Excadrill's effective Speed is 280, ahead
-   of Gallade's 178; without sand, Excadrill's 140 would be slower. Earthquake
-   KOs both, and Hawlucha's Flying type keeps the friendly spread hit harmless.
+1. **Use the final Trick Room turn to remove Gardevoir.** Ordinary moves currently
+   go in the order Tyranitar → Machamp → Gardevoir → Excadrill. Their effective
+   Speeds are 81, 83, 198 and 280, respectively; Trick Room makes the lower Speed act first.
+   Crunch does at least 109 damage to Gardevoir's 100 HP, so it gets the KO before
+   Gardevoir can act. Excadrill Protects because its Sand Rush speed puts it last
+   under Trick Room, where Dynamic Punch could KO it before an attack.
+2. **Let the clocks expire.** Machamp can KO Tyranitar after Crunch. That's fine:
+   Gardevoir is gone, Excadrill is still at 130 HP, and both sand and Trick Room
+   end. Excadrill's normal Speed of 140 now beats Machamp's 83.
+3. **Finish with High Horsepower into Machamp.** Its lowest damage roll is 142,
+   enough for Machamp's 135 HP. It normally has 95% accuracy, but **No Guard works
+   both ways**: attacks aimed at Machamp also cannot miss. Machamp's ordinary
+   attacks are too slow. Bullet Punch has priority, but its highest critical roll
+   only does 34 to Excadrill. If Tyranitar survived turn one, it can Protect while
+   Excadrill finishes.
 
-What about **Shadow Sneak** before Earthquake? Its highest critical roll does
-73 damage to Excadrill's 150 HP. Even after Life Orb recoil, Excadrill survives.
-Earthquake's lowest spread rolls are 174 into Tyranitar and 99 into Gallade,
-so even the worst rolls finish both after that sand chip. If the opponent
-knocks out its own Tyranitar on turn one, Feint the surviving Gallade instead.
+Bullet Punch into Tyranitar on turn one doesn't stop the opening either. Even
+its highest critical roll does 86, leaving Tyranitar alive to use Crunch.
 
-With [these exact sets and field](examples/doubles-sand-trick-room.json), that
-policy guarantees the win within two turns in the pinned mechanics. The
-[checkable certificate](benchmarks/project-notes/doubles-sand-trick-room-certificate.json)
-uses all 16 normal and all 16 critical damage rolls, move priority, speed order,
-and guard removal. A separate stress check covered 336,640 finishing reply pairs
-across 64 seeded streams without a failure, including friendly targets.
-[Reference checks](benchmarks/project-notes/doubles-sand-trick-room-reference.json)
-also matched 1,268 playthroughs against pinned Pokémon Showdown.
+### What happens if you choose something else?
 
-The guarantee comes from those damage bounds and the move interactions; seeded
-wins by themselves do not prove it. The app still estimates its root matrix with
-fixed heuristic follow-ups. With **96 samples per action pair**, it strongly
-prefers double Protect; its displayed percentages are sampled estimates.
-[Play through the two-turn finish][forced-replay], or change a reply in Turn Explorer.
+| Choice | How it can lose |
+| --- | --- |
+| **Double Protect** | Both clocks expire with Gardevoir still alive. Its Choice Scarf makes it faster than Excadrill, while Machamp is faster than Tyranitar. Aura Sphere and Dynamic Punch cover those two targets. Consecutive Protects can fail. |
+| **Protect Tyranitar; attack with Excadrill** | Machamp can KO Excadrill before its ordinary attack under Trick Room. Tyranitar is then too slow to attack safely once Trick Room ends. |
+| **Crunch Gardevoir; attack with Excadrill too** | Machamp can target Excadrill, leaving Tyranitar alone against a faster Fighting attacker. A first Protect only delays that problem; subsequent Protects are a gamble. |
+| **Crunch Machamp instead** | It leaves the Scarf Gardevoir alive. After sand and Trick Room end, Gardevoir can KO Excadrill before it moves. |
+| **Rock Slide + Protect** | Rock Slide can miss Gardevoir, and its normal rolls only do 76–91 to 100 HP. A critical hit or flinch can help, but neither is guaranteed. |
+| **Iron Head for the solo finish** | After Tyranitar is knocked out, Iron Head only does 121–144 normally to Machamp's 135 HP. A low roll without a flinch lets Machamp KO Excadrill. High Horsepower removes that roll and accuracy risk here. |
+
+### The moves
+
+| Move | Used by | What it does here |
+| --- | --- | --- |
+| **Crunch** | Tyranitar | Single-target Dark damage. Its lowest roll KOs Gardevoir in this position. |
+| **Protect** | Tyranitar, Excadrill | Blocks attacks for the turn, including No Guard Dynamic Punch and Aura Sphere. The first use is reliable; consecutive attempts can fail. |
+| **Rock Slide** | Tyranitar, Excadrill, Machamp | Hits both foes and can flinch them if it acts first. Tyranitar's version can miss Gardevoir and needs a crit to KO it from 100 HP. |
+| **Low Kick** | Tyranitar | Fighting damage based on the target's weight. It doesn't reliably remove Machamp here. |
+| **High Horsepower** | Excadrill | Single-target Ground damage. Enough to KO Machamp on every roll; No Guard removes its usual accuracy risk. |
+| **Iron Head** | Excadrill | Steel damage with a flinch chance. Looks appealing into Gardevoir, but Excadrill is too slow under Trick Room. Against Machamp, the solo finish depends on the damage roll. |
+| **Moonblast** | Gardevoir | Fairy damage, threatening Tyranitar if Gardevoir gets to act. |
+| **Aura Sphere** | Gardevoir | Fighting damage that doesn't check accuracy. It KOs Excadrill from 130 HP and becomes dangerous once Gardevoir outspeeds it. |
+| **Psychic** | Gardevoir | Psychic coverage; Tyranitar is immune and Excadrill resists it. |
+| **Thunderbolt** | Gardevoir | Electric coverage; Excadrill's Ground type makes it immune. |
+| **Dynamic Punch** | Machamp | Strong Fighting damage that confuses a surviving target. No Guard removes its accuracy risk; it KOs either of your Pokémon at their current HP, even through Tyranitar's Chople Berry. |
+| **Bullet Punch** | Machamp | A priority Steel attack. It goes before Crunch or High Horsepower, but cannot get the required KO, even with a critical hit. |
+| **Knock Off** | Machamp | Dark damage plus item removal. It cannot remove Excadrill's Life Orb through Protect. |
+
+### How the guarantee was checked
+
+The [fixture](examples/attack-and-protect.json) has four moves per Pokémon, full
+PP, no starting Protect streaks and no reserves. The winning-line certificate
+checks all 16 normal and 16 critical damage rolls, move priority, speed order,
+and No Guard accuracy.
+
+For **all 63 other legal openings**, a finite countertree records a possible
+losing outcome and covers **every legal player-one continuation** to a terminal
+loss within three decisions. The opposing root strategy can mix two replies
+50/50 without seeing player one's choice; each alternative has a losing branch
+under at least one component. These witnesses establish a positive chance of
+loss, not that every alternative loses every game.
+
+The [readable summary](benchmarks/project-notes/attack-and-protect-summary.json)
+and [complete compressed certificate](benchmarks/project-notes/attack-and-protect-certificate.json.gz)
+include the damage bounds, all alternative openings and the countertrees.
+[Independent reference verification](benchmarks/project-notes/attack-and-protect-reference.json)
+replayed every recorded chance draw in pinned Pokémon Showdown: **3,257 turns,
+14,771 draws, no differences**. A separate seeded integration check covered
+76,800 winning-line finishing reply pairs without a failure.
+
+[Replay the two-turn finish][forced-replay], including Tyranitar's knockout and
+Machamp's priority attack. To reproduce the screenshot's numerical solve, use
+**96 samples per action pair**, **200,000 matrix iterations**, and **0.000001
+Nash gap tolerance**, with the existing weighted alternating RM+ option. The app
+rounds that estimated frequency to 100.0%; the exact sure-win/uniqueness claim
+comes from the certificate, not from rounding a sampled result.
 
 ```sh
-cargo run --locked --release --example verify_doubles_line
+cargo run --locked --release --example verify_attack_protect > /tmp/attack-protect-certificate.json
 bash scripts/setup-reference.sh
-node scripts/verify_doubles_reference.mjs
+node scripts/verify_attack_protect_reference.mjs /tmp/attack-protect-certificate.json
 ```
 
 ## Try a sand endgame
@@ -161,6 +206,6 @@ Sets, usage data, artwork, and dependencies are credited in the
 
 [endgame]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22moves%22%3A%5B%22Crunch%22%2C%22Protect%22%5D%2C%22item%22%3A%22Chople%20Berry%22%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A54%7D%2C%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22moves%22%3A%5B%22Iron%20Head%22%2C%22High%20Horsepower%22%2C%22Protect%22%5D%2C%22item%22%3A%22Focus%20Sash%22%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A75%7D%5D%2C%5B%7B%22species%22%3A%22Gardevoir%22%2C%22ability%22%3A%22Trace%22%2C%22moves%22%3A%5B%22Hyper%20Voice%22%2C%22Protect%22%5D%2C%22item%22%3A%22Gardevoirite%22%2C%22nature%22%3A%22Modest%22%2C%22points%22%3A%5B32%2C0%2C0%2C32%2C2%2C0%5D%2C%22hp%22%3A57%2C%22mega_evolved%22%3Atrue%7D%2C%7B%22species%22%3A%22Incineroar%22%2C%22ability%22%3A%22Intimidate%22%2C%22moves%22%3A%5B%22Flare%20Blitz%22%2C%22Protect%22%5D%2C%22item%22%3A%22Sitrus%20Berry%22%2C%22nature%22%3A%22Careful%22%2C%22points%22%3A%5B32%2C2%2C0%2C0%2C32%2C0%5D%2C%22hp%22%3A46%7D%5D%5D%2C%22seed%22%3A41%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A2%2C%22terrain%22%3Anull%2C%22terrain_turns%22%3A0%2C%22trick_room%22%3A0%7D%7D%2C%22history%22%3A%5B%5D%7D
 
-[forced-win]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Earthquake%22%2C%22Iron%20Head%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A150%7D%2C%7B%22species%22%3A%22Hawlucha%22%2C%22ability%22%3A%22Unburden%22%2C%22item%22%3A%22Sitrus%20Berry%22%2C%22moves%22%3A%5B%22Feint%22%2C%22Close%20Combat%22%2C%22Acrobatics%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A90%7D%5D%2C%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Low%20Kick%22%2C%22Crunch%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A140%7D%2C%7B%22species%22%3A%22Gallade%22%2C%22ability%22%3A%22Sharpness%22%2C%22item%22%3A%22Galladite%22%2C%22mega_evolved%22%3Atrue%2C%22moves%22%3A%5B%22Wide%20Guard%22%2C%22Close%20Combat%22%2C%22Psycho%20Cut%22%2C%22Shadow%20Sneak%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A105%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A2%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%5D%7D
+[forced-win]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22item%22%3A%22Chople%20Berry%22%2C%22moves%22%3A%5B%22Crunch%22%2C%22Rock%20Slide%22%2C%22Low%20Kick%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A100%7D%2C%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22High%20Horsepower%22%2C%22Iron%20Head%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A130%7D%5D%2C%5B%7B%22species%22%3A%22Gardevoir%22%2C%22ability%22%3A%22Synchronize%22%2C%22item%22%3A%22Choice%20Scarf%22%2C%22moves%22%3A%5B%22Moonblast%22%2C%22Aura%20Sphere%22%2C%22Psychic%22%2C%22Thunderbolt%22%5D%2C%22nature%22%3A%22Modest%22%2C%22points%22%3A%5B2%2C0%2C0%2C32%2C0%2C32%5D%2C%22hp%22%3A100%7D%2C%7B%22species%22%3A%22Machamp%22%2C%22ability%22%3A%22No%20Guard%22%2C%22item%22%3A%22Black%20Belt%22%2C%22moves%22%3A%5B%22Dynamic%20Punch%22%2C%22Bullet%20Punch%22%2C%22Knock%20Off%22%2C%22Rock%20Slide%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B26%2C32%2C0%2C0%2C0%2C8%5D%2C%22hp%22%3A135%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A1%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%5D%7D
 
-[forced-replay]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Earthquake%22%2C%22Iron%20Head%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A150%7D%2C%7B%22species%22%3A%22Hawlucha%22%2C%22ability%22%3A%22Unburden%22%2C%22item%22%3A%22Sitrus%20Berry%22%2C%22moves%22%3A%5B%22Feint%22%2C%22Close%20Combat%22%2C%22Acrobatics%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A90%7D%5D%2C%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Low%20Kick%22%2C%22Crunch%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A140%7D%2C%7B%22species%22%3A%22Gallade%22%2C%22ability%22%3A%22Sharpness%22%2C%22item%22%3A%22Galladite%22%2C%22mega_evolved%22%3Atrue%2C%22moves%22%3A%5B%22Wide%20Guard%22%2C%22Close%20Combat%22%2C%22Psycho%20Cut%22%2C%22Shadow%20Sneak%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A105%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A2%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%7B%22choices%22%3A%5B%22move%204%2C%20move%204%22%2C%22move%201%201%2C%20move%203%202%22%5D%2C%22seed%22%3A1%7D%2C%7B%22choices%22%3A%5B%22move%201%2C%20move%201%201%22%2C%22move%204%2C%20move%201%22%5D%2C%22seed%22%3A1%7D%5D%7D
+[forced-replay]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22item%22%3A%22Chople%20Berry%22%2C%22moves%22%3A%5B%22Crunch%22%2C%22Rock%20Slide%22%2C%22Low%20Kick%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A100%7D%2C%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22High%20Horsepower%22%2C%22Iron%20Head%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A130%7D%5D%2C%5B%7B%22species%22%3A%22Gardevoir%22%2C%22ability%22%3A%22Synchronize%22%2C%22item%22%3A%22Choice%20Scarf%22%2C%22moves%22%3A%5B%22Moonblast%22%2C%22Aura%20Sphere%22%2C%22Psychic%22%2C%22Thunderbolt%22%5D%2C%22nature%22%3A%22Modest%22%2C%22points%22%3A%5B2%2C0%2C0%2C32%2C0%2C32%5D%2C%22hp%22%3A100%7D%2C%7B%22species%22%3A%22Machamp%22%2C%22ability%22%3A%22No%20Guard%22%2C%22item%22%3A%22Black%20Belt%22%2C%22moves%22%3A%5B%22Dynamic%20Punch%22%2C%22Bullet%20Punch%22%2C%22Knock%20Off%22%2C%22Rock%20Slide%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B26%2C32%2C0%2C0%2C0%2C8%5D%2C%22hp%22%3A135%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A1%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%7B%22choices%22%3A%5B%22move%201%201%2C%20move%204%22%2C%22move%202%202%2C%20move%201%201%22%5D%2C%22seed%22%3A1%7D%2C%7B%22choices%22%3A%5B%22pass%2C%20move%201%202%22%2C%22pass%2C%20move%202%202%22%5D%2C%22seed%22%3A1%7D%5D%7D

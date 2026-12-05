@@ -1,0 +1,116 @@
+{
+  "position": {
+    "teams": [
+      [
+        {
+          "species": "Tyranitar",
+          "ability": "Sand Stream",
+          "item": "Chople Berry",
+          "moves": [
+            "Crunch",
+            "Rock Slide",
+            "Low Kick",
+            "Protect"
+          ],
+          "nature": "Adamant",
+          "points": [
+            32,
+            32,
+            0,
+            0,
+            2,
+            0
+          ],
+          "hp": 100
+        },
+        {
+          "species": "Excadrill",
+          "ability": "Sand Rush",
+          "item": "Life Orb",
+          "moves": [
+            "High Horsepower",
+            "Iron Head",
+            "Rock Slide",
+            "Protect"
+          ],
+          "nature": "Adamant",
+          "points": [
+            2,
+            32,
+            0,
+            0,
+            0,
+            32
+          ],
+          "hp": 130
+        }
+      ],
+      [
+        {
+          "species": "Gardevoir",
+          "ability": "Synchronize",
+          "item": "Choice Scarf",
+          "moves": [
+            "Moonblast",
+            "Aura Sphere",
+            "Psychic",
+            "Thunderbolt"
+          ],
+          "nature": "Modest",
+          "points": [
+            2,
+            0,
+            0,
+            32,
+            0,
+            32
+          ],
+          "hp": 100
+        },
+        {
+          "species": "Machamp",
+          "ability": "No Guard",
+          "item": "Black Belt",
+          "moves": [
+            "Dynamic Punch",
+            "Bullet Punch",
+            "Knock Off",
+            "Rock Slide"
+          ],
+          "nature": "Adamant",
+          "points": [
+            26,
+            32,
+            0,
+            0,
+            0,
+            8
+          ],
+          "hp": 135
+        }
+      ]
+    ],
+    "field": {
+      "weather": "sandstorm",
+      "weather_turns": 1,
+      "trick_room": 1
+    },
+    "seed": 41
+  },
+  "history": [
+    {
+      "choices": [
+        "move 1 1, move 4",
+        "move 2 2, move 1 1"
+      ],
+      "seed": 1
+    },
+    {
+      "choices": [
+        "pass, move 1 2",
+        "pass, move 2 2"
+      ],
+      "seed": 1
+    }
+  ]
+}

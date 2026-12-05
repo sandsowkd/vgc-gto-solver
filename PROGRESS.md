@@ -4,6 +4,16 @@
 and GitHub repository to `vgc-gto-solver`. Repository/local directory/origin/package/branding
 renamed. The enclosing repository is unrelated and untouched. **No intermediate commits.**
 
+## 2026-12-05 — unique attack-and-Protect opening
+
+- Replaced the featured double-Protect example with Tyranitar/Excadrill versus Choice Scarf Gardevoir/No Guard Machamp. Exactly two Pokémon per side, no reserves/switches, four legal moves each, full PP, no starting Protect streaks. Both sand and Trick Room have one turn left.
+- Certified Crunch into Gardevoir + Excadrill Protect as the **only** sure-winning opening among all 64 legal joint actions, including targets. Crunch's minimum is 109 into 100 HP; maximum critical Bullet Punch into Tyranitar is 86 into 100 HP. Excadrill then wins with High Horsepower (minimum 142 into 135 HP, accuracy 100% against No Guard), surviving even a maximum critical Bullet Punch.
+- Added finite positive-probability countertrees for the other 63 openings. They cover 792 future legal P1 actions with 777 terminal-loss leaves within three decisions, even with optimal later P1 play. P2 can mix two root choices independently of P1; future P2 actions depend only on common pre-submit state. Chance witnesses refute certainty and do not assert zero alternative win probability.
+- Independent pinned Showdown verification reproduced every recorded integer chance draw and matched HP, items, abilities, statuses, boosts, stats, PP, volatiles, field and terminal outcomes across 3,257 turns / 14,771 draws. This includes every countertree branch and 1,200 winning playthroughs. A separate 64-stream integration check covered all 120 opposing root actions and 76,800 finishing replies, with no failures.
+- Recorded the full compressed certificate, readable summary, reference results, full sampled solve, browser replay and actual hosted screenshot in `benchmarks/project-notes/` / `docs/media/`. The hosted solve uses 96 samples, weighted alternating RM+, 200,000 iterations and 1e-6 tolerance. It displays 100.0% frequency, while the exact guarantee comes from the independent certificate.
+- Validation passed: formatting, strict all-target Clippy, all 41 Rust tests, full countertree/roll certificate, pinned Showdown replay verification, hosted solve/replay, and the website build/SEO checks.
+- No production engine, algorithm, frontend or imported deployment source changed. Previous examples and their proof records remain available.
+
 ## 2026-12-05 — authored doubles forced-win example
 
 - Replaced the featured 1v1 notes example with Excadrill/Hawlucha versus Tyranitar/Mega Gallade. All four sets use pinned M-C data, four moves and full PP; no reserves or artificial one-PP Protect restriction.
