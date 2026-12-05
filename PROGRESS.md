@@ -4,6 +4,16 @@
 and GitHub repository to `vgc-gto-solver`. Repository/local directory/origin/package/branding
 renamed. The enclosing repository is unrelated and untouched. **No intermediate commits.**
 
+## 2026-12-05 — authored doubles forced-win example
+
+- Replaced the featured 1v1 notes example with Excadrill/Hawlucha versus Tyranitar/Mega Gallade. All four sets use pinned M-C data, four moves and full PP; no reserves or artificial one-PP Protect restriction.
+- Two independent clocks matter: stall the last Trick Room turn, keep the final Sand Rush turn, and obtain enough sand chip for the lowest Earthquake roll. Feint into Tyranitar removes its Protect and Gallade's team-wide Wide Guard; Flying immunity keeps Hawlucha safe from allied Earthquake. Maximum critical Shadow Sneak cannot stop the finish.
+- Added `examples/verify_doubles_line.rs` and a fixture-specific damage/priority/order certificate. This is an analytical certificate with all normal/critical rolls, **not** a claim that the full chance tree was enumerated. The complementary seeded check covers all 80 legal first replies and 336,640 finishing reply pairs across 64 streams, with no failures. Three immediate attacking pairs lose to a reply with guaranteed damage bounds; 768 seeded counterline checks agree.
+- Added an independently pinned Showdown differential check: 1,268 playthroughs, 3,804 relevant decision-boundary comparisons, no mismatches. The general reference suite also passed 8 games / 146 full projections. Raw certificate, reference summary, browser replay and sampled solve are in `benchmarks/project-notes/`.
+- Replayed the line in the hosted UI: both Protects block the attacks, Trick Room ends, then Feint breaks Tyranitar Protect plus Wide Guard and Earthquake wins. Replaced the note screenshot with an actual 96-sample hosted solve. The screenshot shows 99.1% double-Protect frequency and 99.9% mixed utility; these remain sampled matrix estimates, separate from the prescribed-policy guarantee.
+- Validation passed: formatting, strict all-target Clippy, all 41 Rust tests, the fixture certificate/stress check, pinned Showdown differential checks, hosted replay, and website build/SEO checks.
+- No production engine, algorithm, frontend or deployment-source import changed. Older illustrative fixtures remain available. Removed the old 12-player anecdote from the new website example rather than attributing responses to an untested authored position.
+
 ## Implemented
 
 - React 19 / TypeScript / Vite workspace, compact four-mon board, sprites/type/item artwork,

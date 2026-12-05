@@ -1,0 +1,26 @@
+{
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "method": "Seeded differential check of HP, stats, boosts, abilities, held items, move PP, weather, Trick Room and terminal outcomes at each full decision boundary. Separate from the damage-bound certificate.",
+  "cases": 1268,
+  "comparedBoundaries": 3804,
+  "failures": 0,
+  "records": [
+    {
+      "seed": 0,
+      "legalFirstReplies": 80
+    },
+    {
+      "seed": 1,
+      "legalFirstReplies": 80
+    },
+    {
+      "seed": 2,
+      "legalFirstReplies": 80
+    },
+    {
+      "seed": 3,
+      "legalFirstReplies": 80
+    }
+  ]
+}

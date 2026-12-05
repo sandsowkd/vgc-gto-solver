@@ -9,32 +9,65 @@ extra turn of weather changes how you win.
 Built for **Pokémon Champions Regulation Set M-C**. I haven’t updated it for later
 regulation sets; I’ll get around to that if I find the time.
 
-**[Open the solver](https://huangjeremy.com/vgc)** · **[Try this endgame][endgame]** · **[Compare leads and reserves](https://huangjeremy.com/vgc-draft)**
+**[Open the solver](https://huangjeremy.com/vgc)** · **[Try this doubles endgame][forced-win]** · **[Compare leads and reserves](https://huangjeremy.com/vgc-draft)**
 
-[![The solver opens a sand endgame, compares joint actions, then plays a turn in Turn Explorer](docs/media/sand-endgame.gif)][endgame]
+[![Excadrill and Hawlucha facing Tyranitar and Mega Gallade, with double Protect leading the solved joint strategies](docs/media/doubles-endgame.jpg)][forced-win]
 
 ## Try a forced win
 
-[Open this position][forced-win]: Excadrill has 50 HP, Tyranitar has 100 HP,
-sand has three turns left, and Trick Room has one turn left. Tyranitar has
-one Protect PP remaining. There are no reserves in this authored endgame.
+[Open the doubles position][forced-win]: **Excadrill + Hawlucha vs. Tyranitar +
+Mega Gallade**, with no reserves. Trick Room has **one turn left** and sand has
+**two**. This is an authored puzzle with known sets, not a recreated tournament game.
 
-Earthquake and Iron Head can both KO Tyranitar, but attacking now loses to
-Low Kick: Trick Room lets Tyranitar move first. **Protect first, then
-Earthquake** waits out Trick Room and puts Excadrill first. If Tyranitar
-uses its last Protect, Earthquake again on the following turn.
+| Your side | Opponent |
+| --- | --- |
+| Excadrill · 150/187 HP · Sand Rush · Life Orb | Tyranitar · 140/207 HP · Sand Stream · Life Orb |
+| Hawlucha · 90/155 HP · Unburden · Sitrus Berry | Mega Gallade · 105/145 HP · Inner Focus · Galladite |
 
-With the exact sets, HP, PP and field in [the fixture](examples/trick-room-wait.json),
-that prescribed line wins against every legal opposing reply and every chance
-outcome in the pinned simulator, within three decisions. Both immediate attacking
-choices lose against Low Kick. This is a complete enumeration for this small
-position, rather than a 100% estimate from sampled rollouts. The app's general
-solver continues to use its existing sampled payoff estimates.
+Attacking looks good: Earthquake threatens both foes, Hawlucha avoids the friendly
+hit, and Close Combat threatens Tyranitar. But **Low Kick into Excadrill + Psycho
+Cut into Hawlucha** moves first under Trick Room and KOs both before their ordinary
+attacks land. Feint alone does too little damage to save that immediate attack.
 
-Reproduce the check with
-`cargo run --locked --release --example verify_trick_room_line`.
-The [recorded proof](benchmarks/project-notes/trick-room-wait.json) includes the
-winning line, losing replies, engine revision and work counts.
+The clean winning line is:
+
+1. **Protect both Pokémon.** Trick Room expires, one sand turn remains, and
+   Gallade drops from 105 to 96 HP. These are first Protects, so there is no
+   consecutive-Protect gamble.
+2. **Hawlucha uses Feint into Tyranitar; Excadrill uses Earthquake.** If Tyranitar
+   Protects and Gallade uses Wide Guard, Feint into Tyranitar removes **both**
+   its Protect and its side's Wide Guard. You don't have to Feint the guard user.
+   Feint into Gallade would leave Tyranitar's Protect intact.
+3. **Sand Rush supplies the finish.** Excadrill's effective Speed is 280, ahead
+   of Gallade's 178; without sand, Excadrill's 140 would be slower. Earthquake
+   KOs both, and Hawlucha's Flying type keeps the friendly spread hit harmless.
+
+What about **Shadow Sneak** before Earthquake? Its highest critical roll does
+73 damage to Excadrill's 150 HP. Even after Life Orb recoil, Excadrill survives.
+Earthquake's lowest spread rolls are 174 into Tyranitar and 99 into Gallade,
+so even the worst rolls finish both after that sand chip. If the opponent
+knocks out its own Tyranitar on turn one, Feint the surviving Gallade instead.
+
+With [these exact sets and field](examples/doubles-sand-trick-room.json), that
+policy guarantees the win within two turns in the pinned mechanics. The
+[checkable certificate](benchmarks/project-notes/doubles-sand-trick-room-certificate.json)
+uses all 16 normal and all 16 critical damage rolls, move priority, speed order,
+and guard removal. A separate stress check covered 336,640 finishing reply pairs
+across 64 seeded streams without a failure, including friendly targets.
+[Reference checks](benchmarks/project-notes/doubles-sand-trick-room-reference.json)
+also matched 1,268 playthroughs against pinned Pokémon Showdown.
+
+The guarantee comes from those damage bounds and the move interactions; seeded
+wins by themselves do not prove it. The app still estimates its root matrix with
+fixed heuristic follow-ups. With **96 samples per action pair**, it strongly
+prefers double Protect; its displayed percentages are sampled estimates.
+[Play through the two-turn finish][forced-replay], or change a reply in Turn Explorer.
+
+```sh
+cargo run --locked --release --example verify_doubles_line
+bash scripts/setup-reference.sh
+node scripts/verify_doubles_reference.mjs
+```
 
 ## Try a sand endgame
 
@@ -128,4 +161,6 @@ Sets, usage data, artwork, and dependencies are credited in the
 
 [endgame]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22moves%22%3A%5B%22Crunch%22%2C%22Protect%22%5D%2C%22item%22%3A%22Chople%20Berry%22%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A54%7D%2C%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22moves%22%3A%5B%22Iron%20Head%22%2C%22High%20Horsepower%22%2C%22Protect%22%5D%2C%22item%22%3A%22Focus%20Sash%22%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A75%7D%5D%2C%5B%7B%22species%22%3A%22Gardevoir%22%2C%22ability%22%3A%22Trace%22%2C%22moves%22%3A%5B%22Hyper%20Voice%22%2C%22Protect%22%5D%2C%22item%22%3A%22Gardevoirite%22%2C%22nature%22%3A%22Modest%22%2C%22points%22%3A%5B32%2C0%2C0%2C32%2C2%2C0%5D%2C%22hp%22%3A57%2C%22mega_evolved%22%3Atrue%7D%2C%7B%22species%22%3A%22Incineroar%22%2C%22ability%22%3A%22Intimidate%22%2C%22moves%22%3A%5B%22Flare%20Blitz%22%2C%22Protect%22%5D%2C%22item%22%3A%22Sitrus%20Berry%22%2C%22nature%22%3A%22Careful%22%2C%22points%22%3A%5B32%2C2%2C0%2C0%2C32%2C0%5D%2C%22hp%22%3A46%7D%5D%5D%2C%22seed%22%3A41%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A2%2C%22terrain%22%3Anull%2C%22terrain_turns%22%3A0%2C%22trick_room%22%3A0%7D%7D%2C%22history%22%3A%5B%5D%7D
 
-[forced-win]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22moves%22%3A%5B%22Earthquake%22%2C%22Iron%20Head%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A50%7D%5D%2C%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22moves%22%3A%5B%22Low%20Kick%22%2C%22Crunch%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A100%2C%22pp%22%3A%5B20%2C15%2C10%2C1%5D%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A3%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%5D%7D
+[forced-win]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Earthquake%22%2C%22Iron%20Head%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A150%7D%2C%7B%22species%22%3A%22Hawlucha%22%2C%22ability%22%3A%22Unburden%22%2C%22item%22%3A%22Sitrus%20Berry%22%2C%22moves%22%3A%5B%22Feint%22%2C%22Close%20Combat%22%2C%22Acrobatics%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A90%7D%5D%2C%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Low%20Kick%22%2C%22Crunch%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A140%7D%2C%7B%22species%22%3A%22Gallade%22%2C%22ability%22%3A%22Sharpness%22%2C%22item%22%3A%22Galladite%22%2C%22mega_evolved%22%3Atrue%2C%22moves%22%3A%5B%22Wide%20Guard%22%2C%22Close%20Combat%22%2C%22Psycho%20Cut%22%2C%22Shadow%20Sneak%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A105%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A2%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%5D%7D
+
+[forced-replay]: https://huangjeremy.com/vgc#position=%7B%22position%22%3A%7B%22teams%22%3A%5B%5B%7B%22species%22%3A%22Excadrill%22%2C%22ability%22%3A%22Sand%20Rush%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Earthquake%22%2C%22Iron%20Head%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A150%7D%2C%7B%22species%22%3A%22Hawlucha%22%2C%22ability%22%3A%22Unburden%22%2C%22item%22%3A%22Sitrus%20Berry%22%2C%22moves%22%3A%5B%22Feint%22%2C%22Close%20Combat%22%2C%22Acrobatics%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A90%7D%5D%2C%5B%7B%22species%22%3A%22Tyranitar%22%2C%22ability%22%3A%22Sand%20Stream%22%2C%22item%22%3A%22Life%20Orb%22%2C%22moves%22%3A%5B%22Low%20Kick%22%2C%22Crunch%22%2C%22Rock%20Slide%22%2C%22Protect%22%5D%2C%22nature%22%3A%22Adamant%22%2C%22points%22%3A%5B32%2C32%2C0%2C0%2C2%2C0%5D%2C%22hp%22%3A140%7D%2C%7B%22species%22%3A%22Gallade%22%2C%22ability%22%3A%22Sharpness%22%2C%22item%22%3A%22Galladite%22%2C%22mega_evolved%22%3Atrue%2C%22moves%22%3A%5B%22Wide%20Guard%22%2C%22Close%20Combat%22%2C%22Psycho%20Cut%22%2C%22Shadow%20Sneak%22%5D%2C%22nature%22%3A%22Jolly%22%2C%22points%22%3A%5B2%2C32%2C0%2C0%2C0%2C32%5D%2C%22hp%22%3A105%7D%5D%5D%2C%22field%22%3A%7B%22weather%22%3A%22sandstorm%22%2C%22weather_turns%22%3A2%2C%22trick_room%22%3A1%7D%2C%22seed%22%3A41%7D%2C%22history%22%3A%5B%7B%22choices%22%3A%5B%22move%204%2C%20move%204%22%2C%22move%201%201%2C%20move%203%202%22%5D%2C%22seed%22%3A1%7D%2C%7B%22choices%22%3A%5B%22move%201%2C%20move%201%201%22%2C%22move%204%2C%20move%201%22%5D%2C%22seed%22%3A1%7D%5D%7D
