@@ -1,0 +1,127 @@
+{
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "records": [
+    {
+      "fixture": "research/endgames/fixtures/batch-004/scarf-draco-before-body-press.json",
+      "trace": null,
+      "history_states": 10,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/icy-wind-sand-survival.json",
+      "trace": "research/endgames/raw/batch-004/counter-950-icy-wind.json.gz",
+      "history_states": 15,
+      "sampled_turns": 0,
+      "countertree_turns": 9,
+      "countertree_roots": 1,
+      "loss_leaves": 8,
+      "draws": 124,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/dire-claw-before-electro-shot.json",
+      "trace": "research/endgames/raw/batch-004/counter-1060-greedy.json.gz",
+      "history_states": 9,
+      "sampled_turns": 0,
+      "countertree_turns": 1,
+      "countertree_roots": 1,
+      "loss_leaves": 1,
+      "draws": 11,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/dire-claw-before-electro-shot.json",
+      "trace": "research/endgames/raw/batch-004/counter-1060-proposed.json.gz",
+      "history_states": 9,
+      "sampled_turns": 0,
+      "countertree_turns": 7,
+      "countertree_roots": 1,
+      "loss_leaves": 6,
+      "draws": 37,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/protect-against-committed-shot.json",
+      "trace": "research/endgames/raw/batch-004/counter-14897-greedy.json.gz",
+      "history_states": 11,
+      "sampled_turns": 0,
+      "countertree_turns": 10,
+      "countertree_roots": 1,
+      "loss_leaves": 9,
+      "draws": 60,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/flash-cannon-into-rillaboom.json",
+      "trace": "research/endgames/raw/batch-004/counter-13459-greedy.json.gz",
+      "history_states": 11,
+      "sampled_turns": 0,
+      "countertree_turns": 21,
+      "countertree_roots": 1,
+      "loss_leaves": 19,
+      "draws": 286,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/last-respects-before-sneasler.json",
+      "trace": "research/endgames/raw/batch-004/counter-2449-greedy.json.gz",
+      "history_states": 10,
+      "sampled_turns": 0,
+      "countertree_turns": 2,
+      "countertree_roots": 1,
+      "loss_leaves": 1,
+      "draws": 11,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/soundproof-rain-cover.json",
+      "trace": null,
+      "history_states": 7,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/one-hp-excadrill-in-rain.json",
+      "trace": "research/endgames/raw/batch-004/counter-1618-rockslide.json.gz",
+      "history_states": 11,
+      "sampled_turns": 0,
+      "countertree_turns": 249,
+      "countertree_roots": 1,
+      "loss_leaves": 218,
+      "draws": 1836,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/rain-wave-crash-shield.json",
+      "trace": null,
+      "history_states": 11,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-004/electro-shot-stamina-window.json",
+      "trace": null,
+      "history_states": 13,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    }
+  ]
+}

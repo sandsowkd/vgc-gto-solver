@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Metagross||Metagrossite|ClearBody|SteelRoller,PsychicFangs,StompingTantrum,Protect|Adamant|21,25,,,,20|N|||50|]Charizard||CharizarditeY|Blaze|HeatWave,Hurricane,WeatherBall,Protect|Timid|8,,14,20,,24||||50|]Sneasler||PsychicSeed|Unburden|CloseCombat,DireClaw,RockSlide,Protect|Adamant|2,32,,,,32||||50|]Archaludon||Leftovers|Stamina|ElectroShot,DragonPulse,Snarl,Protect|Bold|30,,1,,21,14||||50|",
+    "Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|FollowMe,HelpingHand,Psychic,TrickRoom|Bold|32,,32,,2,|F|||50|]Sneasler||PsychicSeed|Unburden|CloseCombat,DireClaw,ThroatChop,Protect|Adamant|20,,31,,,15||||50|]Basculegion||ChoiceScarf|Adaptability|LastRespects,WaveCrash,AquaJet,FlipTurn|Adamant|,20,14,,,32|M|||50|]Archaludon||Leftovers|Stamina|ElectroShot,DragonPulse,FlashCannon,Protect|Modest|32,,,5,29,||||50|"
+  ],
+  "projection": null,
+  "seed": 13454409080801761656,
+  "reference_seed": "sodium,bab7a9c643fa99784afc95481ac9d09965084b9959b9e299b26c2cf106317ce1",
+  "replay": [
+    [
+      "move 2 2 mega, move 2 1",
+      "move 3 2, move 1 1"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ],
+    [
+      "move 1 1, move 1",
+      "move 3 2, move 1 1"
+    ],
+    [
+      "",
+      "switch 3, pass"
+    ],
+    [
+      "move 2 1, move 2 1",
+      "move 1 2, move 1"
+    ],
+    [
+      "switch 4, switch 3",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

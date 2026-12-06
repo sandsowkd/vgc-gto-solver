@@ -18,7 +18,8 @@ DIRECTED_SOURCES = (("steel", "steel-67230729"), ("perish", "perish-2584406"))
 
 
 def candidates(origin, archive):
-    with gzip.open(archive, "rt") as source:
+    opener = gzip.open if archive.suffix == ".gz" else open
+    with opener(archive, "rt") as source:
         for game in map(json.loads, source):
             for root in game.get("roots", []):
                 screen = root["screen"]

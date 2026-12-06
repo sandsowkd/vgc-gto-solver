@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Metagross||Metagrossite|ClearBody|SteelRoller,PsychicFangs,BodyPress,Protect|Jolly|12,18,3,,1,32|N|||50|]Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|Psychic,HelpingHand,FollowMe,TrickRoom|Bold|32,,32,,2,|F|||50|]Dragonite||Dragoninite|InnerFocus|Hurricane,HeatWave,DragonPulse,Protect|Modest|2,,,32,,32||||50|]Archaludon||ChoiceScarf|Sturdy|DracoMeteor,FlashCannon,ElectroShot,AuraSphere|Timid|2,,,32,,32||||50|",
+    "Floette|FloetteEternal|Floettite|FlowerVeil|Moonblast,DazzlingGleam,CalmMind,Protect|Modest|32,,13,3,,18|F|||50|]Salamence||Salamencite|Intimidate|DoubleEdge,HyperVoice,Tailwind,Protect|Naive|4,,,30,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,ThroatChop,PartingShot,FakeOut|Careful|32,,14,,20,||||50|]Rillaboom||MiracleSeed|GrassySurge|WoodHammer,GrassyGlide,Uturn,FakeOut|Adamant|32,32,,,2,||||50|"
+  ],
+  "projection": null,
+  "seed": 13908129079405716256,
+  "reference_seed": "sodium,c10399b5944223201b46313756586a7ff92d781b98aa775065bcea2075ff5342",
+  "replay": [
+    [
+      "move 1 2 mega, switch 3",
+      "move 1 2, move 1 2 mega"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ],
+    [
+      "move 1 1, move 1 2",
+      "move 1 2, move 1 2"
+    ],
+    [
+      "",
+      "switch 4, switch 3"
+    ],
+    [
+      "move 3 2, move 1 1",
+      "move 2 2, move 1 1"
+    ],
+    [
+      "pass, switch 4",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

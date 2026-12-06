@@ -41,6 +41,9 @@ struct Args {
     /// Restrict the attempted countertree to this proposed opposing reply at the root.
     #[arg(long, requires = "refute_opening")]
     counter_reply: Option<String>,
+    /// Replay a particular root RNG seed while searching continuation seeds normally.
+    #[arg(long, requires = "refute_opening")]
+    counter_root_seed: Option<u64>,
     /// Produce the trace of a sampled line instead of searching for proofs.
     #[arg(long, requires = "sample_seed")]
     sample_reply: Option<String>,
@@ -414,6 +417,7 @@ impl Loss<'_> {
         own: &JointAction,
         replies: &[JointAction],
         depth: u8,
+        fixed_seed: Option<u64>,
     ) -> Result<Option<Branch>> {
         // Check for direct losses first. Deeper witnesses then cover all
         // subsequent P1 actions against P2's state-dependent uniform mix.
@@ -422,7 +426,9 @@ impl Loss<'_> {
                 break;
             }
             for reply in replies {
-                for seed in 0..self.limits.counter_seeds {
+                let samples = fixed_seed.map_or(self.limits.counter_seeds, |_| 1);
+                for sample in 0..samples {
+                    let seed = fixed_seed.unwrap_or(sample);
                     if self.transitions >= self.limits.counter_transitions {
                         return Ok(None);
                     }
@@ -469,7 +475,7 @@ impl Loss<'_> {
         }
         let mut tree = Vec::new();
         for own in rows {
-            let Some(proof) = self.row(b, &own, &replies, depth)? else {
+            let Some(proof) = self.row(b, &own, &replies, depth, None)? else {
                 return Ok(None);
             };
             tree.push(proof);
@@ -599,7 +605,9 @@ fn main() -> Result<()> {
             }
             continue;
         }
-        if let Some(witness) = counter.row(&b, row, counter_replies, args.depth)? {
+        if let Some(witness) =
+            counter.row(&b, row, counter_replies, args.depth, args.counter_root_seed)?
+        {
             witnesses.push(witness);
         } else {
             unresolved.push(b.choice_string(row));
@@ -617,7 +625,7 @@ fn main() -> Result<()> {
         "seeded_two_turn_prefilter": args.seeded_prefilter,
         "finite_protect_tail": args.finite_protect_tail,
         "counter_transition_cap": args.counter_transitions, "counter_seeds":args.counter_seeds,
-        "counter_reply_filter": args.counter_reply,
+        "counter_reply_filter": args.counter_reply, "counter_root_seed": args.counter_root_seed,
         "winning_line_verified": win, "unique_opening_verified": win && !args.refute_opening && unresolved.is_empty(),
         "winning_replies": replies, "exact_work": exact.work, "root": state(&b),
         "counter_transitions": counter.transitions, "loss_witnesses": witnesses, "unresolved": unresolved,

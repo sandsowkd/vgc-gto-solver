@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Rillaboom||EjectButton|GrassySurge|GrassyGlide,Uturn,FakeOut,Protect|Sassy|32,,4,,30,||||50|]Politoed||SitrusBerry|Drizzle|WeatherBall,PerishSong,Encore,Protect|Calm|32,,24,,7,3||||50|]Archaludon||Leftovers|Stamina|DragonPulse,FlashCannon,ElectroShot,Protect|Bold|32,,1,1,32,||||50|]Incineroar||PasshoBerry|Intimidate|FlareBlitz,PartingShot,FakeOut,Protect|Sassy|31,,15,,20,||||50|",
+    "Glimmora||Glimmoranite|ToxicDebris|SpikyShield,SludgeBomb,PowerGem,EarthPower|Timid|2,,,32,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,DarkestLariat,FakeOut,PartingShot|Impish|30,,21,,15,||||50|]Volcarona||GrassySeed|FlameBody|Protect,HeatWave,GigaDrain,QuiverDance|Modest|12,,19,5,,30||||50|]Basculegion||ChoiceScarf|Adaptability|WaveCrash,LastRespects,FlipTurn,AquaJet|Jolly|,24,14,,,28|M|||50|"
+  ],
+  "projection": null,
+  "seed": 10688962567644376255,
+  "reference_seed": "sodium,9456d2d29de3ecbf30de88289b6717277a28e4755035613368c12b994180385c",
+  "replay": [
+    [
+      "move 2 2, move 1 1",
+      "move 2 1 mega, move 2 1"
+    ],
+    [
+      "switch 4, pass",
+      "switch 3, pass"
+    ],
+    [
+      "move 1 1, move 1 1",
+      "move 3 2, move 2 2"
+    ],
+    [
+      "",
+      "switch 4, pass"
+    ],
+    [
+      "move 1 1, move 1 2",
+      "move 1 1, move 1 1"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

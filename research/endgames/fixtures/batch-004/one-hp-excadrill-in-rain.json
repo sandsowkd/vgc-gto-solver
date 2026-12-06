@@ -1,0 +1,35 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Salamence||Salamencite|Intimidate|HyperVoice,Tailwind,Protect,DracoMeteor|Timid|2,,,32,,32||||50|]Milotic||Leftovers|Competitive|Scald,IceBeam,IcyWind,Protect|Modest|31,,21,11,1,1||||50|]Tyranitar||Tyranitarite|SandStream|KnockOff,LowKick,Protect,RockSlide|Adamant|32,16,1,,6,11||||50|]Excadrill||FocusSash|SandRush|HighHorsepower,Protect,RockSlide,IronHead|Adamant|2,32,,,,32||||50|",
+    "Gholdengo||PsychicSeed|GoodasGold|Protect,MakeItRain,ShadowBall,NastyPlot|Modest|32,,,28,6,|N|||50|]Sneasler||WhiteHerb|Unburden|FakeOut,CloseCombat,DireClaw,RockSlide|Adamant|6,32,,,,28||||50|]Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|Psychic,FollowMe,HelpingHand,TrickRoom|Relaxed|32,,32,,2,|F|||50|]Pelipper||SitrusBerry|Drizzle|Hurricane,WeatherBall,WideGuard,HelpingHand|Quiet|29,,14,23,,||||50|"
+  ],
+  "projection": null,
+  "seed": 2068923196408979736,
+  "reference_seed": "sodium,1cb64aaf7d85e118c8e005119675cb2a01a68f19810af8db782fed98e92bd9f7",
+  "replay": [
+    [
+      "move 4 2 mega, move 1 2",
+      "move 2, move 4"
+    ],
+    [
+      "switch 3, pass",
+      "pass, switch 4"
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 3 2, move 2 1"
+    ],
+    [
+      "switch 4, pass",
+      "switch 3, pass"
+    ],
+    [
+      "move 3, move 1 1",
+      "move 1 2, move 2 1"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

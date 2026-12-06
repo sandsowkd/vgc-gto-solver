@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Garchomp||GarchompiteZ|RoughSkin|DracoMeteor,EarthPower,PowerGem,Protect|Modest|,,2,32,,32||||50|]Pelipper||FocusSash|Drizzle|Hurricane,WeatherBall,Protect,Tailwind|Timid|,,2,32,,32||||50|]Basculegion||LifeOrb|SwiftSwim|LastRespects,AquaJet,WaveCrash,Protect|Adamant|13,28,,,,25|M|||50|]Archaludon||Leftovers|Stamina|ElectroShot,DracoMeteor,FlashCannon,Protect|Modest|27,,,15,11,13||||50|",
+    "Rillaboom||MiracleSeed|GrassySurge|WoodHammer,GrassyGlide,Uturn,FakeOut|Adamant|32,5,10,,16,3||||50|]Charizard||CharizarditeY|Blaze|HeatWave,WeatherBall,SolarBeam,Protect|Timid|12,,14,8,,32||||50|]Sneasler||GrassySeed|Unburden|CloseCombat,DireClaw,FakeOut,Protect|Adamant|2,17,32,,,15||||50|]Sylveon||FairyFeather|Pixilate|HyperVoice,QuickAttack,Yawn,Detect|Modest|30,,20,10,,6||||50|"
+  ],
+  "projection": null,
+  "seed": 12071030258847727891,
+  "reference_seed": "sodium,a784ea10bb9c4113f683726598dd13e4fa8850a7d619726383a2bc484fbed4f1",
+  "replay": [
+    [
+      "move 3 2 mega, move 1 1",
+      "move 1 2, move 2 1 mega"
+    ],
+    [
+      "",
+      "pass, switch 3"
+    ],
+    [
+      "move 2 2, move 2 1",
+      "move 2 2, move 1 1"
+    ],
+    [
+      "pass, switch 4",
+      "pass, switch 4"
+    ],
+    [
+      "move 1 1, move 3 2",
+      "move 1 2, move 1"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

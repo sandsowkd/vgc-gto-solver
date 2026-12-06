@@ -1,0 +1,31 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Swampert||Swampertite|Torrent|WaveCrash,HighHorsepower,IcePunch,Protect|Adamant|32,10,1,,1,22||||50|]Rillaboom||MiracleSeed|GrassySurge|GrassyGlide,Uturn,FakeOut,Protect|Sassy|32,,2,,32,||||50|]Kommo-o||Leftovers|Soundproof|ClangingScales,AuraSphere,ClangorousSoul,Protect|Modest|10,,,24,,32||||50|]Politoed||SitrusBerry|Drizzle|WeatherBall,Encore,PerishSong,Protect|Calm|31,,23,,12,||||50|",
+    "Basculegion||FocusSash|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|,32,2,,,32|M|||50|]Glimmora||ExpertBelt|ToxicDebris|SludgeBomb,PowerGem,EarthPower,SpikyShield|Modest|1,,1,32,,32||||50|]Kingambit||OccaBerry|Defiant|KowtowCleave,IronHead,LowKick,SuckerPunch|Adamant|30,32,,,,4||||50|]Armarouge||ChoiceScarf|FlashFire|ExpandingForce,HeatWave,DragonPulse,Trick|Timid|2,,,32,,32||||50|"
+  ],
+  "projection": null,
+  "seed": 15904229379374421127,
+  "reference_seed": "sodium,dcb72c5b37f19487834dbc1fd72850b9f7ed8ea84e6b9b58fe9b2ad652c58a53",
+  "replay": [
+    [
+      "move 1 2 mega, move 1 1",
+      "move 1 1, move 1 2"
+    ],
+    [
+      "",
+      "switch 4, switch 3"
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 1 2, move 4 1"
+    ],
+    [
+      "switch 4, switch 3",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

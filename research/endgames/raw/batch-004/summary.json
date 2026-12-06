@@ -1,0 +1,74 @@
+{
+  "quickguard-1042302": {
+    "games": 4096,
+    "errors": 0,
+    "legal_boundaries": 188,
+    "opening_rows": 458,
+    "rollouts": 5496,
+    "sampled_boards": 13,
+    "sampled_rows": 39
+  },
+  "icywind-3104456": {
+    "games": 8192,
+    "errors": 0,
+    "legal_boundaries": 588,
+    "opening_rows": 4053,
+    "rollouts": 43180,
+    "sampled_boards": 100,
+    "sampled_rows": 383
+  },
+  "snarl-7194602": {
+    "games": 8192,
+    "errors": 0,
+    "legal_boundaries": 597,
+    "opening_rows": 2661,
+    "rollouts": 34090,
+    "sampled_boards": 78,
+    "sampled_rows": 255
+  },
+  "archived_all_openings": {
+    "tested_boards": 159,
+    "legal_root_openings": 11937,
+    "root_pair_seed_tests": 571969,
+    "boards_with_passing_opener": 158,
+    "passing_roots": 2203,
+    "boards_with_original_passing_protect": 151,
+    "sole_original_passing_protect_boards": 5,
+    "delayed_sole_original_passing_protect_boards": 0,
+    "boards_with_sampled_turn_one_win": 27,
+    "boards_with_original_protect_and_another_row": 146,
+    "boards_with_original_protect_and_additional_row_outside_original_protect_list": 144
+  },
+  "fresh_all_openings": {
+    "tested_boards": 191,
+    "legal_root_openings": 11899,
+    "root_pair_seed_tests": 334121,
+    "boards_with_passing_opener": 92,
+    "passing_roots": 984,
+    "boards_with_original_passing_protect": 49,
+    "sole_original_passing_protect_boards": 2,
+    "delayed_sole_original_passing_protect_boards": 0,
+    "boards_with_sampled_turn_one_win": 9,
+    "boards_with_original_protect_and_another_row": 47,
+    "boards_with_original_protect_and_additional_row_outside_original_protect_list": 43
+  },
+  "bounded_exact_openings_tested": 8,
+  "bounded_exact_distinct_openings": 7,
+  "bounded_exact_wall_limits": 1,
+  "bounded_exact_reply_counts": {
+    "verified": 24,
+    "unresolved_chance_cap": 7,
+    "unresolved_or_stops_win_within_horizon": 24,
+    "unresolved_pair_cap": 266
+  },
+  "verified_winning_openings": 0,
+  "countertrees_reference_matched": 7,
+  "countertree_turns_reference_matched": 299,
+  "countertree_terminal_loss_leaves": 262,
+  "countertree_draws_reference_matched": 2365,
+  "new_ranked_histories_reference_matched": 10,
+  "new_ranked_history_states_reference_matched": 108,
+  "countertrees_unresolved": 15,
+  "refuted_proposed_openings": 2,
+  "refuted_tempting_openings": 5
+}

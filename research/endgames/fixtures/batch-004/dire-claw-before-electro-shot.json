@@ -1,0 +1,31 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Armarouge||FocusSash|WeakArmor|HeatWave,ExpandingForce,AuraSphere,Protect|Modest|2,,,32,,32||||50|]Kingambit||ChopleBerry|Defiant|KowtowCleave,IronHead,LowKick,SuckerPunch|Adamant|2,32,,,,32||||50|]Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|Psychic,FollowMe,HelpingHand,Protect|Relaxed|32,,32,2,,|F|||50|]Sneasler||PsychicSeed|Unburden|CloseCombat,DireClaw,RockSlide,Protect|Adamant|2,32,,,,32||||50|",
+    "Sneasler||WhiteHerb|Unburden|FakeOut,CloseCombat,DireClaw,RockSlide|Adamant|6,32,,,,28||||50|]Swampert||Swampertite|Torrent|Protect,WaveCrash,Earthquake,IcePunch|Adamant|2,32,,,,32||||50|]Archaludon||Leftovers|Stamina|Protect,ElectroShot,FlashCannon,DracoMeteor|Calm|32,,1,,32,1||||50|]Pelipper||SitrusBerry|Drizzle|Hurricane,WeatherBall,WideGuard,HelpingHand|Quiet|29,,14,23,,||||50|"
+  ],
+  "projection": null,
+  "seed": 15224482026251554526,
+  "reference_seed": "sodium,d34839bd780b0ededeab57621a0be979d277cf15dd46d73c06dce95f533ea6bf",
+  "replay": [
+    [
+      "move 2 1, move 1 2",
+      "move 2 2, move 2 1 mega"
+    ],
+    [
+      "pass, switch 3",
+      "switch 4, pass"
+    ],
+    [
+      "move 2 1, move 1 2",
+      "move 1 2, move 4 1"
+    ],
+    [
+      "switch 4, pass",
+      "pass, switch 3"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

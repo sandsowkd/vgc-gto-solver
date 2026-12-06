@@ -1,5 +1,5 @@
 {
-  "batch": "003",
+  "batch": "004",
   "ranked_shortlist": [
     {
       "rank": 1,
@@ -2196,7 +2196,7 @@
         "independent_reference_verified": false,
         "editorially_accepted": false
       },
-      "disposition": "further screening"
+      "disposition": "deprioritized after 16-seed screen in batch 004"
     },
     {
       "rank": 26,
@@ -2481,6 +2481,776 @@
         "editorially_accepted": false
       },
       "disposition": "further screening"
+    },
+    {
+      "rank": 30,
+      "batch": "004",
+      "batch_rank": 1,
+      "id": "scarf-draco-before-body-press",
+      "experiment_key": "steel-5019-6",
+      "family": "Locked Draco Meteor and a delayed knockout under Flare Blitz pressure",
+      "fixture": "fixtures/batch-004/scarf-draco-before-body-press.json",
+      "forms": [
+        [
+          "Metagross-Mega",
+          "Archaludon"
+        ],
+        [
+          "Rillaboom",
+          "Incineroar"
+        ]
+      ],
+      "hp": [
+        [
+          55,
+          167
+        ],
+        [
+          185,
+          102
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC307",
+          "author": "vwoul",
+          "paste": "https://pokepast.es/82234c4e23692a6e",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC139",
+          "author": "starfish0206",
+          "paste": "https://pokepast.es/5d8e24080b6d3200",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        120,
+        81
+      ],
+      "prior_faints": [
+        [
+          "Dragonite",
+          "Indeedee-F"
+        ],
+        [
+          "Salamence-Mega",
+          "Floette-Eternal"
+        ]
+      ],
+      "sampled_openings": [
+        "move 4, move 1 1",
+        "move 4, move 2 1"
+      ],
+      "all_openings_screen_passes": [
+        "move 3 2, move 2 1",
+        "move 4, move 1 1"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "deprioritized after 16-seed screen"
+    },
+    {
+      "rank": 31,
+      "batch": "004",
+      "batch_rank": 2,
+      "id": "icy-wind-sand-survival",
+      "experiment_key": "icywind-3104456-950-8",
+      "family": "Two-target speed control, sand damage and a one-target accuracy failure",
+      "fixture": "fixtures/batch-004/icy-wind-sand-survival.json",
+      "forms": [
+        [
+          "Milotic",
+          "Salamence-Mega"
+        ],
+        [
+          "Sneasler",
+          "Incineroar"
+        ]
+      ],
+      "hp": [
+        [
+          150,
+          12
+        ],
+        [
+          96,
+          28
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC266",
+          "author": "Vasco Anime",
+          "paste": "https://pokepast.es/7336af4b2bdc9509",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC517",
+          "author": "24kun315",
+          "paste": "https://pokepast.es/3a92ad67f728bdad",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        64,
+        81
+      ],
+      "prior_faints": [
+        [
+          "Excadrill",
+          "Tyranitar"
+        ],
+        [
+          "Gholdengo",
+          "Rillaboom"
+        ]
+      ],
+      "sampled_openings": [
+        "move 1 1, move 3",
+        "move 2 1, move 3",
+        "move 3, move 3"
+      ],
+      "all_openings_screen_passes": [
+        "move 1 2, move 1",
+        "move 1 1, move 2 1",
+        "move 1 1, move 2 2",
+        "move 1 1, move 3",
+        "move 1 1, move 4 1",
+        "move 1 1, move 4 2",
+        "move 1 1, move 1",
+        "move 1 2, move 2 1",
+        "move 1 2, move 4 1",
+        "move 1 2, move 4 2",
+        "move 3, move 3"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "proposed Icy Wind opening refuted",
+      "batch_004_refutations": [
+        "raw/batch-004/counter-950-icy-wind.json.gz"
+      ]
+    },
+    {
+      "rank": 32,
+      "batch": "004",
+      "batch_rank": 3,
+      "id": "dire-claw-before-electro-shot",
+      "experiment_key": "general-29028173-1060-4",
+      "family": "Unburden and Psychic Seed versus rain Electro Shot and Hurricane",
+      "fixture": "fixtures/batch-004/dire-claw-before-electro-shot.json",
+      "forms": [
+        [
+          "Sneasler",
+          "Indeedee-F"
+        ],
+        [
+          "Pelipper",
+          "Archaludon"
+        ]
+      ],
+      "hp": [
+        [
+          157,
+          95
+        ],
+        [
+          60,
+          197
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC430",
+          "author": "zerosiki0909",
+          "paste": "https://pokepast.es/1916aa3a980dc964",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC313",
+          "author": "0ohiruneo0",
+          "paste": "https://pokepast.es/553b3b47d153ffac",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        48,
+        80
+      ],
+      "prior_faints": [
+        [
+          "Kingambit",
+          "Armarouge"
+        ],
+        [
+          "Swampert-Mega",
+          "Sneasler"
+        ]
+      ],
+      "sampled_openings": [
+        "move 2 1, move 4"
+      ],
+      "all_openings_screen_passes": [
+        "move 2 1, move 4"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "proposed Dire Claw opening and greedy alternative both refuted",
+      "batch_004_refutations": [
+        "raw/batch-004/counter-1060-greedy.json.gz",
+        "raw/batch-004/counter-1060-proposed.json.gz"
+      ]
+    },
+    {
+      "rank": 33,
+      "batch": "004",
+      "batch_rank": 4,
+      "id": "protect-against-committed-shot",
+      "experiment_key": "extension-9176451-14897-5",
+      "family": "Committed Electro Shot, sun and Scarf retargeting",
+      "fixture": "fixtures/batch-004/protect-against-committed-shot.json",
+      "forms": [
+        [
+          "Charizard-Mega-Y",
+          "Rillaboom"
+        ],
+        [
+          "Basculegion",
+          "Archaludon"
+        ]
+      ],
+      "hp": [
+        [
+          165,
+          207
+        ],
+        [
+          195,
+          34
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC500",
+          "author": "Kota Higashino",
+          "paste": "https://pokepast.es/5578c4ae0fef4c0b",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC213",
+          "author": "nihileyugo",
+          "paste": "https://pokepast.es/1fd289022207f157",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        96,
+        12
+      ],
+      "prior_faints": [
+        [
+          "Archaludon",
+          "Pelipper"
+        ],
+        [
+          "Sneasler",
+          "Swampert-Mega"
+        ]
+      ],
+      "sampled_openings": [
+        "move 4, move 1 1",
+        "move 4, move 2 1",
+        "move 4, move 3 1",
+        "move 4, move 3 2"
+      ],
+      "all_openings_screen_passes": [
+        "move 4, move 1 1",
+        "move 4, move 3 2"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "greedy opening refuted; Wood Hammer hypothesis unresolved",
+      "batch_004_refutations": [
+        "raw/batch-004/counter-14897-greedy.json.gz"
+      ]
+    },
+    {
+      "rank": 34,
+      "batch": "004",
+      "batch_rank": 5,
+      "id": "flash-cannon-into-rillaboom",
+      "experiment_key": "extension-9176451-13459-6",
+      "family": "Grassy Glide before Last Respects and Sylveon Detect",
+      "fixture": "fixtures/batch-004/flash-cannon-into-rillaboom.json",
+      "forms": [
+        [
+          "Basculegion",
+          "Archaludon"
+        ],
+        [
+          "Rillaboom",
+          "Sylveon"
+        ]
+      ],
+      "hp": [
+        [
+          208,
+          84
+        ],
+        [
+          35,
+          98
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC739",
+          "author": "fireb7799",
+          "paste": "https://pokepast.es/c6b6fd3ce9a82cea",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC19",
+          "author": "indigo_telecas",
+          "paste": "https://pokepast.es/d7be7226c71f3624",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        100,
+        72
+      ],
+      "prior_faints": [
+        [
+          "Garchomp-Mega-Z",
+          "Pelipper"
+        ],
+        [
+          "Charizard-Mega-Y",
+          "Sneasler"
+        ]
+      ],
+      "sampled_openings": [
+        "move 4, move 3 1",
+        "move 4, move 3 2"
+      ],
+      "all_openings_screen_passes": [
+        "move 4, move 3 1"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "greedy opening refuted; exact winning attempt unresolved",
+      "batch_004_refutations": [
+        "raw/batch-004/counter-13459-greedy.json.gz"
+      ]
+    },
+    {
+      "rank": 35,
+      "batch": "004",
+      "batch_rank": 6,
+      "id": "last-respects-before-sneasler",
+      "experiment_key": "snarl-7194602-2449-6",
+      "family": "Scarf Last Respects and Snarl versus the single-target knockout",
+      "fixture": "fixtures/batch-004/last-respects-before-sneasler.json",
+      "forms": [
+        [
+          "Archaludon",
+          "Sneasler"
+        ],
+        [
+          "Basculegion",
+          "Archaludon"
+        ]
+      ],
+      "hp": [
+        [
+          195,
+          157
+        ],
+        [
+          42,
+          116
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC518",
+          "author": "ytg_tk",
+          "paste": "https://pokepast.es/35491993f33b6a9b",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC144",
+          "author": "m6hn67",
+          "paste": "https://pokepast.es/bb66ff17a1c4a911",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        64,
+        30
+      ],
+      "prior_faints": [
+        [
+          "Charizard",
+          "Metagross-Mega"
+        ],
+        [
+          "Indeedee-F",
+          "Sneasler"
+        ]
+      ],
+      "sampled_openings": [
+        "move 2 1, move 4",
+        "move 3, move 4"
+      ],
+      "all_openings_screen_passes": [
+        "move 2 1, move 4"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "greedy opening refuted; exact winning attempt unresolved",
+      "batch_004_refutations": [
+        "raw/batch-004/counter-2449-greedy.json.gz"
+      ]
+    },
+    {
+      "rank": 36,
+      "batch": "004",
+      "batch_rank": 7,
+      "id": "soundproof-rain-cover",
+      "experiment_key": "perish-4626-4",
+      "family": "Weather Ball against Choice-locked Expanding Force with Soundproof in reserve",
+      "fixture": "fixtures/batch-004/soundproof-rain-cover.json",
+      "forms": [
+        [
+          "Politoed",
+          "Kommo-o"
+        ],
+        [
+          "Armarouge",
+          "Kingambit"
+        ]
+      ],
+      "hp": [
+        [
+          196,
+          160
+        ],
+        [
+          162,
+          205
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC268",
+          "author": "Shohei Kimura",
+          "paste": "https://pokepast.es/73a1ddc47375195f",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC198",
+          "author": "katsumaji",
+          "paste": "https://pokepast.es/843abb0faf6aa3e4",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        48,
+        36
+      ],
+      "prior_faints": [
+        [
+          "Rillaboom",
+          "Swampert-Mega"
+        ],
+        [
+          "Glimmora",
+          "Basculegion"
+        ]
+      ],
+      "sampled_openings": [
+        "move 1 1, move 4"
+      ],
+      "all_openings_screen_passes": [
+        "move 1 1, move 4"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "exact winning attempts unresolved"
+    },
+    {
+      "rank": 37,
+      "batch": "004",
+      "batch_rank": 8,
+      "id": "one-hp-excadrill-in-rain",
+      "experiment_key": "icywind-3104456-1618-5",
+      "family": "Keep one HP Excadrill through rain, Wide Guard and Follow Me",
+      "fixture": "fixtures/batch-004/one-hp-excadrill-in-rain.json",
+      "forms": [
+        [
+          "Excadrill",
+          "Milotic"
+        ],
+        [
+          "Indeedee-F",
+          "Pelipper"
+        ]
+      ],
+      "hp": [
+        [
+          1,
+          132
+        ],
+        [
+          51,
+          82
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC84",
+          "author": "Adryan Sutantoso",
+          "paste": "https://pokepast.es/6ac0ed09d8dcbbfd",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC313",
+          "author": "0ohiruneo0",
+          "paste": "https://pokepast.es/553b3b47d153ffac",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        64,
+        48
+      ],
+      "prior_faints": [
+        [
+          "Salamence-Mega",
+          "Tyranitar"
+        ],
+        [
+          "Gholdengo",
+          "Sneasler"
+        ]
+      ],
+      "sampled_openings": [
+        "move 2, move 1 1"
+      ],
+      "all_openings_screen_passes": [
+        "move 2, move 1 1"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "greedy opening refuted; exact winning attempt wall-limited",
+      "batch_004_refutations": [
+        "raw/batch-004/counter-1618-rockslide.json.gz"
+      ]
+    },
+    {
+      "rank": 38,
+      "batch": "004",
+      "batch_rank": 9,
+      "id": "rain-wave-crash-shield",
+      "experiment_key": "encore-9821485-3089-6",
+      "family": "Wave Crash lock and Parting Shot against the closing rain window",
+      "fixture": "fixtures/batch-004/rain-wave-crash-shield.json",
+      "forms": [
+        [
+          "Archaludon",
+          "Politoed"
+        ],
+        [
+          "Basculegion",
+          "Incineroar"
+        ]
+      ],
+      "hp": [
+        [
+          197,
+          91
+        ],
+        [
+          143,
+          98
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC250",
+          "author": "Marco Silva",
+          "paste": "https://pokepast.es/8782bc837073b808",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC423",
+          "author": "Alex Soto",
+          "paste": "https://pokepast.es/098c5931bc868979",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        80,
+        27
+      ],
+      "prior_faints": [
+        [
+          "Incineroar",
+          "Rillaboom"
+        ],
+        [
+          "Glimmora-Mega",
+          "Volcarona"
+        ]
+      ],
+      "sampled_openings": [
+        "move 3 1, move 4",
+        "move 3 2, move 4"
+      ],
+      "all_openings_screen_passes": [
+        "move 3 1, move 4"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "exact winning attempt unresolved"
+    },
+    {
+      "rank": 39,
+      "batch": "004",
+      "batch_rank": 10,
+      "id": "electro-shot-stamina-window",
+      "experiment_key": "general-29028173-10432-8",
+      "family": "Committed shot and priority pressure against boosted Stamina",
+      "fixture": "fixtures/batch-004/electro-shot-stamina-window.json",
+      "forms": [
+        [
+          "Pelipper",
+          "Archaludon"
+        ],
+        [
+          "Rillaboom",
+          "Kingambit"
+        ]
+      ],
+      "hp": [
+        [
+          137,
+          102
+        ],
+        [
+          207,
+          106
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC131",
+          "author": "KingYabber",
+          "paste": "https://pokepast.es/b230239de70d9692",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC381",
+          "author": "misterteshima",
+          "paste": "https://pokepast.es/a8154c05ecfa0e20",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        8,
+        108
+      ],
+      "prior_faints": [
+        [
+          "Salamence-Mega",
+          "Scizor"
+        ],
+        [
+          "Arcanine-Hisui",
+          "Gholdengo"
+        ]
+      ],
+      "sampled_openings": [
+        "move 4, move 1"
+      ],
+      "all_openings_screen_passes": [
+        "move 4, move 1"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "exact winning attempt unresolved"
     }
   ]
 }

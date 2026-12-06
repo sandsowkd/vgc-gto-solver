@@ -17,6 +17,9 @@ struct Args {
     input: PathBuf,
     #[arg(long, default_value_t = 2, value_parser = clap::value_parser!(u32).range(1..=32))]
     seeds: u32,
+    /// Compare every legal opening, including deliberate ally targets and setup.
+    #[arg(long)]
+    all_openings: bool,
 }
 
 #[derive(Deserialize)]
@@ -33,6 +36,7 @@ struct Row {
     replies_checked: usize,
     both_foes_alive: usize,
     solo_protect_seen: usize,
+    immediate_wins: usize,
     blocker: Option<(String, u32)>,
 }
 
@@ -102,7 +106,7 @@ fn allows_finish(b: &Battle, seeds: u32) -> Result<Option<bool>> {
     Ok(None)
 }
 
-fn run(input: &Candidate, seeds: u32) -> Result<serde_json::Value> {
+fn run(input: &Candidate, args: &Args) -> Result<serde_json::Value> {
     let b = input.position.build()?;
     assert!(
         b.sides.iter().all(|s| s.pokemon_left == 2
@@ -120,24 +124,25 @@ fn run(input: &Candidate, seeds: u32) -> Result<serde_json::Value> {
     let greedy = PolicyKind::Greedy.choose(&b, 0, &mut Rng::new(0))?;
     let greedy_choice = b.choice_string(&greedy);
     let mut output = Vec::new();
-    for row in own
-        .iter()
-        .filter(|a| **a == greedy || input.choices.contains(&b.choice_string(a)))
-    {
+    for row in own.iter().filter(|a| {
+        args.all_openings || **a == greedy || input.choices.contains(&b.choice_string(a))
+    }) {
         let mut result = Row {
             choice: b.choice_string(row),
             passed: true,
             replies_checked: 0,
             both_foes_alive: 0,
             solo_protect_seen: 0,
+            immediate_wins: 0,
             blocker: None,
         };
         'replies: for reply in &replies {
-            for seed in 0..seeds {
+            for seed in 0..args.seeds {
                 let first = play(&b, row, reply, seed);
                 result.replies_checked += 1;
                 result.both_foes_alive += usize::from(first.sides[1].pokemon_left == 2);
-                if let Some(stall) = allows_finish(&first, seeds)? {
+                result.immediate_wins += usize::from(first.ended && first.winner == Some(0));
+                if let Some(stall) = allows_finish(&first, args.seeds)? {
                     result.solo_protect_seen += usize::from(stall);
                 } else {
                     result.passed = false;
@@ -150,20 +155,21 @@ fn run(input: &Candidate, seeds: u32) -> Result<serde_json::Value> {
     }
     Ok(serde_json::json!({
         "id":input.id, "greedy":greedy_choice, "rows":output,
-        "player_one_actions":own.len(), "player_two_actions":replies.len(), "seeds_per_transition":seeds,
+        "player_one_actions":own.len(), "player_two_actions":replies.len(), "seeds_per_transition":args.seeds,
+        "all_openings":args.all_openings,
     }))
 }
 
 fn main() -> Result<()> {
     let args = Args::parse();
-    let contents = fs::read_to_string(args.input).map_err(|e| e.to_string())?;
+    let contents = fs::read_to_string(&args.input).map_err(|e| e.to_string())?;
     let candidates: Vec<Candidate> = contents
         .lines()
         .map(serde_json::from_str)
         .collect::<std::result::Result<_, _>>()
         .map_err(|e| e.to_string())?;
     for chunk in candidates.chunks(16) {
-        let rows: Vec<_> = chunk.par_iter().map(|c| run(c, args.seeds)).collect();
+        let rows: Vec<_> = chunk.par_iter().map(|c| run(c, &args)).collect();
         for row in rows {
             println!("{}", row?);
         }
