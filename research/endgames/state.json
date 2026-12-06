@@ -1,0 +1,22 @@
+{
+  "objective": "At least 20 distinct, nonobvious meta 2v2 endgames; prefer unique attack-plus-Protect sure wins",
+  "format": "gen9championsvgc2026regmc",
+  "base_revision": "0afa5f098fb145e3245e61e97eb16be8f73a69d9",
+  "status": "researching",
+  "minimum_cases": 20,
+  "published_site_unchanged": true,
+  "counts": {
+    "hypotheses": 0,
+    "sampled_candidates": 0,
+    "winning_line_verified": 0,
+    "unique_opening_verified": 0,
+    "reference_verified": 0,
+    "editorially_accepted": 0
+  },
+  "next_steps": [
+    "Collect realistic meta team sets and naturally reached 2v2 positions",
+    "Screen broadly with existing solver and compare against greedy immediate-damage play",
+    "Reject obvious or duplicate tactical patterns",
+    "Certify strongest cases including all alternative openings and legal continuations"
+  ]
+}

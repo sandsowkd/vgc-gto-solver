@@ -4,6 +4,11 @@
 and GitHub repository to `vgc-gto-solver`. Repository/local directory/origin/package/branding
 renamed. The enclosing repository is unrelated and untouched. **No intermediate commits.**
 
+## 2026-12-06 — portable endgame research setup
+
+- Added portable research instructions and an initially empty status record on `codex/meta-endgame-research` for a Codex Cloud continuation. No new cases or guarantees are claimed.
+- The next batch should mine realistic meta 2v2 positions, reject obvious/duplicate patterns and certify the strongest candidates. Production UI, featured examples and deployments are unchanged.
+
 ## 2026-12-05 — unique attack-and-Protect opening
 
 - Replaced the featured double-Protect example with Tyranitar/Excadrill versus Choice Scarf Gardevoir/No Guard Machamp. Exactly two Pokémon per side, no reserves/switches, four legal moves each, full PP, no starting Protect streaks. Both sand and Trick Room have one turn left.
