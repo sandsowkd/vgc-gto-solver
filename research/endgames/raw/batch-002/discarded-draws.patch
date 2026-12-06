@@ -1,0 +1,59 @@
+diff --git a/src/battle/mod.rs b/src/battle/mod.rs
+index 4a0c2c8..2d71b1a 100644
+--- a/src/battle/mod.rs
++++ b/src/battle/mod.rs
+@@ -705 +705 @@ impl Battle {
+-        if speeds.len() > 1 {
++        if speeds.len() > 1 && !self.rng.is_enumerating() {
+@@ -1077 +1077 @@ impl Battle {
+-        if keys.len() > 1 {
++        if keys.len() > 1 && !self.rng.is_enumerating() {
+diff --git a/src/battle/queue.rs b/src/battle/queue.rs
+index 08d32bc..ce5cf89 100644
+--- a/src/battle/queue.rs
++++ b/src/battle/queue.rs
+@@ -534 +534 @@ impl Battle {
+-        if self.rng.trace.is_some() || self.active_speed_tie() {
++        if !self.rng.is_enumerating() && (self.rng.trace.is_some() || self.active_speed_tie()) {
+diff --git a/src/moves/damage.rs b/src/moves/damage.rs
+index f3b0343..08ea67d 100644
+--- a/src/moves/damage.rs
++++ b/src/moves/damage.rs
+@@ -687 +687 @@ impl Battle {
+-            let _ = self.rng.chance(1, 10);
++            let _ = self.rng.chance(10, 10);
+diff --git a/src/moves/hit.rs b/src/moves/hit.rs
+index 1449239..6aa54a2 100644
+--- a/src/moves/hit.rs
++++ b/src/moves/hit.rs
+@@ -660 +660 @@ impl Battle {
+-                let _ = self.rng.random(100);
++                let _ = self.rng.chance(100, 100);
+@@ -702,2 +702 @@ impl Battle {
+-                    let roll = self.rng.random(100);
+-                    if sec.chance.map(|c| roll < c as u32).unwrap_or(true) {
++                    if self.rng.chance(u32::from(sec.chance.unwrap_or(100)), 100) {
+diff --git a/src/moves/multihit.rs b/src/moves/multihit.rs
+index 59f1933..5485754 100644
+--- a/src/moves/multihit.rs
++++ b/src/moves/multihit.rs
+@@ -46 +46,2 @@ impl Battle {
+-        (self.rng.random(100) as f64) < acc
++        // Integer rolls below acc are exactly the integers below ceil(acc).
++        self.rng.chance(acc.ceil().clamp(0.0, 100.0) as u32, 100)
+diff --git a/src/moves/status_moves.rs b/src/moves/status_moves.rs
+index 4542fb3..71ce7ab 100644
+--- a/src/moves/status_moves.rs
++++ b/src/moves/status_moves.rs
+@@ -250 +250 @@ impl Battle {
+-            let _ = self.rng.random(100);
++            let _ = self.rng.chance(100, 100);
+diff --git a/src/rng.rs b/src/rng.rs
+index eff9682..8ecb9ad 100644
+--- a/src/rng.rs
++++ b/src/rng.rs
+@@ -303,0 +304,4 @@ impl Rng {
++    pub(crate) fn is_enumerating(&self) -> bool {
++        matches!(self.gen, Gen::Precise(_))
++    }
++

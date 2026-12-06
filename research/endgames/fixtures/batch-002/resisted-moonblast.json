@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Staraptor||Staraptite|Intimidate|BraveBird,CloseCombat,Roost,Protect|Jolly|27,4,1,,2,32||||50|]Froslass||Froslassite|CursedBody|Blizzard,ShadowBall,AuroraVeil,Protect|Modest|32,,,10,1,23|F|||50|]Whimsicott||FairyFeather|Prankster|Moonblast,Tailwind,Charm,Encore|Timid|32,,16,1,5,12||||50|]Kingambit||LifeOrb|Defiant|KowtowCleave,SuckerPunch,IronHead,Protect|Adamant|8,32,,,,26||||50|",
+    "Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,DarkestLariat|Adamant|29,5,10,,20,2|M|||50|]Basculegion||ChoiceScarf|Adaptability|Soak,WaveCrash,LastRespects,AquaJet|Jolly|4,20,5,,5,32|M|||50|]Rillaboom||MiracleSeed|GrassySurge|FakeOut,Uturn,GrassyGlide,WoodHammer|Adamant|4,25,2,,10,25|M|||50|]Gholdengo||LifeOrb|GoodasGold|Protect,NastyPlot,ShadowBall,MakeItRain|Modest|27,,5,7,9,18|N|||50|"
+  ],
+  "projection": null,
+  "seed": 4081066771108321512,
+  "reference_seed": "sodium,38a2dc9b1c8fd8e8e541a35ce7bd5adf3aac12b75b8b70e5b7fcee1b38215133",
+  "replay": [
+    [
+      "move 1 2 mega, move 2 2",
+      "move 3 2, move 2 1"
+    ],
+    [
+      "",
+      "pass, switch 3"
+    ],
+    [
+      "move 2 1, move 1",
+      "move 3 2, move 4 1"
+    ],
+    [
+      "pass, switch 4",
+      ""
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 3 2, move 3 1"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ],
+    [
+      "move 3 2, move 3 1",
+      "move 3 2, move 4 1"
+    ],
+    [
+      "",
+      "switch 4, pass"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

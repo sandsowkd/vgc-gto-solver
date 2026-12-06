@@ -1,0 +1,35 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Indeedee|IndeedeeF|ColburBerry|PsychicSurge|Psychic,FollowMe,HelpingHand,Protect|Bold|30,,19,,17,|F|||50|]Armarouge||FocusSash|WeakArmor|ExpandingForce,ArmorCannon,AuraSphere,Protect|Modest|2,,,32,,32||||50|]Sneasler||WhiteHerb|Unburden|FakeOut,CloseCombat,DireClaw,Feint|Adamant|20,10,19,,,17||||50|]Salamence||Salamencite|Intimidate|HyperVoice,DracoMeteor,Tailwind,Protect|Timid|2,,,32,,32||||50|",
+    "Sylveon||FairyFeather|Pixilate|HyperVoice,HyperBeam,QuickAttack,Detect|Modest|21,,6,24,,15||||50|]Staraptor||Staraptite|Intimidate|BraveBird,CloseCombat,Tailwind,Protect|Jolly|18,13,2,,1,32||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Timid|2,,,32,,32|N|||50|]Arcanine|ArcanineHisui|FocusSash|RockHead|HeadSmash,FlareBlitz,ExtremeSpeed,Protect|Jolly|1,32,,,1,32||||50|"
+  ],
+  "projection": null,
+  "seed": 13362896984140800913,
+  "reference_seed": "sodium,b9728c01e5d9e391e8bf3290b86eb0335301ac23a0e69099cb5eccb154cbaa1c",
+  "replay": [
+    [
+      "move 3 -2, move 2 2",
+      "move 2 1, move 1 2 mega"
+    ],
+    [
+      "switch 4, pass",
+      "pass, switch 3"
+    ],
+    [
+      "move 1 mega, move 2 2",
+      "move 1, switch 4"
+    ],
+    [
+      "move 2 2, move 2 1",
+      "move 2 1, move 3 2"
+    ],
+    [
+      "switch 3, pass",
+      "pass, switch 4"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

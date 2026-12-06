@@ -1,5 +1,5 @@
 {
-  "batch": "001",
+  "batch": "002",
   "ranked_shortlist": [
     {
       "rank": 1,
@@ -1033,6 +1033,1004 @@
       "history_contains_enemy_or_own_damaging_ally_target": false,
       "independent_history_matched": true,
       "sampled_tempting_replay": "raw/batch-001/choice-spread-decoy-tempting.json"
+    },
+    {
+      "rank": 13,
+      "batch": "002",
+      "batch_rank": 1,
+      "id": "fresh-fake-out",
+      "experiment_key": "feint-2419-4",
+      "family": "First-turn Fake Out and Unburden",
+      "fixture": "fixtures/batch-002/fresh-fake-out.json",
+      "mining_record": {
+        "raw_file": "feint-7296132.jsonl.gz",
+        "game_index": 2419,
+        "decision_index": 4
+      },
+      "forms": [
+        [
+          "Sneasler",
+          "Armarouge"
+        ],
+        [
+          "Incineroar",
+          "Rillaboom"
+        ]
+      ],
+      "hp": [
+        [
+          175,
+          83
+        ],
+        [
+          202,
+          207
+        ]
+      ],
+      "moved_on_turn": 3,
+      "sources": [
+        {
+          "team_id": "MC63",
+          "author": "rockbell_poke",
+          "paste": "https://pokepast.es/1f0098cf6f53ab9e",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC283",
+          "author": "Danyul_YT",
+          "paste": "https://pokepast.es/be30055fe03e4b61",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Salamence-Mega",
+          "Excadrill"
+        ],
+        [
+          "Raichu",
+          "Floette-Mega"
+        ]
+      ],
+      "root_actions": [
+        120,
+        144
+      ],
+      "sampled_openings": [
+        "move 4 1, move 4"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 4 1, move 4": 144
+      },
+      "greedy_choice": "move 1 1, move 2 2",
+      "greedy_first_screen_losses": [
+        {
+          "reply": "move 1 2, move 2 2",
+          "seed": 9631753976659301625,
+          "utility": 0.0,
+          "decisions": 2
+        },
+        {
+          "reply": "move 1 2, move 2 1",
+          "seed": 14329674984786608208,
+          "utility": 0.0,
+          "decisions": 2
+        }
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "opening refuted",
+      "independent_history_matched": true,
+      "independent_refutation_records": [
+        "raw/batch-002/counter-fakeout-opening.json.gz",
+        "raw/batch-002/counter-fakeout-greedy.json.gz"
+      ]
+    },
+    {
+      "rank": 14,
+      "batch": "002",
+      "batch_rank": 2,
+      "id": "feint-past-psychic",
+      "experiment_key": "feint-5253-8",
+      "family": "Feint and airborne priority through Psychic Terrain",
+      "fixture": "fixtures/batch-002/feint-past-psychic.json",
+      "mining_record": {
+        "raw_file": "feint-7296132.jsonl.gz",
+        "game_index": 5253,
+        "decision_index": 8
+      },
+      "forms": [
+        [
+          "Sneasler",
+          "Garchomp"
+        ],
+        [
+          "Sneasler",
+          "Salamence-Mega"
+        ]
+      ],
+      "hp": [
+        [
+          1,
+          184
+        ],
+        [
+          97,
+          5
+        ]
+      ],
+      "moved_on_turn": 5,
+      "sources": [
+        {
+          "team_id": "MC197",
+          "author": "Nicholas Johnson",
+          "paste": "https://pokepast.es/8bc91085c2883385",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC47",
+          "author": "Joe Carlino",
+          "paste": "https://pokepast.es/1e6a03dc1764214e",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Indeedee-F",
+          "Venusaur"
+        ],
+        [
+          "Floette-Eternal",
+          "Incineroar"
+        ]
+      ],
+      "root_actions": [
+        60,
+        42
+      ],
+      "sampled_openings": [
+        "move 4 2, move 1"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 4 2, move 1": 0
+      },
+      "greedy_choice": "move 2 2, move 2 1",
+      "greedy_first_screen_losses": [
+        {
+          "reply": "move 1 1, move 2 1",
+          "seed": 4592947832199409202,
+          "utility": 0.0,
+          "decisions": 2
+        }
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "opening refuted",
+      "independent_history_matched": true,
+      "independent_refutation_records": [
+        "raw/batch-002/counter-feint-opening.json.gz",
+        "raw/batch-002/counter-feint-greedy.json.gz"
+      ]
+    },
+    {
+      "rank": 15,
+      "batch": "002",
+      "batch_rank": 3,
+      "id": "chip-the-grass-attacker",
+      "experiment_key": "encore-4382-5",
+      "family": "Delayed KO and Life Orb spread recoil",
+      "fixture": "fixtures/batch-002/chip-the-grass-attacker.json",
+      "mining_record": {
+        "raw_file": "encore-9821485.jsonl.gz",
+        "game_index": 4382,
+        "decision_index": 5
+      },
+      "forms": [
+        [
+          "Whimsicott",
+          "Kingambit"
+        ],
+        [
+          "Rillaboom",
+          "Gholdengo"
+        ]
+      ],
+      "hp": [
+        [
+          165,
+          206
+        ],
+        [
+          178,
+          108
+        ]
+      ],
+      "moved_on_turn": 4,
+      "sources": [
+        {
+          "team_id": "MC170",
+          "author": "Kiwamu Endo",
+          "paste": "https://pokepast.es/3c1a31d2282e8246",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC374",
+          "author": "Jermaine Mcleod",
+          "paste": "https://pokepast.es/bfe773d9cda8999c",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Basculegion",
+          "Garchomp-Mega-Z"
+        ],
+        [
+          "Sneasler",
+          "Salamence-Mega"
+        ]
+      ],
+      "root_actions": [
+        96,
+        54
+      ],
+      "sampled_openings": [
+        "move 4, move 1 1",
+        "move 4, move 2 1"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 4, move 1 1": 38,
+        "move 4, move 2 1": 40
+      },
+      "greedy_choice": "move 1 1, move 1 2",
+      "greedy_first_screen_losses": [
+        {
+          "reply": "move 3 2, move 1",
+          "seed": 12874231608714852856,
+          "utility": 0.0,
+          "decisions": 2
+        }
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening",
+      "independent_history_matched": true
+    },
+    {
+      "rank": 16,
+      "batch": "002",
+      "batch_rank": 4,
+      "id": "resisted-moonblast",
+      "experiment_key": "encore-5833-8",
+      "family": "Resisted chip and Grassy Terrain",
+      "fixture": "fixtures/batch-002/resisted-moonblast.json",
+      "mining_record": {
+        "raw_file": "encore-9821485.jsonl.gz",
+        "game_index": 5833,
+        "decision_index": 8
+      },
+      "forms": [
+        [
+          "Whimsicott",
+          "Kingambit"
+        ],
+        [
+          "Gholdengo",
+          "Rillaboom"
+        ]
+      ],
+      "hp": [
+        [
+          52,
+          71
+        ],
+        [
+          189,
+          23
+        ]
+      ],
+      "moved_on_turn": 5,
+      "sources": [
+        {
+          "team_id": "MC765",
+          "author": "jonen00",
+          "paste": "https://pokepast.es/d7003f722cc59699",
+          "catalog_team_id_of_matching_paste": "MC766",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC296",
+          "author": "joserockzvgc",
+          "paste": "https://pokepast.es/8606abba447d2e2e",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Staraptor-Mega",
+          "Froslass"
+        ],
+        [
+          "Basculegion",
+          "Incineroar"
+        ]
+      ],
+      "root_actions": [
+        100,
+        54
+      ],
+      "sampled_openings": [
+        "move 1 1, move 4"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 1 1, move 4": 44
+      },
+      "greedy_choice": "move 1 2, move 1 1",
+      "greedy_first_screen_losses": [
+        {
+          "reply": "move 4, move 4 2",
+          "seed": 13652199127363241325,
+          "utility": 0.0,
+          "decisions": 1
+        }
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "opening refuted",
+      "independent_history_matched": true,
+      "independent_refutation_records": [
+        "raw/batch-002/counter-resisted-opening.json.gz",
+        "raw/batch-002/counter-encore-greedy.json.gz"
+      ]
+    },
+    {
+      "rank": 17,
+      "batch": "002",
+      "batch_rank": 5,
+      "id": "last-respects-redirection",
+      "experiment_key": "encore-6550-8",
+      "family": "Last Respects, recoil and Follow Me",
+      "fixture": "fixtures/batch-002/last-respects-redirection.json",
+      "mining_record": {
+        "raw_file": "encore-9821485.jsonl.gz",
+        "game_index": 6550,
+        "decision_index": 8
+      },
+      "forms": [
+        [
+          "Basculegion",
+          "Whimsicott"
+        ],
+        [
+          "Indeedee-F",
+          "Incineroar"
+        ]
+      ],
+      "hp": [
+        [
+          199,
+          43
+        ],
+        [
+          131,
+          82
+        ]
+      ],
+      "moved_on_turn": 5,
+      "sources": [
+        {
+          "team_id": "MC170",
+          "author": "Kiwamu Endo",
+          "paste": "https://pokepast.es/3c1a31d2282e8246",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC684",
+          "author": "_tototh",
+          "paste": "https://pokepast.es/4cd94433c3405b8a",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Kingambit",
+          "Garchomp-Mega-Z"
+        ],
+        [
+          "Metagross-Mega",
+          "Whimsicott"
+        ]
+      ],
+      "root_actions": [
+        80,
+        42
+      ],
+      "sampled_openings": [
+        "move 2 2, move 4"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 2 2, move 4": 6
+      },
+      "greedy_choice": "move 1 1, move 1 2",
+      "greedy_first_screen_losses": [
+        {
+          "reply": "move 3 -2, move 2 2",
+          "seed": 14898772981433267651,
+          "utility": 0.0,
+          "decisions": 2
+        }
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening",
+      "independent_history_matched": true
+    },
+    {
+      "rank": 18,
+      "batch": "002",
+      "batch_rank": 6,
+      "id": "steel-roller-grassy",
+      "experiment_key": "general-7156-7",
+      "family": "Terrain removal and committed Electro Shot",
+      "fixture": "fixtures/batch-002/steel-roller-grassy.json",
+      "mining_record": {
+        "raw_file": "general-29028173.jsonl.gz",
+        "game_index": 7156,
+        "decision_index": 7
+      },
+      "forms": [
+        [
+          "Volcarona",
+          "Metagross-Mega"
+        ],
+        [
+          "Archaludon",
+          "Rillaboom"
+        ]
+      ],
+      "hp": [
+        [
+          192,
+          66
+        ],
+        [
+          116,
+          46
+        ]
+      ],
+      "moved_on_turn": 5,
+      "sources": [
+        {
+          "team_id": "MC323",
+          "author": "toshiniki",
+          "paste": "https://pokepast.es/93b626e0c928be89",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC392",
+          "author": "doughboyvgc",
+          "paste": "https://pokepast.es/9498e26ea89bd49c",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Arboliva",
+          "Indeedee-F"
+        ],
+        [
+          "Salamence",
+          "Golisopod-Mega"
+        ]
+      ],
+      "root_actions": [
+        80,
+        9
+      ],
+      "sampled_openings": [
+        "move 1 1, move 4",
+        "move 1 2, move 4",
+        "move 2 1, move 4",
+        "move 2 2, move 4",
+        "move 4, move 1 1",
+        "move 4, move 1 2",
+        "move 4, move 2 2",
+        "move 4, move 3 1"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 1 1, move 4": 6,
+        "move 1 2, move 4": 0,
+        "move 2 1, move 4": 9,
+        "move 2 2, move 4": 1,
+        "move 4, move 1 1": 9,
+        "move 4, move 1 2": 0,
+        "move 4, move 2 2": 0,
+        "move 4, move 3 1": 8
+      },
+      "greedy_choice": "move 1 1, move 1 2",
+      "greedy_first_screen_losses": [],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening",
+      "independent_history_matched": true
+    },
+    {
+      "rank": 19,
+      "batch": "002",
+      "batch_rank": 7,
+      "id": "grassy-glide-into-scarf",
+      "experiment_key": "general-8905-6",
+      "family": "Priority, Choice lock and recoil",
+      "fixture": "fixtures/batch-002/grassy-glide-into-scarf.json",
+      "mining_record": {
+        "raw_file": "general-29028173.jsonl.gz",
+        "game_index": 8905,
+        "decision_index": 6
+      },
+      "forms": [
+        [
+          "Rillaboom",
+          "Sneasler"
+        ],
+        [
+          "Basculegion",
+          "Garchomp"
+        ]
+      ],
+      "hp": [
+        [
+          207,
+          157
+        ],
+        [
+          180,
+          193
+        ]
+      ],
+      "moved_on_turn": 5,
+      "sources": [
+        {
+          "team_id": "MC205",
+          "author": "DjSanders",
+          "paste": "https://pokepast.es/ad11cad6ec6b68f7",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC11",
+          "author": "Justin Tang",
+          "paste": "https://pokepast.es/fe12c887687cf59c",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Milotic",
+          "Incineroar"
+        ],
+        [
+          "Floette-Mega",
+          "Kingambit"
+        ]
+      ],
+      "root_actions": [
+        96,
+        30
+      ],
+      "sampled_openings": [
+        "move 2 1, move 3"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 2 1, move 3": 3
+      },
+      "greedy_choice": "move 1 1, move 4 2",
+      "greedy_first_screen_losses": [
+        {
+          "reply": "move 2 1, move 1 2",
+          "seed": 12159001516546388912,
+          "utility": 0.0,
+          "decisions": 2
+        }
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening",
+      "independent_history_matched": true
+    },
+    {
+      "rank": 20,
+      "batch": "002",
+      "batch_rank": 8,
+      "id": "sylveon-recharge-window",
+      "experiment_key": "general-5527-5",
+      "family": "Hyper Beam recharge and spread damage",
+      "fixture": "fixtures/batch-002/sylveon-recharge-window.json",
+      "mining_record": {
+        "raw_file": "general-29028173.jsonl.gz",
+        "game_index": 5527,
+        "decision_index": 5
+      },
+      "forms": [
+        [
+          "Charizard-Mega-Y",
+          "Whimsicott"
+        ],
+        [
+          "Farigiraf",
+          "Sylveon"
+        ]
+      ],
+      "hp": [
+        [
+          73,
+          9
+        ],
+        [
+          132,
+          114
+        ]
+      ],
+      "moved_on_turn": 4,
+      "sources": [
+        {
+          "team_id": "MC751",
+          "author": "Kyle Livinghouse",
+          "paste": "https://pokepast.es/5580526d5771cf1b",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC512",
+          "author": "pokemonbattle23",
+          "paste": "https://pokepast.es/93091b6b7f4b18fd",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Sneasler",
+          "Garchomp"
+        ],
+        [
+          "Garchomp-Mega-Z",
+          "Rillaboom"
+        ]
+      ],
+      "root_actions": [
+        64,
+        6
+      ],
+      "sampled_openings": [
+        "move 1 2, move 1",
+        "move 3, move 1"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 1 2, move 1": 0,
+        "move 3, move 1": 3
+      },
+      "greedy_choice": "move 1 2, move 3 1",
+      "greedy_first_screen_losses": [],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening",
+      "independent_history_matched": true
+    },
+    {
+      "rank": 21,
+      "batch": "002",
+      "batch_rank": 9,
+      "id": "light-screen-before-overheat",
+      "experiment_key": "general-11787-7",
+      "family": "Prankster Light Screen and a committed attack",
+      "fixture": "fixtures/batch-002/light-screen-before-overheat.json",
+      "mining_record": {
+        "raw_file": "general-29028173.jsonl.gz",
+        "game_index": 11787,
+        "decision_index": 7
+      },
+      "forms": [
+        [
+          "Farigiraf",
+          "Charizard-Mega-Y"
+        ],
+        [
+          "Archaludon",
+          "Grimmsnarl"
+        ]
+      ],
+      "hp": [
+        [
+          224,
+          148
+        ],
+        [
+          20,
+          74
+        ]
+      ],
+      "moved_on_turn": 5,
+      "sources": [
+        {
+          "team_id": "MC8",
+          "author": "Justin Tang",
+          "paste": "https://pokepast.es/7b073199fc857b04",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC365",
+          "author": "rowan_stavenow",
+          "paste": "https://pokepast.es/3e44a93665f44983",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Indeedee-F",
+          "Torkoal"
+        ],
+        [
+          "Pelipper",
+          "Venusaur"
+        ]
+      ],
+      "root_actions": [
+        64,
+        8
+      ],
+      "sampled_openings": [
+        "move 1 1, move 4",
+        "move 1 2, move 4",
+        "move 3 1, move 4",
+        "move 3 2, move 4"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 1 1, move 4": 0,
+        "move 1 2, move 4": 0,
+        "move 3 1, move 4": 2,
+        "move 3 2, move 4": 7
+      },
+      "greedy_choice": "move 3 1, move 2 2",
+      "greedy_first_screen_losses": [
+        {
+          "reply": "move 1, move 2",
+          "seed": 8403639379865383453,
+          "utility": 0.0,
+          "decisions": 5
+        }
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "deprioritized; last Trick Room turn with several sampled openings",
+      "independent_history_matched": true
+    },
+    {
+      "rank": 22,
+      "batch": "002",
+      "batch_rank": 10,
+      "id": "armor-tail-commitment",
+      "experiment_key": "general-11892-8",
+      "family": "Priority immunity and a committed attack",
+      "fixture": "fixtures/batch-002/armor-tail-commitment.json",
+      "mining_record": {
+        "raw_file": "general-29028173.jsonl.gz",
+        "game_index": 11892,
+        "decision_index": 8
+      },
+      "forms": [
+        [
+          "Sneasler",
+          "Basculegion"
+        ],
+        [
+          "Archaludon",
+          "Farigiraf"
+        ]
+      ],
+      "hp": [
+        [
+          1,
+          79
+        ],
+        [
+          15,
+          88
+        ]
+      ],
+      "moved_on_turn": 5,
+      "sources": [
+        {
+          "team_id": "MC11",
+          "author": "Justin Tang",
+          "paste": "https://pokepast.es/fe12c887687cf59c",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC482",
+          "author": "Castorbrown",
+          "paste": "https://pokepast.es/db88406d4a9f92cf",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Salamence-Mega",
+          "Garchomp"
+        ],
+        [
+          "Golisopod",
+          "Garchomp-Mega-Z"
+        ]
+      ],
+      "root_actions": [
+        90,
+        6
+      ],
+      "sampled_openings": [
+        "move 1 1, move 4",
+        "move 1 2, move 4"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 1 1, move 4": 0,
+        "move 1 2, move 4": 1
+      },
+      "greedy_choice": "move 1 1, move 1 2",
+      "greedy_first_screen_losses": [],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening",
+      "independent_history_matched": true
+    },
+    {
+      "rank": 23,
+      "batch": "002",
+      "batch_rank": 11,
+      "id": "recharge-immediate-ko",
+      "experiment_key": "feint-4585-5",
+      "family": "Immediate KO on a recharging foe",
+      "fixture": "fixtures/batch-002/recharge-immediate-ko.json",
+      "mining_record": {
+        "raw_file": "feint-7296132.jsonl.gz",
+        "game_index": 4585,
+        "decision_index": 5
+      },
+      "forms": [
+        [
+          "Sneasler",
+          "Armarouge"
+        ],
+        [
+          "Sylveon",
+          "Gholdengo"
+        ]
+      ],
+      "hp": [
+        [
+          175,
+          45
+        ],
+        [
+          37,
+          164
+        ]
+      ],
+      "moved_on_turn": 4,
+      "sources": [
+        {
+          "team_id": "MC24",
+          "author": "U_DonPM",
+          "paste": "https://pokepast.es/fdc2970699476b2c",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC271",
+          "author": "ayoitsbenji",
+          "paste": "https://pokepast.es/d943321333ed8846",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "prior_faints": [
+        [
+          "Salamence-Mega",
+          "Indeedee-F"
+        ],
+        [
+          "Staraptor-Mega",
+          "Arcanine-Hisui"
+        ]
+      ],
+      "root_actions": [
+        120,
+        6
+      ],
+      "sampled_openings": [
+        "move 2 1, move 4",
+        "move 3 1, move 4"
+      ],
+      "sampled_non_ko_reply_counts": {
+        "move 2 1, move 4": 0,
+        "move 3 1, move 4": 0
+      },
+      "greedy_choice": "move 2 1, move 2 2",
+      "greedy_first_screen_losses": [],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "rejected; ordinary immediate KO and Protect",
+      "independent_history_matched": true
     }
   ]
 }

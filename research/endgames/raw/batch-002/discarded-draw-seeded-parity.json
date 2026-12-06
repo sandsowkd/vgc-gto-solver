@@ -1,0 +1,42 @@
+[
+  {
+    "fixture": "charged-shot-redirection-tempting.json",
+    "turns": 2,
+    "draws": 21
+  },
+  {
+    "fixture": "choice-spread-decoy-tempting.json",
+    "turns": 5,
+    "draws": 68
+  },
+  {
+    "fixture": "mirror-rillaboom-tempting.json",
+    "turns": 3,
+    "draws": 19
+  },
+  {
+    "fixture": "preserve-sash-in-sun-tempting.json",
+    "turns": 2,
+    "draws": 36
+  },
+  {
+    "fixture": "protect-the-electro-shot-target-tempting.json",
+    "turns": 4,
+    "draws": 24
+  },
+  {
+    "fixture": "rage-powder-punishes-close-combat-tempting.json",
+    "turns": 2,
+    "draws": 34
+  },
+  {
+    "fixture": "sash-and-terrain-tempting.json",
+    "turns": 3,
+    "draws": 17
+  },
+  {
+    "fixture": "scarf-recoil-tempting.json",
+    "turns": 2,
+    "draws": 9
+  }
+]

@@ -2,22 +2,35 @@
 # Build the research-only predicate experiment with the pinned simulator checkout.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-stage="$root/.cache/endgames/chance-equivalence"
+case "${1:-predicates}" in
+  predicates)
+    context=1
+    stage="$root/.cache/endgames/chance-equivalence"
+    patch="$root/research/endgames/raw/batch-001/predicate-rng.patch"
+    ;;
+  discarded-draws)
+    context=0
+    stage="$root/.cache/endgames/discarded-draw-equivalence"
+    patch="$root/research/endgames/raw/batch-002/discarded-draws.patch"
+    ;;
+  *)
+    printf 'Expected predicates or discarded-draws\n' >&2
+    exit 2
+    ;;
+esac
 ninjask="$stage/ninjask"
 ref="$root/.cache/reference/ninjask"
 pin=8a59175f3915771285cd16fce5d7f788610ff242
-patch="$root/research/endgames/raw/batch-001/predicate-rng.patch"
 
 mkdir -p "$stage"
 if [[ ! -e "$ninjask/.git" ]]; then
   git -C "$ref" worktree add --detach "$ninjask" "$pin"
 fi
 test "$(git -C "$ninjask" rev-parse HEAD)" = "$pin"
-if ! git -C "$ninjask" apply --reverse --check "$patch" 2>/dev/null; then
-  git -C "$ninjask" apply "$patch"
+if ! git -C "$ninjask" apply --unidiff-zero --reverse --check "$patch" 2>/dev/null; then
+  git -C "$ninjask" apply --unidiff-zero "$patch"
 fi
-git -C "$ninjask" diff --exit-code -- src/rng.rs
-cmp <(git -C "$ninjask" diff --unified=1) "$patch"
+cmp <(git -C "$ninjask" diff --unified="$context") "$patch"
 
 for source_dir in src examples tests data api; do
   if [[ ! -e "$stage/$source_dir" ]]; then

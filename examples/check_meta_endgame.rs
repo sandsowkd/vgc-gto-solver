@@ -18,16 +18,25 @@ struct Args {
     fixture: PathBuf,
     #[arg(long)]
     opening: String,
-    #[arg(long, default_value_t = 3, value_parser = clap::value_parser!(u8).range(1..=4))]
+    #[arg(long, default_value_t = 3, value_parser = clap::value_parser!(u8).range(1..=8))]
     depth: u8,
     #[arg(long, default_value_t = 4000)]
     exact_pairs: usize,
     #[arg(long, default_value_t = 16000)]
     chance_paths: u64,
+    /// Rule out two-turn rows with bounded seeded reachability checks.
+    #[arg(long)]
+    seeded_prefilter: bool,
     #[arg(long, default_value_t = 0)]
     counter_transitions: usize,
     #[arg(long, default_value_t = 8)]
     counter_seeds: u64,
+    /// Spend the countertree budget on the stated opening itself.
+    #[arg(long)]
+    refute_opening: bool,
+    /// Restrict the attempted countertree to this proposed opposing reply at the root.
+    #[arg(long, requires = "refute_opening")]
+    counter_reply: Option<String>,
     /// Produce the trace of a sampled line instead of searching for proofs.
     #[arg(long, requires = "sample_seed")]
     sample_reply: Option<String>,
@@ -73,6 +82,7 @@ struct ExactWork {
     pair_cutoffs: usize,
     chance_cutoffs: usize,
     sample_prunes: usize,
+    two_turn_sample_prunes: usize,
     cache_hits: usize,
 }
 
@@ -87,6 +97,27 @@ struct Exact<'a> {
     limits: &'a Args,
     work: ExactWork,
     winners: HashMap<(BattleStateKey, u8), bool>,
+}
+
+/// If even these particular replies and dice deny a terminal win in one
+/// turn for every P1 action, adding the remaining replies and dice cannot
+/// restore a sure win within that turn.
+fn sample_allows_one_turn(b: &Battle) -> Result<bool> {
+    if b.ended {
+        return Ok(b.winner == Some(0));
+    }
+    validate_boundary(b)?;
+    let rows = actions::legal(b, 0);
+    let replies = ordered(b, 1)?;
+    if rows.is_empty() || replies.is_empty() {
+        return Err("nonterminal sample node has no legal choice".into());
+    }
+    Ok(rows.iter().any(|a| {
+        replies.iter().take(2).all(|c| {
+            let after = advance(b, a, c, 0, false);
+            after.ended && after.winner == Some(0)
+        })
+    }))
 }
 
 impl Exact<'_> {
@@ -114,6 +145,19 @@ impl Exact<'_> {
             {
                 self.work.sample_prunes += 1;
                 continue;
+            }
+            if depth == 2 && self.limits.seeded_prefilter {
+                let mut ruled_out = false;
+                for c in columns.iter().take(2) {
+                    if !sample_allows_one_turn(&advance(b, &row, c, 0, false))? {
+                        ruled_out = true;
+                        break;
+                    }
+                }
+                if ruled_out {
+                    self.work.two_turn_sample_prunes += 1;
+                    continue;
+                }
             }
             let mut ok = true;
             for column in &columns {
@@ -389,23 +433,43 @@ fn main() -> Result<()> {
         limits: &args,
         transitions: 0,
     };
+    let counter_replies = if let Some(reply) = &args.counter_reply {
+        let i = columns
+            .iter()
+            .position(|a| b.choice_string(a) == *reply)
+            .ok_or("counter reply is not legal")?;
+        &columns[i..=i]
+    } else {
+        &columns[..]
+    };
     let mut witnesses = Vec::new();
     let mut unresolved = Vec::new();
     for row in &rows {
-        if row == opening {
+        if (row == opening) != args.refute_opening {
+            if args.refute_opening {
+                unresolved.push(b.choice_string(row));
+            }
             continue;
         }
-        if let Some(witness) = counter.row(&b, row, &columns, args.depth)? {
+        if let Some(witness) = counter.row(&b, row, counter_replies, args.depth)? {
             witnesses.push(witness);
         } else {
             unresolved.push(b.choice_string(row));
         }
     }
+    let opening_refuted = args.refute_opening && !witnesses.is_empty();
+    assert!(
+        !(win && opening_refuted),
+        "winning and losing certificates disagree"
+    );
     println!("{}", serde_json::to_string_pretty(&json!({
         "opening": args.opening, "depth": args.depth, "root_actions": [rows.len(),columns.len()],
+        "opening_refuted": opening_refuted,
         "exact_pair_cap": args.exact_pairs, "chance_paths_per_pair": args.chance_paths,
+        "seeded_two_turn_prefilter": args.seeded_prefilter,
         "counter_transition_cap": args.counter_transitions, "counter_seeds":args.counter_seeds,
-        "winning_line_verified": win, "unique_opening_verified": win && unresolved.is_empty(),
+        "counter_reply_filter": args.counter_reply,
+        "winning_line_verified": win, "unique_opening_verified": win && !args.refute_opening && unresolved.is_empty(),
         "winning_replies": replies, "exact_work": exact.work, "root": state(&b),
         "counter_transitions": counter.transitions, "loss_witnesses": witnesses, "unresolved": unresolved,
     })).map_err(|e| e.to_string())?);

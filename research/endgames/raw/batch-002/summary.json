@@ -1,0 +1,45 @@
+{
+  "sweeps": {
+    "general": {
+      "games": 12288,
+      "errors": 0,
+      "legal_fixtures": 1013,
+      "screened_openings": 5296,
+      "screening_rollouts": 49229,
+      "sampled_candidates": 106,
+      "sampled_candidate_openings": 346,
+      "passing_with_greedy_loss": 7
+    },
+    "feint": {
+      "games": 8192,
+      "errors": 0,
+      "legal_fixtures": 419,
+      "screened_openings": 1788,
+      "screening_rollouts": 23738,
+      "sampled_candidates": 50,
+      "sampled_candidate_openings": 172,
+      "passing_with_greedy_loss": 2
+    },
+    "encore": {
+      "games": 8192,
+      "errors": 0,
+      "legal_fixtures": 397,
+      "screened_openings": 2052,
+      "screening_rollouts": 16847,
+      "sampled_candidates": 43,
+      "sampled_candidate_openings": 122,
+      "passing_with_greedy_loss": 6
+    }
+  },
+  "matrices": 20,
+  "matrix_rollouts": 627968,
+  "exact_openings": 16,
+  "exact_reply_counts": {
+    "unresolved_or_stops_win_within_horizon": 174,
+    "unresolved_pair_cap": 199,
+    "unresolved_chance_cap": 32,
+    "verified": 1
+  },
+  "countertrees_found": 6,
+  "countertree_attempts_unresolved": 10
+}

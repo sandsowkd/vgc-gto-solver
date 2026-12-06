@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Milotic||Leftovers|Competitive|MuddyWater,Recover,Coil,Hypnosis|Bold|20,,20,10,15,1||||50|]Sneasler||GrassySeed|Unburden|DireClaw,RockSlide,Protect,CloseCombat|Adamant|2,32,,,,32||||50|]Rillaboom||MiracleSeed|GrassySurge|WoodHammer,GrassyGlide,Uturn,FakeOut|Adamant|32,15,2,,10,7||||50|]Incineroar||SitrusBerry|Intimidate|FakeOut,PartingShot,FlareBlitz,DarkestLariat|Sassy|32,1,22,,11,||||50|",
+    "Basculegion||LifeOrb|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|4,18,4,,15,25|M|||50|]Garchomp||ChoiceScarf|RoughSkin|DragonClaw,StompingTantrum,Earthquake,RockSlide|Adamant|10,20,9,,,27|F|||50|]Floette|FloetteEternal|Floettite|FlowerVeil|Moonblast,DazzlingGleam,LightofRuin,Protect|Timid|4,,8,32,,22|F|||50|]Kingambit||ChopleBerry|Defiant|SuckerPunch,KowtowCleave,LowKick,IronHead|Adamant|32,15,,,19,|M|||50|"
+  ],
+  "projection": null,
+  "seed": 17792266815140941144,
+  "reference_seed": "sodium,f6ead466a1724d5893c5f600ac85b571b6f47617196fb9afd24a14235a0cb861",
+  "replay": [
+    [
+      "move 4 2, switch 4",
+      "switch 3, switch 4"
+    ],
+    [
+      "move 1, move 3 2",
+      "move 1 2 mega, move 3 2"
+    ],
+    [
+      "move 1, move 3 1",
+      "move 3 1, move 3 2"
+    ],
+    [
+      "",
+      "switch 3, switch 4"
+    ],
+    [
+      "move 2, move 4 1",
+      "move 3 2, move 1 1"
+    ],
+    [
+      "switch 3, switch 4",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

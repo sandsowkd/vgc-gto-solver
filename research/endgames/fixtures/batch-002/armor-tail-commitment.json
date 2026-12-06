@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Garchomp||ChoiceScarf|RoughSkin|DragonClaw,StompingTantrum,Earthquake,RockSlide|Adamant|10,20,9,,,27|F|||50|]Salamence||Salamencite|Intimidate|Tailwind,HyperVoice,DoubleEdge,Protect|Hasty|2,32,,,,32||||50|]Basculegion||LifeOrb|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|4,18,4,,15,25|M|||50|]Sneasler||FocusSash|PoisonTouch|CloseCombat,DireClaw,FakeOut,Feint|Jolly|2,32,,,,32|M|||50|",
+    "Golisopod||Golisopite|EmergencyExit|LeechLife,IronHead,DrillRun,Protect|Adamant|31,32,,,2,1|M||S|50|]Garchomp||GarchompiteZ|RoughSkin|DragonPulse,EarthPower,PowerGem,Protect|Modest|4,,1,29,,32|F|||50|]Farigiraf||SitrusBerry|ArmorTail|Psychic,HelpingHand,TrickRoom,Protect|Bold|29,,20,,17,|M||S|50|]Archaludon||Leftovers|Stamina|DragonPulse,ElectroShot,Snarl,Protect|Bold|32,,1,,24,9|F|||50|"
+  ],
+  "projection": null,
+  "seed": 14690493702661466405,
+  "reference_seed": "sodium,cbdf1e30623fe925bdb5edcc6fe6fe142a9249efe12b6490156dfe43738b4a4f",
+  "replay": [
+    [
+      "move 1 2, move 2 mega",
+      "move 1 2, move 1 2 mega"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ],
+    [
+      "move 1 2, move 2 1",
+      "move 3 2, move 1 1"
+    ],
+    [
+      "",
+      "switch 4, pass"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ],
+    [
+      "move 1 2, move 2 1",
+      "move 1 1, move 3 2"
+    ],
+    [
+      "switch 4, pass",
+      "pass, switch 3"
+    ],
+    [
+      "move 1 1, move 1 2",
+      "move 2 2, move 1 1"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

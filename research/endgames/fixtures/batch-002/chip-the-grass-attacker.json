@@ -1,0 +1,35 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Basculegion||LifeOrb|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|4,23,13,,,26|M|||50|]Garchomp||GarchompiteZ|RoughSkin|DracoMeteor,Flamethrower,PowerGem,Protect|Modest|8,,1,32,,25||||50|]Whimsicott||CobaBerry|Prankster|Moonblast,Tailwind,Encore,Protect|Timid|30,,17,,,19||||50|]Kingambit||ChopleBerry|Defiant|KowtowCleave,IronHead,SuckerPunch,LowKick|Adamant|31,16,2,,16,1||||50|",
+    "Sneasler||GrassySeed|Unburden|CloseCombat,DireClaw,RockTomb,Protect|Adamant|28,20,,,,18||||50|]Salamence||Salamencite|Intimidate|HyperVoice,DoubleEdge,Tailwind,Protect|Naive|2,22,2,8,,32||||50|]Rillaboom||MiracleSeed|GrassySurge|WoodHammer,GrassyGlide,HighHorsepower,FakeOut|Adamant|12,25,1,,13,15||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Timid|27,,2,15,1,21|N|||50|"
+  ],
+  "projection": null,
+  "seed": 6602014579767793301,
+  "reference_seed": "sodium,5b9f114805025695c0d938d79c44e76b13ff53ffd1e125aecbec8af8471007eb",
+  "replay": [
+    [
+      "move 1 1, move 1 2 mega",
+      "move 4, move 4 mega"
+    ],
+    [
+      "move 1 1, move 1 2",
+      "move 1 2, move 1"
+    ],
+    [
+      "",
+      "switch 3, switch 4"
+    ],
+    [
+      "move 2 2, move 2 2",
+      "move 1 2, move 2 1"
+    ],
+    [
+      "switch 3, switch 4",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

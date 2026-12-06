@@ -1,0 +1,31 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Excadrill||LifeOrb|SandRush|HighHorsepower,Earthquake,IronHead,Protect|Adamant|2,32,,,,32||||50|]Armarouge||FocusSash|WeakArmor|ExpandingForce,ArmorCannon,AuraSphere,Protect|Modest|2,,,32,,32||||50|]Sneasler||WhiteHerb|Unburden|CloseCombat,DireClaw,Feint,FakeOut|Adamant|20,10,19,,,17||||50|]Salamence||Salamencite|Intimidate|HyperVoice,DracoMeteor,Tailwind,Protect|Timid|2,,,32,,32||||50|",
+    "Raichu||RaichuniteY|LightningRod|Protect,FakeOut,ZapCannon,FocusBlast|Timid|18,,25,,,23||||50|]Floette|FloetteEternal|Floettite|FlowerVeil|Protect,Moonblast,DazzlingGleam,LightofRuin|Timid|4,,8,32,,22|F|||50|]Incineroar||ChopleBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,PartingShot|Careful|32,,14,,20,||||50|]Rillaboom||MiracleSeed|GrassySurge|FakeOut,WoodHammer,GrassyGlide,Uturn|Adamant|32,15,,,,19||||50|"
+  ],
+  "projection": null,
+  "seed": 3912429912192012224,
+  "reference_seed": "sodium,364bbe46b4d14fc05d2a13f95b379b8e522c0db213b5e22d33b34e2fd3c00ee0",
+  "replay": [
+    [
+      "move 3 2, move 2 1",
+      "move 4 1, move 4 1 mega"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ],
+    [
+      "move 1 mega, move 2 2",
+      "move 3 2, move 3"
+    ],
+    [
+      "switch 3, pass",
+      "switch 3, switch 4"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

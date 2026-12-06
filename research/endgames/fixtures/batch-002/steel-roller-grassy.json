@@ -1,0 +1,43 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Arboliva||OccaBerry|SeedSower|EnergyBall,EarthPower,HyperVoice,Protect|Modest|32,,,32,,||||50|]Metagross||Metagrossite|ClearBody|SteelRoller,PsychicFangs,StompingTantrum,Protect|Jolly|,22,,,12,32|N|||50|]Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|TerrainPulse,FollowMe,TrickRoom,HelpingHand|Relaxed|32,,32,,2,|F|||50|]Volcarona||Leftovers|FlameBody|FieryDance,GigaDrain,QuiverDance,Protect|Bold|32,,32,,,2||||50|",
+    "Salamence||Salamencite|Intimidate|HyperVoice,DracoMeteor,Tailwind,Protect|Timid|2,,,32,,32||||50|]Golisopod||Golisopite|EmergencyExit|LeechLife,IronHead,CloseCombat,Protect|Adamant|32,10,1,,23,||||50|]Archaludon||Leftovers|Stamina|DragonPulse,ElectroShot,Snarl,Protect|Modest|27,,2,6,21,10||||50|]Rillaboom||ExpertBelt|GrassySurge|GrassyGlide,DrumBeating,HighHorsepower,FakeOut|Adamant|17,16,,,9,24||||50|"
+  ],
+  "projection": null,
+  "seed": 2369476947423475942,
+  "reference_seed": "sodium,20e212bacaa738e6135141522a3385882c3ee9fb25ded432f1dcd777fd759879",
+  "replay": [
+    [
+      "move 3, move 1 1 mega",
+      "move 1, move 1 1 mega"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ],
+    [
+      "move 1 2, move 1 1",
+      "move 2 2, move 1 1"
+    ],
+    [
+      "switch 4, pass",
+      "switch 3, pass"
+    ],
+    [
+      "move 1 2, move 3 1",
+      "move 4, move 3 2"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ],
+    [
+      "move 1 2, move 3 1",
+      "move 2 2, move 3 2"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

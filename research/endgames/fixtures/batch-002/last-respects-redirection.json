@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Garchomp||GarchompiteZ|RoughSkin|DracoMeteor,Flamethrower,PowerGem,Protect|Modest|8,,1,32,,25||||50|]Whimsicott||CobaBerry|Prankster|Moonblast,Tailwind,Encore,Protect|Timid|30,,17,,,19||||50|]Basculegion||LifeOrb|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|4,23,13,,,26|M|||50|]Kingambit||ChopleBerry|Defiant|KowtowCleave,IronHead,SuckerPunch,LowKick|Adamant|31,16,2,,16,1||||50|",
+    "Metagross||Metagrossite|ClearBody|PsychicFangs,SteelRoller,BrickBreak,Protect|Adamant|7,32,,,,27|N|||50|]Whimsicott||FocusSash|Prankster|Moonblast,Tailwind,Encore,SunnyDay|Timid|2,,,32,,32||||50|]Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|Psychic,FollowMe,HelpingHand,TrickRoom|Bold|32,,26,,8,|F|||50|]Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,DarkestLariat,Snarl|Adamant|32,12,17,,,5||||50|"
+  ],
+  "projection": null,
+  "seed": 8636386627294469805,
+  "reference_seed": "sodium,77da9be146d21ead5f2d800823adeef1cc0bff5d3840a8931a1cd007a7833344",
+  "replay": [
+    [
+      "move 2 2 mega, move 1 2",
+      "move 2 2 mega, move 1 1"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ],
+    [
+      "move 2 1, move 1 2",
+      "move 3 1, move 3 2"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ],
+    [
+      "move 3 1, move 1 2",
+      "move 2 2, move 2 1"
+    ],
+    [
+      "",
+      "switch 3, pass"
+    ],
+    [
+      "move 3 1, move 1 1",
+      "move 1 2, move 2 1"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

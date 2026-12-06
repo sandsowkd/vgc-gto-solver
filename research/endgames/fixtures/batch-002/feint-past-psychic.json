@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Venusaur||WideLens|Chlorophyll|Protect,LeafStorm,EarthPower,SleepPowder|Timid|4,,12,32,,18||||50|]Indeedee|IndeedeeF|SitrusBerry|PsychicSurge|Protect,FollowMe,TerrainPulse,TrickRoom|Relaxed|32,,27,,7,|F|||50|]Garchomp||LifeOrb|RoughSkin|Protect,DragonClaw,Earthquake,RockSlide|Jolly|1,32,,,,32||||50|]Sneasler||PsychicSeed|Unburden|Protect,DireClaw,CloseCombat,Feint|Adamant|18,17,,,,31||||50|",
+    "Incineroar||SitrusBerry|Intimidate|FlareBlitz,ThroatChop,PartingShot,FakeOut|Impish|32,,21,,11,2||||50|]Salamence||Salamencite|Intimidate|HyperVoice,DracoMeteor,Tailwind,Protect|Timid|1,,,32,1,32||||50|]Sneasler||WhiteHerb|Unburden|DireClaw,CloseCombat,FakeOut,Protect|Jolly|2,32,,,,32||||50|]Floette|FloetteEternal|Floettite|FlowerVeil|LightofRuin,Moonblast,DazzlingGleam,Protect|Modest|2,,20,12,,32|F|||50|"
+  ],
+  "projection": null,
+  "seed": 17254255376431804682,
+  "reference_seed": "sodium,ef736dd91017710aa92305483a454bb989b6bad1a641e1ce947530cebab37cfb",
+  "replay": [
+    [
+      "move 3 1, move 3 2",
+      "move 1 1, move 4"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ],
+    [
+      "move 3 1, move 3 2",
+      "move 1 1, move 2 2 mega"
+    ],
+    [
+      "",
+      "switch 4, pass"
+    ],
+    [
+      "move 2 1, move 3 2",
+      "move 1 2, move 1"
+    ],
+    [
+      "",
+      "switch 3, pass"
+    ],
+    [
+      "move 2 1, move 4",
+      "move 2 2, move 1"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

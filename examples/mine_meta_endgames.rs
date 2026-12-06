@@ -27,6 +27,13 @@ struct Args {
     games: usize,
     #[arg(long, default_value_t = 20261206)]
     seed: u64,
+    /// In history generation, exclude direct damaging moves aimed at partners.
+    #[arg(long)]
+    clean_history: bool,
+    /// Force a sourced P1 set carrying this move into the four-mon selection.
+    /// Screen the reached board only while a P1 survivor still carries it.
+    #[arg(long)]
+    focus_move: Option<String>,
 }
 
 struct Team {
@@ -107,11 +114,29 @@ fn teams(path: &std::path::Path) -> Result<Vec<Team>> {
         .collect())
 }
 
-fn bring(team: &Team, rng: &mut Rng) -> String {
+fn has_move(set: &str, wanted: &str) -> bool {
+    set.split('|')
+        .nth(4)
+        .is_some_and(|moves| moves.split(',').any(|name| data::id(name) == wanted))
+}
+
+fn bring(team: &Team, focus_move: Option<&str>, rng: &mut Rng) -> String {
     let mut indexes: Vec<_> = (0..team.sets.len()).collect();
     for i in 0..4 {
         let j = i + rng.random((indexes.len() - i) as u32) as usize;
         indexes.swap(i, j);
+    }
+    if let Some(wanted) = focus_move
+        && !indexes[..4]
+            .iter()
+            .any(|&i| eligible_set(&team.sets[i]) && has_move(&team.sets[i], wanted))
+    {
+        let missing = indexes[4..]
+            .iter()
+            .position(|&i| eligible_set(&team.sets[i]) && has_move(&team.sets[i], wanted))
+            .unwrap();
+        let selected = rng.random(4) as usize;
+        indexes.swap(selected, 4 + missing);
     }
     indexes[..4]
         .iter()
@@ -129,6 +154,42 @@ fn endgame(b: &Battle) -> bool {
         })
 }
 
+fn damages_ally(b: &Battle, side: usize, action: &JointAction) -> bool {
+    action.iter().enumerate().any(|(i, choice)| {
+        if let SlotChoice::Move { slot, target, .. } = choice
+            && *target < 0
+            && let Some(owned) = b.sides[side].mons[i].moves.get(*slot)
+        {
+            let mv = b.dex.mv(owned.id);
+            // Pollen Puff has a damage category but heals a partner.
+            return mv.category != Category::Status && data::id(&mv.name) != "pollenpuff";
+        }
+        false
+    })
+}
+
+fn history_choice(b: &Battle, side: usize, clean: bool, rng: &mut Rng) -> Result<JointAction> {
+    let random = rng.random(100) < 14;
+    if !random {
+        let a = PolicyKind::Tactical.choose(b, side, rng)?;
+        if !clean || !damages_ally(b, side, &a) {
+            return Ok(a);
+        }
+    } else if !clean {
+        return PolicyKind::Random.choose(b, side, rng);
+    }
+    let safe: Vec<_> = actions::legal(b, side)
+        .into_iter()
+        .filter(|a| !damages_ally(b, side, a))
+        .collect();
+    if safe.is_empty() {
+        // A locked damaging move can force its old target, so invalidate the
+        // entire run rather than silently violate the requested history rule.
+        return Err("no history action avoids a direct damaging ally target".into());
+    }
+    Ok(safe[rng.random(safe.len() as u32) as usize].clone())
+}
+
 #[derive(Serialize)]
 struct Trial {
     reply: String,
@@ -143,6 +204,8 @@ struct Screen {
     trials: Vec<Trial>,
     all_replies_sampled: bool,
     max_win_decisions: u32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    non_ko_root_replies: Option<usize>,
 }
 
 fn trial(b: &Battle, row: &JointAction, reply: &JointAction, seed: u64) -> Result<Trial> {
@@ -177,7 +240,7 @@ fn attack_protect(b: &Battle, action: &JointAction) -> bool {
     attack && protect
 }
 
-fn screen(b: &Battle, seed: u64) -> Result<Value> {
+fn screen(b: &Battle, seed: u64, measure_progress: bool) -> Result<Value> {
     let rows = actions::legal(b, 0);
     let columns = actions::legal(b, 1);
     assert!(
@@ -209,6 +272,7 @@ fn screen(b: &Battle, seed: u64) -> Result<Value> {
             trials: Vec::new(),
             all_replies_sampled: false,
             max_win_decisions: 0,
+            non_ko_root_replies: None,
         };
         // Keep every attempted trial, including the first failure. Only rows
         // that survive the cheap probes get the fixed full-column screen.
@@ -225,6 +289,25 @@ fn screen(b: &Battle, seed: u64) -> Result<Value> {
             }
         }
         record.all_replies_sampled = record.trials.len() == probes.len() + columns.len();
+        if measure_progress
+            && record.all_replies_sampled
+            && record
+                .trials
+                .iter()
+                .all(|t| t.utility == Some(1.0) && t.decisions <= 3)
+        {
+            let non_ko = columns
+                .iter()
+                .zip(&record.trials[probes.len()..])
+                .filter(|(reply, sample)| {
+                    let mut next = b.clone();
+                    next.rng = Rng::new(rollout::mix(sample.seed));
+                    actions::apply(&mut next, [row.clone(), (*reply).clone()]);
+                    next.sides[1].pokemon_left == 2
+                })
+                .count();
+            record.non_ko_root_replies = Some(non_ko);
+        }
         screens.push(record);
     }
     let hp: Vec<_> = b
@@ -239,13 +322,16 @@ fn screen(b: &Battle, seed: u64) -> Result<Value> {
     }))
 }
 
-fn run(teams: &[Team], master_seed: u64, index: usize) -> Result<Value> {
-    let seed = rollout::sample_seed(master_seed, index, 0);
+fn run(teams: &[Team], p1_sources: &[usize], args: &Args, index: usize) -> Result<Value> {
+    let seed = rollout::sample_seed(args.seed, index, 0);
     let mut rng = Rng::new(seed);
-    let first = rng.random(teams.len() as u32) as usize;
+    let first = p1_sources[rng.random(p1_sources.len() as u32) as usize];
     let second = (first + 1 + rng.random((teams.len() - 1) as u32) as usize) % teams.len();
     let sources = [&teams[first], &teams[second]];
-    let packed = sources.map(|t| bring(t, &mut rng));
+    let packed = [
+        bring(sources[0], args.focus_move.as_deref(), &mut rng),
+        bring(sources[1], None, &mut rng),
+    ];
     let reference_seed = format!(
         "sodium,{:016x}{:016x}{:016x}{:016x}",
         seed,
@@ -302,8 +388,19 @@ fn run(teams: &[Team], master_seed: u64, index: usize) -> Result<Value> {
                     })
                 })
             });
-            if legal_form {
-                let details = screen(&b, rollout::sample_seed(seed, decision, 0))?;
+            let focused = args.focus_move.as_ref().is_none_or(|wanted| {
+                b.sides[0].mons[..2].iter().any(|m| {
+                    m.moves
+                        .iter()
+                        .any(|slot| data::id(&b.dex.mv(slot.id).name) == *wanted)
+                })
+            });
+            if legal_form && focused {
+                let details = screen(
+                    &b,
+                    rollout::sample_seed(seed, decision, 0),
+                    args.clean_history,
+                )?;
                 let forms: Vec<_> = b
                     .sides
                     .iter()
@@ -322,14 +419,7 @@ fn run(teams: &[Team], master_seed: u64, index: usize) -> Result<Value> {
         }
         // Independent policies use the same move boundary. Some random choices
         // diversify reachability and include protect/setup/switch histories.
-        let choices = [0, 1].map(|side| {
-            let selector = if rng.random(100) < 14 {
-                PolicyKind::Random
-            } else {
-                PolicyKind::Tactical
-            };
-            selector.choose(&b, side, &mut rng)
-        });
+        let choices = [0, 1].map(|side| history_choice(&b, side, args.clean_history, &mut rng));
         let [a, c] = choices;
         let pair = [a?, c?];
         position
@@ -341,16 +431,36 @@ fn run(teams: &[Team], master_seed: u64, index: usize) -> Result<Value> {
 }
 
 fn main() -> Result<()> {
-    let args = Args::parse();
+    let mut args = Args::parse();
+    args.focus_move = args.focus_move.as_deref().map(data::id);
     let teams = teams(&args.pool)?;
     if teams.len() < 2 {
         return Err("need at least two published, eligible teams".into());
     }
-    eprintln!("{} eligible source teams", teams.len());
+    let p1_sources: Vec<_> = teams
+        .iter()
+        .enumerate()
+        .filter(|(_, team)| {
+            args.focus_move.as_ref().is_none_or(|wanted| {
+                team.sets
+                    .iter()
+                    .any(|set| eligible_set(set) && has_move(set, wanted))
+            })
+        })
+        .map(|(i, _)| i)
+        .collect();
+    if p1_sources.is_empty() {
+        return Err("no eligible source team carries the focus move".into());
+    }
+    eprintln!(
+        "{} eligible source teams, {} P1 sources",
+        teams.len(),
+        p1_sources.len()
+    );
     for start in (0..args.games).step_by(128) {
         let batch: Vec<_> = (start..(start + 128).min(args.games))
             .into_par_iter()
-            .map(|i| run(&teams, args.seed, i))
+            .map(|i| run(&teams, &p1_sources, &args, i))
             .collect();
         for result in batch {
             println!("{}", result?);
