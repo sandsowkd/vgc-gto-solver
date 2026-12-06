@@ -177,7 +177,7 @@ function check(fixture, tracePath) {
   return record;
 }
 
-export { Battle, check, getRecord, handle, project, showdownPin, simulatorPin, turn };
+export { Battle, check, counterState, getRecord, handle, project, showdownPin, simulatorPin, turn };
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   const inputs = process.argv.slice(2).map((arg) => arg.split('='));

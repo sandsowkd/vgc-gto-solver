@@ -22,3 +22,4 @@ The research target is ongoing substantive work, not an automation that merely p
 - [Batch 002](batch-002.md) adds targeted Feint and Encore mining, 11 ranked hypotheses, and three reference-matched refutations of proposed attack-plus-Protect openings.
 - [Batch 003](batch-003.md) adds adaptive two-decision screening, directed Steel Roller and Perish Song set mining, and a proven two-turn win with a one-turn alternative that rules out uniqueness.
 - [Batch 004](batch-004.md) screens every legal opening on 350 replayed boards and records seven reference-matched losing countertrees, including two refuted Protect proposals.
+- [Batch 005](batch-005.md) verifies and accepts the first unique two-turn case. Fake Out can intercept a boosted Milotic before Follow Me while Scald removes the redirector.

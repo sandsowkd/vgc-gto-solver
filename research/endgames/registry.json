@@ -1,5 +1,5 @@
 {
-  "batch": "004",
+  "batch": "005",
   "ranked_shortlist": [
     {
       "rank": 1,
@@ -3251,6 +3251,92 @@
         "editorially_accepted": false
       },
       "disposition": "exact winning attempt unresolved"
+    },
+    {
+      "rank": 40,
+      "batch": "005",
+      "batch_rank": 1,
+      "id": "interrupt-the-coil",
+      "experiment_key": "icywind-3104456-6778-10",
+      "family": "Use Fake Out before redirection to deny a boosted Milotic its action",
+      "fixture": "fixtures/batch-005/interrupt-the-coil.json",
+      "mining_record": {
+        "raw_file": "raw/batch-004/icywind-3104456.jsonl.gz",
+        "game_index": 6778,
+        "decision_index": 10
+      },
+      "forms": [
+        [
+          "Milotic",
+          "Rillaboom"
+        ],
+        [
+          "Indeedee-F",
+          "Milotic"
+        ]
+      ],
+      "hp": [
+        [
+          142,
+          207
+        ],
+        [
+          7,
+          141
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC286",
+          "author": "oshio_pokemon",
+          "paste": "https://pokepast.es/0bdce0e34fab1ba0",
+          "matches_pinned_packed_team": true,
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC257",
+          "author": "metalderk",
+          "paste": "https://pokepast.es/b464a7fc05783469",
+          "matches_pinned_packed_team": true,
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        72,
+        48
+      ],
+      "prior_faints": [
+        [
+          "Salamence-Mega",
+          "Gholdengo"
+        ],
+        [
+          "Gholdengo",
+          "Tsareena"
+        ]
+      ],
+      "sampled_openings": [
+        "move 1 1, move 4 2"
+      ],
+      "verified_openings": [
+        "move 1 1, move 4 2"
+      ],
+      "canonical_follow_up": "move 4, move 2 2",
+      "certificate": "raw/batch-005/interrupt-the-coil-certificate.json.gz",
+      "native_crosscheck": "raw/batch-005/native-proof-match.json",
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": true,
+        "unique_opening_verified": true,
+        "independent_reference_verified": true,
+        "editorially_accepted": true
+      },
+      "disposition": "accepted; two-turn priority and redirection puzzle"
     }
+  ],
+  "accepted_cases": [
+    "interrupt-the-coil"
   ]
 }

@@ -1,0 +1,670 @@
+{
+  "root_alternatives_attempted": 71,
+  "seeded_roots_with_loss_witness": 10,
+  "replies_and_root_seeds": "The first blocker from the 16-seed all-opening screen for each row",
+  "per_root_max_transitions": 80000,
+  "deliberate_wood_hammer_alternative": {
+    "opening": "move 1 1, move 2 2",
+    "depth": 5,
+    "root_actions": [
+      72,
+      48
+    ],
+    "opening_refuted": false,
+    "exact_pair_cap": 0,
+    "chance_paths_per_pair": 16000,
+    "seeded_two_turn_prefilter": false,
+    "finite_protect_tail": false,
+    "counter_transition_cap": 2200000,
+    "counter_seeds": 32,
+    "counter_reply_filter": "move 2, move 4 2",
+    "counter_root_seed": null,
+    "winning_line_verified": false,
+    "unique_opening_verified": false,
+    "winning_replies": [
+      {
+        "choice": "move 3 2, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 1, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 1, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 1, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 1, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 1, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 2, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 2, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 2, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 2, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 2, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 2, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 -2, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 -2, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 -2, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 -2, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 -2, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 -2, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 2, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 2, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 2, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 2, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 2, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 2, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 1, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 1, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 1, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 1, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 1, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 1, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 1 1, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 2, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 2, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 2, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 2, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 2, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 -2, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 -2, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 -2, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 -2, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 -2, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 3 -2, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 4, move 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 4, move 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 4, move 3",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 4, move 4 1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 4, move 4 2",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      },
+      {
+        "choice": "move 4, move 4 -1",
+        "proof": "unresolved_pair_cap",
+        "merged_outcomes": 0
+      }
+    ],
+    "exact_work": {
+      "pairs": 0,
+      "merged_outcomes": 0,
+      "pair_cutoffs": 48,
+      "chance_cutoffs": 0,
+      "sample_prunes": 0,
+      "two_turn_sample_prunes": 0,
+      "cache_hits": 0,
+      "protect_tail_rows_verified": 0,
+      "protect_tail_continuations": 0
+    },
+    "root": {
+      "turn": 7,
+      "ended": false,
+      "winner": null,
+      "field": {
+        "weather": null,
+        "weatherState": {},
+        "terrain": "grassyterrain",
+        "terrainState": {
+          "duration": 5
+        },
+        "pseudoWeather": {}
+      },
+      "sides": [
+        {
+          "pokemon_left": 2,
+          "conditions": {},
+          "pokemon": [
+            {
+              "species": "Milotic",
+              "hp": 142,
+              "maxhp": 193,
+              "item": "leftovers",
+              "ability": "competitive",
+              "status": null,
+              "boosts": {
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "scald",
+                  "pp": 13
+                },
+                {
+                  "id": "icywind",
+                  "pp": 16
+                },
+                {
+                  "id": "helpinghand",
+                  "pp": 20
+                },
+                {
+                  "id": "protect",
+                  "pp": 8
+                }
+              ]
+            },
+            {
+              "species": "Rillaboom",
+              "hp": 207,
+              "maxhp": 207,
+              "item": "miracleseed",
+              "ability": "grassysurge",
+              "status": null,
+              "boosts": {
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "grassyglide",
+                  "pp": 20
+                },
+                {
+                  "id": "woodhammer",
+                  "pp": 16
+                },
+                {
+                  "id": "lowkick",
+                  "pp": 20
+                },
+                {
+                  "id": "fakeout",
+                  "pp": 12
+                }
+              ]
+            },
+            {
+              "species": "Salamence-Mega",
+              "hp": 0,
+              "maxhp": 191,
+              "item": "salamencite",
+              "ability": "aerilate",
+              "status": null,
+              "boosts": {
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "hypervoice",
+                  "pp": 9
+                },
+                {
+                  "id": "flamethrower",
+                  "pp": 15
+                },
+                {
+                  "id": "tailwind",
+                  "pp": 16
+                },
+                {
+                  "id": "protect",
+                  "pp": 8
+                }
+              ]
+            },
+            {
+              "species": "Gholdengo",
+              "hp": 0,
+              "maxhp": 169,
+              "item": "lifeorb",
+              "ability": "goodasgold",
+              "status": null,
+              "boosts": {
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "makeitrain",
+                  "pp": 6
+                },
+                {
+                  "id": "shadowball",
+                  "pp": 15
+                },
+                {
+                  "id": "nastyplot",
+                  "pp": 20
+                },
+                {
+                  "id": "protect",
+                  "pp": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pokemon_left": 2,
+          "conditions": {},
+          "pokemon": [
+            {
+              "species": "Indeedee-F",
+              "hp": 7,
+              "maxhp": 177,
+              "item": "colburberry",
+              "ability": "psychicsurge",
+              "status": null,
+              "boosts": {
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "psychic",
+                  "pp": 10
+                },
+                {
+                  "id": "followme",
+                  "pp": 20
+                },
+                {
+                  "id": "mysticalfire",
+                  "pp": 12
+                },
+                {
+                  "id": "trickroom",
+                  "pp": 8
+                }
+              ]
+            },
+            {
+              "species": "Milotic",
+              "hp": 141,
+              "maxhp": 202,
+              "item": "leftovers",
+              "ability": "competitive",
+              "status": null,
+              "boosts": {
+                "atk": -1,
+                "def": 0,
+                "spa": 2,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "muddywater",
+                  "pp": 9
+                },
+                {
+                  "id": "coil",
+                  "pp": 20
+                },
+                {
+                  "id": "recover",
+                  "pp": 6
+                },
+                {
+                  "id": "hypnosis",
+                  "pp": 19
+                }
+              ]
+            },
+            {
+              "species": "Gholdengo",
+              "hp": 0,
+              "maxhp": 179,
+              "item": "lifeorb",
+              "ability": "goodasgold",
+              "status": null,
+              "boosts": {
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "makeitrain",
+                  "pp": 7
+                },
+                {
+                  "id": "shadowball",
+                  "pp": 16
+                },
+                {
+                  "id": "nastyplot",
+                  "pp": 20
+                },
+                {
+                  "id": "protect",
+                  "pp": 8
+                }
+              ]
+            },
+            {
+              "species": "Tsareena",
+              "hp": 0,
+              "maxhp": 157,
+              "item": "widelens",
+              "ability": "queenlymajesty",
+              "status": null,
+              "boosts": {
+                "atk": 0,
+                "def": 0,
+                "spa": 0,
+                "spd": 0,
+                "spe": 0,
+                "accuracy": 0,
+                "evasion": 0
+              },
+              "volatiles": {},
+              "moves": [
+                {
+                  "id": "powerwhip",
+                  "pp": 12
+                },
+                {
+                  "id": "lowkick",
+                  "pp": 20
+                },
+                {
+                  "id": "tripleaxel",
+                  "pp": 12
+                },
+                {
+                  "id": "helpinghand",
+                  "pp": 20
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "counter_transitions": 2200000,
+    "loss_witnesses": [],
+    "unresolved": [
+      "move 1 1, move 2 2",
+      "move 1 1, move 1 2",
+      "move 1 1, move 1 -1",
+      "move 1 1, move 2 1",
+      "move 1 1, move 1 1",
+      "move 1 1, move 2 -1",
+      "move 1 1, move 3 1",
+      "move 1 1, move 3 2",
+      "move 1 1, move 3 -1",
+      "move 1 1, move 4 1",
+      "move 1 1, move 4 2",
+      "move 1 1, move 4 -1",
+      "move 1 2, move 1 1",
+      "move 1 2, move 1 2",
+      "move 1 2, move 1 -1",
+      "move 1 2, move 2 1",
+      "move 1 2, move 2 2",
+      "move 1 2, move 2 -1",
+      "move 1 2, move 3 1",
+      "move 1 2, move 3 2",
+      "move 1 2, move 3 -1",
+      "move 1 2, move 4 1",
+      "move 1 2, move 4 2",
+      "move 1 2, move 4 -1",
+      "move 1 -2, move 1 1",
+      "move 1 -2, move 1 2",
+      "move 1 -2, move 1 -1",
+      "move 1 -2, move 2 1",
+      "move 1 -2, move 2 2",
+      "move 1 -2, move 2 -1",
+      "move 1 -2, move 3 1",
+      "move 1 -2, move 3 2",
+      "move 1 -2, move 3 -1",
+      "move 1 -2, move 4 1",
+      "move 1 -2, move 4 2",
+      "move 1 -2, move 4 -1",
+      "move 2, move 1 1",
+      "move 2, move 1 2",
+      "move 2, move 1 -1",
+      "move 2, move 2 1",
+      "move 2, move 2 2",
+      "move 2, move 2 -1",
+      "move 2, move 3 1",
+      "move 2, move 3 2",
+      "move 2, move 3 -1",
+      "move 2, move 4 1",
+      "move 2, move 4 2",
+      "move 2, move 4 -1",
+      "move 3 -2, move 1 1",
+      "move 3 -2, move 1 2",
+      "move 3 -2, move 1 -1",
+      "move 3 -2, move 2 1",
+      "move 3 -2, move 2 2",
+      "move 3 -2, move 2 -1",
+      "move 3 -2, move 3 1",
+      "move 3 -2, move 3 2",
+      "move 3 -2, move 3 -1",
+      "move 3 -2, move 4 1",
+      "move 3 -2, move 4 2",
+      "move 3 -2, move 4 -1",
+      "move 4, move 1 1",
+      "move 4, move 1 2",
+      "move 4, move 1 -1",
+      "move 4, move 2 1",
+      "move 4, move 2 2",
+      "move 4, move 2 -1",
+      "move 4, move 3 1",
+      "move 4, move 3 2",
+      "move 4, move 3 -1",
+      "move 4, move 4 1",
+      "move 4, move 4 2",
+      "move 4, move 4 -1"
+    ]
+  }
+}

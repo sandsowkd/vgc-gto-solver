@@ -1,0 +1,7 @@
+{
+  "fixture": "research/endgames/fixtures/batch-005/interrupt-the-coil.json",
+  "opposing_root_choices": 48,
+  "alternative_roots_matched": 71,
+  "continuation_prefixes_matched": 270,
+  "damage_rolls_matched": 352
+}

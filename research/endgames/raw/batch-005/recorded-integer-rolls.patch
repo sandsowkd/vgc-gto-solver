@@ -1,0 +1,34 @@
+diff --git a/src/rng.rs b/src/rng.rs
+index eff9682..e05f587 100644
+--- a/src/rng.rs
++++ b/src/rng.rs
+@@ -32,0 +33 @@ enum Gen {
++    Recorded(std::vec::IntoIter<(u32, u32)>),
+@@ -206,0 +208,13 @@ impl Rng {
++    /// Replay checked integer outcomes from the independent reference.
++    pub fn recorded(draws: Vec<(u32, u32)>) -> Rng {
++        // Match reference traces, including its otherwise discarded draws.
++        Rng {
++            gen: Gen::Recorded(draws.into_iter()),
++            trace: Some(Vec::new()),
++        }
++    }
++
++    pub fn recorded_finished(&self) -> bool {
++        matches!(&self.gen, Gen::Recorded(draws) if draws.len() == 0)
++    }
++
+@@ -234 +248 @@ impl Rng {
+-            Gen::Xoshiro(_) | Gen::Precise(_) => None,
++            Gen::Xoshiro(_) | Gen::Precise(_) | Gen::Recorded(_) => None,
+@@ -255,0 +270 @@ impl Rng {
++            Gen::Recorded(_) => panic!("raw PRNG draw in a recorded trace"),
+@@ -268,0 +284 @@ impl Rng {
++            Gen::Recorded(_) => panic!("raw PRNG draw in a recorded trace"),
+@@ -280,0 +297,6 @@ impl Rng {
++        if let Gen::Recorded(draws) = &mut self.gen {
++            let (width, value) = draws.next().expect("recorded trace exhausted");
++            assert_eq!(width, n, "recorded draw width differs");
++            assert!(value < n, "recorded draw outside its support");
++            return value;
++        }

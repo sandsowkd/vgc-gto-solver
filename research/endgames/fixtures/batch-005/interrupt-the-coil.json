@@ -1,0 +1,55 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Salamence||Salamencite|Intimidate|HyperVoice,Flamethrower,Tailwind,Protect|Modest|21,,,10,5,30||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Modest|7,,,27,,32|N|||50|]Rillaboom||MiracleSeed|GrassySurge|GrassyGlide,WoodHammer,LowKick,FakeOut|Adamant|32,15,,,16,3||||50|]Milotic||Leftovers|Competitive|Scald,IcyWind,HelpingHand,Protect|Bold|23,,31,,12,||||50|",
+    "Tsareena||WideLens|QueenlyMajesty|PowerWhip,LowKick,TripleAxel,HelpingHand|Adamant|10,23,7,,,26|F|||50|]Milotic||Leftovers|Competitive|MuddyWater,Coil,Recover,Hypnosis|Calm|32,,29,,5,||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Modest|17,,,17,,32|N|||50|]Indeedee|IndeedeeF|ColburBerry|PsychicSurge|Psychic,FollowMe,MysticalFire,TrickRoom|Bold|32,,32,,2,|F|||50|"
+  ],
+  "projection": null,
+  "seed": 7120780239575660618,
+  "reference_seed": "sodium,62d217e67f87384af47871b916272772001df35f9521627467c74f319ef9b754",
+  "replay": [
+    [
+      "move 2 1 mega, move 1",
+      "move 3 1, move 1"
+    ],
+    [
+      "",
+      "switch 4, pass"
+    ],
+    [
+      "move 1, move 1",
+      "move 1 1, move 1"
+    ],
+    [
+      "switch 4, move 4",
+      "switch 3, move 4 -1"
+    ],
+    [
+      "move 1 1, move 2 1",
+      "move 1, move 3"
+    ],
+    [
+      "pass, switch 4",
+      ""
+    ],
+    [
+      "move 1 2, move 1",
+      "move 3, move 3"
+    ],
+    [
+      "",
+      "switch 3, pass"
+    ],
+    [
+      "move 1 2, move 1",
+      "move 1 2, move 1"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}
