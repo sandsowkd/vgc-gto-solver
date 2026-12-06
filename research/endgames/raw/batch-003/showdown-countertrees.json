@@ -1,0 +1,105 @@
+{
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "records": [
+    {
+      "fixture": "research/endgames/fixtures/batch-002/steel-roller-grassy.json",
+      "trace": "research/endgames/raw/batch-003/counter-steel-terrain-removal.json.gz",
+      "history_states": 13,
+      "sampled_turns": 0,
+      "countertree_turns": 25,
+      "countertree_roots": 1,
+      "loss_leaves": 22,
+      "draws": 160,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-002/steel-roller-grassy.json",
+      "trace": "research/endgames/raw/batch-003/counter-steel-laid.json.gz",
+      "history_states": 13,
+      "sampled_turns": 0,
+      "countertree_turns": 25,
+      "countertree_roots": 1,
+      "loss_leaves": 22,
+      "draws": 156,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-002/last-respects-redirection.json",
+      "trace": "research/endgames/raw/batch-003/counter-respects-follow-me.json.gz",
+      "history_states": 13,
+      "sampled_turns": 0,
+      "countertree_turns": 418,
+      "countertree_roots": 1,
+      "loss_leaves": 385,
+      "draws": 2719,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-003/scarf-rain-window.json",
+      "trace": "research/endgames/raw/batch-003/counter-scarf-rain-greedy.json.gz",
+      "history_states": 11,
+      "sampled_turns": 0,
+      "countertree_turns": 151,
+      "countertree_roots": 1,
+      "loss_leaves": 136,
+      "draws": 779,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-003/grassy-earthquake-chip.json",
+      "trace": null,
+      "history_states": 12,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-003/no-guard-rain-target.json",
+      "trace": null,
+      "history_states": 7,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-003/rain-weather-ball-redirection.json",
+      "trace": null,
+      "history_states": 9,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-003/terrainless-steel-roller.json",
+      "trace": null,
+      "history_states": 10,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-003/psychic-terrain-earthquake.json",
+      "trace": null,
+      "history_states": 15,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    }
+  ]
+}

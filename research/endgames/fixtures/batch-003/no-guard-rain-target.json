@@ -1,0 +1,31 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Kingambit||ChopleBerry|Defiant|SuckerPunch,KowtowCleave,LowKick,IronHead|Adamant|32,15,,,19,|M|||50|]Floette|FloetteEternal|Floettite|FlowerVeil|Moonblast,DazzlingGleam,LightofRuin,Protect|Timid|4,,8,32,,22|F|||50|]Basculegion||LifeOrb|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|4,18,4,,15,25|M|||50|]Sneasler||FocusSash|PoisonTouch|CloseCombat,DireClaw,FakeOut,Feint|Jolly|2,32,,,,32|M|||50|",
+    "Kingambit||BlackGlasses|Defiant|SwordsDance,KowtowCleave,SuckerPunch,Protect|Adamant|32,15,,,19,||||50|]Rillaboom||LifeOrb|GrassySurge|WoodHammer,GrassyGlide,Uturn,FakeOut|Adamant|18,32,3,,12,1||||50|]Pelipper||FocusSash|Drizzle|WeatherBall,Hurricane,Tailwind,WideGuard|Bold|31,,,8,25,2||||50|]Raichu||RaichuniteY|LightningRod|ZapCannon,Encore,FakeOut,FocusBlast|Timid|,,2,32,,32||||50|"
+  ],
+  "projection": null,
+  "seed": 8994589543139506675,
+  "reference_seed": "sodium,7cd33388bb45f9f324a42a1b9bf624b85e59862b36f64b4b295f53ddc9c7d090",
+  "replay": [
+    [
+      "move 3 1, move 3 2 mega",
+      "move 2 1, move 1 2"
+    ],
+    [
+      "",
+      "switch 4, switch 3"
+    ],
+    [
+      "move 2 1, move 3 2",
+      "move 4 1 mega, move 1 2"
+    ],
+    [
+      "switch 4, switch 3",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

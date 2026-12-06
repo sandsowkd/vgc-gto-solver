@@ -1,0 +1,31 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Rillaboom||MiracleSeed|GrassySurge|WoodHammer,HighHorsepower,FakeOut,GrassyGlide|Adamant|18,25,,,22,1||||50|]Metagross||Metagrossite|ClearBody|SteelRoller,PsychicFangs,BodyPress,Protect|Adamant|8,25,8,,,25|N|||50|]Delphox||LifeOrb|Blaze|ExpandingForce,HeatWave,FocusBlast,Protect|Timid|2,,,32,,32||||50|]Politoed||ZoomLens|Drizzle|WeatherBall,Hypnosis,PerishSong,Protect|Calm|32,,24,,10,||||50|",
+    "Garchomp||LifeOrb|RoughSkin|StompingTantrum,RockSlide,Earthquake,Protect|Jolly|2,32,,,,32||||50|]Staraptor||Staraptite|Intimidate|CloseCombat,DualWingbeat,Roost,Protect|Jolly|22,12,,,,32||||50|]Indeedee|IndeedeeF|ChestoBerry|PsychicSurge|FollowMe,Psyshock,HelpingHand,TrickRoom|Bold|32,,32,,2,|F|||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,ThroatChop,PartingShot,FakeOut|Careful|32,,14,,20,||||50|"
+  ],
+  "projection": null,
+  "seed": 11639443753241144242,
+  "reference_seed": "sodium,a1879c6cd713ebb2028bd6af9f7ab897eebb9e9f899ce2b7a331d512bf3b6d56",
+  "replay": [
+    [
+      "move 1 1, move 1 2 mega",
+      "move 1 2, move 2 1 mega"
+    ],
+    [
+      "switch 3, pass",
+      "pass, switch 4"
+    ],
+    [
+      "move 1 1, move 3 2",
+      "move 1 2, move 2 1"
+    ],
+    [
+      "switch 4, pass",
+      "switch 3, pass"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

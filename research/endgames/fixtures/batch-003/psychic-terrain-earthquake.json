@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Farigiraf||ColburBerry|ArmorTail|Psychic,HelpingHand,TrickRoom,Protect|Bold|28,,32,,6,|M|||50|]Kingambit||FocusSash|Defiant|KowtowCleave,SuckerPunch,LowKick,Protect|Adamant|2,32,,,,32|M|||50|]Archaludon||Leftovers|Stamina|DragonPulse,FlashCannon,ElectroShot,Protect|Bold|30,,1,,32,3|F|||50|]Excadrill||ChoiceScarf|MoldBreaker|Earthquake,HighHorsepower,RockSlide,IronHead|Jolly|,32,,,2,32|F|||50|",
+    "Incineroar||SitrusBerry|Intimidate|FlareBlitz,ThroatChop,PartingShot,FakeOut|Careful|32,,14,,20,||||50|]Garchomp||LifeOrb|RoughSkin|StompingTantrum,RockSlide,Earthquake,Protect|Jolly|2,32,,,,32||||50|]Indeedee|IndeedeeF|ChestoBerry|PsychicSurge|FollowMe,Psyshock,HelpingHand,TrickRoom|Bold|32,,32,,2,|F|||50|]Staraptor||Staraptite|Intimidate|CloseCombat,DualWingbeat,Roost,Protect|Jolly|22,12,,,,32||||50|"
+  ],
+  "projection": null,
+  "seed": 16315759183596080580,
+  "reference_seed": "sodium,e26d38886b0fcdc43af30be202ebed9a8fbf018fe1534e2ac3c47256f295b1f5",
+  "replay": [
+    [
+      "move 1 2, move 3 1",
+      "switch 4, move 1 1"
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 3 mega, move 3"
+    ],
+    [
+      "",
+      "pass, switch 3"
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 1 2, move 2 1"
+    ],
+    [
+      "pass, switch 3",
+      "switch 4, pass"
+    ],
+    [
+      "move 1 2, move 3 2",
+      "move 1 1, move 2 1"
+    ],
+    [
+      "move 1 2, move 1",
+      "move 2 1, move 2 1"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

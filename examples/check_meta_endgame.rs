@@ -1,7 +1,7 @@
 //! Bounded sure-win search and positive-probability loss witnesses.
 //! Failure to prove within the work limits is unresolved.
 use clap::Parser;
-use ninjask::{Battle, BattleStateKey, EnumerationMode, rng::Rng};
+use ninjask::{Battle, BattleStateKey, EnumerationMode, Outcome, rng::Rng, state::SlotChoice};
 use serde::Serialize;
 use serde_json::json;
 use std::{collections::HashMap, fs, path::PathBuf};
@@ -9,6 +9,7 @@ use vgc_gto_solver::{
     Result,
     actions::{self, JointAction},
     battle::{Position, validate_boundary},
+    data,
     policy::{Policy, PolicyKind},
     rollout,
 };
@@ -27,6 +28,9 @@ struct Args {
     /// Rule out two-turn rows with bounded seeded reachability checks.
     #[arg(long)]
     seeded_prefilter: bool,
+    /// Allow an exactly proved continuation against a solo Protect or Detect stall.
+    #[arg(long)]
+    finite_protect_tail: bool,
     #[arg(long, default_value_t = 0)]
     counter_transitions: usize,
     #[arg(long, default_value_t = 8)]
@@ -84,6 +88,8 @@ struct ExactWork {
     sample_prunes: usize,
     two_turn_sample_prunes: usize,
     cache_hits: usize,
+    protect_tail_rows_verified: usize,
+    protect_tail_continuations: usize,
 }
 
 #[derive(Serialize)]
@@ -97,12 +103,51 @@ struct Exact<'a> {
     limits: &'a Args,
     work: ExactWork,
     winners: HashMap<(BattleStateKey, u8), bool>,
+    tails: HashMap<BattleStateKey, bool>,
+}
+
+enum Enumeration {
+    Complete(Vec<Outcome>),
+    ChanceCap,
+    PairCap,
+}
+
+fn opponent_pp(b: &Battle) -> u32 {
+    b.sides[1]
+        .mons
+        .iter()
+        .filter(|m| m.hp > 0 && !m.fainted)
+        .flat_map(|m| &m.moves)
+        .map(|slot| u32::from(slot.pp))
+        .sum()
+}
+
+fn solo_protection(b: &Battle, choice: &JointAction) -> bool {
+    choice.iter().enumerate().any(|(i, option)| {
+        let SlotChoice::Move { slot, .. } = option else {
+            return false;
+        };
+        b.sides[1]
+            .mons
+            .get(i)
+            .and_then(|m| m.moves.get(*slot))
+            .is_some_and(|m| {
+                matches!(
+                    data::id(&b.dex.mv(m.id).name).as_str(),
+                    "protect" | "detect"
+                )
+            })
+    })
+}
+
+fn terminal_win(b: &Battle) -> bool {
+    b.ended && b.winner == Some(0)
 }
 
 /// If even these particular replies and dice deny a terminal win in one
 /// turn for every P1 action, adding the remaining replies and dice cannot
 /// restore a sure win within that turn.
-fn sample_allows_one_turn(b: &Battle) -> Result<bool> {
+fn sample_allows_one_turn(b: &Battle, allow_protect_tail: bool) -> Result<bool> {
     if b.ended {
         return Ok(b.winner == Some(0));
     }
@@ -115,7 +160,8 @@ fn sample_allows_one_turn(b: &Battle) -> Result<bool> {
     Ok(rows.iter().any(|a| {
         replies.iter().take(2).all(|c| {
             let after = advance(b, a, c, 0, false);
-            after.ended && after.winner == Some(0)
+            terminal_win(&after)
+                || (allow_protect_tail && !after.ended && after.sides[1].pokemon_left == 1)
         })
     }))
 }
@@ -125,7 +171,16 @@ impl Exact<'_> {
         if b.ended {
             return Ok(b.winner == Some(0));
         }
-        if depth == 0 || self.work.pairs >= self.limits.exact_pairs {
+        if self.work.pairs >= self.limits.exact_pairs {
+            return Ok(false);
+        }
+        if self.limits.finite_protect_tail
+            && b.sides[1].pokemon_left == 1
+            && self.protect_tail(b)?
+        {
+            return Ok(true);
+        }
+        if depth == 0 {
             return Ok(false);
         }
         let key = (b.state_key(), depth);
@@ -140,7 +195,10 @@ impl Exact<'_> {
             if depth == 1
                 && columns.iter().any(|c| {
                     let next = advance(b, &row, c, 0, false);
-                    !next.ended || next.winner != Some(0)
+                    !(terminal_win(&next)
+                        || (self.limits.finite_protect_tail
+                            && !next.ended
+                            && next.sides[1].pokemon_left == 1))
                 })
             {
                 self.work.sample_prunes += 1;
@@ -149,7 +207,10 @@ impl Exact<'_> {
             if depth == 2 && self.limits.seeded_prefilter {
                 let mut ruled_out = false;
                 for c in columns.iter().take(2) {
-                    if !sample_allows_one_turn(&advance(b, &row, c, 0, false))? {
+                    if !sample_allows_one_turn(
+                        &advance(b, &row, c, 0, false),
+                        self.limits.finite_protect_tail,
+                    )? {
                         ruled_out = true;
                         break;
                     }
@@ -175,21 +236,83 @@ impl Exact<'_> {
         Ok(false)
     }
 
-    fn reply(
+    /// Every nonterminal outcome must have consumed opposing PP on Protect
+    /// or Detect, and must itself have a proved continuation. The decreasing
+    /// PP sum makes the recursion finite even if consecutive Protects work.
+    fn protect_tail(&mut self, b: &Battle) -> Result<bool> {
+        if self.work.pairs >= self.limits.exact_pairs {
+            return Ok(false);
+        }
+        validate_boundary(b)?;
+        let key = b.state_key();
+        if let Some(&result) = self.tails.get(&key) {
+            self.work.cache_hits += 1;
+            return Ok(result);
+        }
+        let pp = opponent_pp(b);
+        let columns = ordered(b, 1)?;
+        let rows = ordered(b, 0)?;
+        if columns.is_empty() || rows.is_empty() {
+            return Err("nonterminal Protect tail has no legal choice".into());
+        }
+        let replies: Vec<_> = columns
+            .iter()
+            .map(|choice| (choice, solo_protection(b, choice)))
+            .collect();
+        for row in rows {
+            if replies
+                .iter()
+                .filter(|(_, protects)| !protects)
+                .any(|(c, _)| !terminal_win(&advance(b, &row, c, 0, false)))
+            {
+                continue;
+            }
+            let mut verified = true;
+            for (c, protects) in &replies {
+                let Enumeration::Complete(states) = self.enumerate(b, &row, c)? else {
+                    verified = false;
+                    break;
+                };
+                for state in states {
+                    let next = state.battle;
+                    if terminal_win(&next) {
+                        continue;
+                    }
+                    if *protects
+                        && !next.ended
+                        && next.sides[1].pokemon_left == 1
+                        && opponent_pp(&next) < pp
+                        && self.protect_tail(&next)?
+                    {
+                        self.work.protect_tail_continuations += 1;
+                        continue;
+                    }
+                    verified = false;
+                    break;
+                }
+                if !verified {
+                    break;
+                }
+            }
+            if verified {
+                self.work.protect_tail_rows_verified += 1;
+                self.tails.insert(key, true);
+                return Ok(true);
+            }
+        }
+        self.tails.insert(key, false);
+        Ok(false)
+    }
+
+    fn enumerate(
         &mut self,
         b: &Battle,
         row: &JointAction,
         column: &JointAction,
-        depth: u8,
-    ) -> Result<Reply> {
-        let mut result = Reply {
-            choice: b.choice_string(column),
-            proof: "unresolved_pair_cap".into(),
-            merged_outcomes: 0,
-        };
+    ) -> Result<Enumeration> {
         if self.work.pairs >= self.limits.exact_pairs {
             self.work.pair_cutoffs += 1;
-            return Ok(result);
+            return Ok(Enumeration::PairCap);
         }
         self.work.pairs += 1;
         let outcomes = match b.enumerate_outcomes_within(
@@ -201,8 +324,7 @@ impl Exact<'_> {
             Ok(outcomes) => outcomes,
             Err(e) if e.0.contains("max_paths") => {
                 self.work.chance_cutoffs += 1;
-                result.proof = "unresolved_chance_cap".into();
-                return Ok(result);
+                return Ok(Enumeration::ChanceCap);
             }
             Err(e) => return Err(e.to_string()),
         };
@@ -210,9 +332,34 @@ impl Exact<'_> {
         if (mass - 1.0).abs() > 1e-9 || outcomes.iter().any(|o| o.probability <= 0.0) {
             return Err(format!("invalid exact outcome mass {mass}"));
         }
-        result.merged_outcomes = outcomes.len();
         self.work.merged_outcomes += outcomes.len();
-        result.proof = "verified".into();
+        Ok(Enumeration::Complete(outcomes))
+    }
+
+    fn reply(
+        &mut self,
+        b: &Battle,
+        row: &JointAction,
+        column: &JointAction,
+        depth: u8,
+    ) -> Result<Reply> {
+        let mut result = Reply {
+            choice: b.choice_string(column),
+            proof: "verified".into(),
+            merged_outcomes: 0,
+        };
+        let outcomes = match self.enumerate(b, row, column)? {
+            Enumeration::Complete(outcomes) => outcomes,
+            Enumeration::ChanceCap => {
+                result.proof = "unresolved_chance_cap".into();
+                return Ok(result);
+            }
+            Enumeration::PairCap => {
+                result.proof = "unresolved_pair_cap".into();
+                return Ok(result);
+            }
+        };
+        result.merged_outcomes = outcomes.len();
         for outcome in outcomes {
             if !self.wins(&outcome.battle, depth - 1)? {
                 result.proof = "unresolved_or_stops_win_within_horizon".into();
@@ -423,6 +570,7 @@ fn main() -> Result<()> {
         limits: &args,
         work: ExactWork::default(),
         winners: HashMap::new(),
+        tails: HashMap::new(),
     };
     let replies = columns
         .iter()
@@ -467,6 +615,7 @@ fn main() -> Result<()> {
         "opening_refuted": opening_refuted,
         "exact_pair_cap": args.exact_pairs, "chance_paths_per_pair": args.chance_paths,
         "seeded_two_turn_prefilter": args.seeded_prefilter,
+        "finite_protect_tail": args.finite_protect_tail,
         "counter_transition_cap": args.counter_transitions, "counter_seeds":args.counter_seeds,
         "counter_reply_filter": args.counter_reply,
         "winning_line_verified": win, "unique_opening_verified": win && !args.refute_opening && unresolved.is_empty(),

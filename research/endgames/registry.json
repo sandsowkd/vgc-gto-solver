@@ -1,5 +1,5 @@
 {
-  "batch": "002",
+  "batch": "003",
   "ranked_shortlist": [
     {
       "rank": 1,
@@ -1497,8 +1497,11 @@
         "independent_reference_verified": false,
         "editorially_accepted": false
       },
-      "disposition": "further screening",
-      "independent_history_matched": true
+      "disposition": "proposed opening refuted in batch 003",
+      "independent_history_matched": true,
+      "batch_003_refutations": [
+        "raw/batch-003/counter-respects-follow-me.json.gz"
+      ]
     },
     {
       "rank": 18,
@@ -1593,8 +1596,12 @@
         "independent_reference_verified": false,
         "editorially_accepted": false
       },
-      "disposition": "further screening",
-      "independent_history_matched": true
+      "disposition": "proposed opening refuted in batch 003",
+      "independent_history_matched": true,
+      "batch_003_refutations": [
+        "raw/batch-003/counter-steel-terrain-removal.json.gz",
+        "raw/batch-003/counter-steel-laid.json.gz"
+      ]
     },
     {
       "rank": 19,
@@ -2031,6 +2038,449 @@
       },
       "disposition": "rejected; ordinary immediate KO and Protect",
       "independent_history_matched": true
+    },
+    {
+      "rank": 24,
+      "batch": "003",
+      "batch_rank": 1,
+      "id": "scarf-rain-window",
+      "experiment_key": "extension-9176451-1736-6",
+      "family": "Locked Last Respects, Sucker Punch and the last rain turn",
+      "fixture": "fixtures/batch-003/scarf-rain-window.json",
+      "forms": [
+        [
+          "Archaludon",
+          "Golisopod-Mega"
+        ],
+        [
+          "Incineroar",
+          "Basculegion"
+        ]
+      ],
+      "hp": [
+        [
+          197,
+          62
+        ],
+        [
+          90,
+          79
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC378",
+          "author": "aricbxxiv",
+          "paste": "https://pokepast.es/1e06e1fb09f95133",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC414",
+          "author": "nihileyugo",
+          "paste": "https://pokepast.es/88bdef8fb7b458c4",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        100,
+        27
+      ],
+      "prior_faints": [
+        [
+          "Dragapult",
+          "Pelipper"
+        ],
+        [
+          "Swampert-Mega",
+          "Pelipper"
+        ]
+      ],
+      "sampled_openings": [
+        "move 4, move 2 2"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": true,
+        "unique_opening_verified": false,
+        "independent_reference_verified": true,
+        "editorially_accepted": false
+      },
+      "disposition": "rejected; two winning openings",
+      "verified_openings": [
+        "move 4, move 2 2",
+        "move 1 1, move 2 2"
+      ],
+      "batch_003_refutations": [
+        "raw/batch-003/counter-scarf-rain-greedy.json.gz"
+      ],
+      "independent_reference": "raw/batch-003/scarf-rain-reference.json"
+    },
+    {
+      "rank": 25,
+      "batch": "003",
+      "batch_rank": 2,
+      "id": "grassy-earthquake-chip",
+      "experiment_key": "extension-9176451-14719-7",
+      "family": "Grassy Terrain, Choice Scarf Earthquake and delayed chip",
+      "fixture": "fixtures/batch-003/grassy-earthquake-chip.json",
+      "forms": [
+        [
+          "Golisopod-Mega",
+          "Archaludon"
+        ],
+        [
+          "Rillaboom",
+          "Garchomp"
+        ]
+      ],
+      "hp": [
+        [
+          119,
+          15
+        ],
+        [
+          207,
+          41
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC196",
+          "author": "re_Takeshi_",
+          "paste": "https://pokepast.es/4bfce88ce42a966a",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC111",
+          "author": "homura_kurenai_",
+          "paste": "https://pokepast.es/7f30345697a16032",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        100,
+        12
+      ],
+      "prior_faints": [
+        [
+          "Incineroar",
+          "Pelipper"
+        ],
+        [
+          "Salamence-Mega",
+          "Kingambit"
+        ]
+      ],
+      "sampled_openings": [
+        "move 1 1, move 4",
+        "move 1 2, move 4",
+        "move 2 1, move 4",
+        "move 2 2, move 4",
+        "move 3 1, move 4",
+        "move 3 2, move 4",
+        "move 4, move 1 1",
+        "move 4, move 1 2",
+        "move 4, move 2 1",
+        "move 4, move 2 2",
+        "move 4, move 3 1",
+        "move 4, move 3 2"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening"
+    },
+    {
+      "rank": 26,
+      "batch": "003",
+      "batch_rank": 3,
+      "id": "no-guard-rain-target",
+      "experiment_key": "feint-7296132-2137-4",
+      "family": "No Guard Zap Cannon, target choice and rain",
+      "fixture": "fixtures/batch-003/no-guard-rain-target.json",
+      "forms": [
+        [
+          "Sneasler",
+          "Basculegion"
+        ],
+        [
+          "Raichu-Mega-Y",
+          "Pelipper"
+        ]
+      ],
+      "hp": [
+        [
+          157,
+          199
+        ],
+        [
+          135,
+          1
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC11",
+          "author": "Justin Tang",
+          "paste": "https://pokepast.es/fe12c887687cf59c",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC215",
+          "author": "ribe88",
+          "paste": "https://pokepast.es/a702bf47f522438b",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        120,
+        72
+      ],
+      "prior_faints": [
+        [
+          "Floette-Mega",
+          "Kingambit"
+        ],
+        [
+          "Rillaboom",
+          "Kingambit"
+        ]
+      ],
+      "sampled_openings": [
+        "move 3 1, move 4",
+        "move 4 1, move 4"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening"
+    },
+    {
+      "rank": 27,
+      "batch": "003",
+      "batch_rank": 4,
+      "id": "rain-weather-ball-redirection",
+      "experiment_key": "perish-3461-4",
+      "family": "Rain Weather Ball versus Follow Me",
+      "fixture": "fixtures/batch-003/rain-weather-ball-redirection.json",
+      "forms": [
+        [
+          "Politoed",
+          "Metagross-Mega"
+        ],
+        [
+          "Indeedee-F",
+          "Incineroar"
+        ]
+      ],
+      "hp": [
+        [
+          197,
+          46
+        ],
+        [
+          177,
+          124
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC355",
+          "author": "chiazhengqi",
+          "paste": "https://pokepast.es/d9fd914e8be2c4c6",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC121",
+          "author": "Tayson",
+          "paste": "https://pokepast.es/5813cfb728cc5e12",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        80,
+        54
+      ],
+      "prior_faints": [
+        [
+          "Rillaboom",
+          "Delphox"
+        ],
+        [
+          "Garchomp",
+          "Staraptor-Mega"
+        ]
+      ],
+      "sampled_openings": [
+        "move 1 2, move 4"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening"
+    },
+    {
+      "rank": 28,
+      "batch": "003",
+      "batch_rank": 5,
+      "id": "terrainless-steel-roller",
+      "experiment_key": "steel-7728-6",
+      "family": "Steel Roller cannot act after terrain removal",
+      "fixture": "fixtures/batch-003/terrainless-steel-roller.json",
+      "forms": [
+        [
+          "Metagross-Mega",
+          "Basculegion"
+        ],
+        [
+          "Rillaboom",
+          "Golisopod-Mega"
+        ]
+      ],
+      "hp": [
+        [
+          67,
+          196
+        ],
+        [
+          37,
+          182
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC307",
+          "author": "vwoul",
+          "paste": "https://pokepast.es/82234c4e23692a6e",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC22",
+          "author": "PiyoLily145",
+          "paste": "https://pokepast.es/8e37c3b00cbba6b6",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        100,
+        81
+      ],
+      "prior_faints": [
+        [
+          "Pelipper",
+          "Indeedee-F"
+        ],
+        [
+          "Incineroar",
+          "Basculegion"
+        ]
+      ],
+      "sampled_openings": [
+        "move 2 1, move 4",
+        "move 3 1, move 4",
+        "move 4, move 1 1",
+        "move 4, move 3 1"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "rejected; terrain unavailable"
+    },
+    {
+      "rank": 29,
+      "batch": "003",
+      "batch_rank": 6,
+      "id": "psychic-terrain-earthquake",
+      "experiment_key": "general-29028173-3949-8",
+      "family": "Spread damage bypasses Follow Me and threatens its partner",
+      "fixture": "fixtures/batch-003/psychic-terrain-earthquake.json",
+      "forms": [
+        [
+          "Excadrill",
+          "Archaludon"
+        ],
+        [
+          "Incineroar",
+          "Indeedee-F"
+        ]
+      ],
+      "hp": [
+        [
+          185,
+          168
+        ],
+        [
+          177,
+          43
+        ]
+      ],
+      "sources": [
+        {
+          "team_id": "MC446",
+          "author": "Dracador1",
+          "paste": "https://pokepast.es/d8dfe6b89e5dc9ab",
+          "published_paste_matches_pinned_team": true
+        },
+        {
+          "team_id": "MC121",
+          "author": "Tayson",
+          "paste": "https://pokepast.es/5813cfb728cc5e12",
+          "published_paste_matches_pinned_team": true
+        }
+      ],
+      "root_actions": [
+        80,
+        54
+      ],
+      "prior_faints": [
+        [
+          "Kingambit",
+          "Farigiraf"
+        ],
+        [
+          "Garchomp",
+          "Staraptor-Mega"
+        ]
+      ],
+      "sampled_openings": [
+        "move 1, move 4"
+      ],
+      "stages": {
+        "hypothesis": true,
+        "legal_fixture": true,
+        "sampled_candidate": true,
+        "winning_line_verified": false,
+        "unique_opening_verified": false,
+        "independent_reference_verified": false,
+        "editorially_accepted": false
+      },
+      "disposition": "further screening"
     }
   ]
 }

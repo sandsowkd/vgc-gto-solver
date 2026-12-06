@@ -20,3 +20,4 @@ The research target is ongoing substantive work, not an automation that merely p
 
 - [Batch 001](batch-001.md) mines 19,456 seeded games from published sets and records 12 ranked positions. The [registry](registry.json) and [raw experiments](raw/batch-001) distinguish sampled candidates, exact loss witnesses and case-level verification. Use [state.json](state.json) for the current counts and continuation.
 - [Batch 002](batch-002.md) adds targeted Feint and Encore mining, 11 ranked hypotheses, and three reference-matched refutations of proposed attack-plus-Protect openings.
+- [Batch 003](batch-003.md) adds adaptive two-decision screening, directed Steel Roller and Perish Song set mining, and a proven two-turn win with a one-turn alternative that rules out uniqueness.

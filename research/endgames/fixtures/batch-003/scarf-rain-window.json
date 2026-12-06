@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Dragapult||LifeOrb|Infiltrator|DracoMeteor,ShadowBall,Protect,WillOWisp|Modest|2,,,32,,32||||50|]Golisopod||Golisopite|EmergencyExit|LeechLife,SuckerPunch,SwordsDance,IronHead|Adamant|32,25,,,9,||||50|]Pelipper||SitrusBerry|Drizzle|Hurricane,WeatherBall,WideGuard,Tailwind|Modest|31,,,1,15,19||||50|]Archaludon||Leftovers|Stamina|ElectroShot,FlashCannon,DragonPulse,Protect|Calm|32,,,1,29,4||||50|",
+    "Pelipper||SitrusBerry|Drizzle|Hurricane,WeatherBall,WideGuard,Tailwind|Modest|31,,,25,,10||||50|]Swampert||Swampertite|Torrent|WaveCrash,Earthquake,IcePunch,Protect|Adamant|2,32,,,,32||||50|]Basculegion||ChoiceScarf|Adaptability|WaveCrash,FlipTurn,AquaJet,LastRespects|Jolly|,32,2,,,32|M|||50|]Incineroar||RockyHelmet|Intimidate|FlareBlitz,DarkestLariat,PartingShot,FakeOut|Adamant|31,5,16,,10,4||||50|"
+  ],
+  "projection": null,
+  "seed": 3009085048672728899,
+  "reference_seed": "sodium,29c26ae8b113b7437f02cdfb40404a08286c2c3349b58d6a39765b4133abc379",
+  "replay": [
+    [
+      "move 1 1, move 1 2 mega",
+      "move 1 2, move 3 2"
+    ],
+    [
+      "",
+      "switch 4, pass"
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 2 1, move 1 2 mega"
+    ],
+    [
+      "switch 3, pass",
+      "pass, switch 3"
+    ],
+    [
+      "move 2 1, move 2 2",
+      "move 1 2, move 4 1"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

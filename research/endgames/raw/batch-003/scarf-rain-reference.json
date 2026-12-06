@@ -1,0 +1,58 @@
+{
+  "fixture": "research/endgames/fixtures/batch-003/scarf-rain-window.json",
+  "simulatorPin": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "showdownPin": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "historyStates": 11,
+  "turn": 4,
+  "opposingRootChoices": [
+    "move 1 1, move 4 1",
+    "move 1 1, move 4 2",
+    "move 1 1, move 4 -1",
+    "move 1 2, move 4 1",
+    "move 1 2, move 4 2",
+    "move 1 2, move 4 -1",
+    "move 1 -2, move 4 1",
+    "move 1 -2, move 4 2",
+    "move 1 -2, move 4 -1",
+    "move 2 1, move 4 1",
+    "move 2 1, move 4 2",
+    "move 2 1, move 4 -1",
+    "move 2 2, move 4 1",
+    "move 2 2, move 4 2",
+    "move 2 2, move 4 -1",
+    "move 2 -2, move 4 1",
+    "move 2 -2, move 4 2",
+    "move 2 -2, move 4 -1",
+    "move 3 1, move 4 1",
+    "move 3 1, move 4 2",
+    "move 3 1, move 4 -1",
+    "move 3 2, move 4 1",
+    "move 3 2, move 4 2",
+    "move 3 2, move 4 -1",
+    "move 3 -2, move 4 1",
+    "move 3 -2, move 4 2",
+    "move 3 -2, move 4 -1"
+  ],
+  "records": [
+    {
+      "opening": "move 4, move 2 2",
+      "openingReplies": 27,
+      "openingPaths": 19776,
+      "immediateWins": 0,
+      "distinctContinuationSnapshots": 552,
+      "continuationReplies": 4968,
+      "continuationPaths": 158976,
+      "maxDecisions": 2
+    },
+    {
+      "opening": "move 1 1, move 2 2",
+      "openingReplies": 27,
+      "openingPaths": 27648,
+      "immediateWins": 27648,
+      "distinctContinuationSnapshots": 0,
+      "continuationReplies": 0,
+      "continuationPaths": 0,
+      "maxDecisions": 1
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|Psychic,HelpingHand,FollowMe,TrickRoom|Bold|32,,32,,2,|F|||50|]Pelipper||FocusSash|Drizzle|Hurricane,WeatherBall,WideGuard,Protect|Timid|1,,1,32,,32||||50|]Basculegion||LifeOrb|SwiftSwim|WaveCrash,AquaJet,LastRespects,Protect|Adamant|1,32,1,,,32|M|||50|]Metagross||Metagrossite|ClearBody|SteelRoller,PsychicFangs,BodyPress,Protect|Jolly|12,18,3,,1,32|N|||50|",
+    "Basculegion||LifeOrb|Adaptability|LastRespects,WaveCrash,AquaJet,Protect|Adamant|6,18,29,,1,12|M|||50|]Incineroar||Leftovers|Intimidate|FlareBlitz,ThroatChop,PartingShot,FakeOut|Impish|32,1,10,,10,13||||50|]Golisopod||Golisopite|EmergencyExit|FirstImpression,LeechLife,CloseCombat,IronHead|Brave|32,32,1,,1,||||50|]Rillaboom||MiracleSeed|GrassySurge|WoodHammer,GrassyGlide,Uturn,FakeOut|Adamant|18,32,3,,12,1||||50|"
+  ],
+  "projection": null,
+  "seed": 6525164835255839259,
+  "reference_seed": "sodium,5a8e0ad88a4b6a1bd1d05727ad0c0a3d6e31cb76d5806b27243d088d6a751c2e",
+  "replay": [
+    [
+      "move 4, move 1 2",
+      "move 2 1, move 2 2"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ],
+    [
+      "move 2 1 mega, move 2 2",
+      "move 2 1, move 2 2"
+    ],
+    [
+      "",
+      "switch 4, switch 3"
+    ],
+    [
+      "move 1 1, move 1 2",
+      "move 2 2, move 1 1 mega"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

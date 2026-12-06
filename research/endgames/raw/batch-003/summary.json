@@ -1,0 +1,41 @@
+{
+  "steel_directed": {
+    "games": 8192,
+    "start_errors": 0,
+    "eligible_boundaries": 283,
+    "screened_openings": 1837,
+    "screening_trials": 18177,
+    "passed_boards": 40,
+    "passed_rows": 117
+  },
+  "perish_directed": {
+    "games": 8192,
+    "start_errors": 0,
+    "eligible_boundaries": 437,
+    "screened_openings": 2853,
+    "screening_trials": 17717,
+    "passed_boards": 39,
+    "passed_rows": 113
+  },
+  "archived_horizon": {
+    "boards": 388,
+    "passing_boards": 130,
+    "passing_rows": 246,
+    "passing_rows_with_delayed_ko": 28,
+    "passing_boards_with_delayed_ko": 13,
+    "passing_boards_where_greedy_failed": 36
+  },
+  "directed_horizon": {
+    "boards": 79,
+    "passing_boards": 29,
+    "passing_rows": 49,
+    "passing_rows_with_delayed_ko": 3,
+    "passing_boards_with_delayed_ko": 3,
+    "passing_boards_where_greedy_failed": 6
+  },
+  "exact_attempts": 15,
+  "exact_wall_limits": 5,
+  "exact_openings_verified": 2,
+  "countertrees_found": 4,
+  "countertree_attempts_unresolved": 8
+}

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
+import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
 const engine = path.resolve('.cache/reference/ninjask');
@@ -176,12 +177,16 @@ function check(fixture, tracePath) {
   return record;
 }
 
-const inputs = process.argv.slice(2).map((arg) => arg.split('='));
-assert(inputs.length > 0, 'Pass fixture.json or fixture.json=sampled-trace.json');
-const records = inputs.map(([fixture, trace]) => check(fixture, trace));
-console.log(JSON.stringify({
-  simulator_commit: simulatorPin,
-  showdown_commit: showdownPin,
-  records,
-}, null, 2));
-if (records.some((record) => record.result !== 'matched')) process.exitCode = 1;
+export { Battle, check, getRecord, handle, project, showdownPin, simulatorPin, turn };
+
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  const inputs = process.argv.slice(2).map((arg) => arg.split('='));
+  assert(inputs.length > 0, 'Pass fixture.json or fixture.json=sampled-trace.json');
+  const records = inputs.map(([fixture, trace]) => check(fixture, trace));
+  console.log(JSON.stringify({
+    simulator_commit: simulatorPin,
+    showdown_commit: showdownPin,
+    records,
+  }, null, 2));
+  if (records.some((record) => record.result !== 'matched')) process.exitCode = 1;
+}

@@ -6,44 +6,49 @@
   "minimum_cases": 20,
   "published_site_unchanged": true,
   "counts": {
-    "hypotheses": 23,
-    "legal_fixtures": 3285,
-    "sampled_candidates": 388,
-    "winning_line_verified": 0,
+    "hypotheses": 29,
+    "legal_fixtures": 4005,
+    "sampled_candidates": 467,
+    "winning_line_verified": 1,
     "unique_opening_verified": 0,
-    "reference_verified": 0,
+    "reference_verified": 1,
     "editorially_accepted": 0
   },
   "next_steps": [
-    "Prioritize Steel Roller territory removal and the Last Respects versus Follow Me target decision. Retain the three refutations and avoid re-screening those openings.",
-    "Mine positions with a plausible delayed KO and a small reply set, especially Encore, recharge, locked moves, Feint and tests that force realistic adversarial alternatives.",
-    "Distinguish finite opposing Protect stalls from real escape lines. An ordinary two-turn sample pass or a chance-path cutoff cannot certify a win.",
-    "Develop an independently checked finite-PP continuation for clear solo Protect stalls, then test the tactical opening separately."
+    "Mine openings whose protection and attack are both necessary. Prioritize two state-dependent threats with incompatible immediate coverage over single threats that a second attack can remove.",
+    "Use seeded loss search on the strongest double attacks before spending exact work on a proposed Protect row. Preserve the replay histories and count a complete countertree separately from a sampled horizon failure.",
+    "Advance Grassy Earthquake chip and rain Weather Ball versus Follow Me only if the tempting alternative has a concrete loss and the proposed opening survives all legal replies. Keep the refuted Steel Roller and Last Respects openings as regression cases.",
+    "Profile exact chance and continuation limits. Reserve the finite-PP proof for solo Protect stalls and record separately any tactical pair that still exceeds a bound."
   ],
-  "latest_batch": "002",
+  "latest_batch": "003",
   "latest_batch_evidence": {
-    "ranked_fixtures": 11,
-    "sourced_seeded_games": 28672,
-    "legal_fixtures": 1829,
-    "sampled_candidates": 199,
-    "sampled_candidate_openings": 640,
-    "published_pastes_repacked_and_matched": 20,
-    "ranked_fixtures_with_reference_matched_histories": 11,
-    "unique_history_states_matched": 127,
-    "root_screen_rollouts": 89814,
-    "fixed_matrix_rollouts": 627968,
-    "bounded_exact_openings_tested": 16,
-    "bounded_exact_reply_counts": {
-      "unresolved_or_stops_win_within_horizon": 174,
-      "unresolved_pair_cap": 199,
-      "unresolved_chance_cap": 32,
-      "verified": 1
-    },
-    "refuted_proposed_openings": 3,
-    "refuted_tempting_openings": 3,
-    "countertrees_reference_matched": 6,
-    "countertree_turns_reference_matched": 253,
-    "countertree_terminal_loss_leaves": 227
+    "ranked_fixtures": 6,
+    "sourced_seeded_games": 16384,
+    "legal_fixtures": 720,
+    "sampled_candidates": 79,
+    "sampled_candidate_openings": 230,
+    "published_pastes_repacked_and_matched": 11,
+    "ranked_fixtures_with_reference_matched_histories": 6,
+    "new_ranked_history_states_matched": 64,
+    "root_screen_rollouts": 35894,
+    "archived_candidates_rescreened": 388,
+    "archived_candidates_passing_adaptive_screen": 130,
+    "new_candidates_passing_adaptive_screen": 29,
+    "bounded_exact_openings_tested": 15,
+    "bounded_exact_openings_wall_limited": 5,
+    "exact_openings_verified": 2,
+    "winning_line_verified_positions": 1,
+    "verified_openings_refuting_uniqueness": 1,
+    "refuted_proposed_openings": 2,
+    "refuted_tempting_openings": 1,
+    "countertrees_reference_matched": 4,
+    "countertree_turns_reference_matched": 619,
+    "countertree_terminal_loss_leaves": 565,
+    "countertree_draws_reference_matched": 3814,
+    "nonterminal_finite_protect_tail_edges_verified_in_unresolved_root_run": 7,
+    "independent_reference_verified_positions": 1,
+    "independent_reference_verified_openings": 2,
+    "independent_reference_support_paths": 206400
   },
   "prior_batch_evidence": {
     "001": {
@@ -77,6 +82,30 @@
         "experimental_exhaustive_replies_under_131072_path_cap": 6,
         "experimental_merged_successors_at_131072_paths_per_pair": 12
       }
+    },
+    "002": {
+      "ranked_fixtures": 11,
+      "sourced_seeded_games": 28672,
+      "legal_fixtures": 1829,
+      "sampled_candidates": 199,
+      "sampled_candidate_openings": 640,
+      "published_pastes_repacked_and_matched": 20,
+      "ranked_fixtures_with_reference_matched_histories": 11,
+      "unique_history_states_matched": 127,
+      "root_screen_rollouts": 89814,
+      "fixed_matrix_rollouts": 627968,
+      "bounded_exact_openings_tested": 16,
+      "bounded_exact_reply_counts": {
+        "unresolved_or_stops_win_within_horizon": 174,
+        "unresolved_pair_cap": 199,
+        "unresolved_chance_cap": 32,
+        "verified": 1
+      },
+      "refuted_proposed_openings": 3,
+      "refuted_tempting_openings": 3,
+      "countertrees_reference_matched": 6,
+      "countertree_turns_reference_matched": 253,
+      "countertree_terminal_loss_leaves": 227
     }
   }
 }
