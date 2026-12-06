@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Sneasler||ElectricSeed|Unburden|CloseCombat,DireClaw,SwordsDance,Protect|Adamant|30,14,,,4,18||||50|]Basculegion|BasculegionF|FocusSash|SwiftSwim|MuddyWater,ShadowBall,IceBeam,Protect|Modest|2,,,32,,32|F|||50|]Golisopod||Golisopite|EmergencyExit|IronHead,LeechLife,SuckerPunch,Protect|Adamant|31,30,,,4,1||||50|]Archaludon||Leftovers|Stamina|DragonPulse,Snarl,ElectroShot,Protect|Bold|32,,1,1,29,3||||50|",
+    "Rillaboom||MiracleSeed|GrassySurge|Uturn,GrassyGlide,WoodHammer,FakeOut|Adamant|32,6,7,,12,9||||50|]Salamence||Salamencite|Intimidate|HyperVoice,Protect,DracoMeteor,Tailwind|Modest|2,,,32,,32||||50|]Basculegion||FocusSash|Adaptability|Liquidation,LastRespects,AquaJet,Protect|Adamant|,32,,,2,32|M|||50|]Sylveon||FairyFeather|Pixilate|HyperVoice,QuickAttack,HyperBeam,Detect|Modest|13,,22,23,,8||||50|"
+  ],
+  "projection": null,
+  "seed": 15806768425801368693,
+  "reference_seed": "sodium,db5cec22aac04475a2a50c89fa040ae9c83020cef1dc20642cb552d01ead4812",
+  "replay": [
+    [
+      "move 2 1, move 3 2",
+      "move 3 2, move 3 1 mega"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ],
+    [
+      "move 2 2, move 2 1",
+      "switch 3, move 3 1"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ],
+    [
+      "move 3 2, move 2 1",
+      "move 3 2, move 1"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ],
+    [
+      "move 1, move 1 2 mega",
+      "move 2 1, move 3 2"
+    ],
+    [
+      "",
+      "pass, switch 3"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

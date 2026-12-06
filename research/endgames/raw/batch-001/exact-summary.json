@@ -1,0 +1,18 @@
+{
+  "two_decision_openings": 55,
+  "winning_lines_verified": 0,
+  "root_reply_counts": {
+    "unresolved_or_stops_win_within_horizon": 945,
+    "unresolved_chance_cap": 1981,
+    "verified": 107,
+    "unresolved_pair_cap": 210
+  },
+  "work": {
+    "pairs": 10697,
+    "merged_outcomes": 49396,
+    "pair_cutoffs": 343,
+    "chance_cutoffs": 4882,
+    "sample_prunes": 57340,
+    "cache_hits": 263
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Glimmora||Glimmoranite|ToxicDebris|PowerGem,SludgeBomb,EarthPower,SpikyShield|Modest|,,,32,2,32||||50|]Salamence||Salamencite|Intimidate|HyperVoice,DracoMeteor,Tailwind,Protect|Timid|2,,,32,,32||||50|]Volcarona||ChartiBerry|FlameBody|Overheat,StruggleBug,RagePowder,Protect|Bold|32,,20,,,14||||50|]Garchomp||ChoiceScarf|RoughSkin|Earthquake,RockSlide,StompingTantrum,DragonClaw|Adamant|14,20,,,,32||||50|",
+    "Farigiraf||SitrusBerry|ArmorTail|Psychic,Thunderbolt,TrickRoom,Protect|Modest|19,,20,10,17,||||50|]Rillaboom||LifeOrb|GrassySurge|DrumBeating,GrassyGlide,HighHorsepower,FakeOut|Adamant|24,32,,,,10||||50|]Salamence||Salamencite|Intimidate|HyperVoice,HeatWave,Roost,Tailwind|Modest|32,,,2,32,||||50|]Sneasler||FocusSash|PoisonTouch|CloseCombat,PoisonJab,RockSlide,FakeOut|Jolly|2,32,,,,32||||50|"
+  ],
+  "projection": null,
+  "seed": 3938039845345493942,
+  "reference_seed": "sodium,36a6ba5fed2703b69b32bf7d5b8b4dc00c3bb283560222d164e1d02d3fd1811a",
+  "replay": [
+    [
+      "move 2 2 mega, move 2 1",
+      "move 1 2, move 3 1"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ],
+    [
+      "move 2 1, move 2 2",
+      "move 1 1, move 3"
+    ],
+    [
+      "",
+      "switch 3, pass"
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 1 mega, move 1 1"
+    ],
+    [
+      "switch 4, switch 3",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

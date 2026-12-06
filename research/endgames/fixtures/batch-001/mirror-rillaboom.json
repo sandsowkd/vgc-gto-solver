@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Rillaboom||SitrusBerry|GrassySurge|WoodHammer,Uturn,FakeOut,GrassyGlide|Adamant|31,5,,,24,6||||50|]Sneasler||GrassySeed|Unburden|DireClaw,Protect,Acrobatics,CloseCombat|Jolly|,32,2,,,32||||50|]Floette|FloetteEternal|Floettite|FlowerVeil|Moonblast,Protect,DazzlingGleam,LightofRuin|Timid|4,,14,26,,22|F|||50|]Basculegion||LifeOrb|Adaptability|WaveCrash,Protect,AquaJet,LastRespects|Adamant|2,18,14,,,32|M|||50|",
+    "Sneasler||GrassySeed|Unburden|DireClaw,CloseCombat,RockSlide,Protect|Adamant|2,32,,,,32||||50|]Pyroar||Pyroarite|Unnerve|HeatWave,Overheat,Snarl,Protect|Timid|2,,,32,,32||||50|]Rillaboom||OccaBerry|GrassySurge|GrassyGlide,WoodHammer,HighHorsepower,FakeOut|Adamant|20,15,1,,22,8||||50|]Milotic||RindoBerry|Competitive|Scald,IceBeam,Recover,Protect|Modest|32,,21,10,,3||||50|"
+  ],
+  "projection": null,
+  "seed": 14239213250963530729,
+  "reference_seed": "sodium,c59bd90258b763e9b602583c77dd01fff7762914b2e937125d2b7d74e204f6ba",
+  "replay": [
+    [
+      "switch 3, move 3 -1",
+      "move 2 2, move 2 1 mega"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ],
+    [
+      "move 4 1, move 4 2",
+      "move 1 1, move 2 2"
+    ],
+    [
+      "",
+      "switch 4, switch 3"
+    ],
+    [
+      "move 4 1, move 1 2",
+      "move 1 2, move 1 1"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

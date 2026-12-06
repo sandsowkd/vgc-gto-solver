@@ -1,0 +1,531 @@
+{
+  "opening": "move 1 2, move 4",
+  "depth": 3,
+  "root_actions": [
+    120,
+    12
+  ],
+  "exact_pair_cap": 1000,
+  "chance_paths_per_pair": 8192,
+  "counter_transition_cap": 20000,
+  "counter_seeds": 8,
+  "winning_line_verified": false,
+  "unique_opening_verified": false,
+  "winning_replies": [
+    {
+      "choice": "move 1, move 2 1",
+      "proof": "unresolved_or_stops_win_within_horizon",
+      "merged_outcomes": 2
+    },
+    {
+      "choice": "move 1, move 1 2",
+      "proof": "unresolved_or_stops_win_within_horizon",
+      "merged_outcomes": 2
+    },
+    {
+      "choice": "move 1, move 1 -1",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 1 1",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 2 2",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 2 -1",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 3 1",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 3 2",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 3 -1",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 4 1",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 4 2",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    },
+    {
+      "choice": "move 1, move 4 -1",
+      "proof": "unresolved_pair_cap",
+      "merged_outcomes": 0
+    }
+  ],
+  "exact_work": {
+    "pairs": 1000,
+    "merged_outcomes": 4402,
+    "pair_cutoffs": 34,
+    "chance_cutoffs": 346,
+    "sample_prunes": 4272,
+    "cache_hits": 10
+  },
+  "root": {
+    "turn": 4,
+    "ended": false,
+    "winner": null,
+    "field": {
+      "weather": null,
+      "weatherState": {},
+      "terrain": "psychicterrain",
+      "terrainState": {
+        "duration": 2
+      },
+      "pseudoWeather": {}
+    },
+    "sides": [
+      {
+        "pokemon_left": 2,
+        "conditions": {},
+        "pokemon": [
+          {
+            "species": "Incineroar",
+            "hp": 202,
+            "maxhp": 202,
+            "item": "sitrusberry",
+            "ability": "intimidate",
+            "status": null,
+            "boosts": {
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {},
+            "moves": [
+              {
+                "id": "flareblitz",
+                "pp": 16
+              },
+              {
+                "id": "throatchop",
+                "pp": 16
+              },
+              {
+                "id": "fakeout",
+                "pp": 12
+              },
+              {
+                "id": "partingshot",
+                "pp": 20
+              }
+            ]
+          },
+          {
+            "species": "Basculegion",
+            "hp": 140,
+            "maxhp": 195,
+            "item": "lifeorb",
+            "ability": "adaptability",
+            "status": null,
+            "boosts": {
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {},
+            "moves": [
+              {
+                "id": "wavecrash",
+                "pp": 11
+              },
+              {
+                "id": "lastrespects",
+                "pp": 11
+              },
+              {
+                "id": "aquajet",
+                "pp": 20
+              },
+              {
+                "id": "protect",
+                "pp": 8
+              }
+            ]
+          },
+          {
+            "species": "Indeedee",
+            "hp": 0,
+            "maxhp": 137,
+            "item": "focussash",
+            "ability": "psychicsurge",
+            "status": null,
+            "boosts": {
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {},
+            "moves": [
+              {
+                "id": "expandingforce",
+                "pp": 9
+              },
+              {
+                "id": "helpinghand",
+                "pp": 20
+              },
+              {
+                "id": "trickroom",
+                "pp": 8
+              },
+              {
+                "id": "protect",
+                "pp": 8
+              }
+            ]
+          },
+          {
+            "species": "Sneasler",
+            "hp": 0,
+            "maxhp": 157,
+            "item": null,
+            "ability": "unburden",
+            "status": null,
+            "boosts": {
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {},
+            "moves": [
+              {
+                "id": "closecombat",
+                "pp": 7
+              },
+              {
+                "id": "direclaw",
+                "pp": 16
+              },
+              {
+                "id": "throatchop",
+                "pp": 16
+              },
+              {
+                "id": "protect",
+                "pp": 8
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "pokemon_left": 2,
+        "conditions": {},
+        "pokemon": [
+          {
+            "species": "Archaludon",
+            "hp": 156,
+            "maxhp": 197,
+            "item": "leftovers",
+            "ability": "stamina",
+            "status": null,
+            "boosts": {
+              "atk": -1,
+              "def": 1,
+              "spa": 1,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {
+              "twoturnmove": {
+                "duration": 1,
+                "move": "electroshot"
+              },
+              "electroshot": {
+                "targetLoc": 2
+              }
+            },
+            "moves": [
+              {
+                "id": "electroshot",
+                "pp": 11
+              },
+              {
+                "id": "dragonpulse",
+                "pp": 12
+              },
+              {
+                "id": "snarl",
+                "pp": 16
+              },
+              {
+                "id": "protect",
+                "pp": 8
+              }
+            ]
+          },
+          {
+            "species": "Golisopod-Mega",
+            "hp": 49,
+            "maxhp": 182,
+            "item": "golisopite",
+            "ability": "toughclaws",
+            "status": null,
+            "boosts": {
+              "atk": -1,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {},
+            "moves": [
+              {
+                "id": "leechlife",
+                "pp": 12
+              },
+              {
+                "id": "drillrun",
+                "pp": 12
+              },
+              {
+                "id": "liquidation",
+                "pp": 11
+              },
+              {
+                "id": "ironhead",
+                "pp": 16
+              }
+            ]
+          },
+          {
+            "species": "Vivillon",
+            "hp": 0,
+            "maxhp": 157,
+            "item": null,
+            "ability": "compoundeyes",
+            "status": null,
+            "boosts": {
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {},
+            "moves": [
+              {
+                "id": "protect",
+                "pp": 8
+              },
+              {
+                "id": "sleeppowder",
+                "pp": 16
+              },
+              {
+                "id": "hurricane",
+                "pp": 11
+              },
+              {
+                "id": "tailwind",
+                "pp": 16
+              }
+            ]
+          },
+          {
+            "species": "Farigiraf",
+            "hp": 0,
+            "maxhp": 220,
+            "item": null,
+            "ability": "armortail",
+            "status": null,
+            "boosts": {
+              "atk": 0,
+              "def": 0,
+              "spa": 0,
+              "spd": 0,
+              "spe": 0,
+              "accuracy": 0,
+              "evasion": 0
+            },
+            "volatiles": {},
+            "moves": [
+              {
+                "id": "protect",
+                "pp": 8
+              },
+              {
+                "id": "trickroom",
+                "pp": 8
+              },
+              {
+                "id": "helpinghand",
+                "pp": 20
+              },
+              {
+                "id": "psychic",
+                "pp": 11
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "counter_transitions": 20000,
+  "loss_witnesses": [],
+  "unresolved": [
+    "move 1 2, move 2 1",
+    "move 1 1, move 1 2",
+    "move 1 1, move 1 -1",
+    "move 1 1, move 2 1",
+    "move 1 1, move 2 2",
+    "move 1 1, move 2 -1",
+    "move 1 1, move 3 1",
+    "move 1 1, move 3 2",
+    "move 1 1, move 3 -1",
+    "move 1 1, move 4",
+    "move 1 2, move 1 1",
+    "move 1 2, move 1 2",
+    "move 1 2, move 1 -1",
+    "move 1 1, move 1 1",
+    "move 1 2, move 2 2",
+    "move 1 2, move 2 -1",
+    "move 1 2, move 3 1",
+    "move 1 2, move 3 2",
+    "move 1 2, move 3 -1",
+    "move 1 -2, move 1 1",
+    "move 1 -2, move 1 2",
+    "move 1 -2, move 1 -1",
+    "move 1 -2, move 2 1",
+    "move 1 -2, move 2 2",
+    "move 1 -2, move 2 -1",
+    "move 1 -2, move 3 1",
+    "move 1 -2, move 3 2",
+    "move 1 -2, move 3 -1",
+    "move 1 -2, move 4",
+    "move 2 1, move 1 1",
+    "move 2 1, move 1 2",
+    "move 2 1, move 1 -1",
+    "move 2 1, move 2 1",
+    "move 2 1, move 2 2",
+    "move 2 1, move 2 -1",
+    "move 2 1, move 3 1",
+    "move 2 1, move 3 2",
+    "move 2 1, move 3 -1",
+    "move 2 1, move 4",
+    "move 2 2, move 1 1",
+    "move 2 2, move 1 2",
+    "move 2 2, move 1 -1",
+    "move 2 2, move 2 1",
+    "move 2 2, move 2 2",
+    "move 2 2, move 2 -1",
+    "move 2 2, move 3 1",
+    "move 2 2, move 3 2",
+    "move 2 2, move 3 -1",
+    "move 2 2, move 4",
+    "move 2 -2, move 1 1",
+    "move 2 -2, move 1 2",
+    "move 2 -2, move 1 -1",
+    "move 2 -2, move 2 1",
+    "move 2 -2, move 2 2",
+    "move 2 -2, move 2 -1",
+    "move 2 -2, move 3 1",
+    "move 2 -2, move 3 2",
+    "move 2 -2, move 3 -1",
+    "move 2 -2, move 4",
+    "move 3 1, move 1 1",
+    "move 3 1, move 1 2",
+    "move 3 1, move 1 -1",
+    "move 3 1, move 2 1",
+    "move 3 1, move 2 2",
+    "move 3 1, move 2 -1",
+    "move 3 1, move 3 1",
+    "move 3 1, move 3 2",
+    "move 3 1, move 3 -1",
+    "move 3 1, move 4",
+    "move 3 2, move 1 1",
+    "move 3 2, move 1 2",
+    "move 3 2, move 1 -1",
+    "move 3 2, move 2 1",
+    "move 3 2, move 2 2",
+    "move 3 2, move 2 -1",
+    "move 3 2, move 3 1",
+    "move 3 2, move 3 2",
+    "move 3 2, move 3 -1",
+    "move 3 2, move 4",
+    "move 3 -2, move 1 1",
+    "move 3 -2, move 1 2",
+    "move 3 -2, move 1 -1",
+    "move 3 -2, move 2 1",
+    "move 3 -2, move 2 2",
+    "move 3 -2, move 2 -1",
+    "move 3 -2, move 3 1",
+    "move 3 -2, move 3 2",
+    "move 3 -2, move 3 -1",
+    "move 3 -2, move 4",
+    "move 4 1, move 1 1",
+    "move 4 1, move 1 2",
+    "move 4 1, move 1 -1",
+    "move 4 1, move 2 1",
+    "move 4 1, move 2 2",
+    "move 4 1, move 2 -1",
+    "move 4 1, move 3 1",
+    "move 4 1, move 3 2",
+    "move 4 1, move 3 -1",
+    "move 4 1, move 4",
+    "move 4 2, move 1 1",
+    "move 4 2, move 1 2",
+    "move 4 2, move 1 -1",
+    "move 4 2, move 2 1",
+    "move 4 2, move 2 2",
+    "move 4 2, move 2 -1",
+    "move 4 2, move 3 1",
+    "move 4 2, move 3 2",
+    "move 4 2, move 3 -1",
+    "move 4 2, move 4",
+    "move 4 -2, move 1 1",
+    "move 4 -2, move 1 2",
+    "move 4 -2, move 1 -1",
+    "move 4 -2, move 2 1",
+    "move 4 -2, move 2 2",
+    "move 4 -2, move 2 -1",
+    "move 4 -2, move 3 1",
+    "move 4 -2, move 3 2",
+    "move 4 -2, move 3 -1",
+    "move 4 -2, move 4"
+  ]
+}

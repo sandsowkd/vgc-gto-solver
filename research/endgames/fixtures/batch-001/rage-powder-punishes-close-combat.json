@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Incineroar||SitrusBerry|Intimidate|FakeOut,FlareBlitz,ThroatChop,PartingShot|Careful|27,,4,,10,25||||50|]Sinistcha||CobaBerry|Hospitality|MatchaGotcha,RagePowder,TrickRoom,Protect|Bold|32,,19,,15,|N|||50|]Kingambit||LifeOrb|Defiant|KowtowCleave,SuckerPunch,Protect,SwordsDance|Adamant|30,32,2,,1,1||||50|]Sneasler||FocusSash|PoisonTouch|CloseCombat,DireClaw,QuickGuard,FakeOut|Jolly|,32,,,,32||||50|",
+    "Sylveon||FairyFeather|Pixilate|HyperVoice,HyperBeam,QuickAttack,Detect|Modest|31,,2,32,1,||||50|]Salamence||Salamencite|Intimidate|DoubleEdge,DragonDance,Roost,Protect|Adamant|21,,,,30,15||||50|]Sinistcha||RockyHelmet|Hospitality|MatchaGotcha,LifeDew,RagePowder,Protect|Bold|29,,5,,32,|N|||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,ThroatChop,FakeOut,PartingShot|Impish|31,,10,,13,12||||50|"
+  ],
+  "projection": null,
+  "seed": 265194335852402482,
+  "reference_seed": "sodium,03ae28d7e8ed97326f7bbe262b9ce75743c6a3ecad9fb6ba4b06dc4824b5e8f6",
+  "replay": [
+    [
+      "move 2 1, move 1",
+      "move 3 1, move 2 mega"
+    ],
+    [
+      "switch 3, move 3",
+      "move 2 2, move 1 1"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ],
+    [
+      "move 2 1, move 3 1",
+      "move 1, move 1 2"
+    ],
+    [
+      "move 1 2, move 2 1",
+      "move 2 1, move 1 2"
+    ],
+    [
+      "pass, switch 4",
+      "switch 4, pass"
+    ],
+    [
+      "move 2 2, move 1 1",
+      "move 1 -2, move 2"
+    ],
+    [
+      "",
+      "pass, switch 3"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

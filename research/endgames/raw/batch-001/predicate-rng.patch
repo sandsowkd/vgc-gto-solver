@@ -1,0 +1,20 @@
+diff --git a/src/moves/hit.rs b/src/moves/hit.rs
+index 1449239..1563cc1 100644
+--- a/src/moves/hit.rs
++++ b/src/moves/hit.rs
+@@ -701,4 +701,3 @@ impl Battle {
+                 {
+-                    let roll = self.rng.random(100);
+-                    if sec.chance.map(|c| roll < c as u32).unwrap_or(true) {
++                    if self.rng.chance(u32::from(sec.chance.unwrap_or(100)), 100) {
+                         if !sub {
+diff --git a/src/moves/multihit.rs b/src/moves/multihit.rs
+index 59f1933..5485754 100644
+--- a/src/moves/multihit.rs
++++ b/src/moves/multihit.rs
+@@ -45,3 +45,4 @@ impl Battle {
+         }
+-        (self.rng.random(100) as f64) < acc
++        // Integer rolls below acc are exactly the integers below ceil(acc).
++        self.rng.chance(acc.ceil().clamp(0.0, 100.0) as u32, 100)
+     }

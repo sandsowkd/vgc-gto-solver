@@ -1,0 +1,42 @@
+[
+  {
+    "fixture": "charged-shot-redirection.json",
+    "turns": 2,
+    "draws": 21
+  },
+  {
+    "fixture": "choice-spread-decoy.json",
+    "turns": 5,
+    "draws": 68
+  },
+  {
+    "fixture": "mirror-rillaboom.json",
+    "turns": 3,
+    "draws": 19
+  },
+  {
+    "fixture": "preserve-sash-in-sun.json",
+    "turns": 2,
+    "draws": 36
+  },
+  {
+    "fixture": "protect-the-electro-shot-target.json",
+    "turns": 4,
+    "draws": 24
+  },
+  {
+    "fixture": "rage-powder-punishes-close-combat.json",
+    "turns": 2,
+    "draws": 34
+  },
+  {
+    "fixture": "sash-and-terrain.json",
+    "turns": 3,
+    "draws": 17
+  },
+  {
+    "fixture": "scarf-recoil.json",
+    "turns": 2,
+    "draws": 9
+  }
+]

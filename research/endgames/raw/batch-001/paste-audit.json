@@ -1,0 +1,134 @@
+{
+  "MC118": {
+    "source": "https://pokepast.es/027fda21958e66de",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC144": {
+    "source": "https://pokepast.es/bb66ff17a1c4a911",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC761": {
+    "source": "https://pokepast.es/69cab68cd7298757",
+    "matched_pinned_packed_team": false,
+    "published_data_repacked": true,
+    "matching_repacked_source": {
+      "catalog_team_id": "MC762",
+      "author": "Alejandro Iglesias (Alex)",
+      "paste": "https://pokepast.es/8459bad287052762",
+      "matched_pinned_packed_team": true
+    }
+  },
+  "MC37": {
+    "source": "https://pokepast.es/55029c098a5a309b",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC662": {
+    "source": "https://pokepast.es/52a780591b7f3844",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC14": {
+    "source": "https://pokepast.es/b70d72f44626b60d",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC503": {
+    "source": "https://pokepast.es/3262866aa92dbb70",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC498": {
+    "source": "https://pokepast.es/85a4a7885caa15e0",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC683": {
+    "source": "https://pokepast.es/c63db108857342db",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC259": {
+    "source": "https://pokepast.es/a5b0fd2dfb4b9c13",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC422": {
+    "source": "https://pokepast.es/f04e9a505bca4531",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC412": {
+    "source": "https://pokepast.es/bfe86205215e3527",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC704": {
+    "source": "https://pokepast.es/3b0f30c7bb5e539e",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC682": {
+    "source": "https://pokepast.es/330cd499eeadd12f",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC391": {
+    "source": "https://pokepast.es/3ab405a83e618503",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC55": {
+    "source": "https://pokepast.es/4e3edcc043a7181d",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC227": {
+    "source": "https://pokepast.es/d4ace2bc38fdbd71",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC656": {
+    "source": "https://pokepast.es/684a1e967c45b311",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC13": {
+    "source": "https://pokepast.es/5268ba8166d67ebf",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC520": {
+    "source": "https://pokepast.es/d827f98ce19f5ae4",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC778": {
+    "source": "https://pokepast.es/4b95294006c6d632",
+    "matched_pinned_packed_team": false,
+    "published_data_repacked": true,
+    "matching_repacked_source": {
+      "catalog_team_id": "MC779",
+      "author": "Michael Kelsch",
+      "paste": "https://pokepast.es/dacb44cc949cf739",
+      "matched_pinned_packed_team": true
+    }
+  },
+  "MC482": {
+    "source": "https://pokepast.es/db88406d4a9f92cf",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC753": {
+    "source": "https://pokepast.es/a3405a6e98d765aa",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  },
+  "MC16": {
+    "source": "https://pokepast.es/07e91402b74462ef",
+    "matched_pinned_packed_team": true,
+    "published_data_repacked": true
+  }
+}

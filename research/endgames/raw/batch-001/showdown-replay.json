@@ -1,0 +1,149 @@
+{
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "records": [
+    {
+      "fixture": "research/endgames/fixtures/batch-001/charged-shot-redirection.json",
+      "trace": "research/endgames/raw/batch-001/charged-shot-redirection-tempting.json",
+      "history_states": 15,
+      "sampled_turns": 2,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 21,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/choice-spread-decoy.json",
+      "trace": "research/endgames/raw/batch-001/choice-spread-decoy-tempting.json",
+      "history_states": 10,
+      "sampled_turns": 5,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 68,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/colbur-last-respects.json",
+      "trace": null,
+      "history_states": 12,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/drought-damage.json",
+      "trace": null,
+      "history_states": 10,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/mirror-rillaboom.json",
+      "trace": "research/endgames/raw/batch-001/mirror-rillaboom-tempting.json",
+      "history_states": 10,
+      "sampled_turns": 3,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 19,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/preserve-sash-in-sun.json",
+      "trace": "research/endgames/raw/batch-001/preserve-sash-in-sun-tempting.json",
+      "history_states": 11,
+      "sampled_turns": 2,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 36,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/protect-streak.json",
+      "trace": null,
+      "history_states": 11,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/protect-the-electro-shot-target.json",
+      "trace": "research/endgames/raw/batch-001/protect-the-electro-shot-target-tempting.json",
+      "history_states": 10,
+      "sampled_turns": 4,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 24,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/rage-powder-punishes-close-combat.json",
+      "trace": "research/endgames/raw/batch-001/rage-powder-punishes-close-combat-tempting.json",
+      "history_states": 15,
+      "sampled_turns": 2,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 34,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/rain-exit.json",
+      "trace": null,
+      "history_states": 16,
+      "sampled_turns": 0,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 0,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/sash-and-terrain.json",
+      "trace": "research/endgames/raw/batch-001/sash-and-terrain-tempting.json",
+      "history_states": 13,
+      "sampled_turns": 3,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 17,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/scarf-recoil.json",
+      "trace": "research/endgames/raw/batch-001/scarf-recoil-tempting.json",
+      "history_states": 10,
+      "sampled_turns": 2,
+      "countertree_turns": 0,
+      "countertree_roots": 0,
+      "loss_leaves": 0,
+      "draws": 9,
+      "result": "matched"
+    },
+    {
+      "fixture": "research/endgames/fixtures/batch-001/charged-shot-redirection.json",
+      "trace": "research/endgames/raw/batch-001/charged-shot-redirection-countertrees.json.gz",
+      "history_states": 15,
+      "sampled_turns": 0,
+      "countertree_turns": 90,
+      "countertree_roots": 9,
+      "loss_leaves": 81,
+      "draws": 1049,
+      "result": "matched"
+    }
+  ]
+}

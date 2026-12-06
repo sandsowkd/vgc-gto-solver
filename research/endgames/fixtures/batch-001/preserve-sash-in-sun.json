@@ -1,0 +1,35 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Kingambit||ChopleBerry|Defiant|KowtowCleave,SuckerPunch,IronHead,Protect|Adamant|32,17,16,,,1||||50|]Primarina||LifeOrb|LiquidVoice|HyperVoice,Moonblast,AquaJet,Protect|Quiet|24,,28,14,,||||50|]Blaziken||Blazikenite|SpeedBoost|FlareBlitz,CloseCombat,RockSlide,Detect|Adamant|14,20,1,,1,30||||50|]Venusaur||FocusSash|Chlorophyll|LeafStorm,SludgeBomb,SleepPowder,Protect|Modest|2,,,32,,32||||50|",
+    "Farigiraf||SitrusBerry|ArmorTail|ExpandingForce,TrickRoom,NastyPlot,HyperVoice|Quiet|27,,27,,12,||||50|]Indeedee|IndeedeeF|PsychicSeed|PsychicSurge|Psychic,FollowMe,HelpingHand,TrickRoom|Bold|32,,32,,1,|F|||50|]Torkoal||Charcoal|Drought|HeatWave,Eruption,Protect,EarthPower|Quiet|32,,,32,2,||||50|]Charizard||CharizarditeY|Blaze|HeatWave,WeatherBall,SolarBeam,Protect|Modest|32,,27,1,,6||||50|"
+  ],
+  "projection": null,
+  "seed": 16210327020370177445,
+  "reference_seed": "sodium,e0f6a689fe14ada50a68548a132b3de5df3b9140903f93051d7896ceb5fa3548",
+  "replay": [
+    [
+      "move 2 2, move 1",
+      "move 1 2, move 1 2"
+    ],
+    [
+      "move 1 2, move 2 1",
+      "switch 4, move 1 -1"
+    ],
+    [
+      "pass, switch 3",
+      "pass, switch 4"
+    ],
+    [
+      "move 2 2, move 1 1 mega",
+      "move 1 mega, move 1 2"
+    ],
+    [
+      "pass, switch 4",
+      "switch 3, pass"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

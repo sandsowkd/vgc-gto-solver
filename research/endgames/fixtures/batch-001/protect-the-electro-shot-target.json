@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Indeedee||FocusSash|PsychicSurge|ExpandingForce,HelpingHand,TrickRoom,Protect|Timid|2,,,32,,32|M|||50|]Sneasler||PsychicSeed|Unburden|CloseCombat,DireClaw,ThroatChop,Protect|Adamant|2,32,,,,32||||50|]Incineroar||SitrusBerry|Intimidate|FlareBlitz,ThroatChop,FakeOut,PartingShot|Adamant|32,15,4,,8,7||||50|]Basculegion||LifeOrb|Adaptability|WaveCrash,LastRespects,AquaJet,Protect|Adamant|,28,11,,,27|M||S|50|",
+    "Vivillon||FocusSash|CompoundEyes|Protect,SleepPowder,Hurricane,Tailwind|Timid|2,,,32,,32||||50|]Farigiraf||SitrusBerry|ArmorTail|Protect,TrickRoom,HelpingHand,Psychic|Relaxed|25,,30,,11,||||50|]Archaludon||Leftovers|Stamina|ElectroShot,DragonPulse,Snarl,Protect|Bold|32,,1,1,25,7||||50|]Golisopod||Golisopite|EmergencyExit|LeechLife,DrillRun,Liquidation,IronHead|Adamant|32,32,,,2,||||50|"
+  ],
+  "projection": null,
+  "seed": 4364317003612627800,
+  "reference_seed": "sodium,3c912b310f87235863cfdf0c9814c9b04b1f3fb79985df96b87e0f66896f4400",
+  "replay": [
+    [
+      "move 1 1, move 1 2",
+      "move 3 1, move 4 2"
+    ],
+    [
+      "pass, switch 4",
+      ""
+    ],
+    [
+      "move 1 1, move 1 2",
+      "move 3 1, move 4 2"
+    ],
+    [
+      "",
+      "switch 3, switch 4"
+    ],
+    [
+      "move 1 2, move 2 2",
+      "move 1 2, move 3 1 mega"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

@@ -1,0 +1,47 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Incineroar||SitrusBerry|Intimidate|FlareBlitz,Taunt,PartingShot,FakeOut|Impish|32,,2,,4,28||||50|]Floette|FloetteEternal|Floettite|FlowerVeil|DazzlingGleam,DrainingKiss,CalmMind,Protect|Modest|17,,22,5,,22|F|||50|]Sneasler||WhiteHerb|Unburden|DireClaw,CloseCombat,RockTomb,Protect|Adamant|28,1,6,,1,30||||50|]Gholdengo||LifeOrb|GoodasGold|MakeItRain,ShadowBall,NastyPlot,Protect|Modest|27,,2,1,22,14|N|||50|",
+    "Rillaboom||EjectButton|GrassySurge|FakeOut,Protect,Uturn,GrassyGlide|Sassy|32,,4,,30,|||S|50|]Incineroar||PasshoBerry|Intimidate|FakeOut,Protect,PartingShot,FlareBlitz|Sassy|31,,15,,20,||||50|]Archaludon||Leftovers|Stamina|Protect,FlashCannon,ElectroShot,DragonPulse|Bold|32,,1,1,32,|||S|50|]Politoed||SitrusBerry|Drizzle|Protect,PerishSong,Encore,WeatherBall|Calm|31,,24,,8,3||||50|"
+  ],
+  "projection": null,
+  "seed": 10814574641565690991,
+  "reference_seed": "sodium,96151656a3786c6fe6ac14b6a7193f6158519041ee66a7ad79c0d30b97934e86",
+  "replay": [
+    [
+      "move 2 2, move 2 2",
+      "move 4 2, move 4 2"
+    ],
+    [
+      "move 1 1, move 1 mega",
+      "move 4 2, move 4 1"
+    ],
+    [
+      "",
+      "switch 4, pass"
+    ],
+    [
+      "move 1 1, move 1",
+      "move 4 1, move 4 1"
+    ],
+    [
+      "move 1 1, move 1",
+      "move 4 1, move 4 2"
+    ],
+    [
+      "switch 4, pass",
+      "pass, switch 4"
+    ],
+    [
+      "move 1, move 1",
+      "move 4 2, move 4 2"
+    ],
+    [
+      "pass, switch 3",
+      "pass, switch 3"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

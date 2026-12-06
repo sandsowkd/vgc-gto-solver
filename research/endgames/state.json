@@ -6,17 +6,52 @@
   "minimum_cases": 20,
   "published_site_unchanged": true,
   "counts": {
-    "hypotheses": 0,
-    "sampled_candidates": 0,
+    "hypotheses": 12,
+    "legal_fixtures": 1456,
+    "sampled_candidates": 189,
     "winning_line_verified": 0,
     "unique_opening_verified": 0,
     "reference_verified": 0,
     "editorially_accepted": 0
   },
   "next_steps": [
-    "Collect realistic meta team sets and naturally reached 2v2 positions",
-    "Screen broadly with existing solver and compare against greedy immediate-damage play",
-    "Reject obvious or duplicate tactical patterns",
-    "Certify strongest cases including all alternative openings and legal continuations"
-  ]
+    "Start with charged-shot-redirection, sash-and-terrain and scarf-recoil in registry.json. Exact caps and disagreement between continuation policies leave all proposed wins unresolved.",
+    "Treat the strongest practical threat, opposing Protect PP and important speed clocks as priorities in searching two- or three-turn wins. Retain near-term loss witnesses in Showdown.",
+    "Constrain the random four-on-four policy to avoid damaging allied targets unless the interaction is the research hypothesis. Preserve ally support choices and histories with actual knockouts.",
+    "Mine tactical families that are new to the registry from the pinned pool, especially Feint with Wide Guard or Protect, Encore and item removal of a Choice lock, recoil races, switching off speed control, and priority immunity.",
+    "Continue from the isolated Boolean chance experiment. Inspect exact collapses for discarded draws and ordering that has no state effect. Preserve probability, all real speed ties and Showdown parity before using these reductions in certificates."
+  ],
+  "latest_batch": "001",
+  "latest_batch_evidence": {
+    "ranked_fixtures": 12,
+    "sourced_seeded_games": 19456,
+    "sampled_candidate_openings": 635,
+    "ranked_fixtures_with_reference_matched_histories": 12,
+    "unique_history_states_matched": 143,
+    "root_openings_refuted_with_complete_reference_matched_loss_countertrees": 9,
+    "countertree_terminal_loss_leaves": 81,
+    "countertree_turns_reference_matched": 90,
+    "sampled_tempting_lines_reference_matched": 8,
+    "sampled_tempting_turns_reference_matched": 23,
+    "root_screen_rollouts": 77762,
+    "fixed_matrix_rollouts": 2283680,
+    "distinct_eligible_form_lineup_pairings": 1216,
+    "distinct_sampled_form_lineup_pairings": 181,
+    "published_pastes_repacked_and_matched": 24,
+    "two_decision_exact_openings_tested": 55,
+    "two_decision_exact_root_reply_counts": {
+      "unresolved_or_stops_win_within_horizon": 945,
+      "unresolved_chance_cap": 1981,
+      "verified": 107,
+      "unresolved_pair_cap": 210
+    },
+    "first_turn_exact_calibration": {
+      "pinned_exhaustive_replies_under_131072_path_cap": 0,
+      "experimental_exhaustive_replies_under_8192_path_cap": 1,
+      "legal_replies": 6,
+      "seeded_trace_parity_turns": 23,
+      "experimental_exhaustive_replies_under_131072_path_cap": 6,
+      "experimental_merged_successors_at_131072_paths_per_pair": 12
+    }
+  }
 }

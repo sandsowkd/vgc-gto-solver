@@ -1,0 +1,39 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Ninetales|NinetalesAlola|ChoiceScarf|SnowWarning|IcyWind,FreezeDry,Blizzard,Moonblast|Timid|2,,,32,,32||||50|]Blaziken||LifeOrb|SpeedBoost|FlareBlitz,RockSlide,Detect,CloseCombat|Adamant|4,30,,,,32||||50|]Gengar||Gengarite|CursedBody|Taunt,ShadowBall,SludgeBomb,Protect|Timid|14,,,20,,32||||50|]Kingambit||FocusSash|Defiant|KowtowCleave,IronHead,Protect,SuckerPunch|Adamant|2,32,,,,32||||50|",
+    "Leafa|Primarina|Leftovers|LiquidVoice|HyperVoice,Moonblast,CalmMind,Protect|Modest|22,,24,4,,16||||50|]Asuna|Staraptor|Staraptite|Intimidate|CloseCombat,BraveBird,Tailwind,Protect|Jolly|25,7,,,2,32||||50|]Kirito|Ceruledge|GrassySeed|FlashFire|ShadowSneak,BitterBlade,SwordsDance,Protect|Adamant|27,15,4,,3,17||||50|]Agil|Rillaboom|MiracleSeed|GrassySurge|FakeOut,WoodHammer,GrassyGlide,HighHorsepower|Adamant|18,25,3,,,20|||S|50|"
+  ],
+  "projection": null,
+  "seed": 17619811579053171662,
+  "reference_seed": "sodium,f486254702c763ce6d24612bc24e7c1b8759beceb500aadd62a949d8fb71ccea",
+  "replay": [
+    [
+      "move 3, move 2",
+      "move 2 1, move 2 2 mega"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ],
+    [
+      "move 3, move 1 1 mega",
+      "move 2 1, move 2 2"
+    ],
+    [
+      "switch 4, pass",
+      "pass, switch 3"
+    ],
+    [
+      "move 3, move 2 2",
+      "move 2 -2, move 3"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

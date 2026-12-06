@@ -1,0 +1,41 @@
+{
+  "format": "gen9championsvgc2026regmc",
+  "simulator_commit": "8a59175f3915771285cd16fce5d7f788610ff242",
+  "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+  "usage": {
+    "source": "https://www.smogon.com/stats/2026-10/chaos/gen9championsvgc2026regmc-1500.json",
+    "month": "2026-10",
+    "cutoff": 1500,
+    "battles": 1649648,
+    "aggregation": "Base species plus battle-only forms. Category percentages divide weighted counts by the grouped ability count.",
+    "sha256": "97dea097f98a9eb1333c2f7b0b2f1ceccd1fa075e60a86a4856014b9f6f7a1b1"
+  },
+  "catalog_sha256": "2d5e202ebbae2c12430ca5cc2b50cccd046ef0cbbd6f35d1fc45fb6f387498de",
+  "vgcpastes_pool_sha256": {
+    "vgcpastes-regmc.txt": "271650388af3be4bed4d6ffe80f649d06dc4c38d0354745ed6140a4e5d42a096",
+    "vgcpastes-regmc.txt.ids": "0c5f56d6ba37172bf97c332da651af7b5ed9ca58e257beb4b03dd016634c9b6a"
+  },
+  "mining": {
+    "main_seed": 20261206,
+    "main_games": 3072,
+    "extension_seed": 9176451,
+    "extension_games": 16384,
+    "eligible_team_sources": 617,
+    "history_policy": "Tactical except for a 14% random joint-action choice per side and decision",
+    "history_cap_decisions": 35,
+    "screen_rollout_cap_turns": 10,
+    "pass_rule": "All sampled opening replies and probes are terminal P1 wins within three decisions."
+  },
+  "fixed_matrices": {
+    "total": 52,
+    "tactical_seed": 12061,
+    "greedy_seed": 12062,
+    "sample_counts": {
+      "initial": 8,
+      "extension": 16
+    },
+    "max_turns": 24,
+    "regret_iterations": 5000
+  },
+  "reference_countertree_method": "Independent pinned Showdown replay of every integer draw with damage and other mechanics state compared. The replayed countertrees exclude the proposed opening."
+}

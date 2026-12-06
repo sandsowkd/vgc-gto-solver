@@ -15,3 +15,7 @@ Maintain `state.json`, a candidate registry, reproducible fixtures, raw experime
 At the start of a cloud run, fetch the research branch and resume its latest committed state, including the registry, raw experiments and exact blockers. Do not reset a dirty workspace, overwrite unrelated work or force-push. Save each completed, validated research batch to this research branch so a later sandbox can resume it; never merge to `main`, open a production deployment or change the featured example automatically. If repository write access is unavailable, retain the complete patch/results in the cloud chat and report that persistence blocker. Do not start duplicate research if another run is still writing this branch.
 
 The research target is ongoing substantive work, not an automation that merely polls another task. Start with collecting realistic candidate positions and recording hypotheses; advance promising cases through the explicit verification levels without inventing completion counts. Use the existing verifier, pinned engine and reference setup where applicable. A research batch can end with documented rejections or concrete engine limitations; quality and proof take priority over reaching 20 quickly.
+
+## Research batches
+
+- [Batch 001](batch-001.md) mines 19,456 seeded games from published sets and records 12 ranked positions. The [registry](registry.json) and [raw experiments](raw/batch-001) distinguish sampled candidates, exact loss witnesses and case-level verification. Use [state.json](state.json) for the current counts and continuation.

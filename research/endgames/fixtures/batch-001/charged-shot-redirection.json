@@ -1,0 +1,51 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Brutus 2.0|Metagross|Metagrossite|ClearBody|IronHead,PsychicFangs,BodyPress,Protect|Jolly|2,21,11,,,32|N|||50|]B.I.G|Kingambit|ChopleBerry|Defiant|KowtowCleave,SuckerPunch,IronHead,Protect|Adamant|32,15,,,18,1||||50|]Cotton Candy Pills|Gengar|Gengarite|CursedBody|ShadowBall,SludgeBomb,Substitute,Protect|Modest|20,,4,10,,32||||50|]Bad Dum Dumbbb|Rillaboom|LifeOrb|GrassySurge|DrumBeating,GrassyGlide,HighHorsepower,FakeOut|Adamant|24,15,,,1,26||||50|",
+    "Archaludon||Leftovers|Stamina|ElectroShot,DragonPulse,FlashCannon,Protect|Modest|32,,,5,29,||||50|]Sneasler||PsychicSeed|Unburden|CloseCombat,DireClaw,ThroatChop,Protect|Adamant|20,,31,,,15||||50|]Indeedee|IndeedeeF|RockyHelmet|PsychicSurge|FollowMe,HelpingHand,Psychic,TrickRoom|Bold|32,,32,,2,|F|||50|]Basculegion||ChoiceScarf|Adaptability|LastRespects,WaveCrash,AquaJet,FlipTurn|Adamant|,20,14,,,32|M|||50|"
+  ],
+  "projection": null,
+  "seed": 13250822293580717701,
+  "reference_seed": "sodium,b7e460ab8eb49e85336d76cfaa87322a5de8655574ba71832a42d314e5683408",
+  "replay": [
+    [
+      "move 3 2, move 4",
+      "move 1 1, move 1 2"
+    ],
+    [
+      "move 2 2 mega, move 1 1",
+      "move 1, move 1 2"
+    ],
+    [
+      "",
+      "pass, switch 4"
+    ],
+    [
+      "move 3 1, move 1 2",
+      "move 1 1, move 2 2"
+    ],
+    [
+      "",
+      "pass, switch 3"
+    ],
+    [
+      "move 1 2, move 2 2",
+      "move 1, move 3 1"
+    ],
+    [
+      "switch 3, pass",
+      ""
+    ],
+    [
+      "move 1 1, move 2 2",
+      "move 1 2, move 3 1"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}

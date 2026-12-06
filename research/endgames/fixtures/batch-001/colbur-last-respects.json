@@ -1,0 +1,43 @@
+{
+  "teams": null,
+  "packed_teams": [
+    "Rillaboom||MiracleSeed|GrassySurge|FakeOut,GrassyGlide,WoodHammer,HighHorsepower|Adamant|26,15,,,6,19||||50|]Sneasler||GrassySeed|Unburden|Protect,RockTomb,CloseCombat,DireClaw|Adamant|,32,4,,,30||||50|]Basculegion||LifeOrb|Adaptability|Protect,WaveCrash,AquaJet,LastRespects|Adamant|,28,8,,,30|M|||50|]Lucario||LucarioniteZ|InnerFocus|Detect,AuraSphere,FlashCannon,CalmMind|Timid|32,,2,7,8,17||||50|",
+    "Sinistcha||ColburBerry|Hospitality|MatchaGotcha,RagePowder,TrickRoom,Protect|Relaxed|32,,24,,10,|N|||50|]Salamence||Salamencite|Intimidate|DracoMeteor,HyperVoice,Tailwind,Protect|Timid|6,,,28,,32||||50|]Tyranitar||Tyranitarite|SandStream|RockSlide,KnockOff,LowKick,Protect|Jolly|17,20,,,,29||||50|]Milotic||SitrusBerry|Competitive|Scald,IcyWind,Haze,Protect|Modest|32,,22,10,,2||||50|"
+  ],
+  "projection": null,
+  "seed": 6932818700361634293,
+  "reference_seed": "sodium,603651e0573d91f5964b55c0f67088fb50d0d13cf26b6e42220eeb65b3892559",
+  "replay": [
+    [
+      "move 1 -2, switch 4",
+      "move 1, move 1 2 mega"
+    ],
+    [
+      "move 3 1, move 3 2 mega",
+      "move 1, move 2"
+    ],
+    [
+      "pass, switch 3",
+      ""
+    ],
+    [
+      "move 3 2, move 4 1",
+      "switch 3, move 1 1"
+    ],
+    [
+      "switch 4, pass",
+      ""
+    ],
+    [
+      "move 3 1, move 4 2",
+      "move 2 1, move 2"
+    ],
+    [
+      "",
+      "switch 3, switch 4"
+    ]
+  ],
+  "field": null,
+  "side_conditions": null,
+  "turn": null
+}
