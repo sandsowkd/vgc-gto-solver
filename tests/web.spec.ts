@@ -688,3 +688,63 @@ test('draft accepts two six-Pokémon rosters and recommends leads and reserves o
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('switches Champions regulations, scopes sets and restores each board', async ({
+  page,
+  request,
+}) => {
+  const getCatalog = async (regulation: string) => {
+    const response = await request.get('/api/catalog?regulation=' + regulation);
+    expect(response.ok()).toBe(true);
+    return response.json();
+  };
+  const [ma, mb, mc, md] = await Promise.all(['m-a', 'm-b', 'm-c', 'm-d'].map(getCatalog));
+  expect([ma, mb, mc, md].map((cat) => cat.format.id.slice(-2))).toEqual(['ma', 'mb', 'mc', 'md']);
+  for (const cat of [ma, mb, mc, md]) {
+    const steelix = cat.species.find((sp: { id: string }) => sp.id === 'steelix');
+    expect(steelix.presets.length).toBeGreaterThan(0);
+    expect(steelix.presets.length).toBeLessThanOrEqual(5);
+  }
+  expect(ma.species.some((sp: { id: string }) => sp.id === 'rillaboom')).toBe(false);
+  expect(mc.species.some((sp: { id: string }) => sp.id === 'rillaboom')).toBe(true);
+  expect(md.species.some((sp: { id: string }) => sp.id === 'dondozo')).toBe(true);
+  const steelix = md.species.find((sp: { id: string }) => sp.id === 'steelix').presets[0].set;
+  const vestSet = { ...steelix, item: 'Assault Vest' };
+  expect((await request.post('/api/validate?regulation=m-d', { data: vestSet })).ok()).toBe(true);
+  expect((await request.post('/api/validate?regulation=m-c', { data: vestSet })).status()).toBe(
+    422,
+  );
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ready(page);
+  const selector = page.getByRole('combobox', { name: 'Regulation' });
+  await expect(selector).toHaveValue('m-d');
+  await page.getByRole('button', { name: 'Edit Player 1 Incineroar', exact: true }).click();
+  await picker(page, 'Species', 'Steelix');
+  await expect(page.getByRole('combobox', { name: 'Competitive preset' })).not.toHaveValue(
+    'custom',
+  );
+  await page.getByRole('button', { name: 'Apply changes' }).click();
+  const edited = page.getByRole('button', { name: 'Edit Player 1 Steelix', exact: true });
+  await expect(edited).toBeVisible();
+
+  await selector.selectOption('m-a');
+  await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
+  await expect(edited).toHaveCount(0);
+  await selector.selectOption('m-d');
+  await expect(edited).toBeVisible();
+  await page.reload();
+  await expect(edited).toBeVisible();
+
+  const legacy = { position: fourOnFour(), history: [] };
+  await page.goto('/?regulation=m-d#position=' + encodeURIComponent(JSON.stringify(legacy)));
+  await expect(selector).toHaveValue('m-c');
+  await expect(
+    page.getByRole('button', { name: 'Edit Player 1 Rotom-Wash', exact: true }),
+  ).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Solve position' })).toBeEnabled();
+  await selector.selectOption('m-b');
+  await page.getByRole('link', { name: 'VGC Draft', exact: true }).click();
+  await expect(page).toHaveTitle('VGC Draft');
+  await expect(selector).toHaveValue('m-b');
+});

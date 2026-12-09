@@ -4,6 +4,39 @@
 and GitHub repository to `vgc-gto-solver`. Repository/local directory/origin/package/branding
 renamed. The enclosing repository is unrelated and untouched. **No intermediate commits.**
 
+## 2026-12-09 — Champions regulation selector and set catalogs
+
+The Solver and Draft offer M-A, M-B, M-C, and M-D with separate workspaces,
+rules, legal forms, moves and items. New workspaces start in M-D. Existing
+M-C position JSON, links, and API requests without a regulation retain the
+pinned M-C snapshot. The regulation also travels with new shared positions
+and draft requests.
+
+| Regulation | Selectable species/forms | Supported Mega forms | Presets | Published presets |
+| --- | ---: | ---: | ---: | ---: |
+| M-A | 242 | 60 | 1,060 | 736 |
+| M-B | 264 | 76 | 1,173 | 848 |
+| M-C | 293 | 82 | 1,292 | 917 |
+| M-D | 318 | 86 | 1,522 | 967 |
+
+Every selectable species/form has one to five presets, including Steelix.
+The app labels published sets with their source regulation and links to
+their original paste. Estimated sets carry their own label. The vendor
+patch adds support for Choice Band, Choice Specs, Assault Vest, Dragon’s
+Maw, Transistor, Magma Storm, Thunder Cage, and December balance changes.
+M-D currently excludes Regigigas, the three Mega Tatsugiri forms, five
+moves, five items, and ten abilities from the native solver.
+[Data, support and rebuild documentation](docs/ui-research-and-data.md).
+
+The new Showdown differential checked six fixtures and 48 seeded turns across
+the four regulations. All 96 boundary comparisons matched HP, status, PP
+and move availability. The legacy M-C check matched 146 full projections
+across eight games, and the independent LP check passed 128 comparisons.
+The 15 Playwright checks passed across the suite and its targeted rerun
+using the system Chromium. The managed network returned HTTP 403 for the
+Playwright-managed Chromium download. The Vite build and npm audit passed.
+Rust formatting, strict all-target Clippy, and all 42 release tests passed.
+
 ## 2026-12-05 — unique attack-and-Protect opening
 
 - Replaced the featured double-Protect example with Tyranitar/Excadrill versus Choice Scarf Gardevoir/No Guard Machamp. Exactly two Pokémon per side, no reserves/switches, four legal moves each, full PP, no starting Protect streaks. Both sand and Trick Room have one turn left.

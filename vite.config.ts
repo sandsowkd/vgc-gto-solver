@@ -10,7 +10,9 @@ export default defineConfig({
       name: 'draft-page',
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
-          if (req.url === '/vgc-draft' || req.url === '/vgc-draft/') req.url = '/draft.html';
+          if (req.url) {
+            req.url = req.url.replace(/^\/vgc-draft\/?(?=\?|$)/, '/draft.html');
+          }
           next();
         });
       },

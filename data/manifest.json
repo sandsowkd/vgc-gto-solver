@@ -8,5 +8,36 @@
   "file": "gen9championsvgc2026regmc.json",
   "sha256": "1027edfc62afff819fb6d2bced5946012f2dc8f594c89fa4d536ce4df7a77f6e",
   "export_date": "2026-11-24",
-  "license_notice": "../docs/licenses/pokemon-showdown-MIT.txt"
+  "license_notice": "../docs/licenses/pokemon-showdown-MIT.txt",
+  "simulator_path": "../vendor/ninjask",
+  "regulations": {
+    "m-a": {
+      "format": "gen9championsvgc2026regma",
+      "showdown_commit": "81c39fb3facd0c82bc6753295b2b079190fa3e6f",
+      "file": "gen9championsvgc2026regma.json",
+      "snapshot_date": "2026-09-08",
+      "sha256": "39acfd54a2aa08bc6d1d5dc4b31d804bfb837d6d3b509796cf89c93f8b621198"
+    },
+    "m-b": {
+      "format": "gen9championsvgc2026regmb",
+      "showdown_commit": "59d1ddf8aa3d01bb54ad3a5a0721b8543f5ceeb4",
+      "file": "gen9championsvgc2026regmb.json",
+      "snapshot_date": "2026-12-08",
+      "sha256": "8e9f055120b4e407542777fafcdd4dc4940ba76799fc94f0d0546c00a4bbeebc"
+    },
+    "m-c": {
+      "format": "gen9championsvgc2026regmc",
+      "showdown_commit": "3a766f2cfb5e51c1e428cfe87d0dba91a8f01640",
+      "file": "gen9championsvgc2026regmc.json",
+      "snapshot_date": "2026-11-24",
+      "sha256": "1027edfc62afff819fb6d2bced5946012f2dc8f594c89fa4d536ce4df7a77f6e"
+    },
+    "m-d": {
+      "format": "gen9championsvgc2026regmd",
+      "showdown_commit": "59d1ddf8aa3d01bb54ad3a5a0721b8543f5ceeb4",
+      "file": "gen9championsvgc2026regmd.json",
+      "snapshot_date": "2026-12-08",
+      "sha256": "575666de5f5d3d905408baaf9127d9288590a93add0140d61bc3a6654a85c39e"
+    }
+  }
 }

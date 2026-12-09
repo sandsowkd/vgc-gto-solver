@@ -28,7 +28,9 @@ export type Conditions = {
   light_screen: number;
   aurora_veil: number;
 };
+export type Regulation = 'm-a' | 'm-b' | 'm-c' | 'm-d';
 export type Position = {
+  regulation?: Regulation;
   teams: [Pokemon[], Pokemon[]];
   seed: number;
   field?: Field;
@@ -75,6 +77,7 @@ export type Preset = {
   kind: 'published' | 'suggested';
   source: string | null;
   occurrences: number;
+  source_regulation?: Regulation;
   set: Pokemon;
 };
 export type UsageEntry = { id: string; name: string; percent: number };
@@ -96,6 +99,7 @@ export type Species = {
   };
 };
 export type Catalog = {
+  regulation: Regulation;
   version: string;
   species: Species[];
   battle_forms?: { id: string; name: string; baseSpecies: string; requiredItems: string[] }[];
@@ -104,7 +108,8 @@ export type Catalog = {
   abilities: Datum[];
   natures: Record<string, { name: string; plus?: string; minus?: string }>;
   limits: { max_threads: number };
-  provenance: { usage: { month: string; cutoff: number; battles: number; source: string } };
+  unsupported?: Record<'species' | 'mega_forms' | 'moves' | 'items' | 'abilities', string[]>;
+  provenance: { usage?: { month: string; cutoff: number; battles: number; source: string } };
 };
 export type Action = { index: number; choice: string; description: string[] };
 export type MonView = {

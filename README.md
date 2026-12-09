@@ -6,8 +6,9 @@ Set up a position, compare what your two Pokémon can do together, and replay th
 opponent’s reply. It’s a way to study the turns where a Protect, a switch, or one
 extra turn of weather changes how you win.
 
-Built for **Pokémon Champions Regulation Set M-C**. I haven’t updated it for later
-regulation sets; I’ll get around to that if I find the time.
+Choose Pokémon Champions Regulation **M-A, M-B, M-C, or M-D** in the app header.
+Each regulation uses its own legal roster, moves, items, and presets. New workspaces
+start in M-D, and older shared positions replay under their original M-C rules.
 
 **[Open the solver](https://huangjeremy.com/vgc)** · **[Try this doubles endgame][forced-win]** · **[Compare leads and reserves](https://huangjeremy.com/vgc-draft)**
 

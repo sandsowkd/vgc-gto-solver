@@ -409,7 +409,7 @@ pub(crate) fn solve_roots(
         warnings.push("Matrix solver stopped above the requested Nash-gap tolerance.".into());
     }
     Ok(SearchResult {schema_version:1,simulator_commit:crate::data::SIMULATOR_COMMIT.into(),showdown_commit:crate::data::SHOWDOWN_COMMIT.into(),
-        format:crate::data::FORMAT.into(),config:config.clone(),interpretation:"Expected terminal win/loss/draw utility (1/0/0.5) after a root action pair, then fixed continuation policies. Utility includes draw credit; it is not strictly win probability.".into(),
+        format:root.dex.format.id.clone(),config:config.clone(),interpretation:"Expected terminal win/loss/draw utility (1/0/0.5) after a root action pair, then fixed continuation policies. Utility includes draw credit; it is not strictly win probability.".into(),
         actions:descriptions,matrix:estimate,solution,strategy_utility_interval:interval,nash_gap_upper_confidence_bound:upper_gap,warnings,
         reserves:reserve_result,coverage,provisional,
         runtime:Runtime {initialization_ms:ms(init),enumeration_ms:ms(enumeration),payoff_estimation_ms:ms(sampling),regret_minimization_ms:ms(solving),total_ms:ms(start.elapsed())}})

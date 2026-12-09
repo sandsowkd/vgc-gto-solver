@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ExternalLink, RotateCcw, Save, Trash2, X } from 'lucide-react';
 import { api } from './api';
+import { catalogPath } from './regulations';
 import { clone, id, type Catalog, type Pokemon, type MonView, type Species } from './types';
 import { Num, Picker, Sprite, TypeBadge } from './ui';
 export function startingSet(sp: Species, cat: Catalog): Pokemon {
@@ -112,7 +113,7 @@ export default function Editor({
     setChecking(true);
     const t = setTimeout(
       () =>
-        api<{ stats: number[] }>('validate', p)
+        api<{ stats: number[] }>(catalogPath('validate', cat.regulation), p)
           .then((r) => {
             if (valid) {
               setStats(r.stats);
@@ -171,7 +172,7 @@ export default function Editor({
       }));
   async function save() {
     try {
-      await api('validate', p);
+      await api(catalogPath('validate', cat.regulation), p);
       onSave(p);
     } catch (e) {
       setError((e as Error).message);
@@ -250,6 +251,29 @@ export default function Editor({
               setPreset(s.presets[0]?.id || 'custom');
             }}
           />
+          {cat.unsupported && Object.values(cat.unsupported).some((entries) => entries.length) && (
+            <details className="muted simulation-coverage">
+              <summary>Simulator coverage</summary>
+              {(
+                [
+                  ['species', 'Pokémon'],
+                  ['mega_forms', 'Mega forms'],
+                  ['moves', 'Moves'],
+                  ['items', 'Items'],
+                  ['abilities', 'Abilities'],
+                ] as const
+              ).map(([category, label]) => {
+                const entries = cat.unsupported?.[category] ?? [];
+                return (
+                  entries.length > 0 && (
+                    <p key={category}>
+                      <strong>{label}</strong> · {entries.join(', ')}
+                    </p>
+                  )
+                );
+              })}
+            </details>
+          )}
           {!draft && (
             <div className="editor-battle-state">
               <div>
@@ -310,8 +334,11 @@ export default function Editor({
             {selected ? (
               <p>
                 {selected.kind === 'published'
-                  ? 'Complete published set'
-                  : 'Suggested starting set'}
+                  ? 'Published set' +
+                    (selected.source_regulation
+                      ? ' · ' + selected.source_regulation.toUpperCase()
+                      : '')
+                  : 'Estimated doubles set'}
                 {selected.source && (
                   <>
                     {' '}
@@ -324,7 +351,7 @@ export default function Editor({
                 {selected.kind === 'published' && (
                   <small>
                     {selected.occurrences} matching set{selected.occurrences === 1 ? '' : 's'} in
-                    the curated pool; not ladder frequency.
+                    the curated team pool.
                   </small>
                 )}
               </p>
@@ -549,7 +576,7 @@ export default function Editor({
           )}
           {sp.usage && (
             <details>
-              <summary>Observed ladder spreads · {cat.provenance.usage.month}</summary>
+              <summary>Observed ladder spreads · {cat.provenance.usage?.month}</summary>
               {sp.usage.spreads.slice(0, 5).map((s) => (
                 <p className="spread" key={s.name}>
                   <span>{s.name}</span>

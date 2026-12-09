@@ -9,7 +9,7 @@ default-run = "vgc-gto-solver"
 
 [dependencies]
 rustc-hash = "2.1.3"
-ninjask = { git = "https://github.com/dcabatin/Ninjask", rev = "8a59175f3915771285cd16fce5d7f788610ff242" }
+ninjask = { path = "vendor/ninjask" }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 rayon = "1.11"

@@ -1,3 +1,13 @@
+import {
+  catalogPath,
+  initialRegulation,
+  isRegulation,
+  regulationStorage,
+  RegulationSelect,
+  selectRegulation,
+  useRegulationCatalog,
+} from './regulations';
+import type { Regulation } from './types';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -30,6 +40,7 @@ import {
   reservePairs,
   type Action,
   type Board,
+  type Position,
   type Catalog,
   type Checkpoint,
   type Config,
@@ -99,7 +110,9 @@ function validTeam(team: Pokemon[], cat: Catalog) {
 }
 function loadLastFour(cat: Catalog): Pokemon[] | null {
   try {
-    const team = JSON.parse(localStorage.getItem(lastFourKey) ?? 'null');
+    const team = JSON.parse(
+      localStorage.getItem(regulationStorage(lastFourKey, cat.regulation)) ?? 'null',
+    );
     return validTeam(team, cat) && team.length === 4 ? startingTeam(team) : null;
   } catch {
     return null;
@@ -108,41 +121,54 @@ function loadLastFour(cat: Catalog): Pokemon[] | null {
 function example(cat: Catalog): Board {
   const pick = (name: string) =>
     startingSet(
-      cat.species.find((s) => s.name === name)!,
+      cat.species.find((s) => s.name === name) ?? cat.species.find((s) => s.id === 'whimsicott')!,
       cat,
     );
+  const teams: Position['teams'] = [
+    [pick('Incineroar'), pick('Rillaboom')],
+    [
+      { ...pick('Garchomp'), hp: 100 },
+      { ...pick('Gardevoir'), hp: 100 },
+    ],
+  ];
+  for (const team of teams) {
+    if (team[1].item && id(team[1].item) === id(team[0].item || '')) team[1].item = null;
+  }
   return {
     position: {
-      teams: [
-        [pick('Incineroar'), pick('Rillaboom')],
-        [
-          { ...pick('Garchomp'), hp: 100 },
-          { ...pick('Gardevoir'), hp: 100 },
-        ],
-      ],
+      regulation: cat.regulation,
+      teams,
       seed: 1,
     },
     history: [],
   };
 }
 function normalizeBoard(board: Board): Board {
-  if (board.unknown_reserves && !board.unknown_reserves.weights) {
-    return {
-      ...board,
-      unknown_reserves: { ...board.unknown_reserves, weights: reservePairs.map(() => 1) },
-    };
-  }
-  return board;
+  return {
+    ...board,
+    position: { regulation: 'm-c', ...board.position },
+    ...(board.unknown_reserves && !board.unknown_reserves.weights
+      ? { unknown_reserves: { ...board.unknown_reserves, weights: reservePairs.map(() => 1) } }
+      : {}),
+  };
 }
-function loadInitial(cat: Catalog): Board {
+function sharedBoard(): Board | undefined {
   try {
-    const raw = location.hash.startsWith('#position=')
-      ? decodeURIComponent(location.hash.slice(10))
-      : localStorage.getItem(storageKey);
-    if (!raw) return example(cat);
-    const b = JSON.parse(raw) as Board;
+    if (location.hash.startsWith('#position=')) {
+      const value = JSON.parse(decodeURIComponent(location.hash.slice(10)));
+      if (value?.position) return normalizeBoard(value);
+    }
+  } catch {
+    // An unreadable link falls back to the saved workspace.
+  }
+}
+function loadInitial(cat: Catalog, incoming?: Board): Board {
+  try {
+    const raw = localStorage.getItem(regulationStorage(storageKey, cat.regulation));
+    const b = incoming ?? (raw ? (JSON.parse(raw) as Board) : undefined);
     if (
       !b?.position ||
+      (b.position.regulation ?? 'm-c') !== cat.regulation ||
       !Array.isArray(b.history) ||
       b.history.length > 80 ||
       !Array.isArray(b.position.teams) ||
@@ -336,7 +362,7 @@ export function ImportDialog({
       const mons = importTeam(source, cat, confirm);
       if (draft && mons.length !== 6)
         throw new Error('VGC Draft requires a roster of exactly six Pokémon.');
-      await Promise.all(mons.map((p) => api('validate', p)));
+      await Promise.all(mons.map((p) => api(catalogPath('validate', cat.regulation), p)));
       setRoster(mons);
       setChosen(mons.slice(0, draft ? 6 : 2).map((_, i) => i));
     } catch (e) {
@@ -497,6 +523,7 @@ function SavedDialog({
             <span>
               <strong>{n}</strong>
               <small>
+                {(b.position.regulation ?? 'm-c').toUpperCase()} ·{' '}
                 {b.position.teams
                   .flat()
                   .map((p) => p.species)
@@ -708,8 +735,18 @@ function legalChoices(view: Inspection, preferred?: [string, string]): [string, 
   };
   return [choose(0), choose(1)];
 }
-function Workspace({ cat }: { cat: Catalog }) {
-  const [board, setBoard] = useState<Board>(() => loadInitial(cat)),
+function Workspace({
+  cat,
+  incoming,
+  onRegulation,
+  onLoad,
+}: {
+  cat: Catalog;
+  incoming?: Board;
+  onRegulation: (regulation: Regulation) => void;
+  onLoad: (board: Board) => void;
+}) {
+  const [board, setBoard] = useState<Board>(() => loadInitial(cat, incoming)),
     [inspection, setInspection] = useState<Inspection | null>(null),
     [inspectBusy, setInspectBusy] = useState(false),
     [error, setError] = useState(''),
@@ -780,7 +817,7 @@ function Workspace({ cat }: { cat: Catalog }) {
   );
   useEffect(() => {
     try {
-      localStorage.setItem(storageKey, JSON.stringify(board));
+      localStorage.setItem(regulationStorage(storageKey, cat.regulation), JSON.stringify(board));
     } catch {
       notify('Browser storage is full; export this position to keep it.');
     }
@@ -791,7 +828,7 @@ function Workspace({ cat }: { cat: Catalog }) {
       if (encoded === JSON.stringify(lastFourTeam.current)) return;
       lastFourTeam.current = team;
       try {
-        localStorage.setItem(lastFourKey, encoded);
+        localStorage.setItem(regulationStorage(lastFourKey, cat.regulation), encoded);
       } catch {
         // Restart can still reuse the team in this workspace.
       }
@@ -828,7 +865,7 @@ function Workspace({ cat }: { cat: Catalog }) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [board, notify]);
+  }, [board, cat.regulation, notify]);
   useEffect(() => () => solveRef.current?.abort(), []);
   async function solve() {
     const controller = new AbortController();
@@ -1120,7 +1157,8 @@ function Workspace({ cat }: { cat: Catalog }) {
           <h1>VGC GTO Solver</h1>
         </a>
         <div className="workspace-actions">
-          <a className="draft-link" href="/vgc-draft">
+          <RegulationSelect regulation={cat.regulation} onChange={onRegulation} />
+          <a className="draft-link" href={'/vgc-draft?regulation=' + cat.regulation}>
             VGC Draft
           </a>
           <button onClick={() => setModal('saved')} aria-label="Positions" title="Positions">
@@ -1893,7 +1931,20 @@ function Workspace({ cat }: { cat: Catalog }) {
         />
       )}
       {modal === 'saved' && (
-        <SavedDialog board={board} onLoad={change} onClose={() => setModal('')} notify={notify} />
+        <SavedDialog
+          board={board}
+          onLoad={(value) => {
+            const next = normalizeBoard(value);
+            if (next.position.regulation === cat.regulation) {
+              location.hash = '';
+              change(next);
+            } else {
+              onLoad(next);
+            }
+          }}
+          onClose={() => setModal('')}
+          notify={notify}
+        />
       )}
       {modal.startsWith('export') && (
         <Modal
@@ -1947,23 +1998,59 @@ function Workspace({ cat }: { cat: Catalog }) {
   );
 }
 export default function App() {
-  const [cat, setCat] = useState<Catalog | null>(null),
-    [error, setError] = useState('');
+  const [selection, setSelection] = useState(() => {
+    const incoming = sharedBoard();
+    const fromLink = incoming?.position.regulation;
+    return {
+      regulation: isRegulation(fromLink) ? fromLink : initialRegulation(storageKey),
+      incoming,
+      revision: 0,
+    };
+  });
+  const { regulation, incoming, revision } = selection;
+  const { cat, error } = useRegulationCatalog(regulation);
+
   useEffect(() => {
-    api<Catalog>('catalog')
-      .then(setCat)
-      .catch((e) => setError(e.message));
+    function openSharedBoard() {
+      const board = sharedBoard();
+      const next = board?.position.regulation;
+      if (board && isRegulation(next)) {
+        setSelection((previous) => ({
+          regulation: next,
+          incoming: board,
+          revision: previous.revision + 1,
+        }));
+      }
+    }
+    window.addEventListener('hashchange', openSharedBoard);
+    return () => window.removeEventListener('hashchange', openSharedBoard);
   }, []);
+
+  function choose(next: Regulation, board?: Board) {
+    selectRegulation(next);
+    setSelection((previous) => ({
+      regulation: next,
+      incoming: board,
+      revision: previous.revision + 1,
+    }));
+  }
+
   return cat ? (
-    <Workspace cat={cat} />
+    <Workspace
+      key={regulation + '-' + revision}
+      cat={cat}
+      incoming={incoming}
+      onRegulation={choose}
+      onLoad={(board) => choose(board.position.regulation ?? 'm-c', board)}
+    />
   ) : (
     <div className="boot">
       <img className="boot-icon" src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
       <h1>VGC GTO Solver</h1>
+      <RegulationSelect regulation={regulation} onChange={choose} />
       {error ? (
         <>
-          <p role="alert">Could not connect to the native backend.</p>
-          <code>npm run dev</code>
+          <p role="alert">Could not load this regulation.</p>
           <p className="muted">{error}</p>
           <button onClick={() => location.reload()}>Retry connection</button>
         </>

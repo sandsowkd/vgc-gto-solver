@@ -837,7 +837,6 @@ dependencies = [
 [[package]]
 name = "ninjask"
 version = "0.4.1"
-source = "git+https://github.com/dcabatin/Ninjask?rev=8a59175f3915771285cd16fce5d7f788610ff242#8a59175f3915771285cd16fce5d7f788610ff242"
 dependencies = [
  "arrayvec",
  "rayon",

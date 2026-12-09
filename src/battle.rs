@@ -1,5 +1,8 @@
 //! Validated team input and decision-boundary battle construction.
-use crate::{Result, data};
+use crate::{
+    Result,
+    data::{self, Regulation},
+};
 use ninjask::{
     Battle,
     dex::types::Status,
@@ -86,6 +89,9 @@ pub struct SideConditions {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Position {
+    /// Older saved boards and CLI inputs replay under the original M-C snapshot.
+    #[serde(default)]
+    pub regulation: Regulation,
     /// Exactly one input must be supplied. On each team, the first two sets lead.
     #[serde(default)]
     pub teams: Option<[Vec<Pokemon>; 2]>,
@@ -109,8 +115,7 @@ pub struct Position {
     pub turn: Option<u32>,
 }
 
-fn set(p: &Pokemon) -> Result<MonSet> {
-    let dex = data::dex();
+fn set(p: &Pokemon, dex: &Dex) -> Result<MonSet> {
     let species = dex
         .species_id(&p.species)
         .ok_or_else(|| format!("unknown species {}", p.species))?;
@@ -141,26 +146,6 @@ fn set(p: &Pokemon) -> Result<MonSet> {
         .iter()
         .map(|s| dex.move_id(s).ok_or_else(|| format!("unknown move {s}")))
         .collect::<Result<_>>()?;
-    for (i, m) in moves.iter().enumerate() {
-        if moves[..i].contains(m) {
-            return Err("duplicate move".into());
-        }
-        if matches!(
-            support::move_support(&dex, dex.mv(*m)),
-            ninjask::dex::types::Support::Unsupported(_)
-        ) {
-            return Err(format!("unsupported move {}", dex.mv(*m).name));
-        }
-    }
-    if matches!(
-        support::ability_support(&dex, ability),
-        ninjask::dex::types::Support::Unsupported(_)
-    ) || matches!(
-        support::item_support(&dex, item),
-        ninjask::dex::types::Support::Unsupported(_)
-    ) {
-        return Err("ability or item is unsupported by pinned simulator".into());
-    }
     if ninjask::dex::team::nature_name(&p.nature).is_empty() {
         return Err(format!("unknown nature {}", p.nature));
     }
@@ -196,10 +181,15 @@ fn set(p: &Pokemon) -> Result<MonSet> {
 
 /// Validate a complete UI/import set against pinned native legality.
 pub fn checked_set(p: &Pokemon) -> Result<MonSet> {
-    let mon = set(p)?;
-    validate_set(&mon)?;
+    checked_set_in(p, Regulation::Mc)
+}
+
+pub fn checked_set_in(p: &Pokemon, regulation: Regulation) -> Result<MonSet> {
+    let dex = regulation.dex();
+    let mon = set(p, &dex)?;
+    validate_set(&mon, &dex, regulation)?;
     if p.mega_evolved {
-        starting_mega(&data::dex(), &mon)?;
+        starting_mega(&dex, &mon)?;
     }
     Ok(mon)
 }
@@ -226,7 +216,7 @@ pub fn starting_mega(dex: &Dex, set: &MonSet) -> Result<(SpeciesId, AbilityId)> 
 
 impl Position {
     pub fn build(&self) -> Result<Battle> {
-        let dex = data::dex();
+        let dex = self.regulation.dex();
         if [
             self.teams.is_some(),
             self.packed_teams.is_some(),
@@ -240,7 +230,7 @@ impl Position {
             return Err("supply exactly one of teams, packed_teams or projection".into());
         }
         let mut b = if let Some(p) = &self.projection {
-            validate_projection(p)?;
+            validate_projection(p, &dex)?;
             if self.reference_seed.is_some() {
                 return Err("reference_seed cannot restore a projection's RNG history; replay teams instead".into());
             }
@@ -248,8 +238,8 @@ impl Position {
         } else {
             let sets: [Vec<MonSet>; 2] = if let Some(t) = &self.teams {
                 [
-                    t[0].iter().map(set).collect::<Result<_>>()?,
-                    t[1].iter().map(set).collect::<Result<_>>()?,
+                    t[0].iter().map(|p| set(p, &dex)).collect::<Result<_>>()?,
+                    t[1].iter().map(|p| set(p, &dex)).collect::<Result<_>>()?,
                 ]
             } else {
                 let t = self.packed_teams.as_ref().unwrap();
@@ -281,7 +271,7 @@ impl Position {
             }
             for team in &sets {
                 for mon in team {
-                    validate_set(mon)?;
+                    validate_set(mon, &dex, self.regulation)?;
                 }
             }
             let rng = self
@@ -450,8 +440,7 @@ impl Position {
     }
 }
 
-fn validate_set(mon: &MonSet) -> Result<()> {
-    let dex = data::dex();
+fn validate_set(mon: &MonSet, dex: &Dex, regulation: Regulation) -> Result<()> {
     let sp = dex.species(mon.species);
     if sp.battle_only {
         return Err("team sets must use base species".into());
@@ -467,9 +456,27 @@ fn validate_set(mon: &MonSet) -> Result<()> {
     if mon.moves.is_empty() || mon.moves.len() > 4 {
         return Err("each Pokémon requires 1–4 moves".into());
     }
-    let learnset = &data::format_data()["learnsets"][&sp.id];
+    use ninjask::dex::types::Support;
+    if let Support::Unsupported(reason) = support::ability_support(dex, mon.ability) {
+        return Err(format!(
+            "Unsupported ability {}: {reason}",
+            dex.ability(mon.ability).name
+        ));
+    }
+    if let Support::Unsupported(reason) = support::item_support(dex, mon.item) {
+        return Err(reason);
+    }
+    if let Some(item) = mon.item
+        && dex.mega_forme(item, mon.species).is_some()
+    {
+        starting_mega(dex, mon)?;
+    }
+    let learnset = &regulation.format_data()["learnsets"][&sp.id];
     for (i, &m) in mon.moves.iter().enumerate() {
         let mv = dex.mv(m);
+        if let Support::Unsupported(reason) = support::move_support(dex, mv) {
+            return Err(format!("Unsupported move {}: {reason}", mv.name));
+        }
         if mon.moves[..i].contains(&m) {
             return Err("duplicate move".into());
         }
@@ -496,7 +503,10 @@ fn validate_set(mon: &MonSet) -> Result<()> {
     Ok(())
 }
 
-fn validate_projection(p: &Value) -> Result<()> {
+fn validate_projection(p: &Value, dex: &Dex) -> Result<()> {
+    if p["format"].as_str().is_some_and(|id| id != dex.format.id) {
+        return Err("Projection belongs to a different regulation".into());
+    }
     if p["requestState"] != "move" || p["ended"] == true || p["queueLength"] != 0 {
         return Err("projection must be a nonterminal move boundary with queueLength=0".into());
     }
@@ -533,7 +543,6 @@ fn validate_projection(p: &Value) -> Result<()> {
             if moves.is_empty() || moves.len() > 4 {
                 return Err("projection requires 1–4 moves".into());
             }
-            let dex = data::dex();
             for key in ["ability", "baseAbility"] {
                 let name = m[key]
                     .as_str()
@@ -542,7 +551,7 @@ fn validate_projection(p: &Value) -> Result<()> {
                     .ability_id(name)
                     .ok_or_else(|| format!("unknown projection ability {name}"))?;
                 if matches!(
-                    support::ability_support(&dex, ability),
+                    support::ability_support(dex, ability),
                     ninjask::dex::types::Support::Unsupported(_)
                 ) {
                     return Err(format!("unsupported projection ability {name}"));
@@ -553,7 +562,7 @@ fn validate_projection(p: &Value) -> Result<()> {
                     .item_id(item)
                     .ok_or_else(|| format!("unknown projection item {item}"))?;
                 if matches!(
-                    support::item_support(&dex, Some(id)),
+                    support::item_support(dex, Some(id)),
                     ninjask::dex::types::Support::Unsupported(_)
                 ) {
                     return Err("unsupported projection item".into());
@@ -565,7 +574,7 @@ fn validate_projection(p: &Value) -> Result<()> {
                     .move_id(name)
                     .ok_or_else(|| format!("unknown projection move {name}"))?;
                 if matches!(
-                    support::move_support(&dex, dex.mv(id)),
+                    support::move_support(dex, dex.mv(id)),
                     ninjask::dex::types::Support::Unsupported(_)
                 ) {
                     return Err("unsupported projection move".into());

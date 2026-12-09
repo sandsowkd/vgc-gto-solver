@@ -22,7 +22,7 @@ pub struct Work {
 #[derive(Debug, Serialize)]
 pub struct Reference {
     pub simulator_commit: &'static str,
-    pub format: &'static str,
+    pub format: String,
     pub limits: Limits,
     pub work: Work,
     /// Lower and upper bounds on optimal full-information player-one terminal utility.
@@ -48,7 +48,7 @@ pub fn evaluate(position: &Position, limits: Limits) -> Result<Reference> {
     )?;
     Ok(Reference {
         simulator_commit: crate::data::SIMULATOR_COMMIT,
-        format: crate::data::FORMAT,
+        format: root.dex.format.id.clone(),
         limits,
         work,
         game_value_interval: interval,

@@ -40,8 +40,8 @@ The React/TypeScript app calls the Rust library through Axum; it never starts a 
 | Route | Purpose |
 | --- | --- |
 | `GET /api/health` | Native readiness and pinned format |
-| `GET /api/catalog` | Locally bundled data, presets, usage, supported selections, limits |
-| `POST /api/validate` | One Pokémon set; returns native Champions stats |
+| `GET /api/catalog?regulation=m-d` | Locally bundled rules, presets, usage where available, supported selections, and limits |
+| `POST /api/validate?regulation=m-d` | One Pokémon set; returns native Champions stats |
 | `POST /api/inspect` | Board plus history → engine state, complete legal joint actions, events |
 | `POST /api/solve-stream` | `{board, config, anytime?}` → progress and optional checkpoint events and final result or error |
 | `POST /api/solve` | Local job ID. On Vercel this also serves the streaming API. |
@@ -90,6 +90,12 @@ One solve per process at a time. Excess requests to a busy process receive 429. 
 
 PokePaste imports accept only HTTPS `pokepast.es` and a 16-hex-digit path, with no credentials, explicit nondefault port, query or fragment. The service constructs the upstream URL itself, follows no redirects, uses an eight-second timeout, and stops downloads above 512 KiB. It cannot fetch arbitrary supplied hosts/paths. Application validation errors use `{error: {message}}`; malformed JSON/schema failures additionally use Axum's 4xx rejection text, which the client displays.
 
+Use the header selector in either app to switch rules and restore the board or
+draft rosters for that regulation. Fresh visits default to M-D. Saved positions
+and shared links carry `position.regulation`, and draft requests carry
+`regulation` at the top level. Both use `m-a`, `m-b`, `m-c`, or `m-d`.
+Legacy inputs and API calls without a regulation continue to use M-C.
+
 ## Interaction and interpretation
 
 The board starts with editable published sets. Click a Pokémon to search supported species, select a source-attributed preset, then edit its legal set and battle state. Add up to two reserves per side and use **Lead A** or **Lead B** to change starting leads. A missing slot supports 1v1/2v1. Set up living leads or replay into a knockout when a living reserve can replace them. Field and side-condition durations are visible on the board. Field edits preserve other visible field properties and explicitly override entry effects. Leaving them untouched preserves native entry abilities.
@@ -130,7 +136,7 @@ and native forced replacements are also available.
 
 ## Current limits and WASM investigation
 
-- Pinned Regulation M-C with up to four brought Pokémon per side. Unknown reserves are modeled at setup for Player 2 with a user-specified prior.
+- Regulations M-A, M-B, M-C, and M-D each allow up to four brought Pokémon per side. Unknown reserves are modeled at setup for Player 2 with a user-specified prior.
 - Root-matrix equilibrium under fixed continuation policies, not exact full-game GTO. Uncertainty can remain very wide at useful interactive budgets. An incomplete action matrix can produce a separate provisional strategy over completed comparisons.
 - Setup editing is separate from replay exploration. Return to setup before editing teams/field. Native turn progression preserves additional battle state, including arbitrary current-state volatiles and consumed-item ability flags. No universal projection checkpoint is promised.
 - Native engine legality is authoritative for in-battle moves, voluntary switching, pivot moves and forced changes. Web board validation also checks duplicate species and held items within a side.

@@ -12,36 +12,74 @@ Research performed 2026-11-24. These references informed interaction design; the
 | [React Pokémon VGC calculator](https://github.com/huydamm/PokemonVGC-Calculator) at c19da559368cdf156320276c76bc0d4138679ae7 | Read MIT source/services/package dependencies. Uses React/TS/Vite, @pkmn/{sets,img,smogon,dex,data}, @smogon/calc. Champions Battle Data API exposes marginal moves/items/abilities/spreads; that app combines top marginals. We chose complete published sets where available and label any generated default as suggested. No source copied. |
 | [Smogon damage calculator](https://github.com/smogon/damage-calc) | MIT calculator source/dependency reviewed. A second battle/damage engine would create disagreement with the existing native mechanics, so it was not added. |
 
-## Authoritative format and descriptions
+## Champions regulations
 
-`data/gen9championsvgc2026regmc.json` remains the authority, pinned to Pokémon Showdown `3a766f2cfb5e51c1e428cfe87d0dba91a8f01640` and Ninjask `8a59175f3915771285cd16fce5d7f788610ff242`. `data/manifest.json` retains the original provenance. The UI catalog includes 293 selectable non-battle-only species/forms. Mega forms are reached with native Mega actions. On startup, native move/item/ability support filters selectors and native complete-set validation filters presets. Every submitted editor/import set is validated again.
+The app bundles all four released Pokémon Champions VGC regulations.
+[data/manifest.json](../data/manifest.json) records the Showdown commit, format
+ID and SHA-256 for each export. M-A uses the historical format before Showdown
+removed it. M-B uses the archived Showdown mod. M-C retains the original
+solver snapshot so that prior boards replay with the same rules. M-D uses
+the December rules, including the Rock Slide accuracy and flinch changes.
 
-Descriptions are short text from the pinned Showdown `data/text/{moves,items,abilities}` exports (MIT), taking Champions-specific text when available. They are informational; engine behavior and support determine simulations. Names, types, power, accuracy, priority, PP, learnsets and natures come from the pinned export.
+The [vendored Ninjask port](../vendor/ninjask) retains upstream
+`8a59175f3915771285cd16fce5d7f788610ff242` as its base, with local support for
+Choice Band, Choice Specs, Assault Vest, Dragon’s Maw, Transistor, Magma
+Storm and Thunder Cage. It also handles updates to Flash Fire, Stalwart and
+Last Resort. Unimplemented mechanics are excluded from solving, including
+Commander, Mega Tatsugiri and Slow Start. The editor lists the available
+format's exact simulator exclusions under **Simulator coverage**. Regional,
+alternate, and Mega forms are checked against their own abilities and
+legal items. Move descriptions are informational and use MIT-licensed Showdown
+text.
 
-## Complete presets
+## Published and estimated presets
 
-The pinned [Ninjask pool](https://github.com/dcabatin/Ninjask/tree/8a59175f3915771285cd16fce5d7f788610ff242/pools) includes **766** packed published six-mon teams with matching MC identifiers. Its build script identifies the [VGCPastes Champions M-C sheet](https://docs.google.com/spreadsheets/d/1axlwmzPA49rYkqXh7zHvAtSP-TKbM0ijGYBPRflLSWw/edit#gid=2001945654). Metadata downloaded 2026-11-24 joins those identifiers to author names and original PokePaste URLs; newer sheet teams are not silently added to the pinned pool.
+The [pinned VGCPastes mirror](https://github.com/pizzacatz/vgcpastes-site/tree/c8f9730f39fafb6cc4f42e938584ee6242b848e4/data/regs)
+includes 1,104 M-A, 863 M-B, 1,037 M-C, and 171 M-D published team records.
+Among legal complete sets, the catalog prioritizes sets from the selected
+regulation. It checks unchanged sets from other regulations against the
+selected rules and labels them with their source regulation. Set links lead to
+the original PokePaste. Matching-set counts describe distinct pastes in the
+curated archive. Sets without recorded stat points are ineligible for
+the published label. Dates, authorship and format tags come from the source.
 
-Pool sets with no recorded stat allocation (all-zero points) are excluded from published presets.
-The catalog chooses up to four most repeated **complete, identical sets** per species, retaining species, item, ability, all moves, nature and SP together. Each set links to its published paste and credits the sheet's author. “Occurrences” means count in this curated pool, not usage percentage, tournament success or a representative popularity estimate. Generated defaults for species absent from this pool use legal starting choices and are explicitly labelled **suggested**. No complete observed claim is made for those defaults. The resulting catalog has **565 presets**: see exact split in PROGRESS.md.
+Every supported selectable species/form has at least one preset and at most
+five. Estimated sets choose useful doubles attacks, support moves, natures,
+items and Champions stat points from the format's legal options. The Steelix
+estimates include Body Press, Wide Guard and slow offense roles. Stat points
+are capped at 32 per stat and 66 total. Showdown validates the assembled
+four-move sets during generation. The native solver revalidates all presets,
+including the few species whose legal support yields fewer moves.
 
-These are factual game configurations and source/author metadata, not copied player reports or analysis prose. VGCPastes/team authors have not supplied one uniform blanket license for every submitted team. Attribution is retained; this repository does not claim those underlying contributions are MIT or grant rights it does not own. Review those terms before bulk redistribution/commercial reuse of the snapshot.
+The archive provides factual competitive configurations and author metadata.
+Team authors retain their rights. The catalog carries links and attribution
+and omits player reports and analysis prose.
 
-## Usage snapshot
+## Rebuild
 
-Source: [Smogon October 2026 Regulation M-C, 1500 cutoff](https://www.smogon.com/stats/2026-10/chaos/gen9championsvgc2026regmc-1500.json), **1,649,648 battles**. Downloaded 2026-11-24. The catalog records the original SHA-256, regulation, month and cutoff. Only aggregated factual statistics are used, without Smogon analysis prose. The [@pkmn/smogon documentation](https://github.com/pkmn/smogon) identifies usage statistics as public domain and distinguishes copyrighted analysis material.
-
-Species usage sums the base species and its battle forms; rankings are computed over pinned selectable base species. Move/item/ability/spread percentages divide the category's weighted count by the grouped ability total (a Pokémon can have four moves, so move percentages need not sum to 100). Spreads retain actual nature/SP combinations from the snapshot. Marginals are independent, displayed as statistics rather than recombined “observed sets.” Mega-only abilities may appear in snapshot marginals but are filtered out of a base form's editable legal ability selector.
-
-The snapshot is local: normal species/preset edits and solving need no data-service calls. A different regulation must get its own versioned snapshot, not a silent fallback to another format. DexDB and the React reference also use [Champions Battle Data](https://championsbattledata.com/); its live marginal API was investigated, but it is not a runtime dependency or an unlicensed fallback in this app.
-
-Rebuild with a pinned reference checkout plus the downloaded raw usage JSON and sheet metadata:
+1. Check out Ninjask and the three built Showdown revisions in the data manifest.
+2. Export the M-A, M-B and M-D rules using the appropriate checkout. Leave the
+   committed M-C rules file in place for old replays.
+3. Fetch the four `champions-m-*.json` VGCPastes mirror files at the commit above.
+   Save them as `pastes-ma.json`, `pastes-mb.json`, `pastes-mc.json`, and `pastes-md.json`
+   in the input directory.
+4. Produce native support reports in that directory and generate the catalogs.
 
 ```sh
-node scripts/build_web_data.mjs /path/usage.json data/preset-sources.json
+node scripts/export-regulation.mjs "$ninjask" "$showdown_ma" ma
+node scripts/export-regulation.mjs "$ninjask" "$showdown_modern" mb
+node scripts/export-regulation.mjs "$ninjask" "$showdown_modern" md
+for letter in a b c d; do
+  cargo run --locked --example audit_simulator -- "m-$letter" > "$inputs/support-m$letter.json"
+done
+node scripts/build-regulation-catalogs.mjs "$inputs" "$showdown_ma" "$showdown_mc" "$showdown_modern"
+python scripts/validate_champions_regulations.py "$showdown_ma" "$showdown_mc" "$showdown_modern"
 ```
 
-The committed metadata JSON maps each MC identifier to `{author, paste}`. The generator reads the pinned packed pool and Showdown text files under `.cache/reference/`; it never relies on an unspecified current regulation. The served catalog revalidates all resulting presets natively.
+M-C retains the [Smogon October 2026 usage snapshot](https://www.smogon.com/stats/2026-10/chaos/gen9championsvgc2026regmc-1500.json)
+at the 1500 cutoff, covering 1,649,648 battles. The builder reads the published
+snapshot from solver revision `0afa5f0`. The other regulations display source
+presets without ladder weights. All game data and presets are bundled locally.
 
 ## Libraries and artwork
 

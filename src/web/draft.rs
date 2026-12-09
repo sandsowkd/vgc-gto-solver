@@ -1,7 +1,8 @@
 use super::{ApiError, ApiResult, App, CancelOnDrop, unique_species};
 use crate::{
-    battle::{Pokemon, checked_set},
+    battle::{Pokemon, checked_set_in},
     control::Control,
+    data::Regulation,
     matrix::{
         SamplingConfig,
         breadth::{self, Coverage, Plan, Subgame},
@@ -21,6 +22,8 @@ use std::{
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Request {
+    #[serde(default)]
+    regulation: Regulation,
     rosters: [[Pokemon; 6]; 2],
 }
 
@@ -102,12 +105,13 @@ fn evaluate(request: Request, threads: usize, control: &Control) -> crate::Resul
     let start = Instant::now();
     let deadline = start + Duration::from_secs(29);
     let sampling_deadline = start + Duration::from_millis(27_600);
+    let dex = request.regulation.dex();
     let mut sets = [Vec::with_capacity(6), Vec::with_capacity(6)];
     for (side, roster) in request.rosters.iter().enumerate() {
-        unique_species(roster).map_err(|e| format!("Player {}: {e}", side + 1))?;
+        unique_species(&dex, roster).map_err(|e| format!("Player {}: {e}", side + 1))?;
         let mut items = rustc_hash::FxHashSet::default();
         for mon in roster {
-            let set = checked_set(mon)
+            let set = checked_set_in(mon, request.regulation)
                 .map_err(|e| format!("Player {} {}: {e}", side + 1, mon.species))?;
             if let Some(item) = set.item
                 && !items.insert(item)
@@ -117,12 +121,7 @@ fn evaluate(request: Request, threads: usize, control: &Control) -> crate::Resul
             sets[side].push(set);
         }
     }
-    let mut lobby = Battle::from_sets_rng(
-        crate::data::dex(),
-        [&sets[0], &sets[1]],
-        ["p1", "p2"],
-        Rng::new(1),
-    );
+    let mut lobby = Battle::from_sets_rng(dex, [&sets[0], &sets[1]], ["p1", "p2"], Rng::new(1));
     lobby.log_enabled = false;
     lobby.log.clear();
     let picks = selections();

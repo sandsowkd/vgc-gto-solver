@@ -3,7 +3,7 @@ use crate::{
     actions,
     battle::{Pokemon, Position},
     control::{Control, Progress},
-    data,
+    data::{self, Regulation},
     search::{
         self, ReserveRoot, SamplingMode, SearchConfig, SearchResult, provisional::Checkpoint,
     },
@@ -11,20 +11,20 @@ use crate::{
 use axum::{
     Json, Router,
     body::{Body, Bytes},
-    extract::{DefaultBodyLimit, Path, State},
+    extract::{DefaultBodyLimit, Path, Query, State},
     http::{HeaderMap, Request, StatusCode},
     middleware::{self, Next},
     response::{IntoResponse, Response},
     routing::{get, post},
 };
 use futures_util::stream;
-use ninjask::{Battle, battle::log::Viewer, rng::Rng, state::RequestState};
+use ninjask::{Battle, Dex, battle::log::Viewer, rng::Rng, state::RequestState};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
     collections::HashMap,
     sync::{
-        Arc, Mutex,
+        Arc, Mutex, OnceLock,
         atomic::{AtomicU64, Ordering},
     },
     time::{Duration, Instant},
@@ -76,15 +76,14 @@ fn equal_reserve_weights() -> [f64; 6] {
     [1.0; 6]
 }
 
-fn species_key(p: &Pokemon) -> String {
-    let dex = data::dex();
+fn species_key(dex: &Dex, p: &Pokemon) -> String {
     dex.species_id(&p.species)
         .map(|i| data::id(&dex.species(i).base_species))
         .unwrap_or_else(|| data::id(&p.species))
 }
 
-fn unique_species(team: &[Pokemon]) -> crate::Result<()> {
-    let keys: Vec<_> = team.iter().map(species_key).collect();
+fn unique_species(dex: &Dex, team: &[Pokemon]) -> crate::Result<()> {
+    let keys: Vec<_> = team.iter().map(|p| species_key(dex, p)).collect();
     if keys
         .iter()
         .enumerate()
@@ -104,8 +103,9 @@ impl Board {
             return Err("Web positions require explicit teams and at most 80 replay steps".into());
         }
         if let Some(teams) = &self.position.teams {
+            let dex = self.position.regulation.dex();
             for team in teams {
-                unique_species(team)?;
+                unique_species(&dex, team)?;
                 for (i, p) in team.iter().enumerate() {
                     if p.item.as_ref().is_some_and(|item| {
                         team[..i].iter().any(|q| {
@@ -146,9 +146,9 @@ impl Board {
         }
         let leads = teams[1][..2].to_vec();
         let roster = [leads.as_slice(), &unknown.candidates].concat();
-        unique_species(&roster)?;
+        unique_species(&position.regulation.dex(), &roster)?;
         for candidate in &unknown.candidates {
-            validate_mon(candidate)?;
+            validate_mon(candidate, position.regulation)?;
             if candidate.hp == Some(0) {
                 return Err("A reserve candidate must be able to enter the battle".into());
             }
@@ -233,7 +233,7 @@ fn view(b: &Battle) -> Value {
             view["protect_streak"] = json!(mon.vol.stall_counter.checked_ilog(3).unwrap_or(0));
         }
     }
-    json!({"state":state,"actions":[actions::describe(b,0,&a[0]),actions::describe(b,1,&a[1])],"needs_choice":[b.side_needs_choice(0),b.side_needs_choice(1)],"events":b.log.iter().map(|l|l.render(Viewer::Omniscient)).collect::<Vec<_>>(),"ended":b.ended,"winner":b.winner})
+    json!({"format":b.dex.format.id,"state":state,"actions":[actions::describe(b,0,&a[0]),actions::describe(b,1,&a[1])],"needs_choice":[b.side_needs_choice(0),b.side_needs_choice(1)],"events":b.log.iter().map(|l|l.render(Viewer::Omniscient)).collect::<Vec<_>>(),"ended":b.ended,"winner":b.winner})
 }
 #[derive(Default)]
 struct Job {
@@ -246,7 +246,7 @@ struct App {
     jobs: Arc<Mutex<HashMap<u64, Arc<Job>>>>,
     next: Arc<AtomicU64>,
     permits: Arc<tokio::sync::Semaphore>,
-    catalog: Arc<Value>,
+
     threads: usize,
     client: reqwest::Client,
 }
@@ -268,10 +268,22 @@ async fn origin_guard(req: Request<axum::body::Body>, next: Next) -> Response {
     }
     next.run(req).await
 }
-fn catalog() -> Value {
-    let mut c: Value =
-        serde_json::from_str(include_str!("../data/web-catalog.json")).expect("catalog snapshot");
-    let dex = data::dex();
+#[derive(Deserialize)]
+struct FormatQuery {
+    #[serde(default)]
+    regulation: Regulation,
+}
+
+fn catalog(regulation: Regulation) -> Value {
+    let snapshot = match regulation {
+        Regulation::Ma => include_str!("../data/web-catalog-ma.json"),
+        Regulation::Mb => include_str!("../data/web-catalog-mb.json"),
+        Regulation::Mc => include_str!("../data/web-catalog.json"),
+        Regulation::Md => include_str!("../data/web-catalog-md.json"),
+    };
+    let mut c: Value = serde_json::from_str(snapshot).expect("catalog snapshot");
+    c["regulation"] = json!(regulation);
+    let dex = regulation.dex();
     use ninjask::dex::{support, types::Support};
     for (key, kind) in [("moves", 0), ("abilities", 1), ("items", 2)] {
         if let Some(entries) = c[key].as_array_mut() {
@@ -297,6 +309,18 @@ fn catalog() -> Value {
             });
         }
     }
+    if let Some(forms) = c["battle_forms"].as_array_mut() {
+        forms.retain(|form| {
+            dex.species_id(form["id"].as_str().unwrap_or(""))
+                .is_some_and(|species| {
+                    dex.species(species).abilities.iter().any(|(_, name)| {
+                        dex.ability_id(name).is_some_and(|a| {
+                            !matches!(support::ability_support(&dex, a), Support::Unsupported(_))
+                        })
+                    })
+                })
+        });
+    }
     for m in c["moves"].as_array_mut().expect("moves") {
         if let Some(i) = dex.move_id(m["id"].as_str().unwrap_or("")) {
             m["max_pp"] = json!(ninjask::dex::team::champions_max_pp(
@@ -309,16 +333,16 @@ fn catalog() -> Value {
         if let Some(p) = sp["presets"].as_array_mut() {
             p.retain(|p| {
                 serde_json::from_value::<Pokemon>(p["set"].clone())
-                    .is_ok_and(|p| validate_mon(&p).is_ok())
+                    .is_ok_and(|p| validate_mon(&p, regulation).is_ok())
             });
         }
     }
     c["limits"] = json!({"max_budget_ms":60000,"max_threads":std::thread::available_parallelism().map_or(1,usize::from).min(8),"max_pairs":65536});
     c
 }
-fn validate_mon(p: &Pokemon) -> crate::Result<[u16; 6]> {
-    let s = crate::battle::checked_set(p)?;
-    let dex = data::dex();
+fn validate_mon(p: &Pokemon, regulation: Regulation) -> crate::Result<[u16; 6]> {
+    let s = crate::battle::checked_set_in(p, regulation)?;
+    let dex = regulation.dex();
     let nature = dex.nature(&s.nature);
     let mut stats =
         ninjask::dex::team::champions_stats(&dex.species(s.species).base_stats, &s.points, nature);
@@ -334,12 +358,12 @@ fn validate_mon(p: &Pokemon) -> crate::Result<[u16; 6]> {
     Ok(stats)
 }
 
-async fn validate(Json(p): Json<Pokemon>) -> ApiResult<Value> {
-    let stats = validate_mon(&p)?;
+async fn validate(Query(query): Query<FormatQuery>, Json(p): Json<Pokemon>) -> ApiResult<Value> {
+    let stats = validate_mon(&p, query.regulation)?;
     if p.hp.is_some_and(|hp| hp > stats[0]) {
         return Err("Current HP exceeds maximum".to_string().into());
     }
-    let dex = data::dex();
+    let dex = query.regulation.dex();
     if p.pp.as_ref().is_some_and(|pp| {
         pp.len() != p.moves.len()
             || pp.iter().zip(&p.moves).any(|(pp, m)| {
@@ -731,6 +755,15 @@ async fn paste(State(app): State<App>, Json(p): Json<Paste>) -> ApiResult<Value>
         json!({"text":text,"title":v["title"],"author":v["author"]}),
     ))
 }
+async fn get_catalog(State(app): State<App>, Query(query): Query<FormatQuery>) -> Json<Value> {
+    static CATALOGS: [OnceLock<Value>; 4] = [const { OnceLock::new() }; 4];
+    let mut value = CATALOGS[query.regulation.index()]
+        .get_or_init(|| catalog(query.regulation))
+        .clone();
+    value["limits"]["max_threads"] = json!(app.threads);
+    Json(value)
+}
+
 pub fn api_router(include_local_jobs: bool) -> crate::Result<Router> {
     let available = std::thread::available_parallelism()
         .map_or(1, usize::from)
@@ -740,13 +773,10 @@ pub fn api_router(include_local_jobs: bool) -> crate::Result<Router> {
         .and_then(|s| s.parse::<usize>().ok())
         .unwrap_or(available)
         .clamp(1, available);
-    let mut catalog_data = catalog();
-    catalog_data["limits"]["max_threads"] = json!(threads);
     let app = App {
         jobs: Default::default(),
         next: Arc::new(AtomicU64::new(1)),
         permits: Arc::new(tokio::sync::Semaphore::new(1)),
-        catalog: Arc::new(catalog_data),
         threads,
         client: reqwest::Client::builder()
             .redirect(reqwest::redirect::Policy::none())
@@ -758,12 +788,12 @@ pub fn api_router(include_local_jobs: bool) -> crate::Result<Router> {
         .route(
             "/api/health",
             get(|| async {
-                Json(json!({"ok":true,"name":"vgc-gto-solver","format":data::FORMAT}))
+                Json(json!({"ok":true,"name":"vgc-gto-solver","format":data::FORMAT,"regulations":Regulation::ALL}))
             }),
         )
         .route(
             "/api/catalog",
-            get(|State(a): State<App>| async move { Json((*a.catalog).clone()) }),
+            get(get_catalog),
         )
         .route("/api/validate", post(validate))
         .route("/api/inspect", post(inspect))
@@ -939,7 +969,7 @@ mod tests {
         let mon = &mut board.position.teams.as_mut().unwrap()[1][0];
         mon.mega_evolved = true;
         mon.protect_streak = 2;
-        let stats = validate_mon(mon).unwrap();
+        let stats = validate_mon(mon, Regulation::Mc).unwrap();
         let initial = board.build().unwrap();
         let mega = initial.mon((1, 0));
         assert_eq!(initial.dex.species(mega.species).name, "Charizard-Mega-Y");
@@ -973,7 +1003,7 @@ mod tests {
 
         let mon = &mut board.position.teams.as_mut().unwrap()[1][0];
         mon.item = None;
-        assert!(validate_mon(mon).is_err());
+        assert!(validate_mon(mon, Regulation::Mc).is_err());
         assert!(board.build().is_err());
     }
     #[test]
@@ -1099,18 +1129,70 @@ mod tests {
     }
     #[test]
     fn all_bundled_presets_validate_with_native_stats() {
-        let c = catalog();
-        let mut count = 0;
-        for sp in c["species"].as_array().unwrap() {
-            assert!(!sp["presets"].as_array().unwrap().is_empty(), "{sp}");
-            for p in sp["presets"].as_array().unwrap() {
-                let set: Pokemon = serde_json::from_value(p["set"].clone()).unwrap();
-                assert!(validate_mon(&set).unwrap().iter().all(|n| *n > 0));
-                count += 1;
+        for regulation in Regulation::ALL {
+            let c = catalog(regulation);
+            for sp in c["species"].as_array().unwrap() {
+                let presets = sp["presets"].as_array().unwrap();
+                assert!(
+                    (1..=5).contains(&presets.len()),
+                    "{regulation:?}: {}",
+                    sp["name"]
+                );
+                for p in presets {
+                    let set: Pokemon = serde_json::from_value(p["set"].clone()).unwrap();
+                    assert!(
+                        validate_mon(&set, regulation)
+                            .unwrap()
+                            .iter()
+                            .all(|n| *n > 0)
+                    );
+                }
             }
         }
-        assert_eq!(count, 565);
     }
+    #[test]
+    fn m_d_items_change_damage_and_legal_moves() {
+        let mut b = board();
+        assert_eq!(b.position.regulation, Regulation::Mc);
+        let teams = b.position.teams.as_mut().unwrap();
+        teams[0][0].item = Some("Choice Band".into());
+        teams[1][0].item = Some("Assault Vest".into());
+        assert!(b.build().is_err());
+        b.position.regulation = Regulation::Md;
+        let root = b.build().unwrap();
+        let none = {
+            let mut plain = b.clone();
+            for team in plain.position.teams.as_mut().unwrap() {
+                team[0].item = None;
+            }
+            plain.build().unwrap()
+        };
+        let damage = |battle: &Battle, side, name| {
+            let target = (1 - side, 0);
+            let id = battle.dex.move_id(name).unwrap();
+            battle.damage_calc((side, 0), id, target).range().1
+        };
+        assert!(damage(&root, 0, "Dragon Claw") > damage(&none, 0, "Dragon Claw"));
+        let both: [Vec<_>; 2] = std::array::from_fn(|side| {
+            actions::legal(&root, side)
+                .into_iter()
+                .map(|a| root.choice_string(&a))
+                .collect()
+        });
+        assert!(both[1].iter().all(|choice| !choice.contains("move 2")));
+        assert!(both[0].iter().any(|choice| choice.contains("move 2")));
+        b.history.push(Step {
+            choices: [both[0][0].clone(), both[1][0].clone()],
+            seed: 1,
+        });
+        let after = b.build().unwrap();
+        assert!(
+            actions::legal(&after, 0)
+                .iter()
+                .all(|a| !after.choice_string(a).contains("move 2"))
+        );
+    }
+
     #[test]
     fn cancellation_reaches_sampling_and_matrix_solver() {
         let control = Control::default();

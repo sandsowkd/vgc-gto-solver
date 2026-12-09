@@ -3,9 +3,16 @@ import { createRoot } from 'react-dom/client';
 import { Import, LoaderCircle, Play, Square } from 'lucide-react';
 import { ImportDialog } from './App';
 import { api } from './api';
+import {
+  initialRegulation,
+  regulationStorage,
+  RegulationSelect,
+  selectRegulation,
+  useRegulationCatalog,
+} from './regulations';
 import Editor, { startingSet } from './Editor';
 import { Sprite } from './ui';
-import { pct, type Catalog, type Coverage, type Pokemon } from './types';
+import { id, pct, type Catalog, type Coverage, type Pokemon, type Regulation } from './types';
 import './style.css';
 import './draft.css';
 
@@ -30,19 +37,30 @@ const exampleTeams = [
 ];
 
 function defaultRosters(cat: Catalog): Rosters {
-  return exampleTeams.map((team) =>
-    team.map((name) =>
-      startingSet(
-        cat.species.find((s) => s.name === name)!,
-        cat,
-      ),
-    ),
-  ) as Rosters;
+  return exampleTeams.map((team) => {
+    const preferred = team.flatMap((name) => cat.species.find((s) => s.name === name) ?? []);
+    const species = [...preferred, ...cat.species.filter((s) => !preferred.includes(s))].slice(
+      0,
+      6,
+    );
+    const items = new Set<string>();
+    return species.map((sp) => {
+      let set = startingSet(sp, cat);
+      if (set.item && items.has(id(set.item))) {
+        const available = sp.presets.find((p) => !p.set.item || !items.has(id(p.set.item)));
+        set = available ? structuredClone(available.set) : { ...set, item: null };
+      }
+      if (set.item) items.add(id(set.item));
+      return set;
+    });
+  }) as Rosters;
 }
 
 function loadRosters(cat: Catalog): Rosters {
   try {
-    const saved = JSON.parse(localStorage.getItem(draftKey) ?? 'null') as Rosters | null;
+    const saved = JSON.parse(
+      localStorage.getItem(regulationStorage(draftKey, cat.regulation)) ?? 'null',
+    ) as Rosters | null;
     if (
       saved?.length === 2 &&
       saved.every(
@@ -59,7 +77,13 @@ function loadRosters(cat: Catalog): Rosters {
   return defaultRosters(cat);
 }
 
-function DraftWorkspace({ cat }: { cat: Catalog }) {
+function DraftWorkspace({
+  cat,
+  onRegulation,
+}: {
+  cat: Catalog;
+  onRegulation: (r: Regulation) => void;
+}) {
   const [rosters, setRosters] = useState(() => loadRosters(cat));
   const [editor, setEditor] = useState<[number, number] | null>(null);
   const [importSide, setImportSide] = useState<number | null>(null);
@@ -78,7 +102,7 @@ function DraftWorkspace({ cat }: { cat: Catalog }) {
     setReport(null);
     setRosters(next);
     try {
-      localStorage.setItem(draftKey, JSON.stringify(next));
+      localStorage.setItem(regulationStorage(draftKey, cat.regulation), JSON.stringify(next));
     } catch {
       // The current board stays usable without storage.
     }
@@ -105,6 +129,7 @@ function DraftWorkspace({ cat }: { cat: Catalog }) {
       const result = await api<DraftReport>(
         'draft',
         {
+          regulation: cat.regulation,
           rosters: rosters.map((team) =>
             team.map(({ species, item, ability, moves, points, nature }) => ({
               species,
@@ -138,7 +163,11 @@ function DraftWorkspace({ cat }: { cat: Catalog }) {
           <h1>VGC Draft</h1>
         </a>
         <div className="workspace-actions">
-          <a className="draft-link" href={import.meta.env.BASE_URL}>
+          <RegulationSelect regulation={cat.regulation} onChange={onRegulation} />
+          <a
+            className="draft-link"
+            href={import.meta.env.BASE_URL + '?regulation=' + cat.regulation}
+          >
             VGC Solver
           </a>
         </div>
@@ -305,21 +334,17 @@ function DraftResults({ report, rosters }: { report: DraftReport; rosters: Roste
 }
 
 function Draft() {
-  const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [error, setError] = useState('');
-  useEffect(() => {
-    const controller = new AbortController();
-    api<Catalog>('catalog', undefined, controller.signal)
-      .then(setCatalog)
-      .catch((e) => {
-        if (!controller.signal.aborted) setError((e as Error).message);
-      });
-    return () => controller.abort();
-  }, []);
-  if (catalog) return <DraftWorkspace cat={catalog} />;
+  const [regulation, setRegulation] = useState(() => initialRegulation(draftKey));
+  const { cat, error } = useRegulationCatalog(regulation);
+  function change(next: Regulation) {
+    selectRegulation(next);
+    setRegulation(next);
+  }
+  if (cat) return <DraftWorkspace key={regulation} cat={cat} onRegulation={change} />;
   return (
     <main>
       <h1>VGC Draft</h1>
+      <RegulationSelect regulation={regulation} onChange={change} />
       {error ? (
         <p className="error" role="alert">
           {error}

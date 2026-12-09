@@ -3146,3 +3146,48 @@ main {
     font-size: 12px;
   }
 }
+
+.regulation-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.regulation-picker select {
+  padding: 5px 6px;
+  min-width: 55px;
+}
+@media (max-width: 600px) {
+  .app-header {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .regulation-picker > span {
+    display: none;
+  }
+  .regulation-picker select {
+    padding-inline: 3px;
+    min-width: 48px;
+  }
+}
+@media (max-width: 420px) {
+  .app-header .brand {
+    min-width: 0;
+  }
+  .app-header .brand img {
+    display: none;
+  }
+  .app-header .brand h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.simulation-coverage {
+  margin: 3px 0 8px;
+  font-size: 12px;
+}
+.simulation-coverage p {
+  margin: 6px 0 0;
+}
