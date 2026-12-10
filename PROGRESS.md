@@ -8,7 +8,7 @@ renamed. The enclosing repository is unrelated and untouched. **No intermediate 
 
 The Solver and Draft place the regulation menu beside its label. Narrow
 headers use a second row for navigation and workspace actions. A single
-Pokémon-themed loader is present in the initial HTML and remains visible
+loader shows a spinner beside “Loading solver...” from the initial HTML
 until the selected catalog is ready. It respects reduced motion and shares
 a recovery view for catalog errors.
 

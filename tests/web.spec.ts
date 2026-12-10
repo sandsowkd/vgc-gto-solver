@@ -50,7 +50,7 @@ test('Solver and Draft keep one loading screen and an inline regulation control'
   page,
 }) => {
   const catalog = /\/api\/catalog\?/;
-  const loading = page.getByRole('status').filter({ hasText: 'Loading Pokémon Champions…' });
+  const loading = page.getByRole('status').filter({ hasText: 'Loading solver...' });
   for (const [path, width] of [
     ['/', 1440],
     ['/vgc-draft', 320],
@@ -70,7 +70,12 @@ test('Solver and Draft keep one loading screen and an inline regulation control'
         await navigation();
         await expect(loading).toHaveCount(1);
         await expect(loading).toBeVisible();
-        await expect(loading.locator('.loading-ball')).toHaveCSS('animation-name', 'none');
+        await expect(loading).toHaveText('Loading solver...');
+        const spinner = loading.locator('.loading-spinner');
+        await expect(spinner).toHaveCSS('animation-name', 'none');
+        await page.emulateMedia({ reducedMotion: 'no-preference' });
+        await expect(spinner).toHaveCSS('animation-name', 'workspace-spin');
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await expect(page.getByRole('combobox', { name: 'Regulation' })).toHaveCount(0);
       } finally {
         showCatalog();

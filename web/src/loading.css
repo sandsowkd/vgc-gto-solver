@@ -22,6 +22,10 @@
 
 html[data-workspace-loading] #workspace-loading {
   display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 10px;
+  background: #101319;
 }
 
 html[data-workspace-loading] body {
@@ -38,30 +42,14 @@ html[data-workspace-loading] .site-navigation {
   margin: 0;
 }
 
-.loading-ball {
-  position: relative;
+.loading-spinner {
   box-sizing: border-box;
-  width: 52px;
-  aspect-ratio: 1;
-  border: 3px solid #111722;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #3c4657;
+  border-top-color: #dce5f2;
   border-radius: 50%;
-  background: linear-gradient(#f28d83 0 45%, #222a38 45% 55%, #eef1f7 55%);
-  box-shadow:
-    0 0 0 1px #647083,
-    0 0 26px #f28d8329;
-  animation: loading-bob 1.5s ease-in-out infinite;
-}
-
-.loading-ball::after {
-  content: '';
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 10px;
-  height: 10px;
-  transform: translate(-50%, -50%);
-  border: 3px solid #222a38;
-  border-radius: 50%;
-  background: #fff;
+  animation: workspace-spin 0.8s linear infinite;
 }
 
 .workspace-load-error {
@@ -82,14 +70,14 @@ html[data-workspace-loading] .site-navigation {
   margin: 8px 0 0;
 }
 
-@keyframes loading-bob {
-  50% {
-    transform: translateY(-7px) rotate(-12deg);
+@keyframes workspace-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loading-ball {
+  .loading-spinner {
     animation: none;
   }
 }

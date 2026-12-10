@@ -27,8 +27,8 @@ export default defineConfig({
               tag: 'div',
               attrs: { id: 'workspace-loading', class: 'workspace-screen', role: 'status' },
               children: [
-                { tag: 'span', attrs: { class: 'loading-ball', 'aria-hidden': 'true' } },
-                { tag: 'p', children: 'Loading Pokémon Champions…' },
+                { tag: 'span', attrs: { class: 'loading-spinner', 'aria-hidden': 'true' } },
+                { tag: 'p', children: 'Loading solver...' },
               ],
               injectTo: 'body-prepend',
             },
