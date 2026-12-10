@@ -49,6 +49,7 @@ The React/TypeScript app calls the Rust library through Axum; it never starts a 
 | `POST /api/jobs/:id/cancel` | Cooperative cancellation |
 | `POST /api/advance` | `{board, step}` → replayed native next state and event log |
 | `POST /api/advance-manual` | `{board, choices, outcomes}` → matching replay step and inspection |
+| `POST /api/replay` | `{board, preview?}` → active Pokémon, HP and field frames with native battle events |
 | `POST /api/draft` | `{rosters}` → bring-four and lead-two strategies for two six-Pokémon rosters |
 | `POST /api/import` | Validated PokePaste URL → raw team text |
 
@@ -112,6 +113,20 @@ expands the selected player's legal actions. **Worst case** reports the utility 
 the strongest counter, averaged across reserve pairs for Player 1 when applicable.
 **EV change** compares the action's utility with the current player's mix in percentage
 points. The interpretation panel retains the sampling and numerical diagnostics.
+
+**Watch replay** in Turn explorer plays your recorded decisions on a doubles
+field. Move, switch, damage, and faint events come from the native battle log,
+with HP reconciled at each engine decision. Play, pause, step, scrub, or change
+speed. The board and recorded seeds stay available for continued exploration.
+
+**Watch sample battle** in Solver results uses the highest-frequency opening
+for each player. When reserves are unresolved, it uses the highest-weight
+lineup in those results. The optional replay API `preview` contains `choices`,
+`policies`, `seed`, `max_turns`, and an optional reserve `pair`. It runs up to
+16 continuations with a 32-turn cap and a separate time budget, and displays one
+run from the most frequent completed outcome, with counts for each outcome and
+any unfinished runs. These runs are separate from the payoff matrix and may
+end at the preview limit.
 
 Browser storage keeps the active board, named saves, and Player 1's last complete four-Pokémon team. The top-right **Restart** begins a fresh battle with those sets in their original lead and reserve order. JSON download/upload and position links are available. Links contain the entire starting position and seeded history in the fragment (no server save). Use JSON for long histories. Solutions and editable manual outcome selections are kept in the current playthrough. Undo on reloaded or imported history restores the recorded actions and replay seed.
 

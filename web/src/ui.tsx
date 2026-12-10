@@ -2,17 +2,31 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Check, ChevronDown, Search, X } from 'lucide-react';
 import { Sprites, Icons } from '@pkmn/img';
 import { id } from './types';
-export function Sprite({ name, className = '' }: { name: string; className?: string }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => setFailed(false), [name]);
-  return failed ? (
+export function Sprite({
+  name,
+  className = '',
+  side = 'p2',
+}: {
+  name: string;
+  className?: string;
+  side?: 'p1' | 'p2';
+}) {
+  const [fallback, setFallback] = useState<'front' | 'initials'>();
+  useEffect(() => setFallback(undefined), [name, side]);
+  return fallback === 'initials' ? (
     <span className={'sprite fallback ' + className}>{name.slice(0, 2)}</span>
   ) : (
     <img
       className={'sprite ' + className}
-      src={Sprites.getPokemon(name, { gen: 'gen5', protocol: 'https' }).url}
+      src={
+        Sprites.getPokemon(name, {
+          gen: 'gen5',
+          protocol: 'https',
+          side: fallback === 'front' ? 'p2' : side,
+        }).url
+      }
       alt={name}
-      onError={() => setFailed(true)}
+      onError={() => setFallback(side === 'p1' && !fallback ? 'front' : 'initials')}
     />
   );
 }
@@ -35,11 +49,13 @@ export function Modal({
   children,
   onClose,
   wide = false,
+  className = '',
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
   wide?: boolean;
+  className?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -49,7 +65,8 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      className={wide ? 'modal wide' : 'modal'}
+      className={`modal ${wide ? 'wide ' : ''}${className}`}
+      aria-label={title}
       onCancel={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();

@@ -4,6 +4,22 @@
 and GitHub repository to `vgc-gto-solver`. Repository/local directory/origin/package/branding
 renamed. The enclosing repository is unrelated and untouched. **No intermediate commits.**
 
+## 2026-12-10 — Visual battle playback
+
+The replay player renders front and back sprites on a doubles field with HP
+bars, move cues, switching, a running log, step controls, and speed selection.
+Saved histories use the original native decision seeds. Solver results can
+open one preview from up to 16 separate continuations for the highest-frequency
+opening actions and the highest-weight reserve lineup when applicable. Outcome
+counts and incomplete previews are visible in the player.
+
+Validation passed for 42 Rust release tests and 17 browser checks across
+the suite and targeted reruns. Playwright used system Chromium because its
+managed download returned HTTP 403. Reference checks matched 146 M-C
+projections and 96 decision boundaries across all four regulations.
+The featured doubles endgame played through at 320, 390, and 1440 pixels
+with the real front and back sprites and the recorded final HP.
+
 ## 2026-12-10 — Regulation control and shared startup screen
 
 The Solver and Draft place the regulation menu beside its label. Narrow

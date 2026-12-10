@@ -57,6 +57,8 @@ import {
 } from './types';
 import { ItemIcon, Modal, Num, Sprite, TypeBadge } from './ui';
 import Editor, { startingSet } from './Editor';
+import BattleReplay from './BattleReplay';
+import type { ReplayRequest } from './replayTimeline';
 import Results, { retainResult } from './Results';
 import TurnOutcomes, { formatTurnAction } from './turnOutcomes';
 import UnknownReserveDialog from './UnknownReserves';
@@ -769,7 +771,8 @@ function Workspace({
       pair: number;
       choices: [string, string];
     } | null>(null),
-    [advanceBusy, setAdvanceBusy] = useState(false);
+    [advanceBusy, setAdvanceBusy] = useState(false),
+    [replay, setReplay] = useState<ReplayRequest | null>(null);
   const version = useRef(0),
     solveRef = useRef<AbortController | null>(null),
     turnRef = useRef<HTMLElement>(null),
@@ -1700,6 +1703,17 @@ function Workspace({
             cat={cat}
             names={names}
             replacement={replacement}
+            onWatch={
+              busy
+                ? undefined
+                : (opening, pair) => {
+                    const { policies, seed, max_turns } = result.config.sampling;
+                    setReplay({
+                      board,
+                      preview: { choices: opening, policies, seed, max_turns, pair },
+                    });
+                  }
+            }
             onUse={(a, pair) => {
               setManualOutcomes(emptyOutcomes());
               if (pair === undefined) {
@@ -1717,6 +1731,11 @@ function Workspace({
           <header>
             <h2>Turn explorer</h2>
             <div className="inline">
+              {locked && !unknown && (
+                <button type="button" onClick={() => setReplay({ board })}>
+                  <Play size={14} /> Watch replay
+                </button>
+              )}
               <button disabled={!locked || advanceBusy} onClick={undoTurn}>
                 <Undo2 size={14} />
                 Undo
@@ -1893,6 +1912,7 @@ function Workspace({
           ) : null}
         </section>
       </main>
+      {replay && <BattleReplay request={replay} onClose={() => setReplay(null)} />}
       {editor && (
         <Editor
           key={editor.join('-')}

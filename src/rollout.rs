@@ -1,6 +1,7 @@
 //! Terminal-utility sampling. A cutoff is censored, never silently a draw.
 use crate::{
     actions::{self, JointAction},
+    control::Control,
     policy::{PolicyKind, PolicyScratch},
 };
 use ninjask::{Battle, rng::Rng};
@@ -44,7 +45,58 @@ pub fn play_controlled(
     seed: u64,
     max_turns: u32,
     deadline: Option<Instant>,
-    control: Option<&crate::control::Control>,
+    control: Option<&Control>,
+) -> crate::Result<Rollout> {
+    run(
+        root,
+        first,
+        policies,
+        seed,
+        Limits {
+            max_turns,
+            deadline,
+            control,
+        },
+        |_| {},
+    )
+}
+
+pub(crate) fn trace(
+    root: &Battle,
+    first: [JointAction; 2],
+    policies: [PolicyKind; 2],
+    seed: u64,
+    max_turns: u32,
+    deadline: Instant,
+    observe: impl FnMut(&Battle),
+) -> crate::Result<Rollout> {
+    run(
+        root,
+        Some(first),
+        policies,
+        seed,
+        Limits {
+            max_turns,
+            deadline: Some(deadline),
+            control: None,
+        },
+        observe,
+    )
+}
+
+struct Limits<'a> {
+    max_turns: u32,
+    deadline: Option<Instant>,
+    control: Option<&'a Control>,
+}
+
+fn run(
+    root: &Battle,
+    first: Option<[JointAction; 2]>,
+    policies: [PolicyKind; 2],
+    seed: u64,
+    limits: Limits<'_>,
+    mut observe: impl FnMut(&Battle),
 ) -> crate::Result<Rollout> {
     let mut b = root.clone();
     b.rng = Rng::new(mix(seed));
@@ -54,16 +106,17 @@ pub fn play_controlled(
     let mut decisions = 0;
     if let Some(c) = first {
         actions::apply(&mut b, c);
+        observe(&b);
         decisions += 1;
     }
     while !b.ended
-        && b.turn.saturating_sub(start) < max_turns
-        && decisions < max_turns.saturating_mul(4)
+        && b.turn.saturating_sub(start) < limits.max_turns
+        && decisions < limits.max_turns.saturating_mul(4)
     {
-        if let Some(c) = control {
+        if let Some(c) = limits.control {
             c.check()?;
         }
-        if deadline.is_some_and(|d| Instant::now() >= d) {
+        if limits.deadline.is_some_and(|d| Instant::now() >= d) {
             return Ok(Rollout {
                 utility: None,
                 turns: b.turn.saturating_sub(start),
@@ -73,6 +126,7 @@ pub fn play_controlled(
         }
         let choices = PolicyKind::choose_pair(policies, &mut b, &mut prng, &mut scratch)?;
         actions::apply(&mut b, choices);
+        observe(&b);
         decisions += 1;
     }
     Ok(Rollout {

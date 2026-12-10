@@ -12,6 +12,11 @@ Research performed 2026-11-24. These references informed interaction design; the
 | [React Pokémon VGC calculator](https://github.com/huydamm/PokemonVGC-Calculator) at c19da559368cdf156320276c76bc0d4138679ae7 | Read MIT source/services/package dependencies. Uses React/TS/Vite, @pkmn/{sets,img,smogon,dex,data}, @smogon/calc. Champions Battle Data API exposes marginal moves/items/abilities/spreads; that app combines top marginals. We chose complete published sets where available and label any generated default as suggested. No source copied. |
 | [Smogon damage calculator](https://github.com/smogon/damage-calc) | MIT calculator source/dependency reviewed. A second battle/damage engine would create disagreement with the existing native mechanics, so it was not added. |
 
+The visual replay uses the two sides of the field, visible HP, a battle log,
+and playback controls as reference points. The arena styling, event playback,
+and controls are implemented in this app.
+[Pokémon Showdown replay client](https://github.com/smogon/pokemon-showdown-client/blob/master/replay.pokemonshowdown.com/src/replays-battle.tsx)
+
 ## Champions regulations
 
 The app bundles all four released Pokémon Champions VGC regulations.

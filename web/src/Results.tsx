@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ChevronRight, Info } from 'lucide-react';
+import { ArrowRight, ChevronRight, Info, Play } from 'lucide-react';
 import { describeMove, formatTurnAction, slotLabel } from './turnOutcomes';
-import { id, pct, type Action, type Catalog, type SearchResult } from './types';
+import { id, pct, type Action, type Catalog, type ReserveLineup, type SearchResult } from './types';
 import { Sprite } from './ui';
 
 function coveredPairs(r: SearchResult) {
@@ -302,12 +302,14 @@ export default function Results({
   names,
   replacement,
   onUse,
+  onWatch,
 }: {
   r: SearchResult;
   cat: Catalog;
   names: string[][];
   replacement: boolean;
   onUse: (a: [string, string], pair?: number) => void;
+  onWatch?: (a: [string, string], pair?: number) => void;
 }) {
   const partial = !r.solution ? r.provisional : undefined;
   const s = r.solution ?? partial?.solution;
@@ -335,10 +337,26 @@ export default function Results({
     ' pairs sampled · ' +
     censored.toLocaleString() +
     ' censored rollouts';
+  const lineup = display.reserves?.lineups.reduce<ReserveLineup | undefined>(
+    (best, entry) => (!best || entry.probability > best.probability ? entry : best),
+    undefined,
+  );
+  const firstColumn = lineup?.first_action ?? 0;
+  const columnCount = lineup?.action_count ?? display.actions[1].length;
+  const firstAction = s && display.actions[0][highest(s.player1, 0, display.actions[0].length)];
+  const secondAction = s && display.actions[1][highest(s.player2, firstColumn, columnCount)];
   return (
     <section className="results" aria-label="Solver results">
       <div className="results-title">
         <h2>{partial ? 'Provisional solution' : s ? 'Solution' : 'Sampling diagnostics'}</h2>
+        {onWatch && firstAction && secondAction && (
+          <button
+            type="button"
+            onClick={() => onWatch([firstAction.choice, secondAction.choice], lineup?.pair)}
+          >
+            <Play size={14} /> Watch sample battle
+          </button>
+        )}
       </div>
       {s ? (
         <>

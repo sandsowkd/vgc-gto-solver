@@ -99,6 +99,66 @@ test('Solver and Draft keep one loading screen and an inline regulation control'
   }
 });
 
+test('plays a sampled battle and replays the exact recorded turn on a phone', async ({ page }) => {
+  let replayRequests = 0;
+  page.on('request', (request) => {
+    if (request.url().endsWith('/api/replay')) replayRequests++;
+  });
+  await startFrom(page, {
+    seed: 1,
+    teams: [
+      [
+        {
+          species: 'Rotom-Wash',
+          ability: 'Levitate',
+          item: null,
+          moves: ['Thunderbolt', 'Protect'],
+          nature: 'Timid',
+          points: [0, 0, 0, 32, 2, 32],
+        },
+      ],
+      [
+        {
+          species: 'Gyarados',
+          ability: 'Intimidate',
+          item: null,
+          moves: ['Waterfall', 'Protect'],
+          nature: 'Hardy',
+          points: [0, 0, 0, 0, 0, 0],
+          hp: 1,
+        },
+      ],
+    ],
+  });
+  await solve(page);
+  await page.getByRole('button', { name: 'Watch sample battle' }).click();
+  const sample = page.getByRole('dialog', { name: 'Sample battle' });
+  await expect(sample.getByText('P1 wins', { exact: false }).first()).toBeVisible();
+  await expect(sample.getByRole('meter', { name: 'Gyarados HP' })).toHaveAttribute(
+    'aria-valuenow',
+    '1',
+  );
+  await sample.getByRole('combobox', { name: 'Playback speed' }).selectOption('4');
+  await sample.getByRole('button', { name: 'Play', exact: true }).click();
+  await expect(sample.getByRole('status').filter({ hasText: 'Player 1 wins' })).toBeVisible();
+  await expect(sample.getByText('Gyarados fainted.', { exact: true })).toBeVisible();
+  await sample.getByRole('button', { name: 'Close' }).click();
+
+  await page.getByRole('button', { name: 'Advance', exact: true }).click();
+  await expect(page.getByText('Player 1 wins', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Watch replay', exact: true }).click();
+  const recorded = page.getByRole('dialog', { name: 'Battle replay' });
+  const hp = recorded.getByRole('meter', { name: 'Gyarados HP' });
+  await expect(hp).toHaveAttribute('aria-valuetext', /^1 of /);
+  await recorded.getByRole('button', { name: 'Next replay step' }).click();
+  await expect(recorded.getByText('Rotom used Thunderbolt!', { exact: true })).toBeVisible();
+  await expect(hp).toHaveAttribute('aria-valuetext', /^0 of /);
+  await recorded.getByRole('button', { name: 'Previous replay step' }).click();
+  await expect(hp).toHaveAttribute('aria-valuetext', /^1 of /);
+  expect(await recorded.evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(390);
+  expect(replayRequests).toBe(2);
+});
+
 test('complete streamed solves negotiate the display summary and preserve the dense result', async ({
   request,
 }) => {

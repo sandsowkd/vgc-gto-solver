@@ -33,6 +33,7 @@ use tower_http::services::{ServeDir, ServeFile};
 
 mod draft;
 mod manual;
+mod replay;
 
 type ApiResult<T> = Result<Json<T>, ApiError>;
 pub struct ApiError(StatusCode, String);
@@ -95,6 +96,10 @@ fn unique_species(dex: &Dex, team: &[Pokemon]) -> crate::Result<()> {
 }
 impl Board {
     fn build(&self) -> crate::Result<Battle> {
+        self.replay(|_| {})
+    }
+
+    fn replay(&self, mut observe: impl FnMut(&Battle)) -> crate::Result<Battle> {
         if self.history.len() > 80
             || !self.position.replay.is_empty()
             || self.position.projection.is_some()
@@ -121,11 +126,13 @@ impl Board {
         }
         let mut b = self.position.build()?;
         b.log_enabled = true;
+        observe(&b);
         for step in &self.history {
             if b.ended {
                 return Err("History continues after the battle ended".into());
             }
             apply_step(&mut b, step)?;
+            observe(&b);
         }
         Ok(b)
     }
@@ -799,6 +806,7 @@ pub fn api_router(include_local_jobs: bool) -> crate::Result<Router> {
         .route("/api/inspect", post(inspect))
         .route("/api/advance", post(advance))
         .route("/api/advance-manual", post(manual::advance))
+        .route("/api/replay", post(replay::load))
         .route("/api/solve-stream", post(solve_stream))
         .route("/api/draft", post(draft::solve))
         .route("/api/import", post(paste));
