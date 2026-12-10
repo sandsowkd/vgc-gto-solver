@@ -3,6 +3,7 @@ import {
   initialRegulation,
   isRegulation,
   regulationStorage,
+  RegulationLoadError,
   RegulationSelect,
   selectRegulation,
   useRegulationCatalog,
@@ -1156,8 +1157,8 @@ function Workspace({
           <img src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
           <h1>VGC GTO Solver</h1>
         </a>
+        <RegulationSelect regulation={cat.regulation} onChange={onRegulation} />
         <div className="workspace-actions">
-          <RegulationSelect regulation={cat.regulation} onChange={onRegulation} />
           <a className="draft-link" href={'/vgc-draft?regulation=' + cat.regulation}>
             VGC Draft
           </a>
@@ -2035,7 +2036,12 @@ export default function App() {
     }));
   }
 
-  return cat ? (
+  if (!cat) {
+    return error ? (
+      <RegulationLoadError error={error} regulation={regulation} onChange={choose} />
+    ) : null;
+  }
+  return (
     <Workspace
       key={regulation + '-' + revision}
       cat={cat}
@@ -2043,23 +2049,5 @@ export default function App() {
       onRegulation={choose}
       onLoad={(board) => choose(board.position.regulation ?? 'm-c', board)}
     />
-  ) : (
-    <div className="boot">
-      <img className="boot-icon" src={`${import.meta.env.BASE_URL}favicon.png`} alt="" />
-      <h1>VGC GTO Solver</h1>
-      <RegulationSelect regulation={regulation} onChange={choose} />
-      {error ? (
-        <>
-          <p role="alert">Could not load this regulation.</p>
-          <p className="muted">{error}</p>
-          <button onClick={() => location.reload()}>Retry connection</button>
-        </>
-      ) : (
-        <p>
-          <LoaderCircle className="spin" size={16} />
-          Loading the Champions workspace…
-        </p>
-      )}
-    </div>
   );
 }

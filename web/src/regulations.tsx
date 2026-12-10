@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { api } from './api';
 import type { Catalog, Regulation } from './types';
 
@@ -57,10 +57,35 @@ export function useRegulationCatalog(regulation: Regulation) {
       });
     return () => controller.abort();
   }, [regulation]);
-  return {
-    cat: cat?.regulation === regulation ? cat : null,
-    error: failure?.regulation === regulation ? failure.message : '',
-  };
+  const catalog = cat?.regulation === regulation ? cat : null;
+  const error = failure?.regulation === regulation ? failure.message : '';
+  const loading = !catalog && !error;
+  // Keep the HTML loader visible until the workspace or recovery view can paint.
+  useLayoutEffect(() => {
+    document.documentElement.toggleAttribute('data-workspace-loading', loading);
+  }, [loading]);
+  return { cat: catalog, error };
+}
+
+export function RegulationLoadError({
+  error,
+  regulation,
+  onChange,
+}: {
+  error: string;
+  regulation: Regulation;
+  onChange: (regulation: Regulation) => void;
+}) {
+  return (
+    <div className="workspace-screen workspace-load-error">
+      <h1 role="alert">Could not load this regulation.</h1>
+      <p>{error}</p>
+      <div className="workspace-actions">
+        <RegulationSelect regulation={regulation} onChange={onChange} />
+        <button onClick={() => location.reload()}>Retry</button>
+      </div>
+    </div>
+  );
 }
 
 export function RegulationSelect({

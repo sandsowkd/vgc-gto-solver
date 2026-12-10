@@ -4,6 +4,18 @@
 and GitHub repository to `vgc-gto-solver`. Repository/local directory/origin/package/branding
 renamed. The enclosing repository is unrelated and untouched. **No intermediate commits.**
 
+## 2026-12-10 — Regulation control and shared startup screen
+
+The Solver and Draft place the regulation menu beside its label. Narrow
+headers use a second row for navigation and workspace actions. A single
+Pokémon-themed loader is present in the initial HTML and remains visible
+until the selected catalog is ready. It respects reduced motion and shares
+a recovery view for catalog errors.
+
+Layout was checked at six viewport widths from 320 to 1440 pixels. The
+frontend build, 16 Playwright checks, and 42 Rust release tests passed.
+Playwright used system Chromium after the managed download returned 403.
+
 ## 2026-12-09 — Champions regulation selector and set catalogs
 
 The Solver and Draft offer M-A, M-B, M-C, and M-D with separate workspaces,

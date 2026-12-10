@@ -6,6 +6,7 @@ import { api } from './api';
 import {
   initialRegulation,
   regulationStorage,
+  RegulationLoadError,
   RegulationSelect,
   selectRegulation,
   useRegulationCatalog,
@@ -162,8 +163,8 @@ function DraftWorkspace({
           <img src={import.meta.env.BASE_URL + 'favicon.png'} alt="" />
           <h1>VGC Draft</h1>
         </a>
+        <RegulationSelect regulation={cat.regulation} onChange={onRegulation} />
         <div className="workspace-actions">
-          <RegulationSelect regulation={cat.regulation} onChange={onRegulation} />
           <a
             className="draft-link"
             href={import.meta.env.BASE_URL + '?regulation=' + cat.regulation}
@@ -341,19 +342,9 @@ function Draft() {
     setRegulation(next);
   }
   if (cat) return <DraftWorkspace key={regulation} cat={cat} onRegulation={change} />;
-  return (
-    <main>
-      <h1>VGC Draft</h1>
-      <RegulationSelect regulation={regulation} onChange={change} />
-      {error ? (
-        <p className="error" role="alert">
-          {error}
-        </p>
-      ) : (
-        <p role="status">Loading rosters…</p>
-      )}
-    </main>
-  );
+  return error ? (
+    <RegulationLoadError error={error} regulation={regulation} onChange={change} />
+  ) : null;
 }
 
 createRoot(document.getElementById('root')!).render(

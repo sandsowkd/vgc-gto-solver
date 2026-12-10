@@ -46,6 +46,54 @@ async function picker(page: Page, label: string, value: string) {
     .click();
 }
 
+test('Solver and Draft keep one loading screen and an inline regulation control', async ({
+  page,
+}) => {
+  const catalog = /\/api\/catalog\?/;
+  const loading = page.getByRole('status').filter({ hasText: 'Loading Pokémon Champions…' });
+  for (const [path, width] of [
+    ['/', 1440],
+    ['/vgc-draft', 320],
+  ] as const) {
+    await page.setViewportSize({ width, height: 844 });
+
+    for (const navigation of [() => page.goto(path), () => page.reload()]) {
+      let showCatalog!: () => void;
+      const pending = new Promise<void>((resolve) => {
+        showCatalog = resolve;
+      });
+      await page.route(catalog, async (route) => {
+        await pending;
+        await route.continue();
+      });
+      try {
+        await navigation();
+        await expect(loading).toHaveCount(1);
+        await expect(loading).toBeVisible();
+        await expect(loading.locator('.loading-ball')).toHaveCSS('animation-name', 'none');
+        await expect(page.getByRole('combobox', { name: 'Regulation' })).toHaveCount(0);
+      } finally {
+        showCatalog();
+      }
+
+      const dropdown = page.getByRole('combobox', { name: 'Regulation' });
+      const label = page.getByText('Regulation', { exact: true });
+      await expect(dropdown).toBeVisible();
+      await expect(label).toBeVisible();
+      await expect(loading).toHaveCount(0);
+      const labelBox = (await label.boundingBox())!;
+      const dropdownBox = (await dropdown.boundingBox())!;
+      expect(dropdownBox.x).toBeGreaterThan(labelBox.x + labelBox.width);
+      expect(dropdownBox.y).toBeLessThan(labelBox.y + labelBox.height);
+      expect(dropdownBox.y + dropdownBox.height).toBeGreaterThan(labelBox.y);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width,
+      );
+      await page.unroute(catalog);
+    }
+  }
+});
+
 test('complete streamed solves negotiate the display summary and preserve the dense result', async ({
   request,
 }) => {
